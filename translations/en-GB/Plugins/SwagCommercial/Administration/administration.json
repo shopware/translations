@@ -11,6 +11,9 @@
         }
     },
     "commercial": {
+        "b2b": {
+            "backToCustomerDetails": "Customer details"
+        },
         "checkout-sweetener": {
             "activateAiCopilot": "Activate AI generated checkout messages",
             "availabilityRule": "Availability rule",
@@ -301,7 +304,8 @@
     "global": {
         "businessEvents": {
             "budget_management_budget_notification": "Budget notification",
-            "checkout_order_return_created": "Order return created",
+            "checkout_order_return_created": "Return created",
+            "checkout_order_return_label_available": "Return shipping label available",
             "checkout_subscription_placed": "Subscription created",
             "order_approval_pending_order_line_items_changed": "Pending Order Items Amended",
             "order_approval_pending_order_requested": "Pending Order Requested",
@@ -312,10 +316,12 @@
             "state_enter_b2b_components_pending_order_state_approved": "Pending Order Approved",
             "state_enter_b2b_components_pending_order_state_declined": "Pending Order Declined",
             "state_enter_b2b_components_pending_order_state_ordered": "Pending Order Ordered",
-            "state_enter_order_return_state_cancelled": "Order return enters status cancelled",
-            "state_enter_order_return_state_done": "Order return enters status done",
-            "state_enter_order_return_state_in_progress": "Order return enters status in progress",
-            "state_enter_order_return_state_open": "Order return enters status open",
+            "state_enter_order_return_state_cancelled": "Return enters status cancelled",
+            "state_enter_order_return_state_declined": "Return enters status declined",
+            "state_enter_order_return_state_done": "Return enters status completed",
+            "state_enter_order_return_state_in_progress": "Return enters status received",
+            "state_enter_order_return_state_open": "Return enters status open",
+            "state_enter_order_return_state_requested": "Return enters status requested",
             "state_enter_quote_state_accepted": "Quote enters status accepted",
             "state_enter_quote_state_declined": "Quote enters status declined",
             "state_enter_quote_state_draft": "Quote enters status draft",
@@ -328,10 +334,12 @@
             "state_enter_subscription_state_cancelled": "Subscription enters status cancelled",
             "state_enter_subscription_state_flagged_cancelled": "Subscription enters status flagged for cancellation",
             "state_enter_subscription_state_paused": "Subscription enters status paused",
-            "state_leave_order_return_state_cancelled": "Order return leaves status cancelled",
-            "state_leave_order_return_state_done": "Order return leaves status done",
-            "state_leave_order_return_state_in_progress": "Order return leaves status in progress",
-            "state_leave_order_return_state_open": "Order return leaves status open",
+            "state_leave_order_return_state_cancelled": "Return leaves status cancelled",
+            "state_leave_order_return_state_declined": "Return leaves status declined",
+            "state_leave_order_return_state_done": "Return leaves status completed",
+            "state_leave_order_return_state_in_progress": "Return leaves status received",
+            "state_leave_order_return_state_open": "Return leaves status open",
+            "state_leave_order_return_state_requested": "Return leaves status requested",
             "state_leave_quote_state_accepted": "Quote leaves status accepted",
             "state_leave_quote_state_declined": "Quote leaves status declined",
             "state_leave_quote_state_draft": "Quote leaves status draft",
@@ -354,13 +362,15 @@
             "bundle": "Bundle | Bundles",
             "bundle_item": "Bundle Item | Bundle Items",
             "export_assistant": "Export assistant",
+            "order_return": "Return | Returns",
             "quote": "Quote | Quotes",
             "quote_line_item": "Quote line item | Quote line items",
             "search_assistant": "AI Search",
             "spatial_scene": "Scenes",
             "subscription": "Subscription",
             "subscription_interval": "Subscription interval",
-            "subscription_plan": "Subscription plan"
+            "subscription_plan": "Subscription plan",
+            "system_config": "System configuration | System configuration"
         },
         "error-codes": {
             "ADVANCED_SEARCH_ACTION_NAME_DUPLICATED": "This name has already been used in another action",
@@ -375,8 +385,27 @@
             "BUDGET_REVIEWER_ROLE_REQUIRED": "This field is required when order approval is enabled.",
             "BUDGET_TRIGGER_VALUE_INVALID": "Please enter a valid value for this trigger type.",
             "BUDGET_TRIGGER_VALUE_REQUIRED": "This field is required when notifications are enabled.",
+            "CANNOT_AGGREGATION_ORDER_RETURN": "The customer turnover could not be calculated.",
+            "INVALID_RETURN_ITEM_STATES": "The status of the selected items cannot be changed.",
+            "ORDER_RETURN_NOT_FOUND": "The return could not be found.",
+            "ORDER_RETURN__CUSTOMER_NOT_FOUND": "The customer could not be found.",
+            "ORDER_RETURN__LINE_ITEM_IN_RETURN": "This item is part of a return and cannot be changed.",
+            "ORDER_RETURN__LINE_ITEM_NOT_RETURNABLE": "One of the items cannot be returned.",
+            "ORDER_RETURN__ORDER_LINE_ITEM_NOT_FOUND": "One of the order items could not be found.",
+            "ORDER_RETURN__ORDER_NOT_FOUND": "The order could not be found.",
+            "ORDER_RETURN__RETURN_ALREADY_ACTIVE": "This order already has an open return.",
+            "ORDER_RETURN__RETURN_ALREADY_PROCESSED": "This return is already being processed and its items can no longer be released.",
+            "ORDER_RETURN__RETURN_ITEMS_REQUIRED": "A return needs at least one item.",
+            "ORDER_RETURN__RETURN_ITEM_ALREADY_PROCESSED": "Processed items can no longer be removed from the return.",
+            "ORDER_RETURN__RETURN_LINE_ITEM_NOT_FOUND": "One of the return items could not be found.",
+            "ORDER_RETURN__RETURN_NOT_EDITABLE": "Closed returns can no longer be edited.",
+            "ORDER_RETURN__RETURN_QUANTITY_EXCEEDED": "The return quantity exceeds the quantity available for return.",
+            "ORDER_RETURN__RETURN_REASON_NOT_FOUND": "The selected return reason no longer exists.",
+            "ORDER_RETURN__RETURN_SNAPSHOTS_MISSING": "This return was created before item statuses were saved, so its items cannot be released automatically.",
+            "ORDER_RETURN__RETURN_TERMINAL": "This return is already closed.",
             "ORGANIZATION_UNIT_FIELD_REQUIRED": "This field must not be empty.",
             "ORGANIZATION_UNIT_INVALID_EMAIL": "Enter a valid email address.",
+            "PARTIAL_CANCELLATION_NO_RETURNED_ITEMS": "The return has no returned items for a partial cancellation.",
             "SHOPPING_LIST_FIELD_REQUIRED": "This field must not be empty."
         },
         "sw-condition": {
@@ -384,11 +413,14 @@
                 "cartHasSubscriptionLineItemRule": "Line item is a subscription",
                 "lineItemIsBundleItemRule": "Item is bundle item",
                 "lineItemOfBundleRule": "Item of selected bundle",
+                "orderReturnDaysSinceStatusRule": "Time since return status",
+                "orderReturnStatusRule": "Return status",
                 "subscriptionCartRule": "Subscription Cart",
                 "subscriptionIntervalRule": "Subscription interval",
                 "subscriptionPlanRule": "Subscription plan"
             },
             "group": {
+                "return": "Return",
                 "subscription": "Subscription"
             }
         },
@@ -2301,6 +2333,9 @@
                                 "request_change": "Request change of quote",
                                 "request_line_item_price": "Request change of quote line item price"
                             },
+                            "return": {
+                                "manage": "Manage returns"
+                            },
                             "role": {
                                 "create": "Create roles",
                                 "delete": "Delete roles",
@@ -2408,24 +2443,26 @@
             "accepted": "Accepted",
             "adminRequested": "Admin requested",
             "approved": "Approved",
+            "available": "Available",
             "budgetManagement": "Budget management",
             "budgetNotification": "Budget notification",
             "changeRequest": "Change request",
             "created": "Created",
             "declined": "Declined",
             "documentPortal": "Document Portal",
-            "done": "Done",
+            "done": "Completed",
             "draft": "Draft",
             "draftCreated": "Draft created",
             "employee": "Employee",
             "expired": "Expired",
             "inReview": "In review",
             "invite": "Invite",
+            "label": "Shipping label",
             "lineItemsChanged": "Items amended",
             "notification": "Notification",
             "open": "Open",
             "orderApproval": "Order Approval",
-            "orderReturn": "Order return",
+            "orderReturn": "Return",
             "pending": "Pending",
             "pendingOrder": "Pending Order",
             "quote": "Quote",
@@ -2909,6 +2946,13 @@
                     "partial_cancellation": "Partial cancellation"
                 }
             }
+        },
+        "documentModal": {
+            "partialCancellation": {
+                "helpTextReturn": "The partial cancellation contains only the items and the refunded shipping of this return. With all cancellations, it contains every completed or accepted return and the items cancelled in the order.",
+                "labelReturn": "Return",
+                "optionAllCancellations": "All cancellations of the order"
+            }
         }
     },
     "sw-organization": {
@@ -3144,6 +3188,9 @@
             "quote": {
                 "label": "Quote Management"
             },
+            "return_management_settings": {
+                "label": "Returns"
+            },
             "spatial_scene": {
                 "label": "Scene Editor"
             },
@@ -3309,6 +3356,13 @@
                 },
                 "order": {
                     "returnNumber": "Return number"
+                },
+                "order_return": {
+                    "customerNumber": "Customer number",
+                    "email": "Email address",
+                    "orderNumber": "Order number",
+                    "returnNumber": "Return number",
+                    "trackingCode": "Tracking number"
                 },
                 "quote": {
                     "company": "Company",
@@ -3752,6 +3806,12 @@
             "errorSpatialSceneDuplicated": "The scene \"{name}\" has already been added.",
             "spatialSceneLabel": "Scene"
         },
+        "serviceBanner": {
+            "askAdministrator": "Ask an administrator to grant the permissions in the Shopware Services settings.",
+            "description": "The Scene Editor is now available as a Shopware Service. To switch to the new version, grant the Services the required permissions. Your scenes, settings and configurations are carried over automatically.",
+            "linkLabel": "Grant permissions in Shopware Services",
+            "title": "Switch to the new Scene Editor"
+        },
         "sidebar": {
             "base": {
                 "position": {
@@ -4118,6 +4178,85 @@
         "typeLabel": "Protocol",
         "typePlaceholder": "Select protocol..."
     },
+    "sw-settings-return-management": {
+        "general": {
+            "title": "Returns"
+        },
+        "notification": {
+            "eligibilityRuleNotFound": "The selected return eligibility rule no longer exists. Select a rule for every Sales Channel with self-service returns enabled.",
+            "eligibilityRuleNotFoundForSalesChannel": "The return eligibility rule selected for the Sales Channel \"{salesChannel}\" no longer exists. Select another rule.",
+            "eligibilityRuleRequired": "Select a return eligibility rule for every Sales Channel with self-service returns enabled.",
+            "eligibilityRuleRequiredForSalesChannel": "Self-service returns are enabled for the Sales Channel \"{salesChannel}\", but no return eligibility rule is selected.",
+            "saveSuccess": "The return settings have been saved."
+        },
+        "reasonsCard": {
+            "buttonAddReason": "Add return reason",
+            "buttonRestoreInheritance": "Restore inheritance",
+            "columnActive": "Active",
+            "columnPosition": "Position",
+            "columnReason": "Reason",
+            "deleteModalText": "Are you sure you want to delete the return reason “{reason}”? It will no longer be available for new returns. Existing returns that already use this reason are not affected.",
+            "deleteModalTitle": "Delete return reason",
+            "errorDuplicateReason": "A return reason with this name already exists.",
+            "helpTextActive": "Active return reasons are shown to customers and can be selected for new returns. Disabling a reason does not affect existing returns.",
+            "messageDeleteError": "The return reason could not be deleted.",
+            "messageRestoreError": "The inherited return reasons could not be restored.",
+            "messageSaveError": "The return reasons could not be saved.",
+            "placeholderReason": "Enter a reason...",
+            "restoreModalText": "Are you sure you want to restore inheritance? All custom changes to the return reasons for this Sales Channel will be discarded and replaced with the inherited settings.",
+            "restoreModalTitle": "Restore inherited return reasons",
+            "subtitle": "Define the reasons customers can select for individual products when requesting a return.",
+            "title": "Return reasons",
+            "tooltipAddReasonSystemLanguage": "New return reasons can only be added in the system default language."
+        },
+        "returnableProductsCard": {
+            "addModalTitle": "Add return restriction",
+            "buttonAddRestriction": "Add restriction",
+            "buttonRestoreInheritance": "Restore inheritance",
+            "columnPosition": "Position",
+            "columnPriority": "Priority",
+            "columnProductStream": "Dynamic product group",
+            "columnReason": "Restriction reason",
+            "deleteModalText": "Are you sure you want to delete the return restriction for {productStream}? If products in this group are included in the returnable products above, they will become returnable again. Existing returns are not affected.",
+            "deleteModalTitle": "Delete return restriction",
+            "editModalTitle": "Edit restriction for {productStream}",
+            "emptyStateRestrictions": "No return restrictions yet",
+            "helpTextMode": "Choose which products customers can return through self-service. Admins can still return any product manually.",
+            "helpTextReason": "If no reason is provided, customers will see the generic message: “This item is not eligible for return.”",
+            "helpTextRestrictions": "Restrictions override the returnable product selection above. If a product matches multiple groups, the higher-priority group provides the reason.",
+            "hintReason": "Shown to customers when the product is not eligible for return.",
+            "labelMode": "Which products can customers return?",
+            "labelModeAll": "All products",
+            "labelModeProductStreams": "Only products in selected dynamic product groups",
+            "labelProductStreams": "Dynamic product groups",
+            "labelReason": "Restriction reason",
+            "labelRestrictionProductStream": "Dynamic product groups",
+            "messageDeleteError": "The return restriction could not be deleted.",
+            "messageRestoreError": "The inherited returnable products could not be restored.",
+            "messageSaveAllSalesChannelsFirst": "Save the changes for all Sales Channels before you remove the inheritance.",
+            "messageSaveError": "The returnable products could not be saved.",
+            "placeholderProductStreams": "Select dynamic product groups",
+            "placeholderReason": "e.g. Hygiene products cannot be returned for health reasons",
+            "placeholderRestrictionProductStream": "Select a dynamic product group",
+            "restoreModalText": "Are you sure you want to restore inheritance? All custom changes to the returnable products for this Sales Channel will be discarded and replaced with the inherited settings.",
+            "restoreModalTitle": "Restore inherited returnable products",
+            "subtitleRestrictions": "Define product groups that cannot be returned and provide a reason shown to customers.",
+            "textNoReason": "No reason, the generic message is shown",
+            "title": "Returnable products",
+            "titleRestrictions": "Return restrictions",
+            "tooltipAddRestrictionInherited": "Restrictions are inherited from all Sales Channels. Remove the inheritance to add restrictions for this Sales Channel.",
+            "tooltipAddRestrictionSystemLanguage": "New return restrictions can only be added in the system default language.",
+            "tooltipAlreadyRestricted": "Already added as restriction"
+        },
+        "settingsCard": {
+            "helpTextEnabled": "When enabled, customers can request returns in the Storefront. Returns can always be created manually in the Administration.",
+            "hintEligibilityRule": "The selected rule determines when customers can request a return in the Storefront.",
+            "labelEligibilityRule": "Return eligibility rule",
+            "labelEnabled": "Allow customers to request returns",
+            "placeholderEligibilityRule": "Select a rule...",
+            "title": "Self-service returns"
+        }
+    },
     "sw-settings-search": {
         "notification": {
             "saveSuccess": "Settings saved successfully."
@@ -4457,50 +4596,183 @@
     "swag-return-management": {
         "changeStateModal": {
             "buttonUpdateStatus": "Update status",
-            "description": "Are you sure you want to change status of this return to {state}?",
+            "cancel": {
+                "button": "Cancel return",
+                "description": "Are you sure you want to cancel return {returnNumber}? All refund prices will automatically be set to {price}. All items in this return will be set to \"Cancelled\" and the original order item statuses will be restored to their previous state.",
+                "descriptionWithoutRestore": "Are you sure you want to cancel return {returnNumber}? All refund prices will automatically be set to {price}. All items in this return will be set to \"Cancelled\".",
+                "title": "Cancel return"
+            },
+            "decline": {
+                "button": "Decline",
+                "description": "Are you sure you want to decline return {returnNumber}? All refund prices will automatically be set to {price}. All items in this return will be set to \"Declined\" and the original order item statuses will be restored to their previous state.",
+                "descriptionWithoutRestore": "Are you sure you want to decline return {returnNumber}? All refund prices will automatically be set to {price}. All items in this return will be set to \"Declined\".",
+                "title": "Decline return"
+            },
+            "description": "Are you sure you want to change the status of this return to {state}?",
+            "finalize": {
+                "button": "Finalise",
+                "description": "Finalising the draft makes the return available to the customer in the Storefront.",
+                "title": "Finalise draft and send to customer"
+            },
+            "restoreHint": {
+                "action": "After confirming, open the order's general tab and use \"Set item status\" to set the items back to Open or Shipped.",
+                "reason": "The previous status of the items in this return was not saved, so it cannot be restored automatically."
+            },
+            "restoreQuantities": "Restore returned quantities for future returns",
             "title": "Change status"
         },
+        "condition": {
+            "daysSinceStatus": {
+                "statePlaceholder": "Return status"
+            }
+        },
         "deleteLineItemModal": {
-            "description": "This item is part of a return. Do you really want to delete the item from the order and the return? | These items are part of a return. Do you really want to delete these items from the order and the return?"
+            "buttonDelete": "Delete item | Delete items",
+            "description": "This item is part of a return. Do you really want to delete the item from the order and the return? | These items are part of a return. Do you really want to delete these items from the order and the return?",
+            "title": "Delete item | Delete items"
         },
         "deleteReturnItemModal": {
-            "description": "Do you really want to remove this item from the return? | Do you really want to remove these items from the return?"
+            "description": "Are you sure you want to remove the return item {productName} from return {returnNumber}? | Are you sure you want to remove these return items {productName} from return {returnNumber}?",
+            "quantitiesRestored": "The item statuses in the original order will be restored and the return quantities can be used for future returns.",
+            "title": "Remove return item | Remove return items"
         },
         "deleteReturnModal": {
-            "confirmation": "Do you really want to delete this return (#{returnNumber})?",
-            "warning": "The items' statuses will not be updated automatically.<br>You will need to do this manually."
+            "confirmation": "Are you sure you want to delete return {returnNumber}? Deleting this return will not update the item statuses in the original order. You may need to adjust them manually.",
+            "quantitiesRestored": "The return quantities will automatically be restored and can be used for future returns.",
+            "title": "Delete return"
         },
         "detail": {
-            "buttonReturnItems": "Return products",
-            "buttonSetStatus": "Set status",
-            "contextMenuSetStatus": "Set status",
+            "buttonCreateReturn": "Create return",
+            "buttonSetStatus": "Set item status",
+            "contextMenuSetStatus": "Set item status",
             "messageErrorCreateReturnModal": "Only physical products and Custom Products that are not part of the return or that are not in status Cancelled, Returned, or Returned partially can be added to a return.",
             "messageErrorSetStatusModal": "This status can only be set for products or Custom Products.",
-            "tooltipChangeItemStatusManually": "This item does not exist in the current order return or has already been removed from the order return. Please update its status to Open or Shipped manually."
+            "tooltipChangeItemStatusManually": "This item is not part of the current return or was removed from the return. Set its status to Open or Shipped manually.",
+            "tooltipDeleteLineItemInReturn": "This item is part of a return and cannot be deleted. Remove it from the return first.",
+            "tooltipDeleteSelectedItemsInReturn": "Some selected items are part of a return and cannot be deleted. Remove them from the return first.",
+            "tooltipReturnInProgress": "A return is already in progress for this order."
         },
         "documentConfig": {
             "helpTextPartialCancellation": "A partial cancellation invoice can't be created without an invoice."
         },
+        "filters": {
+            "amountTotalFilter": {
+                "label": "Total refund"
+            },
+            "customerNumberFilter": {
+                "label": "Customer number",
+                "placeholder": "Enter customer number..."
+            },
+            "returnCreatedAtFilter": {
+                "label": "Created at"
+            },
+            "returnNumberFilter": {
+                "label": "Return number",
+                "placeholder": "Enter return number..."
+            },
+            "salesChannelFilter": {
+                "label": "Sales Channels",
+                "placeholder": "Select Sales Channels..."
+            },
+            "stateFilter": {
+                "label": "Return status",
+                "placeholder": "Select return status..."
+            }
+        },
+        "general": {
+            "mainMenuItemGeneral": "Returns",
+            "placeholderSearchBar": "Search all returns..."
+        },
+        "itemDetailModal": {
+            "discountScope": {
+                "cart": "Discount on shopping cart",
+                "delivery": "Discount on shipping costs",
+                "set": "Discount on a set",
+                "setgroup": "Discount on a set group"
+            },
+            "errorItemNotAvailable": "This item is no longer available for return. Remove it from the return.",
+            "errorQuantityExceeded": "Reduce the return quantity to {quantity} or less.",
+            "hintAvailableQuantity": "Available to return: {quantity}",
+            "hintReasonDeleted": "This reason has been deleted and can no longer be selected.",
+            "hintRefundAmountExceeded": "The refund amount exceeds the calculated refund amount.",
+            "labelCalculatedRefundAmount": "Calculated refund amount",
+            "labelDiscount": "Discount \"{name}\" {value}",
+            "labelDiscountWithoutValue": "Discount \"{name}\"",
+            "labelDiscountsFromOrder": "Discounts from original order",
+            "labelReason": "Return reason",
+            "labelRefundAmount": "Refund amount",
+            "placeholderReason": "Select a return reason",
+            "title": "Edit return item {name}"
+        },
+        "list": {
+            "columnCustomerCompany": "Company",
+            "columnCustomerName": "Customer name",
+            "columnReturnAmountTotal": "Total refund",
+            "columnReturnCreatedAt": "Created at",
+            "columnReturnNumber": "Return number",
+            "columnReturnOrder": "Order number",
+            "columnReturnStatus": "Return status",
+            "columnSalesChannel": "Sales Channel",
+            "messageEmpty": {
+                "description": "Returns created by customers or admins will appear here.",
+                "title": "No returns yet"
+            },
+            "textBulkDeleteConfirm": "Are you sure you want to delete this return? Deleting this return will not update the item statuses in the original order. You may need to adjust them manually. | Are you sure you want to delete these {count} returns? Deleting these returns will not update the item statuses in the original orders. You may need to adjust them manually.",
+            "textDeleteConfirm": "Are you sure you want to delete return {orderReturnNumber}? Deleting this return will not update the item statuses in the original order. You may need to adjust them manually.",
+            "textReturns": "Returns",
+            "titleSidebarItemRefresh": "Refresh"
+        },
         "notification": {
-            "labelErrorNoAction": "Status unchanged.",
-            "labelErrorStateChange": "An error occurred while updating the status: ",
-            "labelErrorUpdateRefund": "An error occurred while updating the refund total",
-            "messageErrorLineItemQuantity": "The quantity of the ordered item must be greater than or equal to its return quantity: {returnQuantity}",
-            "requiredFields": "Please fill in all required fields."
+            "labelErrorItemStateChange": "The item was saved, but its status could not be changed: {message}",
+            "labelErrorItemStateChangeWithoutReason": "The item was saved, but its status could not be changed.",
+            "labelErrorNoAction": "No new status selected.",
+            "labelErrorRestoreCheck": "An error occurred while checking whether the item statuses can be restored: {message}",
+            "labelErrorRestoreCheckWithoutReason": "An error occurred while checking whether the item statuses can be restored.",
+            "labelErrorStateChange": "An error occurred while updating the status: {message}",
+            "labelErrorStateChangeWithoutReason": "An error occurred while updating the status.",
+            "labelErrorUpdateItem": "The item could not be saved: {message}",
+            "labelErrorUpdateItemWithoutReason": "The item could not be saved.",
+            "labelErrorUpdateRefund": "An error occurred while updating the refund total.",
+            "messageErrorLineItemQuantity": "The quantity of the ordered item must be greater than or equal to its return quantity: {returnQuantity}.",
+            "messageErrorLoadReturnQuantities": "The return quantities could not be loaded.",
+            "messageErrorLoadReturnReasons": "The return reasons could not be loaded.",
+            "messageErrorLoadReturnStates": "The return states could not be loaded."
         },
         "openReturnDetails": {
             "fieldComment": "Comment",
-            "fieldTotalAmount": "Total"
+            "fieldStatus": "Status"
+        },
+        "orderList": {
+            "columnLatestReturn": "Latest return",
+            "filterLatestReturn": "Return date"
         },
         "returnCard": {
+            "buttonFinalizeDraft": "Finalise draft",
             "excludedTax": "Excluding VAT:",
             "generalTab": {
+                "headlineNotes": "Notes & customer information",
                 "headlineOrderState": "Return status",
-                "items": "(No products) | ({total} product) | ({total} products)",
-                "labelComment": "Comment",
+                "headlineShipping": "Shipping",
+                "hintCustomerComment": "Shown to the customer in the Storefront.",
+                "hintInternalComment": "Only visible in the Administration.",
+                "labelCreatedAt": "Created at",
+                "labelCreatedBy": "Created by",
+                "labelCustomerComment": "Additional information",
                 "labelGeneralInformation": "General information",
-                "numberOfProducts": "Number of products",
-                "placeholderComment": "Enter a comment..."
+                "labelInternalComment": "Internal comment",
+                "labelLabelFormat": "Shipping label format",
+                "labelReturnLabel": "Shipping label",
+                "labelTotalItems": "Total items returned",
+                "labelTotalRefund": "Total refund",
+                "labelTrackingCode": "Return tracking number",
+                "optionLabelFormatFile": "File",
+                "optionLabelFormatUrl": "URL",
+                "placeholderComment": "Enter a comment...",
+                "placeholderCustomerComment": "Add information for the customer...",
+                "placeholderInternalComment": "Add an internal comment...",
+                "placeholderLabelUrl": "Enter URL...",
+                "placeholderTrackingCode": "Enter tracking number...",
+                "tooltipStateSelectBlocked": "Another return is already open. Close it before reopening this return."
             },
             "labelReturnCreated": "Return created on {time} by {user}",
             "labelTitle": "Return #{returnNumber}",
@@ -4509,7 +4781,7 @@
             },
             "statusTab": {
                 "columnDate": "Date",
-                "columnStatus": "Status",
+                "columnStatus": "Return status",
                 "columnUser": "Changed by",
                 "labelStatusHistory": "Status history",
                 "labelSystemUser": "System"
@@ -4517,37 +4789,42 @@
             "summaryLabelAmount": "Total",
             "summaryLabelAmountTotal": "Total refund including VAT",
             "summaryLabelAmountWithoutTaxes": "Total refund excluding VAT",
-            "summaryLabelShippingCosts": "plus shipping costs",
-            "summaryLabelTaxes": "plus {taxRate}% VAT"
+            "summaryLabelItemsSubtotal": "Items subtotal",
+            "summaryLabelRefundShippingCosts": "Refund shipping costs",
+            "summaryLabelTaxes": "plus {taxRate}% VAT",
+            "tooltipFinalizeBlocked": "Another return is already open. This draft cannot be finalised until the other return is closed.",
+            "tooltipFinalizeQuantitiesUnavailable": "Some items are no longer available for return. Adjust the return quantities before finalising the draft."
         },
         "returnFilter": {
             "label": "Return status",
             "placeholder": "Select return status..."
         },
         "returnItemGrid": {
-            "buttonSetStatus": "Set status",
-            "buttonUpdateRefund": "Update refund",
+            "buttonAddItems": "Add items",
+            "buttonRemoveFromReturn": "Remove from return",
+            "columnDiscounted": "Discounted",
             "columnPriceGross": "Price (gross)",
             "columnPriceNet": "Price (net)",
             "columnPriceTaxFree": "Price (tax-free)",
             "columnProductName": "Product name",
             "columnQuantity": "Quantity",
+            "columnReason": "Reason",
             "columnRefund": "Refund",
             "columnStatus": "Status",
             "columnSubTotal": "Subtotal",
             "columnTax": "VAT",
             "contextMenuDelete": "Remove from return",
-            "contextMenuOpenReturnDetails": "Show details",
-            "contextMenuReturn": "Return item",
-            "contextMenuSetStatus": "Set status",
+            "contextMenuOpenReturnDetails": "Edit item",
             "contextMenuShowProduct": "Show product",
             "discountWarning": {
-                "textCheckRefundAmount": "Please check and update the refund total.",
+                "textCheckRefundAmount": "Check the individual item refunds.",
                 "textCreditDescription": "Credit note with {value}",
-                "textOrderHasDiscount": "This order contains discounts or credit items:"
+                "textOrderHasDiscount": "This order contains discounts or credit items."
             },
             "placeholderSearchBarItem": "Search items...",
-            "textNoItemFound": "No items found",
+            "tooltipItemProcessed": "Returned or declined items cannot be removed.",
+            "tooltipRemoveAllItems": "A return needs at least one item. Delete the return instead.",
+            "tooltipReturnClosed": "Closed returns can no longer be changed.",
             "tooltipSuggestedPrice": "The product's refund price may be influenced through promotions.<br>Suggested price: {price}"
         },
         "returnModal": {
@@ -4558,17 +4835,35 @@
             "columnOrderQuantity": "Order quantity",
             "columnReturnQuantity": "Return quantity",
             "includesShippingCosts": "Including shipping costs",
-            "messageErrorNoItemHasQuantity": "There needs to be at least one line item with a quantity of more than 0 to create a return.",
+            "messageErrorNoItemHasQuantity": "Select at least one item with a quantity of more than 0 to create a return.",
+            "messageErrorReturnQuantity": "Select a whole return quantity between 1 and the available quantity for each selected item.",
             "messagePreventAddItem": "This item is already part of the return or its status is Cancelled, Returned, or Returned partially.",
             "placeholderComment": "Enter comment...",
-            "subtitle": "Return #{returnNumber} ({state}) created on {time} by {user}",
-            "title": "Items",
-            "titleEmptyState": "The selected items cannot be added."
+            "title": "Create return",
+            "titleAddItems": "Add items"
+        },
+        "selectReturnItemsModal": {
+            "columnAmount": "Amount",
+            "columnAvailable": "Available to return",
+            "columnProduct": "Product",
+            "columnUnitPrice": "Unit price",
+            "labelReturnReason": "Return reason",
+            "labelSelectAll": "Select all eligible items",
+            "placeholderReturnReason": "Select a return reason",
+            "title": "Select items to return from order {orderNumber}",
+            "tooltipAlreadyInReturn": "This item was added already. Edit or remove it from the return in the return overview.",
+            "tooltipAlreadyReturned": "There is no quantity left to return for this item.",
+            "tooltipCancelled": "This item was cancelled and cannot be returned."
+        },
+        "selfServiceAnnouncement": {
+            "buttonReviewSettings": "Review settings",
+            "text": "Review your return reasons and eligibility settings to make sure returns work as expected for your customers.",
+            "title": "New return settings available"
         },
         "setStatusModal": {
+            "buttonUpdateStatus": "Update status",
             "labelStatus": "Status",
-            "positions": "{quantity} items",
-            "title": "Set status - No items selected | Set status - {content} | Set status - {content} positions"
+            "title": "Set status - No items selected | Set status - {content} | Set status - {content} items"
         },
         "tabReturns": "Returns"
     },
