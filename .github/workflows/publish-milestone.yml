@@ -27,16 +27,24 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
+      id-token: write
     steps:
       - name: Checkout translations
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
+      # A milestone tags an older commit whose workflow files differ from main, which the GITHUB_TOKEN may not do
+      - uses: octo-sts/action@6177b4481c00308b3839969c3eca88c96a91775f # v1.0.0
+        id: octo-sts
+        with:
+          scope: shopware/translations
+          identity: TranslationsMilestone
       - name: Publish missing milestones
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_TOKEN: ${{ steps.octo-sts.outputs.token }}
           VERSION: ${{ inputs.version }}
           DRY_RUN: ${{ inputs.dry_run || false }}
           MIN_VERSION: "6.7.2.0"
@@ -114,7 +122,7 @@ jobs:
               continue
             fi
 
-            gh release create "${tag}" \
+            GH_TOKEN="${RELEASE_TOKEN}" gh release create "${tag}" \
               "${release_dir}/translations.zip" \
               "${release_dir}/manifest.json" \
               --repo "${GITHUB_REPOSITORY}" \
