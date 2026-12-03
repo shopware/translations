@@ -154,7 +154,7 @@ jobs:
 
             notes="Newest translations of the Shopware ${line#v} line, currently those of ${newest}. This release is updated with every newer Shopware ${line#v} release."
 
-            # An existing alias is updated in place, because Shopware installations read its manifest and must never find it missing
+            # An existing alias is updated in place, because `translation:download --major` reads its manifest and must never find it missing
             if gh release view "${line}" --repo "${GITHUB_REPOSITORY}" > /dev/null 2>&1; then
               GH_TOKEN="${RELEASE_TOKEN}" gh api --method PATCH "repos/${GITHUB_REPOSITORY}/git/refs/tags/${line}" -f sha="${commit}" -F force=true > /dev/null
               GH_TOKEN="${RELEASE_TOKEN}" gh release upload "${line}" "${alias_dir}/translations.zip" --repo "${GITHUB_REPOSITORY}" --clobber
