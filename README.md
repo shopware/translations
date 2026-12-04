@@ -41,6 +41,10 @@ To add milestones for older versions, run it manually with a comma separated lis
 Use the dry-run option to build and verify the archives without publishing them.
 Versions older than 6.7.2.0 are skipped, because `crowdin-metadata.json` did not exist before.
 
+Each release line also has an alias that follows its newest milestone, for example `v6.7` for the newest `v6.7.x.y`.
+Unlike a milestone, an alias is updated in place whenever a newer milestone of its line is published.
+It keeps following its line after the next line started, so `v6.7` still receives the 6.7 releases once 6.8 exists.
+
 A milestone's manifest is at `https://github.com/shopware/translations/releases/download/v<version>/manifest.json`.
 
 ## Crowdin-generated pull requests
