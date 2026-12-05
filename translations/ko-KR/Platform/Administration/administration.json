@@ -519,6 +519,8 @@
             "SHOPWARE_INVALID_IP": "유효한 IP 주소를 입력하십시오.",
             "SHOPWARE_INVALID_IP_CIDR": "유효한 IP 주소 또는 CIDR 마스크가 있는 유효한 IP 주소를 입력하십시오.",
             "THEME__INVALID_SCSS_VAR": "SCSS 값 \"{value}“은\"{type}\"유형에 유효하지 않습니다.",
+            "USER__USERNAME_NOT_UNIQUE": "이 사용자 이름은 이미 사용 중입니다.",
+            "USER__USERNAME_WHITESPACE": "사용자 이름에는 선행 또는 후행 공백이 포함되어서는 안 됩니다.",
             "c1051bb4-d103-4f74-8988-acbcafc7fdc3": "이 필드는 비어 있으면 안 됩니다."
         },
         "notification": {
@@ -697,6 +699,10 @@
                 "daysSinceLastOrderRule": "라스트 오더 이후 시간",
                 "deleteAllConditions": "모든 조건 삭제",
                 "deleteConditions": "컨테이너 삭제",
+                "deliveryCondition": {
+                    "cart": "전체 카트",
+                    "delivery": "이 배송"
+                },
                 "differentAddressesRule": "배송 주소에서 벗어난 고객",
                 "emailRule": {
                     "label": "고객 이메일 주소",
@@ -734,6 +740,8 @@
                 "lineItemCustomFieldRule": "사용자 지정 필드가 있는 항목",
                 "lineItemDimensionHeightRule": "높이가 있는 항목",
                 "lineItemDimensionLengthRule": "길이가 있는 항목",
+                "lineItemDimensionLongestAndGirthRule": "옆면과 둘레가 가장 긴 아이템",
+                "lineItemDimensionLongestAndShortestRule": "가장 긴 면과 가장 짧은 면이 있는 아이템",
                 "lineItemDimensionVolumeRule": "볼륨이 있는 항목",
                 "lineItemDimensionWeightRule": "무게가 있는 아이템",
                 "lineItemDimensionWidthRule": "너비가 있는 항목",
@@ -1047,6 +1055,9 @@
         },
         "sw-entity-multi-select": {
             "messageNoResults": "\"{term}“에 대한 결과가 없습니다."
+        },
+        "sw-extension-floating-section": {
+            "label": "확장 프로그램의 콘텐츠"
         },
         "sw-field": {
             "ariaLinkInheritance": "링크 상속",
@@ -1408,7 +1419,8 @@
             "enterValidData": "유효한 값을 입력하세요..."
         },
         "sw-page": {
-            "backButton": "뒤로 가기"
+            "backButton": "뒤로 가기",
+            "backButtonTo": "{title} 로 돌아가기"
         },
         "sw-pagination": {
             "labelItemsPerPage": "페이지당 항목 수:",
@@ -1685,6 +1697,11 @@
                         "label": "판매 채널 도메인"
                     }
                 },
+                "moveShopPermanently": {
+                    "confirm": "상점 식별자 유지",
+                    "text": "라이브 샵을 이 설치로 영구적으로 옮긴 경우에만 이 작업을 수행하십시오.앱이 여기로 이동하고 이전 설치에서 작동을 멈춥니다. 아직 실행 중이더라도 마찬가지입니다.스테이징 또는 테스트 사본인 경우 취소하고 대신 “새 매장 식별자 생성”을 선택하세요.",
+                    "title": "매장 식별자를 보관하시겠습니까?"
+                },
                 "newValue": "새로운 가치",
                 "noStrategySelected": "먼저 옵션을 선택합니다.",
                 "oldValue": "이전 값",
@@ -1807,7 +1824,11 @@
                     "openLog": "로그 파일 열기"
                 },
                 "description": "대량 편집이 완료되었지만 오류가 발생했습니다.",
-                "title": "대량 편집 - 오류"
+                "failedStatusChanges": "다음 상태 변경에 실패했습니다. | 다음 {count} 상태 변경이 실패했습니다.",
+                "orderLoadFailed": "주문을 로드할 수 없습니다.상태 변경을 시도하지 않았습니다.",
+                "orderNotFound": "주문을 찾을 수 없거나 더 이상 사용할 수 없습니다.",
+                "title": "대량 편집 - 오류",
+                "transitionFailed": "상태 변경에서 오류가 보고되었습니다.다시 시도하기 전에 현재 주문 상태를 확인하세요."
             },
             "messageBeforeTabLeave": "일괄 편집이 진행 중입니다.탭을 닫으면 일부 변경 내용이 적용되지 않을 수 있습니다.",
             "process": {
@@ -1904,6 +1925,11 @@
                         "newest": "최신"
                     },
                     "skipSentDocuments": "이미 보낸 문서 건너뛰기"
+                },
+                "failedFields": {
+                    "orderDeliveries": "배송 상태",
+                    "orderTransactions": "결제 상태",
+                    "orders": "주문 상태"
                 },
                 "order": {
                     "label": "변경: 주문 상태",
@@ -2974,6 +3000,7 @@
                     "label": {
                         "description": "설명",
                         "descriptionAndReviews": "상품 설명 및 리뷰",
+                        "documents": "문서",
                         "reviews": "리뷰"
                     }
                 }
@@ -3579,11 +3606,11 @@
             "tooltipLanguageSwitch": "번역 가능한 필드가 없으므로 언어 선택이 비활성화되었습니다."
         },
         "imitateCustomerModal": {
-            "modalDescription": "{firstname} {lastname}로 로그인하려는 판매 채널을 선택합니다.",
+            "modalDescription": "{name}로 로그인하려는 판매 채널을 선택합니다.",
             "modalInfo": "작업을 완료한 후에는 반드시 {logout} 해주시길 바랍니다.",
             "modalInfoLogout": "로그아웃",
             "modalInfoNoDomains": "활성 도메인을 찾을 수 없습니다.판매 채널 설정을 확인하세요.",
-            "modalTitle": "{firstname} {lastname}으로 로그인"
+            "modalTitle": "{name}으로 로그인"
         },
         "list": {
             "buttonAddCustomer": "고객 추가",
@@ -3796,6 +3823,7 @@
                 "message": "라이선스 도메인이 올바르게 설정되어 있고 이 확장 프로그램의 라이선스가 부여된 Shopware 계정으로 로그인했는지 확인하십시오.",
                 "title": "이 확장 프로그램의 라이선스를 확인할 수 없습니다."
             },
+            "appValidationFailed": "앱에 검증 오류가 있습니다.",
             "messageDeactivationFailedDependencies": "확장명 \"{dependency}“은 다른 확장자가 종속되어 있으므로 비활성화할 수 없습니다.업데이트를 다시 시작하기 전에 다음 확장 프로그램을 비활성화하십시오. {dependantNames}",
             "messageDeactivationFailedThemeAssignment": "테마 \"{themeName}“을 (를) 비활성화하거나 제거할 수 없습니다.다음 테마 할당을 제거해 주세요: {assignments}.",
             "messageGenericFailure": "그건 효과가 없었어요",
@@ -3977,6 +4005,7 @@
                 "allowDisableTooltip": "이 앱은 시스템에 영향을 주는 자체 데이터 구조를 사용합니다.따라서 앱을 비활성화할 수 없습니다.",
                 "contextMenu": {
                     "cancelAndRemoveLabel": "취소 및 제거",
+                    "cancelSubscriptionLabel": "구독 취소",
                     "getHelpLabel": "도움말 얻기",
                     "openExtension": "확장 프로그램 열기",
                     "permissions": "권한 보기",
@@ -4093,10 +4122,13 @@
             },
             "sw-extension-removal-modal": {
                 "alertCancel": "확장 프로그램을 취소하고 제거하시겠습니까?",
+                "alertCancelSubscription": "정말로 구독을 취소하시겠습니까?",
                 "alertRemove": "확장 프로그램을 제거하시겠습니까?",
                 "description": "확장 프로그램을 제거하면 더 이상 사용할 수 없습니다.",
                 "labelCancel": "취소 및 제거",
+                "labelCancelSubscription": "구독 취소",
                 "titleCancel": "“{extensionName}\" 취소 및 삭제",
+                "titleCancelSubscription": "“{extensionName}\" 구독 취소",
                 "titleRemove": "“{extensionName}\" 제거"
             },
             "sw-extension-uninstall-modal": {
@@ -5077,6 +5109,7 @@
         "ignorePlugin": "영구적으로 무시",
         "messageDeleteConfirm": "확장명 \"{pluginName}“을 완전히 삭제하시겠습니까?",
         "reload": "다시 로드",
+        "removeExternally": "예를 들어 Composer를 사용하여 외부 관리를 제거합니다.",
         "successfullyDeleted": "확장 프로그램이 삭제되었습니다.",
         "table": {
             "plugin": "확장"
@@ -5500,6 +5533,7 @@
             "deny": "거부",
             "loggedInAs": "{username} 으로 로그인했습니다.",
             "permissionHint": "애플리케이션은 사용자 계정과 동일한 권한으로 사용자를 대신하여 데이터에 액세스하고 작업을 수행할 수 있습니다.관리자인 경우 여기에는 스토어에 대한 전체 액세스 권한도 포함됩니다.",
+            "permissionHintResource": "애플리케이션은 사용자 계정과 동일한 권한으로 사용자를 대신하여 데이터에 액세스하고 작업을 수행할 수 있습니다.관리자인 경우 여기에는 스토어에 대한 전체 액세스 권한도 포함됩니다.애플리케이션은 {resource} 위치의 MCP 엔드포인트를 통해서만 이 액세스를 사용할 수 있습니다.",
             "permissionTitle": "이 애플리케이션은 사용자의 권한을 얻습니다.",
             "redirectHint": "{host} 페이지로 리디렉션됩니다.",
             "title": "{clientName} 는 {shopName} 에 대한 액세스를 원합니다",
@@ -5825,6 +5859,7 @@
             "summaryLabelAmountTotal": "부가가치세 포함 합계",
             "summaryLabelAmountTotalRounded": "VAT 포함 반올림 합계",
             "summaryLabelAmountWithoutTaxes": "총 VAT 제외",
+            "summaryLabelShipmentShippingCosts": "배송 비용 {count} ({shippingMethod})",
             "summaryLabelShippingCosts": "배송비 추가",
             "summaryLabelTaxes": "플러스 {taxRate}% 부가세",
             "tax": "포함 세금:",
@@ -6090,6 +6125,7 @@
                 "titleCustomerChanges": "고객 변경",
                 "titleSelectSalesChannel": "판매 채널 선택"
             },
+            "messageCancelCartError": "카트를 버릴 수 없습니다.",
             "options": {
                 "labelSameAsBillingAddress": "배송 주소는 청구지 주소와 동일합니다.",
                 "labelShippingCosts": "배송 비용",
@@ -6432,6 +6468,9 @@
             },
             "users_and_permissions": {
                 "label": "사용자 및 권한"
+            },
+            "webhook": {
+                "label": "웹후크"
             }
         },
         "roles": {
@@ -6540,6 +6579,7 @@
             "restoreInheritanceConfirmTitle": "크로스셀링 상속재산 복원"
         },
         "detail": {
+            "buttonOpenInStorefront": "스토어프론트에서 열기",
             "buttonSaveAndNew": "저장 및 새로 만들기",
             "buttonSaveDuplicate": "저장 및 복제",
             "errorMinMaxPurchase": "제품을 저장할 수 없습니다. 최소 구매 수량이 최대 구매 수량보다 큽니다.",
@@ -6584,6 +6624,60 @@
             "manageStockLabel": "재고 관리",
             "manageStockTooltip": "재고를 관리하지 않는 경우 디지털 제품을 무제한으로 거래할 수 있습니다."
         },
+        "documentForm": {
+            "addLanguageVersion": "{language} 버전 추가",
+            "applySuccess": "문서 \"{name}“이 적용되었습니다. | 문서\"{name}“이 {count} 변형에 적용 및 업데이트되었습니다. | 문서\"{name}“가 {count} 변형에 적용 및 업데이트되었습니다.",
+            "applyToVariants": "문서 상속이 제거된 변형에도 적용",
+            "applyToVariantsHelp": "또한 상속이 제거된 변형의 문서도 업데이트합니다. 단, 해당 사본의 이름과 파일이 여전히 동일해야 합니다.상위 제품의 문서를 상속하는 이형 상품은 어느 쪽이든 업데이트됩니다.",
+            "bulkRemoveDescription": "선택한 문서는 모든 언어로 제품에서 제거됩니다.파일은 미디어에 보관됩니다.",
+            "bulkRemoveLanguageVersionSuccess": "{count} 문서의 {language} 버전이 제거되었습니다.",
+            "bulkRemoveLanguageVersionTitle": "{count} 문서의 {language} 버전을 제거하시겠습니까?",
+            "bulkRemoveSuccess": "{count} 문서가 삭제되었습니다.",
+            "bulkRemoveTitle": "{count} 문서를 삭제하시겠습니까?",
+            "buttonAdd": "문서 추가",
+            "cardSubtitle": "고객은 Storefront의 제품 세부 정보 페이지에서 파일을 다운로드할 수 있습니다.",
+            "cardTitle": "문서 ({count})",
+            "changedForLanguage": "이 언어로 변경되었습니다.",
+            "columnFileName": "파일",
+            "columnFileSize": "사이즈",
+            "columnFileType": "형식",
+            "columnPosition": "직책",
+            "columnTitle": "이름",
+            "contextDownload": "다운로드",
+            "contextMoveDown": "아래로 이동",
+            "contextMoveUp": "위로 이동",
+            "defaultLanguage": "기본 언어",
+            "draftHint": "변경 사항은 제품을 저장한 후에 적용됩니다.",
+            "editTitle": "문서 편집",
+            "emptyDescription": "매뉴얼, 데이터시트 또는 인증서와 같은 파일을 추가합니다.고객은 스토어프론트의 제품 세부 정보 페이지에서 다운로드할 수 있습니다.",
+            "emptyDescriptionOtherLanguage": "콘텐츠 언어를 기본 언어 {language} 로 전환하여 문서를 추가합니다.",
+            "emptyState": "아직 문서 없음",
+            "errorDocumentDuplicated": "이 파일은 이미 제품에 지정되어 있습니다.",
+            "errorFileRequired": "파일을 선택합니다.",
+            "errorLoadMedia": "업로드한 파일을 로드할 수 없습니다.다시 시도하세요.",
+            "errorLoadVariants": "변형 문서를 로드할 수 없습니다.다시 시도하세요.",
+            "errorNameRequired": "이름을 입력합니다.",
+            "errorSaveVariants": "제품이 저장되었지만 이형 상품을 업데이트할 수 없습니다.",
+            "fileFallbackHint": "여기에 파일이 없으면 고객은 대체 언어로 파일을 가져옵니다.",
+            "fileUploadLabel": "파일 업로드",
+            "nameHint": "고객은 상품 상세 페이지에서 이 이름을 볼 수 있습니다.",
+            "removeDescription": "문서가 모든 언어로 제품에서 제거되었습니다.파일은 미디어에 보관됩니다.",
+            "removeFromVariants": "문서 상속이 제거된 변형에서도 제거",
+            "removeFromVariantsHelp": "또한 상속이 제거된 변형에서 문서를 제거합니다. 단, 해당 사본의 이름과 파일이 여전히 동일해야 합니다.상위 제품의 문서를 상속하는 변형은 어느 쪽이든 문서를 잃게 됩니다.",
+            "removeLanguageVersion": "{language} 버전 제거",
+            "removeLanguageVersionDescription": "{language} 버전은 삭제될 예정입니다.이름과 파일의 대체 값이 대신 사용됩니다.파일은 미디어에서 계속 사용할 수 있습니다.",
+            "removeLanguageVersionSuccess": "\"{name}“의 {language} 버전이 제거되었습니다.",
+            "removeLanguageVersionTitle": "\"{name} “의 {language} 버전을 제거하시겠습니까?",
+            "removeSuccess": "“{name}“이 (가) 제거되었습니다. |\"{name}“이 (가) {count} 변형에서도 제거되었습니다. |\"{name}“이 (가) {count} 변형에서도 제거되었습니다.",
+            "removeTitle": "\"{name} “를 제거하시겠습니까?",
+            "restoreInheritanceButton": "상속 복원",
+            "restoreInheritanceDescription": "변형은 동일한 이름, 파일 및 순서로 상위 제품의 문서를 다시 가져옵니다.이 변형에 대한 변경 사항은 손실됩니다.",
+            "restoreInheritanceSuccess": "이 변형은 상위 제품의 문서를 다시 사용합니다.",
+            "restoreInheritanceTitle": "모든 문서의 상속을 복원하시겠습니까?",
+            "unlinkToAdd": "상속을 제거하여 이 변형에 문서를 추가합니다.",
+            "uploadHint": "{extensions}, 각각 최대 {size}",
+            "variantOnly": "변형 전용"
+        },
         "featureSets": {
             "cardTitle": "필수 특성",
             "configInformation": "먼저 {0} 템플릿을 생성하고 아래 드롭다운을 사용하여 각 상품에 할당합니다.",
@@ -6600,6 +6694,12 @@
             "categoriesFilter": {
                 "label": "카테고리",
                 "placeholder": "범주 선택..."
+            },
+            "documentsFilter": {
+                "label": "문서",
+                "placeholder": "문서 상태 선택...",
+                "textHasCriteria": "하나 이상의 문서가 배정됨",
+                "textNoCriteria": "할당된 문서 없음"
             },
             "fromPlaceholder": "시작 값 입력...",
             "imagesFilter": {
@@ -6655,6 +6755,7 @@
         },
         "general": {
             "backToGeneralOverview": "일반 개요로 돌아가기",
+            "backToMainProduct": "주요 제품",
             "backToParent": "변형 개요로 돌아가기",
             "cloneNotice": "제품 변형이 중복됩니다.이 프로세스가 중단되면 모든 변형이 완전히 복제되지 않을 수 있습니다.이 경우 새 제품에서 변형을 다시 생성 할 수 있습니다.",
             "cloneSuffix": "변형이 있습니다",
@@ -6738,6 +6839,27 @@
         "notification": {
             "notificationSaveErrorProductNoAlreadyExists": "제품 번호 \"{productNo}“이 (가) 이미 지정되었습니다."
         },
+        "openInStorefrontModal": {
+            "checks": {
+                "hasDomain": "판매 채널에는 도메인이 없습니다.",
+                "inStock": "상품이 품절되었으며 이 판매 채널에는 품절된 재고 정리 세일 상품이 숨겨져 있습니다.",
+                "inStockPossibly": "상품이 품절되었으며 이 판매 채널에서는 품절된 재고 정리 세일 상품을 숨길 수 있습니다.",
+                "maintenanceAllowlist": "판매 채널이 유지 관리 모드에 있고 IP 주소가 허용 목록에 없기 때문에 제품 URL을 로드할 수 없습니다.",
+                "productActive": "제품이 비활성 상태입니다.",
+                "salesChannelActive": "판매 채널이 비활성 상태입니다.",
+                "storefrontShowsProduct": "이 판매 채널에는 가시성, 재고 또는 설치된 확장 등의 이유로 제품이 표시되지 않습니다."
+            },
+            "description": "제품을 열려는 판매 채널을 선택합니다.",
+            "infoDomainsWithoutValidUrl": "이 도메인에는 유효한 http 또는 https URL이 없습니다. {urls} | 이 도메인에는 유효한 http 또는 https URL이 없습니다: {urls}",
+            "infoNoSalesChannels": "제품이 스토어프론트 판매 채널에 할당되지 않았습니다.",
+            "infoUnsavedChanges": "제품에 변경 사항이 저장되지 않았습니다.스토어프론트에는 마지막으로 저장한 상태가 표시됩니다.",
+            "labelDomains": "도메인",
+            "labelSalesChannel": "판매 채널",
+            "maintenanceHint": "판매 채널이 유지 관리 모드에 있습니다.허용 목록에 있는 IP 주소만 해당 허용 목록을 열 수 있습니다.",
+            "notificationOpenInStorefrontError": "제품의 스토어프론트 URL을 로드할 수 없습니다.",
+            "placeholderSalesChannel": "판매 채널 선택...",
+            "title": "스토어프론트에서 열기"
+        },
         "packagingForm": {
             "description": "상품 판매 및 포장 방법을 정의합니다.이 정보는 스토어프론트에서 고객에게 표시됩니다.",
             "helpTextBasicUnit": "제품 단가를 계산하는 데 필요합니다.입력할 기본 값은 선택한 스케일 단위에 따라 달라집니다.<ul><li>단가 = (제품 가격* 기본 단위) /판매 단위.</li></ul>판매 단위와 기본 단위의 값이 같은 경우 단가가 표시되지 않습니다.",
@@ -6752,6 +6874,10 @@
             "placeholderSellingUnit": "예: 6..."
         },
         "priceForm": {
+            "displayPrices": {
+                "description": "고객에게 보여집니다.",
+                "title": "판매 가격"
+            },
             "labelPackUnit": "포장 단위",
             "labelPackUnitPlural": "포장 단위 복수",
             "labelPurchasePriceGross": "구매 가격 (총)",
@@ -6771,6 +6897,10 @@
             "placeholderPurchaseUnit": "판매 단위 입력...",
             "placeholderReferenceUnit": "기본 단위 입력...",
             "placeholderTaxRate": "세율 선택...",
+            "purchasePrices": {
+                "description": "고객에게는 표시되지 않습니다.내부 계산에만 사용할 수 있습니다.",
+                "title": "구매 가격"
+            },
             "taxRateHelpText": {
                 "label": "해당 VAT 세율을 조정하세요.대부분의 국가에서는 기본 VAT 세율과 최대 2개의 감면 세율이 사전 정의되어 있습니다.세금 제공업체를 활성화한 경우 정의된 세율을 덮어쓸 수 있습니다. {link}페이지에서 실제 VAT 세율을 확인 및 변경하거나 추가 세율 및 국가 지정을 추가할 수 있습니다.",
                 "linkText": "설정"
@@ -7107,6 +7237,7 @@
                 "deliveryTime": "배송 시간",
                 "description": "설명",
                 "descriptionLong": "긴 설명",
+                "documents": "문서 있음",
                 "ean": "주석/콩",
                 "gross": "총",
                 "group": "부동산",
@@ -8075,6 +8206,7 @@
             "placeholderInputCategories": "범주 추가...",
             "placeholderName": "판매 채널 이름 입력...",
             "productAssignmentModal": {
+                "buttonAddProducts": "최대 {productCount} 제품 추가 | 최대 {productCount} 제품 추가",
                 "categories": {
                     "emptySearchResults": "범주를 찾을 수 없습니다.",
                     "textInfo": "여기서 지정한 내용은 동적이지 않으며 현재 제품 상태만 나타냅니다.이후 카테고리의 제품 구성을 변경해도 과제에 영향을 미치지 않습니다.",
@@ -8199,6 +8331,11 @@
                 "columnProductName": "제품 이름",
                 "columnProductNumber": "제품 번호",
                 "inheritVariantNotRemovableTooltip": "이 변형 제품의 판매 채널 할당은 주요 제품에 상속됩니다.",
+                "messageCategoryLimitExceeded": "한 번에 최대 {limit} 카테고리를 추가할 수 있습니다.선택 범위를 줄이고 다시 시도하세요.",
+                "messageProductLimitExceeded": "한 번에 최대 {limit} 제품을 추가할 수 있습니다.선택 범위를 줄이고 다시 시도하세요.",
+                "messageProductStreamLimitExceeded": "한 번에 최대 {limit} 개의 동적 제품 그룹을 추가할 수 있습니다.선택 범위를 줄이고 다시 시도하세요.",
+                "messageProductsAssigned": "판매 채널에 할당된 {count} 제품 | 판매 채널에 할당된 {count} 제품.",
+                "messageProductsAssignmentIncomplete": "{count} 제품이 지금까지 판매 채널에 할당되었습니다.동일한 선택 항목을 다시 추가하여 나머지 제품을 할당합니다. | 지금까지 판매 채널에 할당된 {count} 제품.동일한 선택을 다시 추가하여 나머지 제품을 할당하십시오.",
                 "titleEmptyState": "더 이상 제품을 찾을 수 없습니다",
                 "titleEmptyStateTable": "일치하는 제품을 찾을 수 없습니다."
             },
@@ -8748,7 +8885,22 @@
             "notificationErrorMessage": "고객 그룹을 저장하는 동안 오류가 발생했습니다.",
             "placeholderName": "이름 입력...",
             "placeholderNewCustomerGroup": "새 고객 그룹",
-            "registrationForm": "사용자 지정 등록 양식"
+            "priceBasis": {
+                "grossDescription": "세율이 변경되어도 총액은 동일하게 유지됩니다.순 표시 시 순 가격은 고객 국가의 세율에서 파생됩니다.면세 주문에는 항상 순 가격이 부과됩니다.",
+                "grossLabel": "총액은 일정하게 유지됩니다",
+                "label": "가격 기준",
+                "netDescription": "세율이 변경되더라도 순 가격은 동일하게 유지됩니다.총 가격은 고객 국가의 세율에서 파생되며 반올림된 금액으로 계산되지 않습니다 (순 10.00유로는 19% 의 경우 11.90유로, 20% 의 경우 12.00유로로 표시됨).",
+                "netLabel": "순은 일정하게 유지됩니다."
+            },
+            "registrationForm": "사용자 지정 등록 양식",
+            "registrationFormTitle": "가입 양식",
+            "taxDisplay": {
+                "grossDescription": "표시된 가격은 세금을 포함한 가격입니다.",
+                "grossLabel": "총체적인",
+                "label": "세금 표시",
+                "netDescription": "표시된 가격은 세금을 제외한 금액입니다.",
+                "netLabel": "네트"
+            }
         },
         "general": {
             "buttonCreate": "고객 그룹 추가",
@@ -8757,7 +8909,9 @@
         },
         "list": {
             "columnDisplayGross": "세금 표시",
-            "columnName": "이름"
+            "columnName": "이름",
+            "columnPriceBasis": "가격 기준",
+            "columnRegistrationActive": "사용자 지정 등록 양식"
         },
         "modal": {
             "seoUrl": {
@@ -9344,6 +9498,8 @@
             "labelType": "유형",
             "messageSaveError": "숫자 범위 \"{name}“이 (가) 저장되지 않았습니다.",
             "messageSaveSuccess": "숫자 범위 \"{name}“이 (가) 저장되었습니다.",
+            "patternCollisionWarning": "같은 문서 유형에 대해 \"{names}“에서도\"{pattern}\"패턴을 사용합니다.문서 번호는 문서 유형별로 고유해야 하므로 두 범위에서 결국 같은 번호가 생성될 수 있습니다.각 범위에 고유한 접두사 또는 접미사를 추가합니다.",
+            "patternCollisionWarningTitle": "다른 숫자 범위에서 이미 사용된 패턴",
             "placeholderDescription": "설명 입력...",
             "placeholderName": "이름 입력...",
             "placeholderPattern": "패턴 입력...“접두사{n}_접미사”",
@@ -10444,7 +10600,14 @@
         "detail": {
             "fieldLabels": {
                 "name": "스케일 유닛 이름",
-                "shortCode": "단축 코드"
+                "shortCode": "단축 코드",
+                "uneceCode": "단위 코드 (UN/ECE)"
+            },
+            "helpTexts": {
+                "uneceCode": "전자 인보이스 및 통합을 위한 표준 코드 (예: 킬로그램의 경우 KGM)"
+            },
+            "placeholders": {
+                "uneceCode": "단위 코드 선택..."
             }
         },
         "empty-state": {
@@ -10459,11 +10622,54 @@
         },
         "grid": {
             "columnName": "축척 단위",
-            "columnShortCode": "속기"
+            "columnShortCode": "속기",
+            "columnUneceCode": "단위 코드"
         },
         "notification": {
+            "errorLoadingUneceCodes": "단위 코드를 로드할 수 없습니다.",
             "errorMessage": "축척 단위를 저장할 수 없습니다.모든 필수 필드를 입력하십시오.",
             "successMessage": "축척 단위가 저장되었습니다."
+        },
+        "uneceCodes": {
+            "ANN": "연도",
+            "C62": "하나 (단위)",
+            "CLT": "센티 리터",
+            "CMT": "cm",
+            "DAY": "하루",
+            "DZN": "다스",
+            "E48": "서비스 유닛",
+            "FOT": "발",
+            "GRM": "그램",
+            "H87": "조각",
+            "HUR": "시간",
+            "INH": "인치",
+            "KGM": "킬로그램",
+            "KMT": "킬로미터",
+            "KWH": "킬로와트 시간",
+            "LBR": "파운드",
+            "LS": "일시금",
+            "LTR": "리터",
+            "MGM": "밀리그램",
+            "MIN": "분",
+            "MLT": "밀리리터",
+            "MMT": "밀리미터",
+            "MON": "월",
+            "MTK": "제곱미터",
+            "MTQ": "입방 미터",
+            "MTR": "미터",
+            "ONZ": "온스",
+            "P1": "퍼센트",
+            "PR": "쌍",
+            "SET": "설정",
+            "TNE": "톤",
+            "WEE": "주",
+            "XBG": "가방",
+            "XBO": "병",
+            "XBX": "상자",
+            "XCA": "양철통",
+            "XCT": "판지 상자",
+            "XPK": "꾸러미",
+            "XPX": "팔레트"
         }
     },
     "sw-settings-usage-data": {
@@ -10540,6 +10746,95 @@
     },
     "sw-settings-usage-data-general": {
         "tabHeadline": "일반"
+    },
+    "sw-settings-webhook": {
+        "deliveries": {
+            "buttonBack": "배송으로 돌아가기",
+            "columnCode": "코드",
+            "columnDate": "날짜",
+            "columnDuration": "지속",
+            "columnPayload": "페이로드",
+            "columnResponse": "응답",
+            "columnStatus": "상태",
+            "durationSeconds": "{seconds} s",
+            "durationUnderOneSecond": "1초 미만",
+            "emptyStateDescription": "이벤트가 발생하면 배송이 여기에 표시됩니다.",
+            "emptyStateHeadline": "아직 배송 없음",
+            "hiddenDescription": "이 웹훅의 소유자 또는 관리자만 웹훅의 게재를 볼 수 있습니다.",
+            "hiddenHeadline": "표시할 배송물 없음",
+            "loadErrorDescription": "배달을 닫고 다시 열어 재시도하십시오.",
+            "loadErrorHeadline": "배송물을 로드할 수 없습니다.",
+            "noBody": "응답에는 본문이 없습니다.",
+            "noResponse": "응답을 받지 못했습니다.",
+            "status": {
+                "failed": "실패",
+                "not_permitted": "허용되지 않음",
+                "pending_retry": "재시도",
+                "queued": "대기열에 있습니다",
+                "running": "보내는 중",
+                "success": "배송됨"
+            },
+            "tabPayload": "페이로드",
+            "tabResponse": "응답",
+            "title": "\"{name} “의 배송"
+        },
+        "general": {
+            "descriptionTextModule": "사용자, 통합 및 앱의 웹후크 보기 및 관리",
+            "mainMenuItemGeneral": "웹후크"
+        },
+        "list": {
+            "actionEditRoles": "역할 제한",
+            "actionSetSecret": "서명 암호 설정",
+            "actionShowDeliveries": "배송 보기",
+            "allOwnerRoles": "소유자의 모든 역할",
+            "columnActive": "액티브",
+            "columnErrorCount": "오류",
+            "columnEvent": "이벤트",
+            "columnName": "이름",
+            "columnOwner": "소유자",
+            "columnRoles": "에 한함",
+            "columnUrl": "URL",
+            "deletedRole": "삭제된 역할",
+            "emptyStateDescription": "API를 통해 생성되거나 앱에서 등록한 웹훅이 여기에 표시됩니다.",
+            "emptyStateHeadline": "아직 웹훅이 없습니다",
+            "loadErrorDescription": "페이지를 새로고침하여 다시 시도하세요.",
+            "loadErrorHeadline": "웹훅을 로드할 수 없습니다.",
+            "messageDeleteError": "웹훅을 삭제할 수 없습니다.",
+            "messageSaveError": "웹후크 \"{name}“을 (를) 저장할 수 없습니다.",
+            "messageSaveSuccess": "웹후크 \"{name}“이 저장되었습니다.",
+            "ownerApp": "앱",
+            "ownerAppIntegration": "앱 통합",
+            "ownerFilter": "소유자",
+            "ownerFilterApps": "앱",
+            "ownerFilterServices": "서비스",
+            "ownerFilterUsers": "유저",
+            "ownerIntegration": "통합",
+            "ownerUser": "사용자",
+            "placeholderSearchBar": "웹후크 검색...",
+            "tooltipAppInactive": "이 웹훅의 앱이 비활성 상태이므로 웹훅이 전송되지 않습니다.",
+            "tooltipAppWebhookNotDeletable": "이 웹훅은 앱에 속합니다.",
+            "tooltipAppWebhookNotEditable": "앱의 웹훅은 역할로 제한될 수 없습니다.",
+            "tooltipWebhookNotOwned": "이 웹훅의 소유자 또는 관리자만 웹훅을 삭제할 수 있습니다.",
+            "tooltipWebhookNotOwnedEdit": "이 웹훅의 소유자 또는 관리자만 변경할 수 있습니다."
+        },
+        "roles": {
+            "helpText": "웹훅은 이러한 역할이 볼 수 있는 이벤트만 전송합니다.소유자 역할을 모두 사용하려면 비워 두십시오.",
+            "hintUnheldRoles": "소유자는 더 이상 이러한 역할을 가지고 있지 않으므로 웹훅은 해당 역할을 사용할 수 없습니다. {roles}",
+            "label": "역할",
+            "messageEventNotCovered": "이러한 역할은 \"{name}\" 이벤트를 허용하지 않습니다.볼 수 있는 역할을 선택하세요.",
+            "placeholder": "소유자의 모든 역할",
+            "title": "\"{name}“를 역할로 제한"
+        },
+        "secret": {
+            "buttonGenerate": "생성",
+            "description": "각 배송에는 이 비밀로 만든 요청 본문의 HMAC-SHA256 서명이 포함된 상점-상점 서명 헤더가 제공됩니다.수신자는 이를 사용하여 요청이 이 상점에서 왔는지 확인합니다.저장하면 현재 비밀이 즉시 대체되므로 수신자를 새 비밀로 업데이트해야 합니다.",
+            "hintShownOnce": "저장하기 전에 암호를 복사하세요.다시 표시할 수 없습니다.",
+            "labelSecret": "시크릿",
+            "messageSaveError": "\"{name}“의 서명 암호를 저장할 수 없습니다.",
+            "messageSaveSuccess": "\"{name}“의 서명 암호가 저장되었습니다.",
+            "placeholderSecret": "수신자의 비밀을 입력하거나 생성하십시오.",
+            "title": "\"{name} “의 서명 비밀"
+        }
     },
     "sw-shortcut-overview": {
         "disableShortcuts": "키보드 단축키 비활성화",
@@ -10640,6 +10935,11 @@
         "resetButton": "모두 재설정"
     },
     "sw-text-editor-toolbar": {
+        "childSearch": {
+            "label": "항목 검색",
+            "noResults": "결과를 찾을 수 없습니다.",
+            "placeholder": "검색..."
+        },
         "link": {
             "buttonVariant": "버튼 변형",
             "buttonVariantPrimary": "기본",
@@ -10764,6 +11064,7 @@
                             "label": "모바일"
                         },
                         "sw-logo-share": {
+                            "helpText": "iOS 기기의 홈 화면에 상점을 추가할 때 앱 아이콘으로 사용됩니다 (애플 터치 아이콘).권장 사항: PNG, 180×180픽셀.",
                             "label": "앱 및 공유 아이콘"
                         },
                         "sw-logo-tablet": {
@@ -11059,6 +11360,7 @@
                 "messageEmptyTitle": "아직 역할이 없습니다",
                 "notification": {
                     "deleteError": {
+                        "FRAMEWORK__WEBHOOK_ACL_ROLE_USED_BY_WEBHOOK": "웹후크 {webhookNames} 이 사용합니다. | 웹후크 {webhookNames} 가 사용합니다.",
                         "message": "역할 \"{name}“을 (를) 삭제할 수 없습니다."
                     },
                     "deleteSuccess": {

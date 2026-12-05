@@ -11,6 +11,9 @@
         }
     },
     "commercial": {
+        "b2b": {
+            "backToCustomerDetails": "Detalls del client"
+        },
         "checkout-sweetener": {
             "activateAiCopilot": "Activa els missatges de pagament generats per AI Copilot",
             "availabilityRule": "Regla de disponibilitat",
@@ -61,7 +64,8 @@
                     "labelPlans": "Plans de subscripció",
                     "placeholderPlans": "Seleccioneu plans de subscripció...",
                     "title": "Subscripcions"
-                }
+                },
+                "deleteWarning": "L'eliminació cancel·la la subscripció {count} quan és el següent venciment, i el client rep el correu electrònic de cancel·lació. | Suprimir cancel·la les subscripcions {count} quan són pròxima venciment, i cada client rep el correu electrònic de cancel·lació."
             },
             "settings": {
                 "activeLabel": "Actiu",
@@ -302,7 +306,9 @@
         "businessEvents": {
             "budget_management_budget_notification": "Notificació pressupostària",
             "checkout_order_return_created": "Creada la devolució de la comanda",
+            "checkout_order_return_label_available": "Etiqueta d'enviament de devolució disponible",
             "checkout_subscription_placed": "Subscripció creada",
+            "order_approval_pending_order_line_items_changed": "Articles de comanda pendents modificats",
             "order_approval_pending_order_requested": "Comanda pendent sol·licitada",
             "quote_admin_requested": "Cita administrador sol·licitat",
             "quote_change_request": "Sol·licitud de canvi de pressupost",
@@ -312,9 +318,11 @@
             "state_enter_b2b_components_pending_order_state_declined": "Declinada la comanda pendent",
             "state_enter_b2b_components_pending_order_state_ordered": "Comanda pendent d'ordenar",
             "state_enter_order_return_state_cancelled": "La devolució de la comanda entra en estat cancel·lada",
+            "state_enter_order_return_state_declined": "La devolució entra l'estat declinat",
             "state_enter_order_return_state_done": "La devolució de la comanda entra en estat realitzat",
             "state_enter_order_return_state_in_progress": "La devolució de la comanda entra en estat en curs",
             "state_enter_order_return_state_open": "La devolució de la comanda entra en estat obert",
+            "state_enter_order_return_state_requested": "La devolució introdueix l'estat sol·licitat",
             "state_enter_quote_state_accepted": "La cotització entra en estat acceptat",
             "state_enter_quote_state_declined": "La cotització entra en estat declinat",
             "state_enter_quote_state_draft": "La cotització entra en l'esborrany d'estat",
@@ -328,9 +336,11 @@
             "state_enter_subscription_state_flagged_cancelled": "La subscripció entra en l'estat marcat per cancel·lar",
             "state_enter_subscription_state_paused": "La subscripció entra en estat pausat",
             "state_leave_order_return_state_cancelled": "La devolució de la comanda deixa l'estat cancel·lat",
+            "state_leave_order_return_state_declined": "Declinat l'estat deixa de devolució",
             "state_leave_order_return_state_done": "La devolució de la comanda deixa l'estat fet",
             "state_leave_order_return_state_in_progress": "La devolució de la comanda deixa l'estat en curs",
             "state_leave_order_return_state_open": "La devolució de la comanda deixa l'estat obert",
+            "state_leave_order_return_state_requested": "La devolució deixa estat sol·licitat",
             "state_leave_quote_state_accepted": "La cotització deixa l'estat acceptat",
             "state_leave_quote_state_declined": "La cotització deixa l'estat declinat",
             "state_leave_quote_state_draft": "La cotització deixa l'esborrany d'estat",
@@ -353,13 +363,15 @@
             "bundle": "Bundle | Paquets",
             "bundle_item": "Article de paquet | Articles de paquet",
             "export_assistant": "Assistent d'exportació",
+            "order_return": "Retorn | Declaracions",
             "quote": "Cita | Cites",
             "quote_line_item": "Article de la línia de cotització | Articles de la línia de cotització",
             "search_assistant": "Copilot AI",
             "spatial_scene": "escenes",
             "subscription": "Subscripció",
             "subscription_interval": "Interval de subscripció",
-            "subscription_plan": "Pla de subscripció"
+            "subscription_plan": "Pla de subscripció",
+            "system_config": "Configuració del sistema | Configuració del sistema"
         },
         "error-codes": {
             "ADVANCED_SEARCH_ACTION_NAME_DUPLICATED": "Aquest nom ja s'ha utilitzat en una altra acció",
@@ -374,8 +386,27 @@
             "BUDGET_REVIEWER_ROLE_REQUIRED": "Aquest camp és obligatori quan està activada l'aprovació de la comanda.",
             "BUDGET_TRIGGER_VALUE_INVALID": "Si us plau, introduïu un valor vàlid per a aquest tipus de disparador.",
             "BUDGET_TRIGGER_VALUE_REQUIRED": "Aquest camp és obligatori quan les notificacions estan habilitades.",
+            "CANNOT_AGGREGATION_ORDER_RETURN": "No s'ha pogut calcular la facturació dels clients.",
+            "INVALID_RETURN_ITEM_STATES": "No es pot canviar l'estat dels elements seleccionats.",
+            "ORDER_RETURN_NOT_FOUND": "El retorn no s'ha pogut trobar.",
+            "ORDER_RETURN__CUSTOMER_NOT_FOUND": "No s'ha pogut trobar el client.",
+            "ORDER_RETURN__LINE_ITEM_IN_RETURN": "Aquest article forma part d'una devolució i no es pot canviar.",
+            "ORDER_RETURN__LINE_ITEM_NOT_RETURNABLE": "Un dels articles no es pot retornar.",
+            "ORDER_RETURN__ORDER_LINE_ITEM_NOT_FOUND": "No s'ha pogut trobar un dels articles de comanda.",
+            "ORDER_RETURN__ORDER_NOT_FOUND": "L'ordre no s'ha pogut trobar.",
+            "ORDER_RETURN__RETURN_ALREADY_ACTIVE": "Aquesta comanda ja té una devolució oberta.",
+            "ORDER_RETURN__RETURN_ALREADY_PROCESSED": "Aquesta devolució ja s'està tramitant i els seus articles ja no es poden alliberar.",
+            "ORDER_RETURN__RETURN_ITEMS_REQUIRED": "Una devolució necessita almenys un article.",
+            "ORDER_RETURN__RETURN_ITEM_ALREADY_PROCESSED": "Els articles processats ja no es poden eliminar de la devolució.",
+            "ORDER_RETURN__RETURN_LINE_ITEM_NOT_FOUND": "No s'ha pogut trobar un dels articles de devolució.",
+            "ORDER_RETURN__RETURN_NOT_EDITABLE": "Les declaracions tancades ja no es poden editar.",
+            "ORDER_RETURN__RETURN_QUANTITY_EXCEEDED": "La quantitat de devolució supera la quantitat disponible per a la devolució.",
+            "ORDER_RETURN__RETURN_REASON_NOT_FOUND": "La raó de devolució seleccionada ja no existeix.",
+            "ORDER_RETURN__RETURN_SNAPSHOTS_MISSING": "Aquesta declaració es va crear abans de guardar els estats dels elements, de manera que els seus elements no es poden alliberar automàticament.",
+            "ORDER_RETURN__RETURN_TERMINAL": "Aquesta devolució ja està tancada.",
             "ORGANIZATION_UNIT_FIELD_REQUIRED": "Aquest camp no ha d'estar buit.",
             "ORGANIZATION_UNIT_INVALID_EMAIL": "Introduïu una adreça de correu electrònic vàlida.",
+            "PARTIAL_CANCELLATION_NO_RETURNED_ITEMS": "La devolució no té articles retornats per cancel·lació parcial.",
             "SHOPPING_LIST_FIELD_REQUIRED": "Aquest camp no ha d'estar buit."
         },
         "sw-condition": {
@@ -383,11 +414,14 @@
                 "cartHasSubscriptionLineItemRule": "L'element de línia és una subscripció",
                 "lineItemIsBundleItemRule": "L'article és un element de paquet",
                 "lineItemOfBundleRule": "Element del paquet seleccionat",
+                "orderReturnDaysSinceStatusRule": "Temps des de l'estat de devolució",
+                "orderReturnStatusRule": "Estat de devolució",
                 "subscriptionCartRule": "Cistella de subscripció",
                 "subscriptionIntervalRule": "Interval de subscripció",
                 "subscriptionPlanRule": "Pla de subscripció"
             },
             "group": {
+                "return": "Retorn",
                 "subscription": "Subscripció"
             }
         },
@@ -887,6 +921,107 @@
                 }
             }
         }
+    },
+    "sw-b2b-categories-management-card": {
+        "addPlaceholder": "Afegir una categoria...",
+        "assignmentDocumentType": "Tipus de document: {type}",
+        "assignmentHelpText": "Les categories del sistema s'assignen automàticament en funció del tipus de document i s'apliquen a tots els portals de documents. Les categories locals s'assignen manualment.",
+        "assignmentManual": "Manualment",
+        "assignmentsWarningDelete": "Aquesta categoria està assignada actualment al fitxer {count} . Podeu tornar a assignar-lo abans de suprimir la categoria. En cas contrari, aquesta assignació serà eliminada. | Aquesta categoria està assignada actualment als fitxers {count} . Podeu tornar a assignar-los abans de suprimir la categoria. En cas contrari, aquestes assignacions seran eliminades.",
+        "assignmentsWarningDisable": "Aquesta categoria està assignada actualment al fitxer {count} . Podeu tornar a assignar-lo abans de desactivar la categoria. En cas contrari, aquesta assignació serà eliminada. | Aquesta categoria està assignada actualment als fitxers {count} . Podeu tornar a assignar-los abans de desactivar la categoria. En cas contrari, aquestes assignacions seran eliminades.",
+        "autoRenamedTooltip": "El sufix “(1)” es va afegir automàticament després que es creés una categoria global amb el mateix nom. Podeu canviar el nom de la categoria local manualment.",
+        "cardSubtitle": "Disponible per a tots els clients amb el Portal de Documents habilitat.",
+        "cardTitle": "Gestionar categories globals",
+        "columnAssignment": "Assignació",
+        "columnCategory": "Categoria",
+        "columnCreatedAt": "Creat a",
+        "columnCreatedBy": "Creat per",
+        "columnFileAssignments": "Assignacions d'arxius",
+        "columnSource": "Font",
+        "columnUpdatedAt": "Última actualització",
+        "createSuccess": "Categoria creada",
+        "createdByCustomer": "Client",
+        "createdBySystem": "Sistema",
+        "createdByUnknown": "Desconegut",
+        "deleteError": "No s'ha pogut esborrar la categoria",
+        "deletePromptGlobal": "Estàs segur que vols eliminar la categoria global “{name}”? Aquesta categoria està disponible actualment per a tots els clients que tinguin habilitat el Portal de documents. Eliminant-lo eliminarà la categoria de tots els portals de documents i totes les assignacions d'arxius també s'eliminaran.",
+        "deletePromptLocal": "Segur que vols eliminar la categoria “{name}”?",
+        "deleteSuccess": "Categoria suprimida",
+        "deleteTitle": "Eliminar la categoria",
+        "disable": "Desactivar",
+        "disablePromptGlobal": "Estàs segur que vols desactivar la categoria global “{name}”? Aquesta categoria està disponible actualment per a tots els clients que tinguin habilitat el Portal de documents. S'amagarà a tots els portals de clients i s'eliminaran totes les assignacions d'arxius.",
+        "disablePromptLocal": "Estàs segur que vols desactivar la categoria “{name}”? Quedarà oculta per a aquest client i ja no es podrà assignar als fitxers.",
+        "disableSuccess": "Categoria desactivada",
+        "disableTitle": "Desactivar la categoria",
+        "documentTypes": {
+            "credit_note": "bitllets de crèdit",
+            "delivery_note": "albarans",
+            "invoice": "factura",
+            "partial_cancellation": "cancel·lació parcial",
+            "quotes": "cotització",
+            "storno": "factura de cancel·lació"
+        },
+        "enableLabel": "Activa la categoria",
+        "enableSuccess": "Categoria habilitada",
+        "globalDeleteTooltip": "Les categories globals només es poden eliminar a Configuració global",
+        "hiddenTooltipGlobal": "Aquesta categoria està oculta per a tots els clients. Desamagueu-lo al menú contextual per tornar-lo a fer visible.",
+        "hiddenTooltipLocal": "Aquesta categoria està oculta per a aquest client. Desamagueu-lo al menú contextual per tornar-lo a fer visible.",
+        "loadError": "Les categories no s'han pogut carregar",
+        "nameExistsError": "Ja existeix una categoria amb aquest nom. Si us plau, escolliu un nom diferent.",
+        "nameLabel": "Nom de la categoria",
+        "namePlaceholder": "Introduïu un nom de categoria",
+        "reassignCategoryLabel": "Categoria",
+        "reassignCategoryPlaceholder": "Selecciona una categoria",
+        "reassignFiles": "Reassignar fitxers",
+        "rename": "Canvia el nom",
+        "renameSuccess": "Categoria rebatejada",
+        "renameTitle": "Canvia el nom de la categoria \"{name}”",
+        "saveError": "No s'ha pogut guardar la categoria",
+        "sourceGlobal": "Global",
+        "sourceLocal": "Local",
+        "sourceSystem": "Sistema",
+        "systemDeleteTooltip": "Les categories del sistema no es poden eliminar",
+        "systemDisableTooltip": "Les categories del sistema no es poden desactivar"
+    },
+    "sw-b2b-folders-management-card": {
+        "cardSubtitle": "Gestiona carpetes per a tots els portals de documents. Els canvis s'apliquen automàticament als portals existents i nous.",
+        "cardTitle": "Gestionar carpetes globals",
+        "columnCreatedAt": "Creat a",
+        "columnCreatedBy": "Creat per",
+        "columnName": "Nom de la carpeta",
+        "columnUpdatedAt": "Última actualització",
+        "create": "Crea",
+        "createButton": "Crear una carpeta nova",
+        "createDescription": "Aquesta carpeta s'afegirà a tots els Portals de Documents existents i nous.",
+        "createSubfolder": "Crear una nova subcarpeta",
+        "createSubfolderDescription": "Aquesta subcarpeta s'afegirà a tots els Portals de Documents existents i nous.",
+        "createSubfolderTitle": "Crear una nova subcarpeta global",
+        "createSuccess": "Carpeta creada",
+        "createTitle": "Crear una nova carpeta global",
+        "deleteChildrenTooltip": "Elimineu totes les subcarpetes abans d'eliminar la carpeta pare.",
+        "deleteError": "La carpeta no s'ha pogut esborrar",
+        "deletePrompt": "Estàs segur que vols eliminar aquesta carpeta global? S'eliminarà de tots els Portals de Documents existents. Les carpetes que continguin fitxers o subcarpetes locals es convertiran en carpetes locals i no s'eliminaran.",
+        "deleteRestrictedError": "Aquesta carpeta no es pot eliminar mentre conté subcarpetes",
+        "deleteSuccess": "Carpeta eliminada",
+        "deleteTitle": "Eliminar la carpeta global “{name}”?",
+        "emptyStateDescription": "Gestiona les teves carpetes globals aquí.",
+        "emptyStateTitle": "Encara no hi ha carpetes globals",
+        "loadError": "Les carpetes globals no s'han pogut carregar",
+        "nameLabel": "Nom de la carpeta",
+        "namePlaceholder": "Introduïu un nom de carpeta...",
+        "nameReservedError": "No es pot crear una carpeta anomenada “{name}” en el primer nivell de jerarquia.",
+        "nameTakenByFoldersError": "Una carpeta anomenada “{name}” ja existeix en aquest nivell en els Portals de Documents existents.",
+        "nameTakenError": "Una carpeta amb aquest nom ja existeix al mateix nivell de jerarquia.",
+        "noResultsDescription": "Proveu un terme de cerca diferent.",
+        "noResultsTitle": "No s'han trobat carpetes",
+        "rename": "Canvia el nom",
+        "renameDescription": "El nom de carpeta actualitzat s'utilitzarà en tots els Portals de Documents existents i nous.",
+        "renameSuccess": "Carpeta rebatejada",
+        "renameTitle": "Canvia el nom de la carpeta global “{name}”",
+        "renameWarning": "Això sobreescriurà el nom de la carpeta en tots els Portals de Documents existents.",
+        "saveError": "La carpeta no s'ha pogut desar",
+        "searchPlaceholder": "Cercar carpetes globals",
+        "toggleFolder": "Ampliar o col·lapsar carpeta “{name}”"
     },
     "sw-budget": {
         "detail": {
@@ -1580,6 +1715,352 @@
             "columnOrganizationUnit": "Unitats d'organització",
             "columnOrganizationUnitEmpty": "Sense unitat"
         },
+        "documentPortal": {
+            "activityList": {
+                "loadingLabel": "Carregant activitats…"
+            },
+            "archive": {
+                "cancel": "Cancel·la la descàrrega",
+                "cancelMessage": "Estàs segur que vols cancel·lar la preparació d'aquest fitxer ZIP?",
+                "cancelTitle": "Cancel·la la preparació ZIP?",
+                "download": "Descarregar",
+                "preparing": "Preparació del fitxer ZIP",
+                "ready": "El fitxer ZIP està a punt"
+            },
+            "autoRenamedTooltip": "El sufix “(1)” es va afegir automàticament després que es creés una carpeta global amb el mateix nom. Podeu canviar el nom de la carpeta local manualment.",
+            "breadcrumb": {
+                "ariaLabel": "Navegació de carpetes",
+                "rootLabel": "Visió general"
+            },
+            "bulkDownloadError": "Els documents seleccionats no s'han pogut descarregar.",
+            "categoryColumn": "Categoria",
+            "categoryDeassignSuccess": "Eliminada l'assignació de categories",
+            "categoryFilter": "Categoria",
+            "categoryFilterPlaceholder": "Categoria",
+            "categoryManagementSubtitle": "Els canvis es guarden automàticament i tenen efecte immediatament.",
+            "categoryManagementTitle": "Categoríes del Portal de Documents",
+            "categoryReassignSuccess": "Categoria d'arxius actualitzada",
+            "contextMenu": {
+                "createSubfolder": "Crear una nova subcarpeta",
+                "download": "Descarregar",
+                "jumpToSource": "Saltar a la font",
+                "manageCategory": "Gestionar la categoria",
+                "preview": "Vista prèvia",
+                "rename": "Canvia el nom",
+                "showHistory": "Mostra l'historial"
+            },
+            "createFolder": "Crear carpeta",
+            "createFolderError": "No s'ha pogut crear una carpeta",
+            "createFolderSuccess": "Carpeta creada",
+            "createFolderTitle": "Crear una carpeta nova",
+            "createNewFolder": "Crear una carpeta nova",
+            "createSubfolder": "Crea",
+            "createSubfolderSuccess": "Subcarpeta creada",
+            "createSubfolderTitle": "Crear una nova subcarpeta a “{name}”",
+            "createdAtColumn": "Creat a",
+            "createdByColumn": "Creat per",
+            "dateFilter": {
+                "currentMonth": "Mes actual",
+                "currentYear": "Any actual",
+                "last12Months": "Últims 12 mesos",
+                "last3Months": "Últims 3 mesos",
+                "last6Months": "Últims 6 mesos",
+                "last7Days": "Últims 7 dies",
+                "lastYear": "L'any passat",
+                "placeholder": "Seleccioneu un interval de dates",
+                "previousMonth": "Mes anterior",
+                "today": "Avui",
+                "yesterday": "Ahir"
+            },
+            "deleteDocumentSuccess": "Fitxer suprimit",
+            "deleteError": "“{name}” no s'ha pogut esborrar",
+            "deleteFolderSuccess": "Carpeta eliminada",
+            "deleteModal": {
+                "fileDescription": "Segur que vols eliminar “{name}”?",
+                "fileTitle": "Eliminar document",
+                "folderDescription": "Estàs segur que vols eliminar la carpeta “{name}”? Això també eliminarà totes les subcarpetes i documents continguts.",
+                "folderTitle": "Eliminar carpeta"
+            },
+            "deselectItem": "Deixa de seleccionar {name}",
+            "deselectingItems": "Deselecció d'elements",
+            "downloadError": "No s'ha pogut descarregar “{name}”",
+            "downloadSelected": "Descarregar seleccionat",
+            "duplicateError": "“{name}” no s'ha pogut duplicar",
+            "duplicateSuccess": "Fitxer duplicat",
+            "editModal": {
+                "categoryLabel": "Categoria",
+                "categoryPlaceholder": "Selecciona una categoria...",
+                "fileFormatHelpText": "El format de fitxer es detecta en funció de l'extensió del fitxer carregat. Si el format detectat és incorrecte, encara podeu canviar-lo manualment.",
+                "fileFormatLabel": "Format de fitxer",
+                "fileFormatPlaceholder": "Seleccioneu un format de fitxer...",
+                "fileNameCheckError": "No s'ha pogut comprovar el nom del fitxer. Intenteu-ho de nou.",
+                "fileNameDuplicate": "Un fitxer amb aquest nom ja existeix al mateix nivell de jerarquia.",
+                "fileNameLabel": "Nom del fitxer",
+                "fileSaveSuccess": "Canvis d'arxiu guardats",
+                "fileTitle": "Editar el fitxer",
+                "folderNameLabel": "Nom de la carpeta",
+                "folderSaveSuccess": "Canvis de carpeta guardats",
+                "folderTitle": "Editar carpeta",
+                "invalidCategoryReference": "La categoria seleccionada ja no està disponible. Seleccioneu una altra categoria.",
+                "notifications": {
+                    "adminRecipientsLabel": "Destinataris d'usuari d'administració",
+                    "customerRecipientsLabel": "Destinataris d'usuari dels clients",
+                    "enableHelpText": "L'usuari que pengi el document rebrà sempre una notificació per correu electrònic.",
+                    "enableLabel": "Habilitar notificacions",
+                    "recipientsLoadError": "Els destinataris dels clients no s'han pogut carregar. Torneu-ho a provar més tard.",
+                    "recipientsPlaceholder": "Seleccionar usuaris"
+                },
+                "relatedToLabel": "Relacionat amb",
+                "relatedToPlaceholder": "Selecciona una comanda, pressupost o devolució…",
+                "saveError": "Els canvis no s'han pogut desar"
+            },
+            "emptyState": {
+                "noResultsDescription": "Editeu els filtres o els termes de cerca per trobar resultats.",
+                "noResultsHeadline": "No s'ha trobat cap element",
+                "searchInAllFolders": "Cerca en totes les carpetes"
+            },
+            "fileFormatColumn": "Format de fitxer",
+            "fileFormatFilter": "Format de fitxer",
+            "fileNameExistsError": "Un fitxer amb aquest nom ja existeix a nivell de jerarquia",
+            "fileSizeColumn": "Mida del fitxer",
+            "filterButtonLabel": "Més filtres",
+            "filterCreatedAt": "Creat a",
+            "filterCreatedBy": "Creat per",
+            "filterCreatedByPlaceholder": "Seleccioneu un creador",
+            "filterCurrency": "Moneda",
+            "filterCurrencyPlaceholder": "Selecciona una moneda",
+            "filterValue": "Valor",
+            "filterValueEndClearLabel": "Esborrar el valor final",
+            "filterValueEndPlaceholder": "Valor final",
+            "filterValueStartClearLabel": "Netejar el valor d'inici",
+            "filterValueStartPlaceholder": "Valor d'inici",
+            "filtersTitle": "Filtres",
+            "folderFileFormat": "Carpeta",
+            "folderNameDuplicate": "Una carpeta amb aquest nom ja existeix al mateix nivell de jerarquia.",
+            "folderNameExistsError": "Una carpeta amb aquest nom ja existeix a nivell de jerarquia",
+            "folderNameLabel": "Nom de la carpeta",
+            "folderNameRequired": "Introduïu un nom de carpeta.",
+            "globalFolderCannotMove": "Les carpetes globals no es poden moure",
+            "globalFolderDeleteTooltip": "Les carpetes globals no es poden eliminar",
+            "globalFolderTooltip": "Les carpetes globals no es poden canviar el nom",
+            "invalidValueRange": "El valor d'inici ha de ser inferior o igual al valor final.",
+            "itemsSelected": "{count} element seleccionat | {count} elements seleccionats",
+            "lastUpdatedColumn": "Última actualització",
+            "leaveModal": {
+                "leave": "Sortir del portal",
+                "message": "Sortint cancel·larà la preparació del fitxer ZIP. La descàrrega no s'iniciarà.",
+                "stay": "Queda't al portal",
+                "title": "Deixar el portal de documents?"
+            },
+            "loadError": "Les dades del Portal de Documents no s'han pogut carregar",
+            "loadMore": "Carregar més",
+            "loadingMore": "Carregant més articles…",
+            "manageCategoryError": "La categoria de “{name}” no s'ha pogut canviar",
+            "manageCategoryModal": {
+                "assignOption": "Assignar categoria a l'element seleccionat",
+                "assignSelectedItemsOption": "Assignar categoria als elements seleccionats",
+                "bulkTitle": "Gestionar la categoria d'arxiu - ítem {count} | Gestionar la categoria d'arxius - {count} items",
+                "categoryLabel": "Categoria",
+                "categoryPlaceholder": "Selecciona una categoria",
+                "fileTitle": "Gestionar la categoria de fitxer “{name}”",
+                "noCategoryTooltip": "Aquest fitxer no té categoria per eliminar.",
+                "removeOption": "Elimina la categoria de l'element seleccionat",
+                "removeSelectedItemsOption": "Elimina la categoria dels elements seleccionats"
+            },
+            "manageFileCategories": "Gestionar categories d'arxius",
+            "moveError": "“{name}” no s'ha pogut moure",
+            "moveSuccess": "“{name}” ha estat traslladat a “{folder}”",
+            "nameColumn": "Nom",
+            "navigationHistory": {
+                "backHistoryLabel": "Feu clic per tornar",
+                "forwardHistoryLabel": "Feu clic per seguir endavant"
+            },
+            "noAssignment": "Sense assignació",
+            "organizationUnitColumn": "Unitat d'organització",
+            "previewError": "“{name}” no s'ha pogut obrir",
+            "relatedFolderHelpText": "Enllaça aquesta carpeta a una comanda existent, cita, devolució o una altra referència per proporcionar context addicional.",
+            "relatedFolderLabel": "Relacionat amb",
+            "relatedFolderPlaceholder": "Seleccioneu una carpeta existent",
+            "relatedToColumn": "Relacionat amb",
+            "relatedToFilter": "Relacionat amb",
+            "renameError": "“{name}” no s'ha pogut reanomenar",
+            "renameModal": {
+                "fileNameLabel": "Nom del fitxer",
+                "fileNameTakenError": "Un fitxer amb aquest nom ja existeix al mateix nivell de jerarquia.",
+                "fileTitle": "Canvia el nom del fitxer “{name}”",
+                "folderNameLabel": "Nom de la carpeta",
+                "folderNameTakenError": "Una carpeta amb aquest nom ja existeix al mateix nivell de jerarquia.",
+                "folderTitle": "Canvia el nom de la carpeta “{name}”"
+            },
+            "renameSuccess": "“{name}” ha estat reanomenat “{newName}”",
+            "resetAllFilters": "Restablir tots els filtres",
+            "searchPlaceholder": "Cercar",
+            "selectItem": "Selecciona {name}",
+            "selectedFiles": "{count} fitxer seleccionat | {count} fitxers seleccionats",
+            "selectingItems": "Selecció d'elements",
+            "settingsButtonLabel": "Configuració del Portal de Documents",
+            "sidebar": {
+                "closeLabel": "Tancar els detalls",
+                "history": {
+                    "actions": {
+                        "document_create": "Fitxer creat",
+                        "document_delete": "Fitxer suprimit",
+                        "document_download": "Fitxer descarregat",
+                        "document_duplicate": "Creat mitjançant duplicat",
+                        "document_update": "Fitxer actualitzat",
+                        "document_upload": "Fitxer carregat",
+                        "folder_create": "Carpeta creada",
+                        "folder_delete": "Carpeta suprimida",
+                        "folder_update": "Carpeta actualitzada"
+                    },
+                    "afterLabel": "Nou valor:",
+                    "beforeLabel": "Valor anterior:",
+                    "changesLabel": "Canvis",
+                    "emptyStateDescription": "Les accions sobre aquest element es mostraran aquí.",
+                    "emptyStateHeadline": "Encara no hi ha història",
+                    "fields": {
+                        "categoryId": "Categoria:",
+                        "createdBy": "Creat per:",
+                        "documentFormat": "Format de fitxer:",
+                        "fileExtension": "Extensió de l'arxiu:",
+                        "fileName": "Nom del fitxer:",
+                        "folderId": "Fitxer mogut:",
+                        "name": "Nom de la carpeta:",
+                        "parentId": "Carpeta moguda:",
+                        "relatedFolderId": "Relacionat amb:"
+                    },
+                    "reasonLabel": "Raó",
+                    "reasons": {
+                        "category_auto_assigned": "Assignats per automatització global",
+                        "category_deactivated_global": "Categoria desactivada en la configuració global",
+                        "category_deactivated_local": "Categoria desactivada a la configuració local",
+                        "category_deactivated_reassigned_global": "Categoria desactivada i reassignada en la configuració global",
+                        "category_deactivated_reassigned_local": "Categoria desactivada i reassignada a la configuració local",
+                        "category_deleted_global": "Categoria esborrada a la configuració global",
+                        "category_deleted_local": "Categoria esborrada a la configuració local",
+                        "category_deleted_reassigned_global": "Categoria esborrada i reassignada en la configuració global",
+                        "category_deleted_reassigned_local": "Categoria esborrada i reassignada a la configuració local",
+                        "category_name_conflict": "Categoria rebatejada a causa del conflicte global de noms de categories",
+                        "category_renamed_global": "Categoria rebatejada a la configuració global",
+                        "category_renamed_local": "Categoria rebatejada a la configuració local",
+                        "file_name_conflict": "El fitxer es va canviar el nom a causa del conflicte de noms de fitxers del sistema",
+                        "folder_created_global": "Carpeta creada en la configuració global",
+                        "folder_name_conflict": "La carpeta rebatejada a causa del conflicte global de noms de carpetes",
+                        "folder_released_global": "Carpeta global eliminada a la configuració B2B. Retingut en aquest Portal de Documents perquè conté fitxers o subcarpetes personalitzades.",
+                        "folder_renamed_global": "La carpeta rebatejada a la configuració global"
+                    },
+                    "rootFolderLabel": "Visió general",
+                    "unassignedLabel": "Sense assignació",
+                    "unknownActorLabel": "Desconegut",
+                    "unknownReferenceLabel": "Referència no disponible"
+                },
+                "messageComposer": {
+                    "deliveryNotice": "Els missatges seran enviats al client immediatament",
+                    "inputLabel": "Missatge",
+                    "label": "Compositor de missatges",
+                    "placeholder": "Escriu un missatge...",
+                    "sendError": "El teu missatge no s'ha pogut enviar. Intenteu-ho de nou.",
+                    "sendLabel": "Enviar missatge"
+                },
+                "messages": {
+                    "emptyDescription": "Els missatges d'aquest element apareixeran aquí.",
+                    "emptyHeadline": "Encara no hi ha missatges",
+                    "listLabel": "Missatges",
+                    "seenError": "Els missatges no s'han pogut marcar com a llegits. Obriu-los de nou per tornar a intentar-ho.",
+                    "unreadLabel": "Missatge no llegit"
+                },
+                "metadata": {
+                    "additionalInformation": "Informació addicional",
+                    "adminUserRecipients": "Destinataris d'usuari d'administració",
+                    "customerUserRecipients": "Destinataris d'usuari dels clients",
+                    "fileInformation": "Informació del fitxer",
+                    "folderInformation": "Informació de la carpeta",
+                    "notificationRecipients": "Destinataris de notificació",
+                    "opensInNewTab": "S'obre en una pestanya nova",
+                    "order": "Ordre",
+                    "permissionDenied": "No teniu permís per veure aquesta informació.",
+                    "quote": "Cita",
+                    "referenceUnavailable": "El registre enllaçat ja no està disponible",
+                    "source": "Font"
+                },
+                "preview": {
+                    "openLabel": "Obre {name} (s'obre en una pestanya nova o descarrega el fitxer)",
+                    "unavailableLabel": "No hi ha previsualització de fitxers disponible"
+                },
+                "tabListLabel": "Detalls de l'article",
+                "tabs": {
+                    "common": "Informació",
+                    "history": "Història",
+                    "messages": "Missatges"
+                }
+            },
+            "sync": {
+                "available": "Hi ha documents nous o actualitzats disponibles.",
+                "backToOverview": "Tornar a la visió general",
+                "checking": "Comprovant actualitzacions...",
+                "current": "Tots els documents estan actualitzats.",
+                "error": "Les actualitzacions no s'han pogut comprovar. Si us plau, torneu a intentar.",
+                "folder-gone": "Aquesta carpeta ha estat eliminada.",
+                "refresh": "Refrescar",
+                "refreshing": "Actualització de documents...",
+                "retry": "Intenteu-ho de nou",
+                "success": "Documents actualitzats amb èxit."
+            },
+            "systemDocumentCannotMove": "Els fitxers del sistema no es poden moure",
+            "systemFileDeleteTooltip": "Els fitxers del sistema no es poden eliminar",
+            "systemFileDuplicateTooltip": "Els fitxers del sistema no es poden duplicar",
+            "systemFileRenameTooltip": "Els fitxers del sistema no es poden canviar el nom",
+            "systemFolderCannotMove": "Les carpetes del sistema no es poden moure",
+            "systemFolderDeleteTooltip": "Les carpetes del sistema no es poden eliminar",
+            "systemFolderTooltip": "Les carpetes del sistema no es poden canviar el nom",
+            "tabLabel": "Portal de documents",
+            "toggleItem": "Ampliar o col·lapsar {name}",
+            "treeTable": {
+                "general": {
+                    "treeHeadline": "Documents"
+                }
+            },
+            "uploadDocument": "Carregar arxiu",
+            "uploadModal": {
+                "categoryLabel": "Categoria",
+                "categoryPlaceholder": "Selecciona una categoria...",
+                "createError": "S'ha carregat “{name}” però no s'ha pogut afegir al Portal del Document",
+                "documentUploadLabel": "Carregar documents",
+                "duplicateCheckError": "No s'ha pogut comprovar el nom del fitxer. Intenteu-ho de nou.",
+                "duplicateNameError": "Ja existeix un fitxer anomenat “{name}”. Canvia el nom del fitxer i torneu-ho a intentar.",
+                "fileExtensionPlaceholder": "jpg",
+                "fileFormatHelpText": "El format de fitxer es detecta en funció de l'extensió del fitxer carregat. Si el format detectat és incorrecte, encara podeu canviar-lo manualment.",
+                "fileFormatLabel": "Format de fitxer",
+                "fileFormatPlaceholder": "Seleccioneu un format de fitxer...",
+                "fileNameDuplicate": "En aquesta carpeta ja existeix un fitxer anomenat “{name}”.",
+                "fileNameLabel": "Nom del fitxer",
+                "fileSizeError": "La mida del fitxer no ha de superar el {limit}.",
+                "fileTypeError": "Format de fitxer no suportat. Si us plau, carregueu un dels següents tipus d'arxius: {types}.",
+                "maxFileSizeHint": "La mida màxima del fitxer és {limit}.",
+                "notifications": {
+                    "adminRecipientsLabel": "Destinataris d'usuari d'administració",
+                    "customerRecipientsLabel": "Destinataris d'usuari dels clients",
+                    "enableHelpText": "L'usuari que pengi el document rebrà sempre una notificació per correu electrònic.",
+                    "enableLabel": "Habilitar notificacions",
+                    "recipientsLoadError": "Els destinataris dels clients no s'han pogut carregar. Apagueu i torneu a engegar les notificacions per tornar a intentar-ho.",
+                    "recipientsPlaceholder": "Seleccionar usuaris"
+                },
+                "relatedToHelpText": "Enllaça el document a la carpeta d'una comanda o pressupost. Es manté arxivat a la carpeta que esteu veient actualment.",
+                "relatedToLabel": "Relacionat amb",
+                "relatedToPlaceholder": "Selecciona una comanda, pressupost o devolució…",
+                "submit": "Carregar",
+                "title": "Carregació d'arxius",
+                "uploadError": "No s'ha pogut iniciar la càrrega d'arxius",
+                "uploadFailedError": "“{name}” no s'ha pogut carregar",
+                "urlLabel": "LUR"
+            },
+            "uploadOptionsLabel": "Mostra les opcions de càrrega",
+            "uploadRefreshError": "L'arxiu es va pujar, però els seus detalls ni el llistat no es van poder refrescar. Actualitza la pàgina per tornar-ho a intentar.",
+            "uploadSuccess": "Fitxer carregat",
+            "valueColumn": "Valor",
+            "zugferdEmbeddedPdf": "Zugferd PDF",
+            "zugferdXml": "XML Zugferd"
+        },
         "employee": {
             "assign": {
                 "clearSearch": "Esborrar la cerca",
@@ -1648,6 +2129,7 @@
             "labelSalesChannelInvitation": "Canal de venda utilitzat per a la invitació",
             "labelStatus": "Estatus",
             "notification": {
+                "companyLoadFailed": "Les empreses no es van poder carregar.",
                 "existingEmployeeEmail": "L'adreça de correu electrònic ja està en ús.",
                 "inviteFailedMessage": "No s'ha pogut enviar la invitació.",
                 "inviteSuccessMessage": "La invitació va ser enviada.",
@@ -1749,9 +2231,13 @@
                     "title": "Permisos",
                     "tooltipDependenciesTitle": "El permís depèn de:",
                     "tree": {
+                        "groupHelpTexts": {
+                            "document_portal": "Els usuaris amb aquesta funció poden veure informació sobre els empleats i les seves unitats d'organització, comandes, devolucions i cites només dins del Portal de Documents."
+                        },
                         "groups": {
                             "approval_rule": "Gestió de regles d'aprovació",
                             "budget": "Gestió pressupostària",
+                            "document_portal": "Portal de documents",
                             "employee": "Gestió d'empleats",
                             "order": "Comandes",
                             "organization_unit": "Unitats d'organització",
@@ -1784,6 +2270,11 @@
                                 "read": {
                                     "all": "Veure tots els pressupostos"
                                 }
+                            },
+                            "document_portal": {
+                                "create": "Pujar i crear elements",
+                                "delete": "Eliminar elements",
+                                "update": "Editar elements"
                             },
                             "employee": {
                                 "create": "Pot crear empleats",
@@ -1827,6 +2318,7 @@
                             "pending_order": {
                                 "approve_decline": "Pot aprovar/rebutjar comandes pendents",
                                 "approve_decline_all": "Pot aprovar/rebutjar totes les comandes pendents",
+                                "edit_items": "Editar els articles de les comandes pendents",
                                 "read_all": "Pot veure totes les comandes pendents"
                             },
                             "quote": {
@@ -1841,6 +2333,9 @@
                                 "request": "Pot sol·licitar pressupost",
                                 "request_change": "Pot sol·licitar canvi de pressupost",
                                 "request_line_item_price": "Sol·licitar canvi de preu de l'article de la línia de cotització"
+                            },
+                            "return": {
+                                "manage": "Gestionar devolucions"
                             },
                             "role": {
                                 "create": "Pot crear rols",
@@ -1949,11 +2444,13 @@
             "accepted": "Acceptat",
             "adminRequested": "Administrador sol·licitat",
             "approved": "Aprovat",
+            "available": "Disponible",
             "budgetManagement": "Gestió pressupostària",
             "budgetNotification": "Notificació pressupostària",
             "changeRequest": "Sol·licitud de canvi",
             "created": "Creat",
             "declined": "Declinat",
+            "documentPortal": "Portal de documents",
             "done": "Fet",
             "draft": "esborrany",
             "draftCreated": "Projecte creat",
@@ -1961,6 +2458,9 @@
             "expired": "Caducat",
             "inReview": "En revisió",
             "invite": "Convidar",
+            "label": "Etiqueta d'enviament",
+            "lineItemsChanged": "Elements modificats",
+            "notification": "Notificació",
             "open": "Obert",
             "orderApproval": "Aprovació de la comanda",
             "orderReturn": "Devolució de la comanda",
@@ -2048,6 +2548,7 @@
     },
     "sw-flow-custom-event": {
         "flow-list": {
+            "document_portal_notification": "Portal de documents: notificació",
             "employee_invite": "Nou empleat B2B va ser convidat",
             "employee_recovery_request": "L'empleat sol·licita una nova contrasenya",
             "employee_status_changed": "L'estat d'empleat B2B ha canviat",
@@ -2267,6 +2768,7 @@
             "emptyStateTiersTitle": "No hi ha nivells de preus de volum configurats",
             "errorActionAmountRequired": "El camp import de l'acció és obligatori.",
             "errorCompanyAssignmentsRequired": "Es requereix almenys una assignació d'empresa quan se selecciona “Clients empresarials”.",
+            "errorCustomerGroupsRequired": "Es requereix almenys un grup de clients quan se selecciona “Grups de clients”.",
             "errorDiscountTypeRequired": "El camp tipus de descompte és obligatori.",
             "errorLoadingEntity": "S'ha produït un error en carregar la regla de preus individuals.",
             "errorNameRequired": "El camp nom és obligatori.",
@@ -2277,6 +2779,7 @@
             "errorValidFromRequired": "La data “Vàlida des de” és necessària quan l'interval de validesa està habilitat.",
             "errorValidUntilRequired": "La data “Vàlida fins” és necessària quan l'interval de validesa estigui habilitat.",
             "helpTextApplyToAllProducts": "Si està activada, aquesta regla de preus s'aplicarà a tots els productes. En cas contrari, s'aplicaran filtres de productes configurats.",
+            "helpTextAssignedCustomerGroups": "Només els clients dels grups de clients seleccionats rebran els preus ajustats.",
             "helpTextAssignedCustomers": "Només els usuaris dels objectius seleccionats rebran els preus ajustats.",
             "helpTextAssignedTags": "Només els usuaris amb les etiquetes seleccionades rebran els preus ajustats.",
             "helpTextCanBeCombined": "Si està activada, aquesta regla de preus es pot aplicar juntament amb altres normes individuals de preus",
@@ -2292,6 +2795,7 @@
             "labelApplyToAllProducts": "Aplicar a tots els productes",
             "labelCanBeCombined": "Es pot combinar amb totes les altres normes de preus individuals",
             "labelCombinationMode": "Mode de combinació",
+            "labelCustomerGroups": "Grups de clients",
             "labelCustomers": "Clients",
             "labelDescription": "Descripció",
             "labelDiscountType": "Tipus de descompte",
@@ -2308,10 +2812,12 @@
             "messageSaveSuccess": "S'han estalviat preus individuals.",
             "messageValidationError": "Si us plau, empleneu correctament tots els camps obligatoris.",
             "optionBusinessCustomers": "Empreses i unitats organitzatives",
+            "optionCustomerGroups": "Grups de clients",
             "optionCustomerTags": "Etiquetes",
             "placeholderActionAmount": "Introduïu import...",
             "placeholderActionValue": "Introduïu el valor d'acció...",
             "placeholderCombinationMode": "Seleccioneu el mode de combinació...",
+            "placeholderCustomerGroups": "Seleccioneu un grup de clients...",
             "placeholderCustomers": "Seleccioneu clients...",
             "placeholderDescription": "Introduir la descripció...",
             "placeholderDiscountType": "Seleccioneu el tipus de descompte...",
@@ -2323,6 +2829,7 @@
             "placeholderValidUntil": "Selecciona la data...",
             "scopeAllOrgUnits": "Totes les unitats organitzatives seleccionades",
             "scopeWholeCompany": "Tota empresa seleccionada",
+            "sectionTitleAssignedCustomerGroups": "Grups de clients assignats",
             "sectionTitleAssignedCustomers": "Empreses assignades i unitats organitzatives",
             "sectionTitleAssignedTags": "Etiquetes assignades",
             "tabConditions": "Condicions",
@@ -2338,6 +2845,10 @@
             "companyFilter": {
                 "label": "Empresa de client objectiu",
                 "placeholder": "Seleccioneu empresa client..."
+            },
+            "customerGroupFilter": {
+                "label": "Grups de clients objectiu",
+                "placeholder": "Seleccionar grups de clients..."
             },
             "nameFilter": {
                 "label": "Nom",
@@ -2370,6 +2881,7 @@
             "gridHeaderName": "Nom",
             "gridHeaderPriority": "Prioritat",
             "gridHeaderTargetCompany": "Empresa de client objectiu",
+            "gridHeaderTargetCustomerGroup": "Grup de clients objectiu",
             "gridHeaderTargetTag": "Etiqueta de client objectiu",
             "gridHeaderValidFrom": "Vàlid des",
             "gridHeaderValidUntil": "Vàlid fins",
@@ -2434,6 +2946,13 @@
                 "documentTypes": {
                     "partial_cancellation": "Cancel·lació parcial"
                 }
+            }
+        },
+        "documentModal": {
+            "partialCancellation": {
+                "helpTextReturn": "La cancel·lació parcial conté només els articles i l'enviament reemborsat d'aquesta devolució. Amb totes les cancel·lacions, conté totes les devolucions completades o acceptades i els articles cancel·lats a la comanda.",
+                "labelReturn": "Retorn",
+                "optionAllCancellations": "Totes les cancel·lacions de la comanda"
             }
         }
     },
@@ -2633,6 +3152,9 @@
             "b2b_components_budget": {
                 "label": "Gestió pressupostària"
             },
+            "b2b_components_document_portal": {
+                "label": "Portal de documents"
+            },
             "b2b_components_organization": {
                 "label": "Unitats d'organització"
             },
@@ -2666,6 +3188,9 @@
             },
             "quote": {
                 "label": "Gestió de cotitzacions"
+            },
+            "return_management_settings": {
+                "label": "devolucions"
             },
             "spatial_scene": {
                 "label": "Editor d'escenes"
@@ -2833,6 +3358,13 @@
                 "order": {
                     "returnNumber": "Número de devolució"
                 },
+                "order_return": {
+                    "customerNumber": "Número de client",
+                    "email": "Adreça de correu electrònic",
+                    "orderNumber": "Número de comanda",
+                    "returnNumber": "Número de devolució",
+                    "trackingCode": "Número de seguiment"
+                },
                 "quote": {
                     "company": "Empresa",
                     "customerNumber": "Número de client",
@@ -2971,6 +3503,7 @@
             "messageEmptyDocument": "Encara no hi ha documents afegits",
             "messageEmptyItem": "Encara no hi ha cap article afegit",
             "messageNoFoundItem": "No s'ha trobat cap element",
+            "messageQuoteDeleted": "Aquesta cita va ser eliminada per un altre usuari. Els canvis no desats no es poden desar.",
             "messageQuoteOutdated": "Aquesta cita ha estat enviada per un altre usuari. Torneu a carregar la pàgina per veure l'última versió.",
             "messageReopenSuccess": "La cita #{quoteNumber} es va reobrir amb èxit",
             "messageResolved": "Missatge resolt",
@@ -3274,6 +3807,12 @@
             "errorSpatialSceneDuplicated": "L'escena \"{name}\" ja ha estat afegida.",
             "spatialSceneLabel": "Escena"
         },
+        "serviceBanner": {
+            "askAdministrator": "Demaneu a un administrador que concedeixi els permisos a la configuració de Shopware Services.",
+            "description": "L'editor d'escenes ja està disponible com a servei de Shopware. Per canviar a la nova versió, concediu als Serveis els permisos requerits. Les teves escenes, configuracions i configuracions es transmeten automàticament.",
+            "linkLabel": "Concedir permisos en Shopware Services",
+            "title": "Canviar al nou Editor d'escenes"
+        },
         "sidebar": {
             "base": {
                 "position": {
@@ -3567,6 +4106,11 @@
             "aisearchTab": "Copilot AI"
         }
     },
+    "sw-settings-b2b-components": {
+        "documentPortal": {
+            "tabLabel": "Portal de documents"
+        }
+    },
     "sw-settings-basic-information": {
         "captcha": {
             "label": {
@@ -3590,6 +4134,7 @@
         "registration": {
             "activateCheckbox": {
                 "budget_management_activate_feature": "Habilitar la gestió pressupostària de components B2B",
+                "document_portal_activate_feature": "Habilitar el portal de documents de components B2B",
                 "employee_management_activate_feature": "Habilitar la gestió d'empleats de components B2B",
                 "order_approval_activate_feature": "Activa l'aprovació de comandes de components B2B",
                 "organization_units_activate_feature": "Habilitar les unitats d'organització de components B2B",
@@ -3600,6 +4145,7 @@
             "activateHelptext": {
                 "features": {
                     "budget_management_activate_feature": "Gestió pressupostària",
+                    "document_portal_activate_feature": "Portal de documents",
                     "employee_management_activate_feature": "Gestió d'Empleats",
                     "order_approval_activate_feature": "Aprovació de la comanda",
                     "organization_units_activate_feature": "Unitats d'organització",
@@ -3632,6 +4178,85 @@
         "typeHelpText": "No tots els proveïdors de SSO admeten tots els protocols disponibles.\nComproveu prèviament si el protocol seleccionat és compatible amb el vostre proveïdor de SSO desitjat.",
         "typeLabel": "Protocol",
         "typePlaceholder": "Selecciona el protocol..."
+    },
+    "sw-settings-return-management": {
+        "general": {
+            "title": "devolucions"
+        },
+        "notification": {
+            "eligibilityRuleNotFound": "La regla d'elegibilitat de devolució seleccionada ja no existeix. Seleccioneu una regla per a cada Canal de Venda amb devolucions d'autoservei activades.",
+            "eligibilityRuleNotFoundForSalesChannel": "La regla d'elegibilitat de devolució seleccionada per al Canal de Vendes \"{salesChannel}\" ja no existeix. Seleccioneu una altra regla.",
+            "eligibilityRuleRequired": "Seleccioneu una regla d'elegibilitat de devolució per a cada canal de venda amb devolucions d'autoservei activades.",
+            "eligibilityRuleRequiredForSalesChannel": "Les devolucions d'autoservei estan habilitades per al Canal de venda \"{salesChannel}“, però no se selecciona cap regla d'elegibilitat de devolució.",
+            "saveSuccess": "Els paràmetres de devolució s'han guardat."
+        },
+        "reasonsCard": {
+            "buttonAddReason": "Afegeix motiu de devolució",
+            "buttonRestoreInheritance": "Restaurar l'herència",
+            "columnActive": "Actiu",
+            "columnPosition": "Posició",
+            "columnReason": "Raó",
+            "deleteModalText": "Estàs segur que vols eliminar el motiu de devolució “{reason}”? Ja no estarà disponible per a noves devolucions. No es veuen afectades les devolucions existents que ja utilitzen aquest motiu.",
+            "deleteModalTitle": "Eliminar el motiu de devolució",
+            "errorDuplicateReason": "Ja existeix un motiu de retorn amb aquest nom.",
+            "helpTextActive": "Els motius de devolució actius es mostren als clients i es poden seleccionar per a noves devolucions. La desactivació d'un motiu no afecta les devolucions existents.",
+            "messageDeleteError": "El motiu de devolució no s'ha pogut esborrar.",
+            "messageRestoreError": "Els motius de retorn heretats no es van poder restaurar.",
+            "messageSaveError": "Els motius de devolució no s'han pogut salvar.",
+            "placeholderReason": "Introduïu un motiu...",
+            "restoreModalText": "Segur que voleu restaurar l'herència? Tots els canvis personalitzats en els motius de devolució d'aquest Canal de Vendes seran descartats i substituïts per la configuració heretada.",
+            "restoreModalTitle": "Restaurar els motius de retorn heretats",
+            "subtitle": "Definir les raons que els clients poden seleccionar per als productes individuals quan sol·liciten la devolució.",
+            "title": "Motius de devolució",
+            "tooltipAddReasonSystemLanguage": "Els nous motius de retorn només es poden afegir en l'idioma per defecte del sistema."
+        },
+        "returnableProductsCard": {
+            "addModalTitle": "Afegeix restricció de devolució",
+            "buttonAddRestriction": "Afegeix restricció",
+            "buttonRestoreInheritance": "Restaurar l'herència",
+            "columnPosition": "Posició",
+            "columnPriority": "Prioritat",
+            "columnProductStream": "Grup de productes dinàmics",
+            "columnReason": "Motiu de restricció",
+            "deleteModalText": "Estàs segur que vols eliminar la restricció de devolució per a {productStream}? Si els productes d'aquest grup s'inclouen en els productes retornables anteriors, tornaran a ser retornables. Les devolucions existents no es veuen afectades.",
+            "deleteModalTitle": "Eliminar la restricció de devolució",
+            "editModalTitle": "Edita la restricció per a {productStream}",
+            "emptyStateRestrictions": "Encara no hi ha restriccions de devolució",
+            "helpTextMode": "Trieu quins productes poden retornar els clients a través d'autoservei. Els administradors encara poden retornar qualsevol producte manualment.",
+            "helpTextReason": "Si no es proporciona cap motiu, els clients veuran el missatge genèric: “Aquest article no és elegible per a la devolució.”",
+            "helpTextRestrictions": "Les restriccions anul·len la selecció de productes retornables anteriorment. Si un producte coincideix amb diversos grups, el grup de major prioritat proporciona la raó.",
+            "hintReason": "Es mostra als clients quan el producte no és elegible per a la devolució.",
+            "labelMode": "Quins productes poden retornar els clients?",
+            "labelModeAll": "Tots els productes",
+            "labelModeProductStreams": "Només productes en grups de productes dinàmics seleccionats",
+            "labelProductStreams": "Grups dinàmics de productes",
+            "labelReason": "Motiu de restricció",
+            "labelRestrictionProductStream": "Grups dinàmics de productes",
+            "messageDeleteError": "La restricció de devolució no s'ha pogut eliminar.",
+            "messageRestoreError": "Els productes retornables heretats no es van poder restaurar.",
+            "messageSaveAllSalesChannelsFirst": "Deseu els canvis per a tots els Canals de venda abans d'eliminar l'herència.",
+            "messageSaveError": "Els productes retornables no s'han pogut estalviar.",
+            "placeholderProductStreams": "Seleccionar grups dinàmics de productes",
+            "placeholderReason": "per exemple, els productes d'higiene no es poden retornar per motius de salut",
+            "placeholderRestrictionProductStream": "Seleccionar un grup de productes dinàmic",
+            "restoreModalText": "Segur que voleu restaurar l'herència? Tots els canvis personalitzats en els productes retornables per a aquest Canal de Vendes seran descartats i substituïts per la configuració heretada.",
+            "restoreModalTitle": "Restaurar productes retornables heretats",
+            "subtitleRestrictions": "Definir grups de productes que no es poden retornar i proporcionar un motiu mostrat als clients.",
+            "textNoReason": "Sense motiu, es mostra el missatge genèric",
+            "title": "Productes retornables",
+            "titleRestrictions": "Restriccions de devolució",
+            "tooltipAddRestrictionInherited": "Les restriccions s'hereten de tots els canals de venda. Elimineu l'herència per afegir restriccions per a aquest Canal de Vendes.",
+            "tooltipAddRestrictionSystemLanguage": "Les noves restriccions de retorn només es poden afegir en l'idioma predeterminat del sistema.",
+            "tooltipAlreadyRestricted": "Ja s'afegeix com a restricció"
+        },
+        "settingsCard": {
+            "helpTextEnabled": "Quan està activat, els clients poden sol·licitar devolucions a la botiga. Les devolucions sempre es poden crear manualment a l'Administració.",
+            "hintEligibilityRule": "La regla seleccionada determina quan els clients poden sol·licitar una devolució al Storefront.",
+            "labelEligibilityRule": "Regla d'elegibilitat de devolució",
+            "labelEnabled": "Permetre als clients sol·licitar devolucions",
+            "placeholderEligibilityRule": "Selecciona una regla...",
+            "title": "Devolucions d'autoservei"
+        }
     },
     "sw-settings-search": {
         "notification": {
@@ -3848,6 +4473,8 @@
     "swag-b2b-features": {
         "budgetManagementDescription": "Els teus clients poden definir i gestionar els límits pressupostaris per controlar millor la despesa de les seves unitats d'organització.",
         "budgetManagementName": "Pressupostos",
+        "documentPortalDescription": "Els teus clients poden accedir, pujar, descarregar i col·laborar en documents de l'empresa en un mateix portal d'autoservei.",
+        "documentPortalName": "Portal de documents",
         "employeeManagementDescription": "Els teus clients poden crear comptes d'empleats amb rols i permisos per realitzar processos individuals de comandes.",
         "employeeManagementName": "Gestió d'Empleats",
         "globalDefaults": {
@@ -3855,7 +4482,8 @@
             "description": "Seleccioneu els Components B2B que haurien d'estar activats per defecte per als clients comercials de nova creació. Els canvis realitzats després de la creació del client s'han de gestionar en la configuració de l'empresa respectiva.",
             "emptyStateTitle": "No hi ha components B2B disponibles",
             "loadErrorTitle": "Els components B2B no s'han pogut carregar",
-            "saveSuccess": "Els components B2B predeterminats s'han guardat amb èxit."
+            "saveSuccess": "Els components B2B predeterminats s'han guardat amb èxit.",
+            "tabLabel": "Components B2B predeterminats"
         },
         "individualPricingDescription": "Gestionar normes de preus individuals per a clients B2B.",
         "individualPricingName": "Preus Individuals",
@@ -3873,6 +4501,7 @@
             "activateHelpText": {
                 "features": {
                     "BUDGET_MANAGEMENT": "Gestió pressupostària",
+                    "DOCUMENT_PORTAL": "Portal de documents",
                     "EMPLOYEE_MANAGEMENT": "Gestió d'Empleats",
                     "ORDER_APPROVAL": "Aprovació de la comanda",
                     "ORGANIZATION_UNITS": "Unitats d'organització",
@@ -3968,50 +4597,183 @@
     "swag-return-management": {
         "changeStateModal": {
             "buttonUpdateStatus": "Actualitzar",
+            "cancel": {
+                "button": "Cancel·la la devolució",
+                "description": "Estàs segur que vols cancel·lar la devolució {returnNumber}? Tots els preus de reemborsament s'establiran automàticament a {price}. Tots els articles d'aquesta declaració s'establiran en “Cancel·lat” i els estats dels articles de comanda originals es restauraran al seu estat anterior.",
+                "descriptionWithoutRestore": "Estàs segur que vols cancel·lar la devolució {returnNumber}? Tots els preus de reemborsament s'establiran automàticament a {price}. Tots els articles d'aquesta declaració s'establiran en “Cancel·lat”.",
+                "title": "Cancel·la la devolució"
+            },
+            "decline": {
+                "button": "Declinació",
+                "description": "Estàs segur que vols rebutjar el retorn {returnNumber}? Tots els preus de reemborsament s'establiran automàticament a {price}. Tots els elements d'aquesta declaració s'establiran en “Declinat” i els estats dels articles de comanda originals es restauraran al seu estat anterior.",
+                "descriptionWithoutRestore": "Estàs segur que vols rebutjar el retorn {returnNumber}? Tots els preus de reemborsament s'establiran automàticament a {price}. Tots els elements d'aquesta declaració s'establiran en “Declinat”.",
+                "title": "Declinar la rendibilitat"
+            },
             "description": "Estàs segur que vols canviar l'estat d'aquest retorn a {state}?",
+            "finalize": {
+                "button": "Finalitzar",
+                "description": "Finalitzar l'esborrany posa la devolució a disposició del client a la botiga.",
+                "title": "Finalitzar l'esborrany i enviar al client"
+            },
+            "restoreHint": {
+                "action": "Després de confirmar, obriu la pestanya general de la comanda i utilitzeu “Estableix l'estat de l'article” per tornar a configurar els articles a Obert o Enviat.",
+                "reason": "L'estat anterior dels elements d'aquesta declaració no es va guardar, de manera que no es pot restaurar automàticament."
+            },
+            "restoreQuantities": "Restaurar les quantitats retornades per a futures devolucions",
             "title": "Canviar l'estat"
         },
+        "condition": {
+            "daysSinceStatus": {
+                "statePlaceholder": "Estat de devolució"
+            }
+        },
         "deleteLineItemModal": {
-            "description": "Aquest element ja està afegit per tornar. Realment vols esborrar-lo de la comanda i tornar? | Aquests articles ja estan afegits per tornar. Realment vols eliminar-los de la comanda i tornar?"
+            "buttonDelete": "Eliminar element | Eliminar elements",
+            "description": "Aquest element ja està afegit per tornar. Realment vols esborrar-lo de la comanda i tornar? | Aquests articles ja estan afegits per tornar. Realment vols eliminar-los de la comanda i tornar?",
+            "title": "Eliminar element | Eliminar elements"
         },
         "deleteReturnItemModal": {
-            "description": "Realment voleu eliminar aquest article de la devolució? | Realment vols eliminar aquests articles de la devolució?"
+            "description": "Realment voleu eliminar aquest article de la devolució? | Realment vols eliminar aquests articles de la devolució?",
+            "quantitiesRestored": "Es restauraran els estats de l'article en l'ordre original i les quantitats de devolució es podran utilitzar per a futures devolucions.",
+            "title": "Elimina l'article de devolució | Elimina articles de devolució"
         },
         "deleteReturnModal": {
             "confirmation": "Realment vols eliminar aquesta declaració (#{returnNumber})?",
-            "warning": "L'estat dels elements no s'actualitzarà.<br>Això s'ha de fer manualment."
+            "quantitiesRestored": "Les quantitats de devolució es restauraran automàticament i es podran utilitzar per a futures devolucions.",
+            "title": "Eliminar la devolució"
         },
         "detail": {
-            "buttonReturnItems": "Retorn d'articles",
+            "buttonCreateReturn": "Crear devolució",
             "buttonSetStatus": "Estableix l'estat",
             "contextMenuSetStatus": "Estableix l'estat",
             "messageErrorCreateReturnModal": "Només es poden afegir a una devolució el producte físic i els articles personalitzats que no formen part de la devolució o l'estat no de Cancel·lat, Retornat o Retornat parcialment.",
             "messageErrorSetStatusModal": "Només l'element del producte o l'element personalitzat són capaços d'establir l'estat",
-            "tooltipChangeItemStatusManually": "Aquest article no existeix a la devolució de la comanda actual o ja s'ha eliminat de la devolució de la comanda, si us plau, actualitzeu el seu estat (Obert o Enviat) manualment"
+            "tooltipChangeItemStatusManually": "Aquest article no existeix a la devolució de la comanda actual o ja s'ha eliminat de la devolució de la comanda, si us plau, actualitzeu el seu estat (Obert o Enviat) manualment",
+            "tooltipDeleteLineItemInReturn": "Aquest element forma part d'una devolució i no es pot suprimir. Elimineu-lo primer de la devolució.",
+            "tooltipDeleteSelectedItemsInReturn": "Alguns elements seleccionats formen part d'una declaració i no es poden eliminar. Elimineu-los primer de la devolució.",
+            "tooltipReturnInProgress": "Ja està en marxa una devolució per a aquesta ordre."
         },
         "documentConfig": {
             "helpTextPartialCancellation": "No es pot crear una factura de cancel·lació parcial sense factura."
         },
+        "filters": {
+            "amountTotalFilter": {
+                "label": "Reemborsament total"
+            },
+            "customerNumberFilter": {
+                "label": "Número de client",
+                "placeholder": "Introduïu el número de client..."
+            },
+            "returnCreatedAtFilter": {
+                "label": "Creat a"
+            },
+            "returnNumberFilter": {
+                "label": "Número de devolució",
+                "placeholder": "Introduïu el número de devolució..."
+            },
+            "salesChannelFilter": {
+                "label": "Canals de venda",
+                "placeholder": "Seleccioneu canals de venda..."
+            },
+            "stateFilter": {
+                "label": "Estat de devolució",
+                "placeholder": "Selecciona l'estat de devolució..."
+            }
+        },
+        "general": {
+            "mainMenuItemGeneral": "devolucions",
+            "placeholderSearchBar": "Cercar totes les devolucions..."
+        },
+        "itemDetailModal": {
+            "discountScope": {
+                "cart": "Descompte a la cistella de la compra",
+                "delivery": "Descompte en despeses d'enviament",
+                "set": "Descompte en un conjunt",
+                "setgroup": "Descompte en un grup"
+            },
+            "errorItemNotAvailable": "Aquest article ja no està disponible per a la devolució. Elimineu-lo de la devolució.",
+            "errorQuantityExceeded": "Redueix la quantitat de devolució a {quantity} o menys.",
+            "hintAvailableQuantity": "Disponible per tornar: {quantity}",
+            "hintReasonDeleted": "Aquest motiu ha estat eliminat i ja no es pot seleccionar.",
+            "hintRefundAmountExceeded": "L'import del reemborsament supera l'import calculat de devolució.",
+            "labelCalculatedRefundAmount": "Import de reemborsament calculat",
+            "labelDiscount": "Descompte \"{name}\" {value}",
+            "labelDiscountWithoutValue": "Descompte \"{name}”",
+            "labelDiscountsFromOrder": "Descomptes a partir de la comanda original",
+            "labelReason": "Motiu de retorn",
+            "labelRefundAmount": "Import de devolució",
+            "placeholderReason": "Seleccioneu un motiu de devolució",
+            "title": "Edita l'article de devolució {name}"
+        },
+        "list": {
+            "columnCustomerCompany": "Empresa",
+            "columnCustomerName": "Nom del client",
+            "columnReturnAmountTotal": "Reemborsament total",
+            "columnReturnCreatedAt": "Creat a",
+            "columnReturnNumber": "Número de devolució",
+            "columnReturnOrder": "Número de comanda",
+            "columnReturnStatus": "Estat de devolució",
+            "columnSalesChannel": "Canal de venda",
+            "messageEmpty": {
+                "description": "Les devolucions creades per clients o administradors apareixeran aquí.",
+                "title": "Encara no hi ha devolucions"
+            },
+            "textBulkDeleteConfirm": "Estàs segur que vols eliminar aquesta declaració? L'eliminació d'aquesta declaració no actualitzarà els estats dels elements en l'ordre original. És possible que hàgiu d'ajustar-los manualment. | Esteu segur que voleu eliminar aquestes declaracions {count} ? L'eliminació d'aquestes declaracions no actualitzarà els estats dels articles en les comandes originals. És possible que hàgiu d'ajustar-los manualment.",
+            "textDeleteConfirm": "Segur que vols eliminar la devolució {orderReturnNumber}? L'eliminació d'aquesta declaració no actualitzarà els estats dels elements en l'ordre original. És possible que hàgiu d'ajustar-los manualment.",
+            "textReturns": "devolucions",
+            "titleSidebarItemRefresh": "Refrescar"
+        },
         "notification": {
+            "labelErrorItemStateChange": "L'element s'ha guardat, però no s'ha pogut canviar el seu estat: {message}",
+            "labelErrorItemStateChangeWithoutReason": "L'element es va guardar, però el seu estat no es va poder canviar.",
             "labelErrorNoAction": "Estat sense canvis.",
+            "labelErrorRestoreCheck": "S'ha produït un error en comprovar si es poden restaurar els estats de l'element: {message}",
+            "labelErrorRestoreCheckWithoutReason": "S'ha produït un error en comprovar si es poden restaurar els estats de l'element.",
             "labelErrorStateChange": "S'ha produït un error en actualitzar l'estat: ",
+            "labelErrorStateChangeWithoutReason": "S'ha produït un error en actualitzar l'estat.",
+            "labelErrorUpdateItem": "L'element no s'ha pogut desar: {message}",
+            "labelErrorUpdateItemWithoutReason": "L'element no es va poder desar.",
             "labelErrorUpdateRefund": "S'ha produït un error en actualitzar l'import del reemborsament",
             "messageErrorLineItemQuantity": "La quantitat de l'article ordenat ha de ser superior o igual a la seva quantitat de devolució: {returnQuantity}",
-            "requiredFields": "Si us plau, ompli tots els camps obligatoris."
+            "messageErrorLoadReturnQuantities": "Les quantitats de devolució no s'han pogut carregar.",
+            "messageErrorLoadReturnReasons": "Els motius de devolució no s'han pogut carregar.",
+            "messageErrorLoadReturnStates": "Els estats de retorn no es van poder carregar."
         },
         "openReturnDetails": {
             "fieldComment": "Comentari",
-            "fieldTotalAmount": "Import total"
+            "fieldStatus": "Estat"
+        },
+        "orderList": {
+            "columnLatestReturn": "Últim retorn",
+            "filterLatestReturn": "Data de retorn"
         },
         "returnCard": {
+            "buttonFinalizeDraft": "Finalitzar l'esborrany",
             "excludedTax": "IVA exclòs:",
             "generalTab": {
+                "headlineNotes": "Notes i informació del client",
                 "headlineOrderState": "Estat de devolució",
-                "items": "(Sense ítems) | (Element{total} ) | ({total} ítems)",
-                "labelComment": "Comentari",
+                "headlineShipping": "Enviament",
+                "hintCustomerComment": "Es mostra al client a la botiga.",
+                "hintInternalComment": "Només es pot veure a l'Administració.",
+                "labelCreatedAt": "Creat a",
+                "labelCreatedBy": "Creat per",
+                "labelCustomerComment": "Informació addicional",
                 "labelGeneralInformation": "Informació general",
-                "numberOfProducts": "Nombre de productes",
-                "placeholderComment": "Introduïu un comentari..."
+                "labelInternalComment": "Comentari intern",
+                "labelLabelFormat": "Format de l'etiqueta d'enviament",
+                "labelReturnLabel": "Etiqueta d'enviament",
+                "labelTotalItems": "Total d'articles retornats",
+                "labelTotalRefund": "Reemborsament total",
+                "labelTrackingCode": "Número de seguiment de devolució",
+                "optionLabelFormatFile": "Fitxer",
+                "optionLabelFormatUrl": "LUR",
+                "placeholderComment": "Introduïu un comentari...",
+                "placeholderCustomerComment": "Afegir informació per al client...",
+                "placeholderInternalComment": "Afegeix un comentari intern...",
+                "placeholderLabelUrl": "Introduïu l'URL...",
+                "placeholderTrackingCode": "Introduïu el número de seguiment...",
+                "tooltipStateSelectBlocked": "Un altre retorn ja està obert. Tanqueu-lo abans de tornar a obrir aquesta devolució."
             },
             "labelReturnCreated": "Retorn creat el {time} per {user}",
             "labelTitle": "Retorn #{returnNumber}",
@@ -4028,29 +4790,32 @@
             "summaryLabelAmount": "Total",
             "summaryLabelAmountTotal": "Devolució total amb IVA inclòs",
             "summaryLabelAmountWithoutTaxes": "Devolució total sense IVA",
-            "summaryLabelShippingCosts": "més despeses d'enviament",
-            "summaryLabelTaxes": "més {taxRate}% IVA"
+            "summaryLabelItemsSubtotal": "Subtotal d'articles",
+            "summaryLabelRefundShippingCosts": "Reemborsament de despeses d'enviament",
+            "summaryLabelTaxes": "més {taxRate}% IVA",
+            "tooltipFinalizeBlocked": "Un altre retorn ja està obert. Aquest esborrany no es podrà acabar fins que no es tanqui l'altra declaració.",
+            "tooltipFinalizeQuantitiesUnavailable": "Alguns articles ja no estan disponibles per a la devolució. Ajusteu les quantitats de devolució abans de finalitzar l'esborrany."
         },
         "returnFilter": {
             "label": "Estat de devolució",
             "placeholder": "Selecciona l'estat de devolució..."
         },
         "returnItemGrid": {
-            "buttonSetStatus": "Estableix l'estat",
-            "buttonUpdateRefund": "Reemborsament actualitzat",
+            "buttonAddItems": "Afegir elements",
+            "buttonRemoveFromReturn": "Eliminar de devolució",
+            "columnDiscounted": "Descompte",
             "columnPriceGross": "Preu (brut)",
             "columnPriceNet": "Preu (net)",
             "columnPriceTaxFree": "Preu (lliure d'impostos)",
             "columnProductName": "Nom del producte",
             "columnQuantity": "Quantitat",
+            "columnReason": "Raó",
             "columnRefund": "Reemborsament",
             "columnStatus": "Estatus",
             "columnSubTotal": "Subtotal",
             "columnTax": "IVA",
             "contextMenuDelete": "Eliminar de devolució",
             "contextMenuOpenReturnDetails": "Obrir detall de l'element",
-            "contextMenuReturn": "Retorn article",
-            "contextMenuSetStatus": "Estableix l'estat",
             "contextMenuShowProduct": "Mostra el producte",
             "discountWarning": {
                 "textCheckRefundAmount": "Consulteu i actualitzeu l'import del reemborsament",
@@ -4058,7 +4823,9 @@
                 "textOrderHasDiscount": "Aquesta comanda compta amb articles de promoció o crèdit:"
             },
             "placeholderSearchBarItem": "Cercar element...",
-            "textNoItemFound": "No s'ha trobat cap element",
+            "tooltipItemProcessed": "Els articles retornats o rebutjats no es poden eliminar.",
+            "tooltipRemoveAllItems": "Una devolució necessita almenys un article. Suprimeix la devolució en el seu lloc.",
+            "tooltipReturnClosed": "Les devolucions tancades ja no es poden canviar.",
             "tooltipSuggestedPrice": "El preu de reemborsament del producte està influït per les promocions.<br>Preu suggerit: {price}"
         },
         "returnModal": {
@@ -4070,15 +4837,33 @@
             "columnReturnQuantity": "Quantitat de devolució",
             "includesShippingCosts": "Incloent les despeses d'enviament",
             "messageErrorNoItemHasQuantity": "Hauria de tenir almenys 1 element de línia té una quantitat superior a 0 per crear una devolució",
+            "messageErrorReturnQuantity": "Seleccioneu una quantitat de devolució sencera entre 1 i la quantitat disponible per a cada article seleccionat.",
             "messagePreventAddItem": "Aquest article ja forma part de la devolució o el seu estat és Cancel·lat, Retornat o Retornat parcialment.",
             "placeholderComment": "Introduïu el comentari...",
-            "subtitle": "Retorn #{returnNumber} ({state}) creat el {time} per {user}",
             "title": "Retorn d'articles",
-            "titleEmptyState": "No s'afegeixen articles acceptables"
+            "titleAddItems": "Afegir elements"
+        },
+        "selectReturnItemsModal": {
+            "columnAmount": "Quantitat",
+            "columnAvailable": "Disponible per tornar",
+            "columnProduct": "Producte",
+            "columnUnitPrice": "Preu unitari",
+            "labelReturnReason": "Motiu de retorn",
+            "labelSelectAll": "Seleccioneu tots els articles elegibles",
+            "placeholderReturnReason": "Seleccioneu un motiu de devolució",
+            "title": "Selecciona articles a retornar de la comanda {orderNumber}",
+            "tooltipAlreadyInReturn": "Aquest element ja s'ha afegit. Editeu-lo o elimineu-lo de la declaració a la visió general de la devolució.",
+            "tooltipAlreadyReturned": "No queda cap quantitat per retornar per a aquest article.",
+            "tooltipCancelled": "Aquest article ha estat cancel·lat i no es pot retornar."
+        },
+        "selfServiceAnnouncement": {
+            "buttonReviewSettings": "Revisa la configuració",
+            "text": "Reviseu els motius de devolució i la configuració d'elegibilitat per assegurar-vos que les devolucions funcionen com s'esperava per als vostres clients.",
+            "title": "Nova configuració de devolució disponible"
         },
         "setStatusModal": {
+            "buttonUpdateStatus": "Actualització de l'estat",
             "labelStatus": "Estatus",
-            "positions": "{quantity} posicions",
             "title": "Establir l'estat - No hi ha elements seleccionats | Estableix l'estat - {content} | Estableix l'estat - {content} posicions"
         },
         "tabReturns": "devolucions"

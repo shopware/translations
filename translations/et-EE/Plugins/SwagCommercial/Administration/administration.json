@@ -11,6 +11,9 @@
         }
     },
     "commercial": {
+        "b2b": {
+            "backToCustomerDetails": "Kliendi andmed"
+        },
         "checkout-sweetener": {
             "activateAiCopilot": "Aktiveerige AI Copiloti loodud kassasõnumid",
             "availabilityRule": "Kättesaadavuse reegel",
@@ -61,7 +64,8 @@
                     "labelPlans": "Tellimusplaanid",
                     "placeholderPlans": "Valige tellimusplaanid...",
                     "title": "Tellimused"
-                }
+                },
+                "deleteWarning": "Kustutamine tühistab {count} tellimuse järgmise tähtaja korral ja klient saab tühistamise-kirja. | Kustutamine tühistab {count} tellimuse järgmise tähtaja korral ja iga klient saab tühistamise-kirja."
             },
             "settings": {
                 "activeLabel": "Aktiivne",
@@ -302,7 +306,9 @@
         "businessEvents": {
             "budget_management_budget_notification": "Eelarve teavitamine",
             "checkout_order_return_created": "Loodud tellimuse tagastamine",
+            "checkout_order_return_label_available": "Saadaval on tagasisaatmise silt",
             "checkout_subscription_placed": "Tellimus loodud",
+            "order_approval_pending_order_line_items_changed": "Muudetud ootel olevaid tellimuse esem",
             "order_approval_pending_order_requested": "Taotletud tellimus",
             "quote_admin_requested": "Administraatori soovitud tsitaat",
             "quote_change_request": "Hinnapakkumise muutmise taotlus",
@@ -312,9 +318,11 @@
             "state_enter_b2b_components_pending_order_state_declined": "Ootel olev tellimus tagasi",
             "state_enter_b2b_components_pending_order_state_ordered": "Ooteolev tellimus tellit",
             "state_enter_order_return_state_cancelled": "Tellimuse tagastamine sisestab oleku tühistatud",
+            "state_enter_order_return_state_declined": "Tagastuse sisestamise olek keelduti",
             "state_enter_order_return_state_done": "Tellimuse tagastamine sisestab oleku tehtud",
             "state_enter_order_return_state_in_progress": "Tellimuse tagastamine siseneb pooleli oleku",
             "state_enter_order_return_state_open": "Tellimuse tagastamine sisestab oleku avatuks",
+            "state_enter_order_return_state_requested": "Tagastus sisestab soovitud oleku",
             "state_enter_quote_state_accepted": "Pakkumine sisestab oleku aktsepteeritud",
             "state_enter_quote_state_declined": "Pakkumine sisestab staatuse keeldumist",
             "state_enter_quote_state_draft": "Pakkumine sisestab oleku mustandi",
@@ -328,9 +336,11 @@
             "state_enter_subscription_state_flagged_cancelled": "Tellimus sisestab tühistamiseks märgitud oleku",
             "state_enter_subscription_state_paused": "Tellimus siseneb olekusse peatatud",
             "state_leave_order_return_state_cancelled": "Tellimuse tagastamine jätab oleku tühistatud",
+            "state_leave_order_return_state_declined": "Tagastuslehtede olek vähenes",
             "state_leave_order_return_state_done": "Tellimuse tagastamine jätab oleku valmis",
             "state_leave_order_return_state_in_progress": "Tellimuse tagastamine jätab staatuse pooleli",
             "state_leave_order_return_state_open": "Tellimuse tagastamine jätab oleku avatuks",
+            "state_leave_order_return_state_requested": "Taotletud tagastamislehe staatus",
             "state_leave_quote_state_accepted": "Pakkumine jätab staatuse aktsepte",
             "state_leave_quote_state_declined": "Tsitaat jätab staatuse vähenemise",
             "state_leave_quote_state_draft": "Tsitaat jätab staatuse mustandi",
@@ -353,13 +363,15 @@
             "bundle": "Komplekt | Komplektid",
             "bundle_item": "Komplekti toode | Komplekti esemed",
             "export_assistant": "Ekspordiassistent",
+            "order_return": "Tagastamine | Tagastused",
             "quote": "Tsitaat | Tsitaadid",
             "quote_line_item": "Tsitaadi rea üksus | Pakkumisrea üksused",
             "search_assistant": "Tehisintellekti kopiloot",
             "spatial_scene": "Stseenid",
             "subscription": "Tellimus",
             "subscription_interval": "Tellimisintervall",
-            "subscription_plan": "Tellimisplaan"
+            "subscription_plan": "Tellimisplaan",
+            "system_config": "Süsteemi konfiguratsioon | Süsteemi konfiguratsioon"
         },
         "error-codes": {
             "ADVANCED_SEARCH_ACTION_NAME_DUPLICATED": "Seda nime on juba kasutatud teises toimingus",
@@ -374,8 +386,27 @@
             "BUDGET_REVIEWER_ROLE_REQUIRED": "See väli on kohustuslik, kui tellimuse kinnitamine on lubatud.",
             "BUDGET_TRIGGER_VALUE_INVALID": "Sisestage selle päästikutüübi jaoks kehtiv väärtus.",
             "BUDGET_TRIGGER_VALUE_REQUIRED": "See väli on kohustuslik, kui teatised on lubatud.",
+            "CANNOT_AGGREGATION_ORDER_RETURN": "Kliendi käivet ei olnud võimalik arvutada.",
+            "INVALID_RETURN_ITEM_STATES": "Valitud üksuste olekut ei saa muuta.",
+            "ORDER_RETURN_NOT_FOUND": "Tagasipöördumist ei õnnestunud leida.",
+            "ORDER_RETURN__CUSTOMER_NOT_FOUND": "Klienti ei leitud.",
+            "ORDER_RETURN__LINE_ITEM_IN_RETURN": "See toode on osa tagastamisest ja seda ei saa muuta.",
+            "ORDER_RETURN__LINE_ITEM_NOT_RETURNABLE": "Ühte esemetest ei saa tagastada.",
+            "ORDER_RETURN__ORDER_LINE_ITEM_NOT_FOUND": "Ühte tellimusobjektidest ei leitud.",
+            "ORDER_RETURN__ORDER_NOT_FOUND": "Tellimust ei leitud.",
+            "ORDER_RETURN__RETURN_ALREADY_ACTIVE": "Sellel tellimusel on juba avatud tagasipöördumine.",
+            "ORDER_RETURN__RETURN_ALREADY_PROCESSED": "Seda tagastamist töödeldakse juba ja selle esemeid ei saa enam välja anda.",
+            "ORDER_RETURN__RETURN_ITEMS_REQUIRED": "Tagastamiseks on vaja vähemalt ühte eset.",
+            "ORDER_RETURN__RETURN_ITEM_ALREADY_PROCESSED": "Töödeldud esemeid ei saa enam tagastamisest eemaldada.",
+            "ORDER_RETURN__RETURN_LINE_ITEM_NOT_FOUND": "Ühte tagastusesemest ei leitud.",
+            "ORDER_RETURN__RETURN_NOT_EDITABLE": "Suletud tagastusi ei saa enam redigeerida.",
+            "ORDER_RETURN__RETURN_QUANTITY_EXCEEDED": "Tagastuskogus ületab tagastamiseks saadaoleva koguse.",
+            "ORDER_RETURN__RETURN_REASON_NOT_FOUND": "Valitud tagastamise põhjust enam ei eksisteeri.",
+            "ORDER_RETURN__RETURN_SNAPSHOTS_MISSING": "See tagastus loodi enne üksuse olekute salvestamist, nii et selle üksusi ei saa automaatselt vabastada.",
+            "ORDER_RETURN__RETURN_TERMINAL": "See tagasipöördumine on juba suletud.",
             "ORGANIZATION_UNIT_FIELD_REQUIRED": "See väli ei tohi olla tühi.",
             "ORGANIZATION_UNIT_INVALID_EMAIL": "Sisestage kehtiv e-posti aadress.",
+            "PARTIAL_CANCELLATION_NO_RETURNED_ITEMS": "Tagastamisel ei ole tagastatud esemeid osalise tühistamise korral.",
             "SHOPPING_LIST_FIELD_REQUIRED": "See väli ei tohi olla tühi."
         },
         "sw-condition": {
@@ -383,11 +414,14 @@
                 "cartHasSubscriptionLineItemRule": "Liiniüksus on tellimus",
                 "lineItemIsBundleItemRule": "Üksus on komplekt",
                 "lineItemOfBundleRule": "Valitud komplekti üksus",
+                "orderReturnDaysSinceStatusRule": "Aeg pärast tagastamise olekut",
+                "orderReturnStatusRule": "Tagastamise olek",
                 "subscriptionCartRule": "Tellimusostukorv",
                 "subscriptionIntervalRule": "Tellimisintervall",
                 "subscriptionPlanRule": "Tellimisplaan"
             },
             "group": {
+                "return": "Tagasi",
                 "subscription": "Tellimus"
             }
         },
@@ -887,6 +921,107 @@
                 }
             }
         }
+    },
+    "sw-b2b-categories-management-card": {
+        "addPlaceholder": "Lisage kategooria...",
+        "assignmentDocumentType": "Dokumendi tüüp: {type}",
+        "assignmentHelpText": "Süsteemikategooriad määratakse dokumendi tüübi põhjal automaatselt ja kehtivad kõikidele dokumendiportaalidele. Kohalikud kategooriad määratakse käsitsi.",
+        "assignmentManual": "Käsitsi",
+        "assignmentsWarningDelete": "See kategooria on praegu määratud failile {count} . Enne kategooria kustutamist saate selle ümber määrata. Vastasel juhul eemaldatakse see ülesanne. | See kategooria on praegu määratud failidele {count} . Enne kategooria kustutamist saate need ümber määrata. Vastasel juhul eemaldatakse need ülesanded.",
+        "assignmentsWarningDisable": "See kategooria on praegu määratud failile {count} . Enne kategooria keelamist saate selle ümber määrata. Vastasel juhul eemaldatakse see ülesanne. | See kategooria on praegu määratud failidele {count} . Enne kategooria keelamist saate need ümber määrata. Vastasel juhul eemaldatakse need ülesanded.",
+        "autoRenamedTooltip": "Sufiks „(1)” lisati automaatselt pärast sama nimega globaalse kategooria loomist. Kohaliku kategooria saate käsitsi ümber nimetada.",
+        "cardSubtitle": "Saadaval kõigile klientidele, kellel on lubatud dokumendiportaal.",
+        "cardTitle": "Globaalsete kategooriate hal",
+        "columnAssignment": "Ülesanne",
+        "columnCategory": "Kategooria",
+        "columnCreatedAt": "Loodud aadressil",
+        "columnCreatedBy": "Loodud",
+        "columnFileAssignments": "Failide määramised",
+        "columnSource": "Allikas",
+        "columnUpdatedAt": "Viimati uuendatud",
+        "createSuccess": "Loodud kategooria",
+        "createdByCustomer": "Klient",
+        "createdBySystem": "Süsteem",
+        "createdByUnknown": "Tundmatu",
+        "deleteError": "Kategooriat ei saanud kustutada",
+        "deletePromptGlobal": "Kas soovite kindlasti kustutada globaalse kategooria „{name}”? See kategooria on praegu saadaval kõigile klientidele, kellel on dokumendiportaal lubatud. Selle kustutamine eemaldab kategooria kõigist dokumendiportaalidest ja eemaldatakse ka kõik failide määramised.",
+        "deletePromptLocal": "Kas soovite kindlasti kategooria „{name}” kustutada?",
+        "deleteSuccess": "Kategooria kustutatud",
+        "deleteTitle": "Kustuta kategooria",
+        "disable": "Keela",
+        "disablePromptGlobal": "Kas soovite kindlasti keelata ülemaailmse kategooria „{name}”? See kategooria on praegu saadaval kõigile klientidele, kellel on dokumendiportaal lubatud. See peidetakse kõigi kliendiportaalide eest ja kõik failide määramised eemaldatakse.",
+        "disablePromptLocal": "Kas soovite kindlasti kategooria „{name}” keelata? See on selle kliendi jaoks peidetud ja seda ei saa enam failidele määrata.",
+        "disableSuccess": "Kategooria keelatud",
+        "disableTitle": "Keela kategooria",
+        "documentTypes": {
+            "credit_note": "krediitmärkmed",
+            "delivery_note": "kättetoimetamised",
+            "invoice": "arve",
+            "partial_cancellation": "osaline tühistamine",
+            "quotes": "tsitaat",
+            "storno": "tühistamisarve"
+        },
+        "enableLabel": "Luba kategooria",
+        "enableSuccess": "Kategooria lubatud",
+        "globalDeleteTooltip": "Globaalseid kategooriaid saab kustutada ainult globaalsetes seadetes",
+        "hiddenTooltipGlobal": "See kategooria on kõigi klientide jaoks peidetud. Peidage see kontekstimenüüst, et see uuesti nähtavaks muuta.",
+        "hiddenTooltipLocal": "See kategooria on selle kliendi jaoks peidetud. Peidage see kontekstimenüüst, et see uuesti nähtavaks muuta.",
+        "loadError": "Kategooriaid ei õnnestunud laadida",
+        "nameExistsError": "Selle nimega kategooria on juba olemas. Valige mõni teine nimi.",
+        "nameLabel": "Kategooria nimi",
+        "namePlaceholder": "Sisestage kategooria nimi",
+        "reassignCategoryLabel": "Kategooria",
+        "reassignCategoryPlaceholder": "Valige kategooria",
+        "reassignFiles": "Failide ümbermääramine",
+        "rename": "Nimetage ümber",
+        "renameSuccess": "Kategooria ümber nimetati",
+        "renameTitle": "Nimetage kategooria ümber \"{name}”",
+        "saveError": "Kategooriat ei õnnestunud salvestada",
+        "sourceGlobal": "Globaalne",
+        "sourceLocal": "Kohalik",
+        "sourceSystem": "Süsteem",
+        "systemDeleteTooltip": "Süsteemikategooriaid ei saa kustutada",
+        "systemDisableTooltip": "Süsteemikategooriaid ei saa keelata"
+    },
+    "sw-b2b-folders-management-card": {
+        "cardSubtitle": "Hallake kõigi dokumendiportaalide kaustu. Muudatused kehtivad automaatselt olemasolevatele ja uutele portaalidele.",
+        "cardTitle": "Globaalsete kaustade haldamine",
+        "columnCreatedAt": "Loodud aadressil",
+        "columnCreatedBy": "Loodud",
+        "columnName": "Kausta nimi",
+        "columnUpdatedAt": "Viimati uuendatud",
+        "create": "Loo",
+        "createButton": "Loo uus kaust",
+        "createDescription": "See kaust lisatakse kõigile olemasolevatele ja uutele dokumendiportaalidele.",
+        "createSubfolder": "Loo uus alamkaust",
+        "createSubfolderDescription": "See alamkaust lisatakse kõigile olemasolevatele ja uutele dokumendiportaalidele.",
+        "createSubfolderTitle": "Looge uus globaalne alamkaust",
+        "createSuccess": "Kaust loodud",
+        "createTitle": "Uue globaalse kausta loomine",
+        "deleteChildrenTooltip": "Enne vanemkausta kustutamist kustutage kõik alamkaustad.",
+        "deleteError": "Kausta ei õnnestunud kustutada",
+        "deletePrompt": "Kas soovite kindlasti selle globaalse kausta kustutada? See eemaldatakse kõigist olemasolevatest dokumendiportaalidest. Kohalikke faile või alamkaustu sisaldavad kaustad muutuvad kohalikeks kaustadeks ja neid ei kustutata.",
+        "deleteRestrictedError": "Seda kausta ei saa kustutada, kui see sisaldab alamkaustu",
+        "deleteSuccess": "Kaust kustutatud",
+        "deleteTitle": "Kustutada globaalne kaust „{name}”?",
+        "emptyStateDescription": "Hallake oma globaalseid kaustu siin.",
+        "emptyStateTitle": "Globaalseid kaustu pole veel",
+        "loadError": "Globaalseid kaustu ei õnnestunud laadida",
+        "nameLabel": "Kausta nimi",
+        "namePlaceholder": "Sisestage kausta nimi...",
+        "nameReservedError": "Kausta nimega „{name}” ei saa luua esimesel hierarhia tasemel.",
+        "nameTakenByFoldersError": "Olemasolevates dokumendiportaalides on sellel tasemel juba olemas kaust nimega „{name}”.",
+        "nameTakenError": "Selle nimega kaust on juba olemas samal hierarhia tasemel.",
+        "noResultsDescription": "Proovige mõnda muud otsinguterminit.",
+        "noResultsTitle": "Kaustu ei leitud",
+        "rename": "Nimetage ümber",
+        "renameDescription": "Uuendatud kausta nime kasutatakse kõigis olemasolevates ja uutes dokumendiportaalides.",
+        "renameSuccess": "Kaust ümber nimetati",
+        "renameTitle": "Ülemaailmse kausta ümbernimetamine „{name}”",
+        "renameWarning": "See kirjutab kausta nime üle kõigis olemasolevates dokumendiportaalides.",
+        "saveError": "Kausta ei õnnestunud salvestada",
+        "searchPlaceholder": "Otsige globaalseid kaustu",
+        "toggleFolder": "Laiendage või kokkutage kausta „{name}”"
     },
     "sw-budget": {
         "detail": {
@@ -1580,6 +1715,352 @@
             "columnOrganizationUnit": "Organisatsiooniüksused",
             "columnOrganizationUnitEmpty": "Üksus puudub"
         },
+        "documentPortal": {
+            "activityList": {
+                "loadingLabel": "Laadimistegevused…"
+            },
+            "archive": {
+                "cancel": "tühista allalaadimine",
+                "cancelMessage": "Kas olete kindel, et soovite selle ZIP-faili ettevalmistamise tühistada?",
+                "cancelTitle": "Tühistada ZIP ettevalmistus?",
+                "download": "Allalaadimine",
+                "preparing": "ZIP-faili ettevalmistamine",
+                "ready": "ZIP-fail on valmis"
+            },
+            "autoRenamedTooltip": "Sufiks „(1)” lisati automaatselt pärast sama nimega globaalse kausta loomist. Kohaliku kausta saate käsitsi ümber nimetada.",
+            "breadcrumb": {
+                "ariaLabel": "Kausta navigeerimine",
+                "rootLabel": "Ülevaade"
+            },
+            "bulkDownloadError": "Valitud dokumente ei õnnestunud alla laadida.",
+            "categoryColumn": "Kategooria",
+            "categoryDeassignSuccess": "Kategooria määramine eemaldatud",
+            "categoryFilter": "Kategooria",
+            "categoryFilterPlaceholder": "Kategooria",
+            "categoryManagementSubtitle": "Muudatused salvestatakse automaatselt ja jõustuvad kohe.",
+            "categoryManagementTitle": "Dokumendiportaali kategooriad",
+            "categoryReassignSuccess": "Failikategooria uuendatud",
+            "contextMenu": {
+                "createSubfolder": "Loo uus alamkaust",
+                "download": "Allalaadimine",
+                "jumpToSource": "Hüppa allikale",
+                "manageCategory": "Halda kategooriat",
+                "preview": "Eelvaade",
+                "rename": "Nimetage ümber",
+                "showHistory": "Näita ajalugu"
+            },
+            "createFolder": "Loo kaust",
+            "createFolderError": "Kausta ei õnnestunud luua",
+            "createFolderSuccess": "Kaust loodud",
+            "createFolderTitle": "Loo uus kaust",
+            "createNewFolder": "Loo uus kaust",
+            "createSubfolder": "Loo",
+            "createSubfolderSuccess": "Alamkaust loodud",
+            "createSubfolderTitle": "Looge uus alamkaust jaotises „{name}”",
+            "createdAtColumn": "Loodud aadressil",
+            "createdByColumn": "Loodud",
+            "dateFilter": {
+                "currentMonth": "Käesolev kuu",
+                "currentYear": "Käesolev aasta",
+                "last12Months": "Viimased 12 kuud",
+                "last3Months": "Viimased 3 kuud",
+                "last6Months": "Viimased 6 kuud",
+                "last7Days": "Viimased 7 päeva",
+                "lastYear": "Eelmisel aastal",
+                "placeholder": "Valige kuupäevavahemik",
+                "previousMonth": "Eelmine kuu",
+                "today": "Täna",
+                "yesterday": "Eile"
+            },
+            "deleteDocumentSuccess": "Fail kustutatud",
+            "deleteError": "„{name}” ei saanud kustutada",
+            "deleteFolderSuccess": "Kaust kustutatud",
+            "deleteModal": {
+                "fileDescription": "Kas soovite kindlasti kustutada „{name}”?",
+                "fileTitle": "Dokumendi kustutamine",
+                "folderDescription": "Kas soovite kindlasti kausta „{name}” kustutada? See kustutab ka kõik alamkaustad ja sisalduvad dokumendid.",
+                "folderTitle": "Kustuta kaust"
+            },
+            "deselectItem": "Tühista valiku {name}",
+            "deselectingItems": "Üksuste valimise tühistamine",
+            "downloadError": "„{name}” ei saanud alla laadida",
+            "downloadSelected": "Laadige alla valitud",
+            "duplicateError": "„{name}” ei saanud dubleerida",
+            "duplicateSuccess": "Fail dubleeritud",
+            "editModal": {
+                "categoryLabel": "Kategooria",
+                "categoryPlaceholder": "Valige kategooria...",
+                "fileFormatHelpText": "Failivorming tuvastatakse üleslaaditud faili laiendi põhjal. Kui tuvastatud vorming on vale, saate seda siiski käsitsi muuta.",
+                "fileFormatLabel": "Faili vorming",
+                "fileFormatPlaceholder": "Valige failivorming...",
+                "fileNameCheckError": "Faili nime ei õnnestunud kontrollida. Proovige uuesti.",
+                "fileNameDuplicate": "Selle nimega fail on juba olemas samal hierarhia tasemel.",
+                "fileNameLabel": "Faili nimi",
+                "fileSaveSuccess": "Faili muudatused salvestatud",
+                "fileTitle": "Muuda faili",
+                "folderNameLabel": "Kausta nimi",
+                "folderSaveSuccess": "Kausta muudatused salvestatud",
+                "folderTitle": "Muuda kausta",
+                "invalidCategoryReference": "Valitud kategooria pole enam saadaval. Valige teine kategooria.",
+                "notifications": {
+                    "adminRecipientsLabel": "Administraatori kasutajate saajad",
+                    "customerRecipientsLabel": "Kliendi kasutajate adressaadid",
+                    "enableHelpText": "Dokumendi üles laadinud kasutaja saab alati e-posti teate.",
+                    "enableLabel": "Luba teatised",
+                    "recipientsLoadError": "Kliendi adressaaate ei õnnestunud laadida. Proovige hiljem uuesti.",
+                    "recipientsPlaceholder": "Valige kasutajad"
+                },
+                "relatedToLabel": "Seotud",
+                "relatedToPlaceholder": "Valige tellimus, hinnapakkumine või tagastamine…",
+                "saveError": "Muudatusi ei õnnestunud salvestada"
+            },
+            "emptyState": {
+                "noResultsDescription": "Tulemuste leidmiseks muutke filtreid või otsingutermineid.",
+                "noResultsHeadline": "Ühtegi eset ei leitud",
+                "searchInAllFolders": "Otsi kõigist kaustadest"
+            },
+            "fileFormatColumn": "Faili vorming",
+            "fileFormatFilter": "Faili vorming",
+            "fileNameExistsError": "Selle nimega fail on juba olemas hierarhia tasemel",
+            "fileSizeColumn": "Faili suurus",
+            "filterButtonLabel": "Veel filtreid",
+            "filterCreatedAt": "Loodud aadressil",
+            "filterCreatedBy": "Loodud",
+            "filterCreatedByPlaceholder": "Valige looja",
+            "filterCurrency": "Valuuta",
+            "filterCurrencyPlaceholder": "Valige valuuta",
+            "filterValue": "Väärtus",
+            "filterValueEndClearLabel": "Selge lõppväärtus",
+            "filterValueEndPlaceholder": "Lõppväärtus",
+            "filterValueStartClearLabel": "Selge algväärtus",
+            "filterValueStartPlaceholder": "Algusväärtus",
+            "filtersTitle": "Filtrid",
+            "folderFileFormat": "Kaust",
+            "folderNameDuplicate": "Selle nimega kaust on juba olemas samal hierarhia tasemel.",
+            "folderNameExistsError": "Selle nimega kaust on juba olemas hierarhia tasemel",
+            "folderNameLabel": "Kausta nimi",
+            "folderNameRequired": "Sisestage kausta nimi.",
+            "globalFolderCannotMove": "Globaalseid kaustu ei saa teisaldada",
+            "globalFolderDeleteTooltip": "Globaalseid kaustu ei saa kustutada",
+            "globalFolderTooltip": "Globaalseid kaustu ei saa ümber nimetada",
+            "invalidValueRange": "Algusväärtus peab olema lõppväärtusest väiksem või sellega võrdne.",
+            "itemsSelected": "{count} toode valitud | {count} üksused on valitud",
+            "lastUpdatedColumn": "Viimati uuendatud",
+            "leaveModal": {
+                "leave": "Lahkuge portaalist",
+                "message": "Lahkumine tühistab ZIP-faili ettevalmistamise. Teie allalaadimine ei alga.",
+                "stay": "Püsige portaalis",
+                "title": "Lahkuda dokumendiportaalist?"
+            },
+            "loadError": "Dokumendiportaali andmeid ei õnnestunud laadida",
+            "loadMore": "Laadi rohkem",
+            "loadingMore": "Veel üksuste laadimine…",
+            "manageCategoryError": "Kategooriat „{name}” ei saanud muuta",
+            "manageCategoryModal": {
+                "assignOption": "Valitud üksusele kategooria määramine",
+                "assignSelectedItemsOption": "Valitud üksustele kategooria määramine",
+                "bulkTitle": "Failikategooria haldamine - {count} üksus | Failikategooria haldamine - {count} üksused",
+                "categoryLabel": "Kategooria",
+                "categoryPlaceholder": "Valige kategooria",
+                "fileTitle": "Halda failikategooriat „{name}”",
+                "noCategoryTooltip": "Sellel failil pole kategooriat, mida eemaldada.",
+                "removeOption": "Eemalda kategooria valitud üksusest",
+                "removeSelectedItemsOption": "Eemalda kategooria valitud üksustest"
+            },
+            "manageFileCategories": "Failikategooriate haldamine",
+            "moveError": "„{name}” ei saanud liigutada",
+            "moveSuccess": "„{name}” viidi „{folder}” juurde",
+            "nameColumn": "Nimi",
+            "navigationHistory": {
+                "backHistoryLabel": "Klõpsake tagasi minemiseks",
+                "forwardHistoryLabel": "Klõpsake edasi liikumiseks"
+            },
+            "noAssignment": "Ülesanne puudub",
+            "organizationUnitColumn": "Organisatsiooni üksus",
+            "previewError": "„{name}” ei saanud avada",
+            "relatedFolderHelpText": "Lisakonteksti saamiseks ühendage see kaust olemasoleva tellimuse, pakkumise, tagastuse või muu viitega.",
+            "relatedFolderLabel": "Seotud",
+            "relatedFolderPlaceholder": "Valige olemasolev kausta",
+            "relatedToColumn": "Seotud",
+            "relatedToFilter": "Seotud",
+            "renameError": "„{name}” ei saanud ümber nimetada",
+            "renameModal": {
+                "fileNameLabel": "Faili nimi",
+                "fileNameTakenError": "Selle nimega fail on juba olemas samal hierarhia tasemel.",
+                "fileTitle": "Nimetage fail ümber „{name}”",
+                "folderNameLabel": "Kausta nimi",
+                "folderNameTakenError": "Selle nimega kaust on juba olemas samal hierarhia tasemel.",
+                "folderTitle": "Nimetage kausta ümber „{name}”"
+            },
+            "renameSuccess": "„{name}” nimetati ümber „{newName}”",
+            "resetAllFilters": "Lähtesta kõik filtrid",
+            "searchPlaceholder": "Otsi",
+            "selectItem": "Valige {name}",
+            "selectedFiles": "{count} valitud fail | {count} valitud failid",
+            "selectingItems": "Üksuste valimine",
+            "settingsButtonLabel": "Dokumendiportaali sätted",
+            "sidebar": {
+                "closeLabel": "Sulge üksikasjad",
+                "history": {
+                    "actions": {
+                        "document_create": "Loodud fail",
+                        "document_delete": "Kustutatud fail",
+                        "document_download": "Allalaaditud fail",
+                        "document_duplicate": "Loodud duplikaadi kaudu",
+                        "document_update": "Uuendatud fail",
+                        "document_upload": "Üles laaditud fail",
+                        "folder_create": "Loodud kaust",
+                        "folder_delete": "Kustutatud kaust",
+                        "folder_update": "Uuendatud kaust"
+                    },
+                    "afterLabel": "Uus väärtus:",
+                    "beforeLabel": "Eelmine väärtus:",
+                    "changesLabel": "Muudatused",
+                    "emptyStateDescription": "Selle üksuse toimingud kuvatakse siin.",
+                    "emptyStateHeadline": "Ajalugu pole veel",
+                    "fields": {
+                        "categoryId": "Kategooria:",
+                        "createdBy": "Loodud:",
+                        "documentFormat": "Faili formaat:",
+                        "fileExtension": "Faililaiend:",
+                        "fileName": "Faili nimi:",
+                        "folderId": "Fail teisaldatud:",
+                        "name": "Kausta nimi:",
+                        "parentId": "Kaust teisaldatud:",
+                        "relatedFolderId": "Seotud:"
+                    },
+                    "reasonLabel": "Põhjus",
+                    "reasons": {
+                        "category_auto_assigned": "Määratud globaalse automaatika",
+                        "category_deactivated_global": "Kategooria deaktiveeritud globaalsetes seadetes",
+                        "category_deactivated_local": "Kategooria deaktiveeritud kohalikes seadetes",
+                        "category_deactivated_reassigned_global": "Kategooria on globaalsetes seadetes deaktiveeritud ja ümber määratud",
+                        "category_deactivated_reassigned_local": "Kategooria on deaktiveeritud ja ümber määratud kohalikes seadetes",
+                        "category_deleted_global": "Globaalsetes seadetes kustutatud kategooria",
+                        "category_deleted_local": "Kategooria kustutatud kohalikes seadetes",
+                        "category_deleted_reassigned_global": "Kategooria kustutatakse ja määrati ümber globaalsetes sätetes",
+                        "category_deleted_reassigned_local": "Kategooria kustutati ja määrati ümber kohalikes seadetes",
+                        "category_name_conflict": "Kategooria nimetati ümber globaalse kategooria nimetamise konflikti tõttu",
+                        "category_renamed_global": "Kategooria on globaalsetes seadetes ümber",
+                        "category_renamed_local": "Kategooria nimetati ümber kohalikes seadetes",
+                        "file_name_conflict": "Fail nimetati ümber süsteemifailide nimetamise konflikti tõttu",
+                        "folder_created_global": "Globaalsetes seadetes loodud kaust",
+                        "folder_name_conflict": "Kaust nimetati ümber globaalse kaustade nimetamise konflikti tõttu",
+                        "folder_released_global": "Globaalne kaust kustutatakse B2B seadetes. Säilitatakse selles dokumendiportaalis, kuna see sisaldab kohandatud faile või alamkaustu.",
+                        "folder_renamed_global": "Kaust nimetati ümber globaalsetes seadetes"
+                    },
+                    "rootFolderLabel": "Ülevaade",
+                    "unassignedLabel": "Ülesanne puudub",
+                    "unknownActorLabel": "Tundmatu",
+                    "unknownReferenceLabel": "Viide kättesaamatu"
+                },
+                "messageComposer": {
+                    "deliveryNotice": "Sõnumid saadetakse kliendile kohe",
+                    "inputLabel": "Sõnum",
+                    "label": "Sõnumite helilooja",
+                    "placeholder": "Kirjutage sõnum...",
+                    "sendError": "Teie sõnumit ei saanud saata. Proovige uuesti.",
+                    "sendLabel": "Saada sõnum"
+                },
+                "messages": {
+                    "emptyDescription": "Selle üksuse sõnumid kuvatakse siin.",
+                    "emptyHeadline": "Sõnumeid pole veel",
+                    "listLabel": "Sõnumid",
+                    "seenError": "Sõnumeid ei saanud märkida loetuna. Uuesti proovimiseks avage need uuesti.",
+                    "unreadLabel": "Lugemata sõnum"
+                },
+                "metadata": {
+                    "additionalInformation": "Täiendav teave",
+                    "adminUserRecipients": "Administraatori kasutajate saajad",
+                    "customerUserRecipients": "Kliendi kasutajate adressaadid",
+                    "fileInformation": "Failiteave",
+                    "folderInformation": "Kausta teave",
+                    "notificationRecipients": "Teatise saajad",
+                    "opensInNewTab": "Avaneb uuel vahekaardil",
+                    "order": "Tellimus",
+                    "permissionDenied": "Teil ei ole luba selle teabe vaatamiseks.",
+                    "quote": "Tsitaat",
+                    "referenceUnavailable": "Lingitud kirje pole enam saadaval",
+                    "source": "Allikas"
+                },
+                "preview": {
+                    "openLabel": "Avage {name} (avaneb uuel vahekaardil või laadib faili alla)",
+                    "unavailableLabel": "Faili eelvaadet pole saadaval"
+                },
+                "tabListLabel": "Üksuse üksikasjad",
+                "tabs": {
+                    "common": "Teave",
+                    "history": "ajalugu",
+                    "messages": "Sõnumid"
+                }
+            },
+            "sync": {
+                "available": "Saadaval on uued või uuendatud dokumendid.",
+                "backToOverview": "Tagasi ülevaate juurde",
+                "checking": "Värskenduste kontrollimine...",
+                "current": "Kõik dokumendid on ajakohased.",
+                "error": "Värskendusi ei õnnestunud kontrollida. Palun proovige uuesti.",
+                "folder-gone": "See kaust on kustutatud.",
+                "refresh": "Värskenda",
+                "refreshing": "Dokumentide värskendamine...",
+                "retry": "Proovige uuesti",
+                "success": "Dokumente uuendatud edukalt."
+            },
+            "systemDocumentCannotMove": "Süsteemifaile ei saa teisaldada",
+            "systemFileDeleteTooltip": "Süsteemifaile ei saa kustutada",
+            "systemFileDuplicateTooltip": "Süsteemifaile ei saa dubleerida",
+            "systemFileRenameTooltip": "Süsteemifaile ei saa ümber nimetada",
+            "systemFolderCannotMove": "Süsteemi kaustu ei saa teisaldada",
+            "systemFolderDeleteTooltip": "Süsteemi kaustu ei saa kustutada",
+            "systemFolderTooltip": "Süsteemikaustu ei saa ümber nimetada",
+            "tabLabel": "Dokumendiportaal",
+            "toggleItem": "Laiendamine või kokkuvarisemine {name}",
+            "treeTable": {
+                "general": {
+                    "treeHeadline": "Dokumendid"
+                }
+            },
+            "uploadDocument": "Laadi fail üles",
+            "uploadModal": {
+                "categoryLabel": "Kategooria",
+                "categoryPlaceholder": "Valige kategooria...",
+                "createError": "„{name}” laaditi üles, kuid seda ei saanud dokumendiportaali lisada",
+                "documentUploadLabel": "Dokumendi üleslaadimine",
+                "duplicateCheckError": "Faili nime ei õnnestunud kontrollida. Proovige uuesti.",
+                "duplicateNameError": "Fail nimega „{name}” on juba olemas. Nimetage fail ümber ja proovige uuesti.",
+                "fileExtensionPlaceholder": "jpg",
+                "fileFormatHelpText": "Failivorming tuvastatakse üleslaaditud faili laiendi põhjal. Kui tuvastatud vorming on vale, saate seda siiski käsitsi muuta.",
+                "fileFormatLabel": "Faili vorming",
+                "fileFormatPlaceholder": "Valige failivorming...",
+                "fileNameDuplicate": "Selles kaustas on juba olemas fail nimega „{name}”.",
+                "fileNameLabel": "Faili nimi",
+                "fileSizeError": "Faili suurus ei tohi ületada {limit}.",
+                "fileTypeError": "Toetamata failivorming. Laadige üles üks järgmistest failitüüpidest: {types}.",
+                "maxFileSizeHint": "Maksimaalne faili suurus on {limit}.",
+                "notifications": {
+                    "adminRecipientsLabel": "Administraatori kasutajate saajad",
+                    "customerRecipientsLabel": "Kliendi kasutajate adressaadid",
+                    "enableHelpText": "Dokumendi üles laadinud kasutaja saab alati e-posti teate.",
+                    "enableLabel": "Luba teatised",
+                    "recipientsLoadError": "Kliendi adressaaate ei õnnestunud laadida. Uuesti proovimiseks lülitage teated välja ja uuesti sisse.",
+                    "recipientsPlaceholder": "Valige kasutajad"
+                },
+                "relatedToHelpText": "Lingib dokumendi tellimuse või hinnapakkumise kausta juurde. See jääb salvestatud kaustas, mida praegu vaatate.",
+                "relatedToLabel": "Seotud",
+                "relatedToPlaceholder": "Valige tellimus, hinnapakkumine või tagastamine…",
+                "submit": "Laadi üles",
+                "title": "Faili üleslaadimine",
+                "uploadError": "Failide üleslaadimist ei õnnestunud alustada",
+                "uploadFailedError": "„{name}” ei saanud üles laadida",
+                "urlLabel": "URL"
+            },
+            "uploadOptionsLabel": "Kuva üleslaadimisvalikud",
+            "uploadRefreshError": "Fail laaditi üles, kuid selle üksikasju ega nimekirja ei saanud värskendada. Uuesti proovimiseks värskendage lehte.",
+            "uploadSuccess": "Fail üles laaditud",
+            "valueColumn": "Väärtus",
+            "zugferdEmbeddedPdf": "Zugferd PDF",
+            "zugferdXml": "ZugFerd XML"
+        },
         "employee": {
             "assign": {
                 "clearSearch": "Tühjendage otsing",
@@ -1648,6 +2129,7 @@
             "labelSalesChannelInvitation": "Kutse jaoks kasutatud müügikanal",
             "labelStatus": "Staatus",
             "notification": {
+                "companyLoadFailed": "Ettevõtteid ei saanud laadida.",
                 "existingEmployeeEmail": "E-posti aadress on juba kasutusel.",
                 "inviteFailedMessage": "Kutset ei saanud saata.",
                 "inviteSuccessMessage": "Kutse saadeti.",
@@ -1749,9 +2231,13 @@
                     "title": "Lubused",
                     "tooltipDependenciesTitle": "Luba sõltub järgmistest osadest:",
                     "tree": {
+                        "groupHelpTexts": {
+                            "document_portal": "Selle rolli kasutajad näevad teavet töötajate ja nende organisatsiooniüksuste, tellimuste, tagastuste ja hinnapakkumiste kohta ainult dokumendiportaalis."
+                        },
                         "groups": {
                             "approval_rule": "Kinnitusreeglite haldamine",
                             "budget": "Eelarve haldamine",
+                            "document_portal": "Dokumendiportaal",
                             "employee": "Töötajate juhtimine",
                             "order": "Tellimused",
                             "organization_unit": "Organisatsiooniüksused",
@@ -1784,6 +2270,11 @@
                                 "read": {
                                     "all": "Vaata kõiki eelarveid"
                                 }
+                            },
+                            "document_portal": {
+                                "create": "Üksete üleslaadimine ja loomine",
+                                "delete": "Üksuste kustutamine",
+                                "update": "Muuda üksusi"
                             },
                             "employee": {
                                 "create": "Oskab luua töötajaid",
@@ -1827,6 +2318,7 @@
                             "pending_order": {
                                 "approve_decline": "Võib ootel olevaid tellimusi heaks kiita/tagasi",
                                 "approve_decline_all": "Oskab heaks kiita/tagasi lükata kõik ootel olevad",
+                                "edit_items": "Muutke ootel olevate tellimuste üksusi",
                                 "read_all": "Saab vaadata kõiki ootel olevaid tellimusi"
                             },
                             "quote": {
@@ -1841,6 +2333,9 @@
                                 "request": "Võib taotleda hinnapakkumist",
                                 "request_change": "Võib taotleda hinnapakkumise muutmist",
                                 "request_line_item_price": "Taotlege pakkumisrea toote hinna muutmist"
+                            },
+                            "return": {
+                                "manage": "Tagastuste haldamine"
                             },
                             "role": {
                                 "create": "Oskab luua rolle",
@@ -1949,11 +2444,13 @@
             "accepted": "Vastuvõetud",
             "adminRequested": "Administraator taotles",
             "approved": "Heaks kiidetud",
+            "available": "Saadaval",
             "budgetManagement": "Eelarve haldamine",
             "budgetNotification": "Eelarve teavitamine",
             "changeRequest": "Taotluse muutmine",
             "created": "Loodud",
             "declined": "Keeldunud",
+            "documentPortal": "Dokumendiportaal",
             "done": "Valmis",
             "draft": "Eelnõu",
             "draftCreated": "Mustand on loodud",
@@ -1961,6 +2458,9 @@
             "expired": "Aegunud",
             "inReview": "Ülevaates",
             "invite": "Kutsu",
+            "label": "Saatmissilt",
+            "lineItemsChanged": "Muudetud kirju",
+            "notification": "Teavitamine",
             "open": "Avatud",
             "orderApproval": "Tellimuse kinnitamine",
             "orderReturn": "Tellimuse tagastamine",
@@ -2048,6 +2548,7 @@
     },
     "sw-flow-custom-event": {
         "flow-list": {
+            "document_portal_notification": "Dokumendiportaal: teade",
             "employee_invite": "Kutsuti uus B2B töötaja",
             "employee_recovery_request": "Töötaja taotleb uut parooli",
             "employee_status_changed": "B2B töötaja staatus muutus",
@@ -2267,6 +2768,7 @@
             "emptyStateTiersTitle": "Mahuhindade tasemeid pole konfigureeritud",
             "errorActionAmountRequired": "Toimingu summa väli on kohustuslik.",
             "errorCompanyAssignmentsRequired": "Äriklientide valimisel on vaja vähemalt ühte ettevõtte ülesannet.",
+            "errorCustomerGroupsRequired": "„Kliendigrupid” valimisel on vaja vähemalt ühte kliendirühma.",
             "errorDiscountTypeRequired": "Väli allahindluse tüüp on kohustuslik.",
             "errorLoadingEntity": "Individuaalse hinnareegli laadimisel ilmnes viga.",
             "errorNameRequired": "Nime väli on kohustuslik.",
@@ -2277,6 +2779,7 @@
             "errorValidFromRequired": "Kui kehtivusvahemik on lubatud, on vajalik kuupäev „Kehtiv alates”.",
             "errorValidUntilRequired": "Kui kehtivusvahemik on lubatud, on vajalik kuupäev „Kehtiv kuni”.",
             "helpTextApplyToAllProducts": "Kui see on lubatud, kohaldatakse seda hinnareeglit kõigile toodetele. Vastasel juhul rakendatakse konfigureeritud tootefiltreid.",
+            "helpTextAssignedCustomerGroups": "Ainult valitud kliendigruppide kliendid saavad korrigeeritud hindu.",
             "helpTextAssignedCustomers": "Korrigeeritud hindu saavad ainult valitud sihtmärkide kasutajad.",
             "helpTextAssignedTags": "Korrigeeritud hindu saavad ainult valitud siltidega kasutajad.",
             "helpTextCanBeCombined": "Kui see on lubatud, saab seda hinnareeglit rakendada koos teiste individuaalsete hinnaeeskirjadega",
@@ -2292,6 +2795,7 @@
             "labelApplyToAllProducts": "Rakenda kõikidele toodetele",
             "labelCanBeCombined": "Saab kombineerida kõigi teiste individuaalsete hinnaeeskirjadega",
             "labelCombinationMode": "Kombineeritud režiim",
+            "labelCustomerGroups": "Kliendigrupid",
             "labelCustomers": "Kliendid",
             "labelDescription": "Kirjeldus",
             "labelDiscountType": "Soodustuse tüüp",
@@ -2308,10 +2812,12 @@
             "messageSaveSuccess": "Individuaalne hinnakujundus on salvestatud.",
             "messageValidationError": "Palun täitke kõik nõutavad väljad õigesti.",
             "optionBusinessCustomers": "Ettevõtted ja organisatsiooniüksused",
+            "optionCustomerGroups": "Kliendigrupid",
             "optionCustomerTags": "Sildid",
             "placeholderActionAmount": "Sisestage summa...",
             "placeholderActionValue": "Sisestage toimingu väärtus...",
             "placeholderCombinationMode": "Valige kombinatsioonirežiim...",
+            "placeholderCustomerGroups": "Valige kliendigrupp...",
             "placeholderCustomers": "Valige kliendid...",
             "placeholderDescription": "Sisestage kirjeldus...",
             "placeholderDiscountType": "Valige allahindluse tüüp...",
@@ -2323,6 +2829,7 @@
             "placeholderValidUntil": "Valige kuupäev...",
             "scopeAllOrgUnits": "Kõik organisatsiooniüksused on valitud",
             "scopeWholeCompany": "Kogu ettevõte on valitud",
+            "sectionTitleAssignedCustomerGroups": "Määratud kliendigrupid",
             "sectionTitleAssignedCustomers": "Määratud ettevõtted ja organisatsiooniüksused",
             "sectionTitleAssignedTags": "Määratud sildid",
             "tabConditions": "Tingimused",
@@ -2338,6 +2845,10 @@
             "companyFilter": {
                 "label": "Sihtkliendiettevõte",
                 "placeholder": "Valige kliendiettevõte..."
+            },
+            "customerGroupFilter": {
+                "label": "Sihtklientide rühmad",
+                "placeholder": "Valige kliendigrupid..."
             },
             "nameFilter": {
                 "label": "Nimi",
@@ -2370,6 +2881,7 @@
             "gridHeaderName": "Nimi",
             "gridHeaderPriority": "Prioriteet",
             "gridHeaderTargetCompany": "Sihtkliendiettevõte",
+            "gridHeaderTargetCustomerGroup": "Sihtklientide grupp",
             "gridHeaderTargetTag": "Sihtkliendi silt",
             "gridHeaderValidFrom": "Kehtib alates",
             "gridHeaderValidUntil": "Kehtib kuni",
@@ -2434,6 +2946,13 @@
                 "documentTypes": {
                     "partial_cancellation": "Osaline tühistamine"
                 }
+            }
+        },
+        "documentModal": {
+            "partialCancellation": {
+                "helpTextReturn": "Osaline tühistamine sisaldab ainult kaupu ja selle tagastamise tagastatud saatmist. Kõigi tühistamistega sisaldab see kõiki täidetud või aktsepteeritud tagastamist ja tellimuses tühistatud esemeid.",
+                "labelReturn": "Tagasi",
+                "optionAllCancellations": "Kõik tellimuse tühistamised"
             }
         }
     },
@@ -2633,6 +3152,9 @@
             "b2b_components_budget": {
                 "label": "Eelarve haldamine"
             },
+            "b2b_components_document_portal": {
+                "label": "Dokumendiportaal"
+            },
             "b2b_components_organization": {
                 "label": "Organisatsiooniüksused"
             },
@@ -2666,6 +3188,9 @@
             },
             "quote": {
                 "label": "Hinnapakkumiste haldamine"
+            },
+            "return_management_settings": {
+                "label": "Tagastab"
             },
             "spatial_scene": {
                 "label": "Stseeniredaktor"
@@ -2833,6 +3358,13 @@
                 "order": {
                     "returnNumber": "Tagastusnumber"
                 },
+                "order_return": {
+                    "customerNumber": "Kliendi number",
+                    "email": "E-posti aadress",
+                    "orderNumber": "Tellimuse number",
+                    "returnNumber": "Tagastusnumber",
+                    "trackingCode": "Jälgimisnumber"
+                },
                 "quote": {
                     "company": "Ettevõte",
                     "customerNumber": "Kliendi number",
@@ -2971,6 +3503,7 @@
             "messageEmptyDocument": "Dokumente pole veel lisatud",
             "messageEmptyItem": "Dokumente pole veel lisatud",
             "messageNoFoundItem": "Ühtegi eset ei leitud",
+            "messageQuoteDeleted": "Selle tsitaadi kustutas teine kasutaja. Salvestamata muudatusi ei saa salvestada.",
             "messageQuoteOutdated": "Selle hinnapakkumise saatis just teine kasutaja. Uusima versiooni nägemiseks laadige leht uuesti.",
             "messageReopenSuccess": "Tsitaat #{quoteNumber} avati edukalt uuesti",
             "messageResolved": "Sõnum lahendatud",
@@ -3274,6 +3807,12 @@
             "errorSpatialSceneDuplicated": "Stseen \"{name}\" on juba lisatud.",
             "spatialSceneLabel": "Stseen"
         },
+        "serviceBanner": {
+            "askAdministrator": "Paluge administraatoril anda õigused Shopware Services seadetes.",
+            "description": "Stseeniredaktor on nüüd saadaval poevarateenusena. Uuele versioonile üleminekuks andke teenustele nõutavad õigused. Teie stseenid, seaded ja konfiguratsioonid kantakse automaatselt üle.",
+            "linkLabel": "Lubade andmine Shopware Services",
+            "title": "Lülitumine uuele stseeniredaktorile"
+        },
         "sidebar": {
             "base": {
                 "position": {
@@ -3567,6 +4106,11 @@
             "aisearchTab": "Tehisintellekti kopiloot"
         }
     },
+    "sw-settings-b2b-components": {
+        "documentPortal": {
+            "tabLabel": "Dokumendiportaal"
+        }
+    },
     "sw-settings-basic-information": {
         "captcha": {
             "label": {
@@ -3590,6 +4134,7 @@
         "registration": {
             "activateCheckbox": {
                 "budget_management_activate_feature": "Luba B2B komponentide eelarvehaldus",
+                "document_portal_activate_feature": "Luba B2B komponendi dokumendiportaal",
                 "employee_management_activate_feature": "Luba B2B komponendi töötajate juhtimine",
                 "order_approval_activate_feature": "Luba B2B komponentide tellimuse kinnitamine",
                 "organization_units_activate_feature": "Luba B2B komponentide organisatsiooniüksused",
@@ -3600,6 +4145,7 @@
             "activateHelptext": {
                 "features": {
                     "budget_management_activate_feature": "Eelarve haldamine",
+                    "document_portal_activate_feature": "Dokumendiportaal",
                     "employee_management_activate_feature": "Töötajate juhtimine",
                     "order_approval_activate_feature": "Tellimuse kinnitamine",
                     "organization_units_activate_feature": "Organisatsiooniüksused",
@@ -3632,6 +4178,85 @@
         "typeHelpText": "Mitte iga SSO pakkuja ei toeta kõiki saadaolevaid protokolle.\nKontrollige eelnevalt, kas valitud protokoll ühildub teie soovitud SSO pakkujaga.",
         "typeLabel": "Protokoll",
         "typePlaceholder": "Valige protokoll..."
+    },
+    "sw-settings-return-management": {
+        "general": {
+            "title": "Tagastab"
+        },
+        "notification": {
+            "eligibilityRuleNotFound": "Valitud tagastamiskõlblikkuse reeglit enam ei eksisteeri. Valige reegel iga müügikanali jaoks, kus on lubatud iseteenindustagastused.",
+            "eligibilityRuleNotFoundForSalesChannel": "Müügikanali jaoks valitud tagastamiskõlblikkuse reeglit \"{salesChannel}\" enam ei eksisteeri. Valige teine reegel.",
+            "eligibilityRuleRequired": "Valige tagastamiskõlblikkuse reegel iga müügikanali jaoks, kus on lubatud iseteenindustagastused.",
+            "eligibilityRuleRequiredForSalesChannel": "Iseteeninduse tagastamine on müügikanalil \"{salesChannel}„lubatud, kuid tagastamiskõlblikkuse reeglit pole valitud.",
+            "saveSuccess": "Tagastusseaded on salvestatud."
+        },
+        "reasonsCard": {
+            "buttonAddReason": "Lisage tagastamise põhjus",
+            "buttonRestoreInheritance": "Taastage pärand",
+            "columnActive": "Aktiivne",
+            "columnPosition": "Asukoht",
+            "columnReason": "Põhjus",
+            "deleteModalText": "Kas soovite kindlasti kustutada tagastamise põhjuse „{reason}”? See pole enam uute tagastuste jaoks saadaval. Olemasolevaid tulusid, mis juba seda põhjust kasutavad, ei mõjuta.",
+            "deleteModalTitle": "Kustuta tagastamise põhjus",
+            "errorDuplicateReason": "Selle nimega tagasipöördumise põhjus on juba olemas.",
+            "helpTextActive": "Aktiivsed tagastamise põhjused kuvatakse klientidele ja neid saab valida uute tagastuste jaoks. Põhjuse keelamine ei mõjuta olemasolevaid tulusid.",
+            "messageDeleteError": "Tagastamise põhjust ei saanud kustutada.",
+            "messageRestoreError": "Päritud tagasipöördumise põhjuseid ei saanud taastada.",
+            "messageSaveError": "Tagastamise põhjuseid ei õnnestunud salvestada.",
+            "placeholderReason": "Sisestage põhjus...",
+            "restoreModalText": "Kas olete kindel, et soovite pärandi taastada? Kõik kohandatud muudatused selle müügikanali tagastamise põhjustel lükatakse ära ja asendatakse päritud sätetega.",
+            "restoreModalTitle": "Taastage päritud tagastamise põhjused",
+            "subtitle": "Määrake põhjused, miks kliendid saavad tagastamise taotlemisel üksikute toodete jaoks valida.",
+            "title": "Tagastamise põhjused",
+            "tooltipAddReasonSystemLanguage": "Uusi tagastamise põhjuseid saab lisada ainult süsteemi vaikekeeles."
+        },
+        "returnableProductsCard": {
+            "addModalTitle": "Lisage tagastamispiirang",
+            "buttonAddRestriction": "Lisage piirang",
+            "buttonRestoreInheritance": "Taastage pärand",
+            "columnPosition": "Asukoht",
+            "columnPriority": "Prioriteet",
+            "columnProductStream": "Dünaamiline tootegrupp",
+            "columnReason": "Piirangu põhjus",
+            "deleteModalText": "Kas soovite kindlasti {productStream}tagastamispiirangu kustutada? Kui selle rühma tooted kuuluvad ülaltoodud tagastatavate toodete hulka, muutuvad need uuesti tagastatavaks. Olemasolevat tulu ei mõjuta.",
+            "deleteModalTitle": "Kustuta tagastamispiirang",
+            "editModalTitle": "Redigeerige piirangut {productStream} jaoks",
+            "emptyStateRestrictions": "Tagastamispiiranguid pole veel",
+            "helpTextMode": "Valige, milliseid tooteid saavad kliendid iseteeninduse kaudu tagastada. Administraatorid saavad ikkagi mis tahes toote käsitsi tagastada.",
+            "helpTextReason": "Kui põhjust ei ole esitatud, kuvatakse kliendid üldsõnumit: „Seda toodet ei saa tagastada.”",
+            "helpTextRestrictions": "Piirangud tühistavad ülaltoodud tagastatava tootevaliku. Kui toode vastab mitmele rühmale, esitab selle põhjuse kõrgema prioriteediga rühm.",
+            "hintReason": "Kuvatakse klientidele, kui toodet ei saa tagastada.",
+            "labelMode": "Milliseid tooteid saavad kliendid tagastada?",
+            "labelModeAll": "Kõik tooted",
+            "labelModeProductStreams": "Ainult valitud dünaamiliste tootegruppide tooted",
+            "labelProductStreams": "Dünaamilised tooterühmad",
+            "labelReason": "Piirangu põhjus",
+            "labelRestrictionProductStream": "Dünaamilised tooterühmad",
+            "messageDeleteError": "Tagastamispiirangut ei saanud kustutada.",
+            "messageRestoreError": "Päritud tagastatavaid tooteid ei saanud taastada.",
+            "messageSaveAllSalesChannelsFirst": "Enne pärandi eemaldamist salvestage kõigi müügikanalite muudatused.",
+            "messageSaveError": "Tagastatavaid tooteid ei õnnestunud salvestada.",
+            "placeholderProductStreams": "Valige dünaamilised tooterühmad",
+            "placeholderReason": "nt hügieenitooteid ei saa tervislikel põhjustel tagastada",
+            "placeholderRestrictionProductStream": "Valige dünaamiline tooterühm",
+            "restoreModalText": "Kas olete kindel, et soovite pärandi taastada? Kõik selle müügikanali tagastatavate toodete kohandatud muudatused visatakse ära ja asendatakse päritud sätetega.",
+            "restoreModalTitle": "Päritud tagastatavate toodete taastamine",
+            "subtitleRestrictions": "Määrake tootegrupid, mida ei saa tagastada, ja esitage klientidele näidatud põhjus.",
+            "textNoReason": "Pole põhjust, üldine teade kuvatakse",
+            "title": "Tagastatavad tooted",
+            "titleRestrictions": "Tagastamispiirangud",
+            "tooltipAddRestrictionInherited": "Piirangud päritakse kõigist müügikanalitest. Selle müügikanali piirangute lisamiseks eemaldage pärand.",
+            "tooltipAddRestrictionSystemLanguage": "Uusi tagastamispiiranguid saab lisada ainult süsteemi vaikekeeles.",
+            "tooltipAlreadyRestricted": "Juba lisatud piiranguna"
+        },
+        "settingsCard": {
+            "helpTextEnabled": "Kui see on lubatud, saavad kliendid tagastamist taotleda kaupluses. Tagastusi saab administratsioonis alati käsitsi luua.",
+            "hintEligibilityRule": "Valitud reegel määrab, millal kliendid saavad kaupluus tagastamist taotleda.",
+            "labelEligibilityRule": "Tagasisaatmiskõlblikkuse",
+            "labelEnabled": "Luba klientidel tagastamist taotleda",
+            "placeholderEligibilityRule": "Valige reegel...",
+            "title": "Iseteenindusega tagastused"
+        }
     },
     "sw-settings-search": {
         "notification": {
@@ -3848,6 +4473,8 @@
     "swag-b2b-features": {
         "budgetManagementDescription": "Teie kliendid saavad määratleda ja hallata eelarvepiiranguid, et paremini kontrollida oma organisatsiooniüksuste kulutusi.",
         "budgetManagementName": "Eelarved",
+        "documentPortalDescription": "Teie kliendid saavad ühes iseteenindusportaalis juurde pääseda ettevõtte dokumentidele, neid üles laadida, alla laadida ja nendega koostööd teha.",
+        "documentPortalName": "Dokumendiportaal",
         "employeeManagementDescription": "Teie kliendid saavad luua töötajate kontosid, millel on rollid ja õigused üksikute tellimuste teostamiseks.",
         "employeeManagementName": "Töötajate juhtimine",
         "globalDefaults": {
@@ -3855,7 +4482,8 @@
             "description": "Valige B2B komponendid, mis peaksid äsja loodud äriklientidele vaikimisi lubatud olema. Pärast kliendi loomist tehtud muudatusi tuleb hallata vastavas ettevõtte seadetes.",
             "emptyStateTitle": "B2B komponente pole saadaval",
             "loadErrorTitle": "B2B komponente ei õnnestunud laadida",
-            "saveSuccess": "Vaikimisi B2B komponendid on edukalt salvestatud."
+            "saveSuccess": "Vaikimisi B2B komponendid on edukalt salvestatud.",
+            "tabLabel": "Vaikimisi B2B komponendid"
         },
         "individualPricingDescription": "Hallake B2B klientide individuaalseid hinnareegleid.",
         "individualPricingName": "Individuaalne hind",
@@ -3873,6 +4501,7 @@
             "activateHelpText": {
                 "features": {
                     "BUDGET_MANAGEMENT": "Eelarve haldamine",
+                    "DOCUMENT_PORTAL": "Dokumendiportaal",
                     "EMPLOYEE_MANAGEMENT": "Töötajate juhtimine",
                     "ORDER_APPROVAL": "Tellimuse kinnitamine",
                     "ORGANIZATION_UNITS": "Organisatsiooniüksused",
@@ -3968,50 +4597,183 @@
     "swag-return-management": {
         "changeStateModal": {
             "buttonUpdateStatus": "Uuenda",
+            "cancel": {
+                "button": "Tühista tagastamine",
+                "description": "Kas olete kindel, et soovite tühistada tagastamise {returnNumber}? Kõik tagasimaksehinnad seatakse automaatselt väärtuseks {price}. Kõik selle tagastuse üksused seatakse väärtuseks „Tühistatud” ja algsed tellimuskaupade olekud taastatakse eelmisesse olekusse.",
+                "descriptionWithoutRestore": "Kas olete kindel, et soovite tühistada tagastamise {returnNumber}? Kõik tagasimaksehinnad seatakse automaatselt väärtuseks {price}. Kõik selle tagastuse üksused seatakse väärtuseks „Tühistatud”.",
+                "title": "Tühista tagastamine"
+            },
+            "decline": {
+                "button": "Kahanemine",
+                "description": "Kas olete kindel, et soovite tagasipöördumisest keelduda {returnNumber}? Kõik tagasimaksehinnad seatakse automaatselt väärtuseks {price}. Kõik selles deklaratsioonis olevad üksused seatakse väärtuseks „Tagasilükatud” ja algsed tellimusüksuste olekud taastatakse eelmisesse olekusse.",
+                "descriptionWithoutRestore": "Kas olete kindel, et soovite tagastusest keelduda {returnNumber}? Kõik tagasimaksehinnad seatakse automaatselt väärtuseks {price}. Kõigile selle deklaratsiooni üksustele määratakse väärtuseks „Tagasilükatud”.",
+                "title": "Loobuda tootlust"
+            },
             "description": "Kas olete kindel, et soovite selle tagastuse olekut muuta väärtuseks {state}?",
+            "finalize": {
+                "button": "Lõpeta",
+                "description": "Eelnõu viimistlemine muudab tagastamise kliendile kättesaadavaks kaupluses.",
+                "title": "Lõpetage eelnõu ja saatke kliendile"
+            },
+            "restoreHint": {
+                "action": "Pärast kinnitamist avage tellimuse üldine vahekaart ja kasutage nuppu „Määra toote olek”, et seadistada kaubad tagasi väärtuseks Ava või Saadetud.",
+                "reason": "Selles deklaratsioonis olevate üksuste eelmist olekut ei salvestatud, seega ei saa seda automaatselt taastada."
+            },
+            "restoreQuantities": "Taastage tagastatud kogused tulevaste tagastuste jaoks",
             "title": "Muuda olekut"
         },
+        "condition": {
+            "daysSinceStatus": {
+                "statePlaceholder": "Tagastamise olek"
+            }
+        },
         "deleteLineItemModal": {
-            "description": "See üksus on tagastamiseks juba lisatud. Kas soovite selle tõesti tellimusest kustutada ja tagastada? | Need üksused on tagastamiseks juba lisatud. Kas soovite tõesti need tellimusest kustutada ja tagastada?"
+            "buttonDelete": "Üksuse kustutamine | Üksuse kustutamine",
+            "description": "See üksus on tagastamiseks juba lisatud. Kas soovite selle tõesti tellimusest kustutada ja tagastada? | Need üksused on tagastamiseks juba lisatud. Kas soovite tõesti need tellimusest kustutada ja tagastada?",
+            "title": "Üksuse kustutamine | Üksuse kustutamine"
         },
         "deleteReturnItemModal": {
-            "description": "Kas soovite tõesti selle kauba tagastamisest eemaldada? | Kas soovite tõesti need esemed tagastamisest eemaldada?"
+            "description": "Kas soovite tõesti selle kauba tagastamisest eemaldada? | Kas soovite tõesti need esemed tagastamisest eemaldada?",
+            "quantitiesRestored": "Algses tellimuses olevad kauba olekud taastatakse ja tagastamiskoguseid saab kasutada tulevasteks tagastamiseks.",
+            "title": "Eemalda tagastusüksus | Eemalda tagastuskaubad"
         },
         "deleteReturnModal": {
             "confirmation": "Kas soovite tõesti selle tagastuse kustutada (#{returnNumber})?",
-            "warning": "Üksuste olekut ei värskendata.<br>Seda tuleb teha käsitsi."
+            "quantitiesRestored": "Tagastamiskogused taastatakse automaatselt ja neid saab kasutada tulevasteks tagastusteks.",
+            "title": "Kustuta tagastus"
         },
         "detail": {
-            "buttonReturnItems": "Kaupade tagastamine",
+            "buttonCreateReturn": "Looge tagastus",
             "buttonSetStatus": "Seadke olek",
             "contextMenuSetStatus": "Seadke olek",
             "messageErrorCreateReturnModal": "Tagastamisele saab lisada ainult füüsilisi tooteid ja kohandatud esemeid, mis ei kuulu tagastamislepingu või oleku, mis ei ole tühistatud, tagastatud või osaliselt tagastatud.",
             "messageErrorSetStatusModal": "Oolekut saab määrata ainult toote või kohandatud üksuse",
-            "tooltipChangeItemStatusManually": "Seda toodet ei eksisteeri praeguses tellimuse tagastamises või see on juba tellimuse tagastamisest eemaldatud, palun värskendage selle olekut (avatud või tarnitud) käsitsi"
+            "tooltipChangeItemStatusManually": "Seda toodet ei eksisteeri praeguses tellimuse tagastamises või see on juba tellimuse tagastamisest eemaldatud, palun värskendage selle olekut (avatud või tarnitud) käsitsi",
+            "tooltipDeleteLineItemInReturn": "See üksus on osa tagastamisest ja seda ei saa kustutada. Eemaldage see kõigepealt tagasisaatmisest.",
+            "tooltipDeleteSelectedItemsInReturn": "Mõned valitud üksused on osa tagastamisest ja neid ei saa kustutada. Eemaldage need kõigepealt tagasisaatmisest.",
+            "tooltipReturnInProgress": "Selle tellimuse tagastamine on juba käimas."
         },
         "documentConfig": {
             "helpTextPartialCancellation": "Osalist tühistamisarvet ei saa luua ilma arveta."
         },
+        "filters": {
+            "amountTotalFilter": {
+                "label": "Tagasimakse kokku"
+            },
+            "customerNumberFilter": {
+                "label": "Kliendi number",
+                "placeholder": "Sisestage kliendi number..."
+            },
+            "returnCreatedAtFilter": {
+                "label": "Loodud aadressil"
+            },
+            "returnNumberFilter": {
+                "label": "Tagastusnumber",
+                "placeholder": "Sisestage tagastusnumber..."
+            },
+            "salesChannelFilter": {
+                "label": "Müügikanalid",
+                "placeholder": "Valige müügikanalid..."
+            },
+            "stateFilter": {
+                "label": "Tagastamise olek",
+                "placeholder": "Valige tagastamise olek..."
+            }
+        },
+        "general": {
+            "mainMenuItemGeneral": "Tagastab",
+            "placeholderSearchBar": "Otsi kõiki tagastusi..."
+        },
+        "itemDetailModal": {
+            "discountScope": {
+                "cart": "Ostukorvi allahindlus",
+                "delivery": "Soodustus saatmiskuludelt",
+                "set": "Allahindlus komplektile",
+                "setgroup": "Soodustus kindlaksmääratud grupile"
+            },
+            "errorItemNotAvailable": "Seda toodet pole enam tagastamiseks saadaval. Eemaldage see tagasisaatmisest.",
+            "errorQuantityExceeded": "Vähendage tagastuskogust väärtuseni {quantity} või vähem.",
+            "hintAvailableQuantity": "Tagastamiseks saadaval: {quantity}",
+            "hintReasonDeleted": "See põhjus on kustutatud ja seda ei saa enam valida.",
+            "hintRefundAmountExceeded": "Tagasimakse summa ületab arvutatud tagasimakse summa.",
+            "labelCalculatedRefundAmount": "Arvutatud tagasimakse summa",
+            "labelDiscount": "Soodustus \"{name}\" {value}",
+            "labelDiscountWithoutValue": "Soodustus \"{name}”",
+            "labelDiscountsFromOrder": "Allahindlused algtellimusest",
+            "labelReason": "Tagastamise põhjus",
+            "labelRefundAmount": "Tagasimakse summa",
+            "placeholderReason": "Valige tagastamise põhjus",
+            "title": "Redigeeri tagastusüksust {name}"
+        },
+        "list": {
+            "columnCustomerCompany": "Ettevõte",
+            "columnCustomerName": "Kliendi nimi",
+            "columnReturnAmountTotal": "Tagasimakse kokku",
+            "columnReturnCreatedAt": "Loodud aadressil",
+            "columnReturnNumber": "Tagastusnumber",
+            "columnReturnOrder": "Tellimuse number",
+            "columnReturnStatus": "Tagastamise olek",
+            "columnSalesChannel": "Müügikanal",
+            "messageEmpty": {
+                "description": "Siin kuvatakse klientide või administraatorite loodud tagastused.",
+                "title": "Tagastamist veel pole"
+            },
+            "textBulkDeleteConfirm": "Kas olete kindel, et soovite selle tagastuse kustutada? Selle tagastuse kustutamine ei värskenda üksuste olekuid algses järjekorras. Võimalik, et peate neid käsitsi kohandama. | Kas soovite kindlasti need {count} tagastused kustutada? Nende tagastuste kustutamine ei värskenda esemete olekuid esialgsetes tellimustes. Võimalik, et peate neid käsitsi kohandama.",
+            "textDeleteConfirm": "Kas soovite kindlasti kustutada return {orderReturnNumber}? Selle tagastuse kustutamine ei värskenda üksuste olekuid algses järjekorras. Võimalik, et peate neid käsitsi kohandama.",
+            "textReturns": "Tagastab",
+            "titleSidebarItemRefresh": "Värskenda"
+        },
         "notification": {
+            "labelErrorItemStateChange": "Üksus salvestati, kuid selle olekut ei saanud muuta: {message}",
+            "labelErrorItemStateChangeWithoutReason": "Üksus salvestati, kuid selle olekut ei saanud muuta.",
             "labelErrorNoAction": "Staatus muutumatu.",
+            "labelErrorRestoreCheck": "Üksuse olekute taastamise kontrollimisel ilmnes tõrge: {message}",
+            "labelErrorRestoreCheckWithoutReason": "Üksuse olekute taastamise kontrollimisel ilmnes viga.",
             "labelErrorStateChange": "Oleku värskendamisel ilmnes tõrge: ",
+            "labelErrorStateChangeWithoutReason": "Oleku värskendamisel ilmnes tõrge.",
+            "labelErrorUpdateItem": "Üksust ei õnnestunud salvestada: {message}",
+            "labelErrorUpdateItemWithoutReason": "Üksust ei õnnestunud salvestada.",
             "labelErrorUpdateRefund": "Tagasimakse summa värskendamisel ilmnes viga",
             "messageErrorLineItemQuantity": "Tellitud kauba kogus peab olema suurem või võrdne tagastuskogusega: {returnQuantity}",
-            "requiredFields": "Palun täitke kõik nõutavad väljad."
+            "messageErrorLoadReturnQuantities": "Tagastatavaid koguseid ei saanud laadida.",
+            "messageErrorLoadReturnReasons": "Tagastamise põhjuseid ei saanud laadida.",
+            "messageErrorLoadReturnStates": "Tagasisaatmisolekuid ei saanud laadida."
         },
         "openReturnDetails": {
             "fieldComment": "Kommentaar",
-            "fieldTotalAmount": "Kogusumma"
+            "fieldStatus": "Staatus"
+        },
+        "orderList": {
+            "columnLatestReturn": "Viimane tagasipöördumine",
+            "filterLatestReturn": "Tagastamise kuupäev"
         },
         "returnCard": {
+            "buttonFinalizeDraft": "Eelnõu lõpuleviimine",
             "excludedTax": "Käibemaksuta:",
             "generalTab": {
+                "headlineNotes": "Märkused ja klienditeave",
                 "headlineOrderState": "Tagastamise olek",
-                "items": "(Kaupu puudub) | ({total} toode) | ({total} üksused)",
-                "labelComment": "Kommentaar",
+                "headlineShipping": "Kohaletoimetamine",
+                "hintCustomerComment": "Kliendile näidatakse kaupluses.",
+                "hintInternalComment": "Nähtav ainult administratsioonis.",
+                "labelCreatedAt": "Loodud aadressil",
+                "labelCreatedBy": "Loodud",
+                "labelCustomerComment": "Täiendav teave",
                 "labelGeneralInformation": "Üldine teave",
-                "numberOfProducts": "Toodete arv",
-                "placeholderComment": "Sisesta kommentaar..."
+                "labelInternalComment": "Sisemine kommentaar",
+                "labelLabelFormat": "Saatmissildi formaat",
+                "labelReturnLabel": "Saatmissilt",
+                "labelTotalItems": "Tagastatud esemeid kokku",
+                "labelTotalRefund": "Tagasimakse kokku",
+                "labelTrackingCode": "Tagastamise jälgimise number",
+                "optionLabelFormatFile": "Faili",
+                "optionLabelFormatUrl": "URL",
+                "placeholderComment": "Sisesta kommentaar...",
+                "placeholderCustomerComment": "Lisage kliendile teavet...",
+                "placeholderInternalComment": "Lisage sisemine kommentaar...",
+                "placeholderLabelUrl": "Sisestage URL...",
+                "placeholderTrackingCode": "Sisestage jälgimisnumber...",
+                "tooltipStateSelectBlocked": "Teine tagasipöördumine on juba avatud. Sulgege see enne selle tagastamise taasavamist."
             },
             "labelReturnCreated": "Tagasiside on loodud {time} poolt {user}",
             "labelTitle": "Tagasi #{returnNumber}",
@@ -4028,29 +4790,32 @@
             "summaryLabelAmount": "Kokku",
             "summaryLabelAmountTotal": "Tagasimakse kokku koos käibemaksuga",
             "summaryLabelAmountWithoutTaxes": "Tagasimakse kokku ilma käibemaksuta",
-            "summaryLabelShippingCosts": "pluss saatmiskulud",
-            "summaryLabelTaxes": "pluss {taxRate}% käibemaksu"
+            "summaryLabelItemsSubtotal": "Üksete vahesumma",
+            "summaryLabelRefundShippingCosts": "Tagastage saatmiskulud",
+            "summaryLabelTaxes": "pluss {taxRate}% käibemaksu",
+            "tooltipFinalizeBlocked": "Teine tagasipöördumine on juba avatud. Seda eelnõu ei saa lõpule viia enne, kui teine deklaratsioon on lõpule viidud.",
+            "tooltipFinalizeQuantitiesUnavailable": "Mõned esemed pole enam tagastamiseks saadaval. Enne mustandi lõpuleviimist kohandage tagasisaatmiskoguseid."
         },
         "returnFilter": {
             "label": "Tagastamise olek",
             "placeholder": "Valige tagastamise olek..."
         },
         "returnItemGrid": {
-            "buttonSetStatus": "Seadke olek",
-            "buttonUpdateRefund": "Uuenda tagasimakset",
+            "buttonAddItems": "Lisage üksused",
+            "buttonRemoveFromReturn": "Eemalda tagastamisest",
+            "columnDiscounted": "Soodushinnaga",
             "columnPriceGross": "Hind (bruto)",
             "columnPriceNet": "Hind (neto)",
             "columnPriceTaxFree": "Hind (maksuvaba)",
             "columnProductName": "Toote nimi",
             "columnQuantity": "Kogus",
+            "columnReason": "Põhjus",
             "columnRefund": "Tagasimakse",
             "columnStatus": "Staatus",
             "columnSubTotal": "Vahesumma",
             "columnTax": "KÄIBEMAKS",
             "contextMenuDelete": "Eemalda tagasisaatmisest",
             "contextMenuOpenReturnDetails": "Avage üksuse üksikasjad",
-            "contextMenuReturn": "Kauba tagastamine",
-            "contextMenuSetStatus": "Seadke olek",
             "contextMenuShowProduct": "Näita toodet",
             "discountWarning": {
                 "textCheckRefundAmount": "Palun kontrollige ja värskendage tagasimakse summat",
@@ -4058,7 +4823,9 @@
                 "textOrderHasDiscount": "Sellel tellimusel on reklaami- või krediidiartiklid:"
             },
             "placeholderSearchBarItem": "Otsi üksust...",
-            "textNoItemFound": "Ühtegi eset ei leitud",
+            "tooltipItemProcessed": "Tagastatud või tagasi lükatud esemeid ei saa eemaldada.",
+            "tooltipRemoveAllItems": "Tagastamiseks on vaja vähemalt ühte eset. Selle asemel kustutage tagastus.",
+            "tooltipReturnClosed": "Suletud tagastusi ei saa enam muuta.",
             "tooltipSuggestedPrice": "Toote tagasimakse hinda mõjutavad kampaaniad.<br>Soovitatav hind: {price}"
         },
         "returnModal": {
@@ -4070,15 +4837,33 @@
             "columnReturnQuantity": "Tagastuskogus",
             "includesShippingCosts": "Sealhulgas saatmiskulud",
             "messageErrorNoItemHasQuantity": "Tagastuse loomiseks peaks olema vähemalt 1 rea üksuse kogus üle 0",
+            "messageErrorReturnQuantity": "Valige kogu tagastuskogus 1 ja iga valitud toote jaoks saadaoleva koguse vahel.",
             "messagePreventAddItem": "See toode on juba osa tagastamisest või selle olek on tühistatud, tagastatud või osaliselt tagastatud.",
             "placeholderComment": "Sisesta kommentaar...",
-            "subtitle": "Tagasi #{returnNumber} ({state}) on loodud {time} poolt {user}",
             "title": "Kaupade tagastamine",
-            "titleEmptyState": "Vastuvõetavaid esemeid pole lisatud"
+            "titleAddItems": "Lisage üksused"
+        },
+        "selectReturnItemsModal": {
+            "columnAmount": "Kogus",
+            "columnAvailable": "Saadaval tagastamiseks",
+            "columnProduct": "Toode",
+            "columnUnitPrice": "Ühikuhind",
+            "labelReturnReason": "Tagastamise põhjus",
+            "labelSelectAll": "Valige kõik sobivad esemed",
+            "placeholderReturnReason": "Valige tagastamise põhjus",
+            "title": "Valige tellimusest tagastatavad kaubad {orderNumber}",
+            "tooltipAlreadyInReturn": "See üksus on juba lisatud. Redigeerige või eemaldage see tagastamise ülevaates tagastamisest.",
+            "tooltipAlreadyReturned": "Selle toote tagastamiseks ei jää kogust.",
+            "tooltipCancelled": "See toode tühistati ja seda ei saa tagastada."
+        },
+        "selfServiceAnnouncement": {
+            "buttonReviewSettings": "Vaadake seadeid",
+            "text": "Vaadake üle oma tagastamise põhjused ja abikõlblikkuse sätted, et tagastamine toimib teie klientide jaoks ootuspäraselt.",
+            "title": "Saadaval on uued tagastusseaded"
         },
         "setStatusModal": {
+            "buttonUpdateStatus": "Värskenda olekut",
             "labelStatus": "Staatus",
-            "positions": "{quantity} positsioonid",
             "title": "Määra olek - üksusi pole valitud | Seadistage olek - {content} | Seadistage olek - {content} positsioonid"
         },
         "tabReturns": "Tagastab"

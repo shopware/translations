@@ -11,6 +11,9 @@
         }
     },
     "commercial": {
+        "b2b": {
+            "backToCustomerDetails": "Kundendetails"
+        },
         "checkout-sweetener": {
             "activateAiCopilot": "Aktiviere AI-Copilot generierte Bestellabschluss-Nachrichten",
             "availabilityRule": "Verfügbarkeitsregel",
@@ -61,7 +64,8 @@
                     "labelPlans": "Abonnement-Pläne",
                     "placeholderPlans": "Pläne wählen ...",
                     "title": "Abonnements"
-                }
+                },
+                "deleteWarning": "Durch das Löschen wird {count} Abonnement bei seiner nächsten Fälligkeit gekündigt, und der Kunde erhält die Kündigungs-E-Mail. | Durch das Löschen werden {count} Abonnements bei ihrer nächsten Fälligkeit gekündigt, und jeder Kunde erhält die Kündigungs-E-Mail."
             },
             "settings": {
                 "activeLabel": "Aktiv",
@@ -302,6 +306,7 @@
         "businessEvents": {
             "budget_management_budget_notification": "Budget-Benachrichtigung",
             "checkout_order_return_created": "Retoure erstellt",
+            "checkout_order_return_label_available": "Retouren-Versandlabel verfügbar",
             "checkout_subscription_placed": "Abonnement erstellt",
             "order_approval_pending_order_line_items_changed": "Positionen der ausstehenden Bestellung geändert",
             "order_approval_pending_order_requested": "Ausstehende Bestellung angefordert",
@@ -313,9 +318,11 @@
             "state_enter_b2b_components_pending_order_state_declined": "Ausstehende Bestellung abgelehnt",
             "state_enter_b2b_components_pending_order_state_ordered": "Ausstehende Bestellung angefordert",
             "state_enter_order_return_state_cancelled": "Retoure erreicht Status abgebrochen",
+            "state_enter_order_return_state_declined": "Retoure erreicht Status abgelehnt",
             "state_enter_order_return_state_done": "Retoure erreicht Status abgeschlossen",
             "state_enter_order_return_state_in_progress": "Retoure erreicht Status in Bearbeitung",
             "state_enter_order_return_state_open": "Retoure erreicht Status offen",
+            "state_enter_order_return_state_requested": "Retoure erreicht Status angefragt",
             "state_enter_quote_state_accepted": "Angebot erreicht Status akzeptiert",
             "state_enter_quote_state_declined": "Angebot erreicht Status abgelehnt",
             "state_enter_quote_state_draft": "Angebot erreicht Status \"Entwurf\"",
@@ -329,9 +336,11 @@
             "state_enter_subscription_state_flagged_cancelled": "Abonnement erreicht Status Markiert für Löschung",
             "state_enter_subscription_state_paused": "Abonnement erreicht Status Pausiert",
             "state_leave_order_return_state_cancelled": "Retoure verlässt Status abgebrochen",
+            "state_leave_order_return_state_declined": "Retoure verlässt Status abgelehnt",
             "state_leave_order_return_state_done": "Retoure verlässt Status abgeschlossen",
             "state_leave_order_return_state_in_progress": "Retoure verlässt Status in Bearbeitung",
             "state_leave_order_return_state_open": "Retoure verlässt Status offen",
+            "state_leave_order_return_state_requested": "Retoure verlässt Status angefragt",
             "state_leave_quote_state_accepted": "Angebot verlässt Status akzeptiert",
             "state_leave_quote_state_declined": "Angebot verlässt Status abgelehnt",
             "state_leave_quote_state_draft": "Angebot verlässt Status \"Entwurf\"",
@@ -354,13 +363,15 @@
             "bundle": "Bundle | Bundles",
             "bundle_item": "Bundle-Produkt | Bundle-Produkte",
             "export_assistant": "Exportassistent",
+            "order_return": "Retoure | Retouren",
             "quote": "Angebot | Angebote",
             "quote_line_item": "Angebotsposition | Angebotspositionen",
             "search_assistant": "KI Copilot",
             "spatial_scene": "Szenen",
             "subscription": "Abonnement",
             "subscription_interval": "Abonnement-Intervall",
-            "subscription_plan": "Abonnement-Plan"
+            "subscription_plan": "Abonnement-Plan",
+            "system_config": "Systemkonfiguration | Systemkonfiguration"
         },
         "error-codes": {
             "ADVANCED_SEARCH_ACTION_NAME_DUPLICATED": "Dieser Name wird bereits in einer anderen Aktion verwendet",
@@ -375,8 +386,27 @@
             "BUDGET_REVIEWER_ROLE_REQUIRED": "Dieses Feld ist erforderlich, wenn die Bestellgenehmigung aktiviert ist.",
             "BUDGET_TRIGGER_VALUE_INVALID": "Bitte gib einen gültigen Wert für diesen Auslösertyp ein.",
             "BUDGET_TRIGGER_VALUE_REQUIRED": "Dieses Feld ist erforderlich, wenn Benachrichtigungen aktiviert sind.",
+            "CANNOT_AGGREGATION_ORDER_RETURN": "Der Kundenumsatz konnte nicht berechnet werden.",
+            "INVALID_RETURN_ITEM_STATES": "Der Status der ausgewählten Artikel kann nicht geändert werden.",
+            "ORDER_RETURN_NOT_FOUND": "Die Retoure wurde nicht gefunden.",
+            "ORDER_RETURN__CUSTOMER_NOT_FOUND": "Der Kunde wurde nicht gefunden.",
+            "ORDER_RETURN__LINE_ITEM_IN_RETURN": "Dieser Artikel ist Teil einer Retoure und kann nicht geändert werden.",
+            "ORDER_RETURN__LINE_ITEM_NOT_RETURNABLE": "Einer der Artikel kann nicht retourniert werden.",
+            "ORDER_RETURN__ORDER_LINE_ITEM_NOT_FOUND": "Eine der Bestellpositionen wurde nicht gefunden.",
+            "ORDER_RETURN__ORDER_NOT_FOUND": "Die Bestellung wurde nicht gefunden.",
+            "ORDER_RETURN__RETURN_ALREADY_ACTIVE": "Für diese Bestellung ist bereits eine Retoure offen.",
+            "ORDER_RETURN__RETURN_ALREADY_PROCESSED": "Diese Retoure wird bereits bearbeitet und ihre Artikel können nicht mehr freigegeben werden.",
+            "ORDER_RETURN__RETURN_ITEMS_REQUIRED": "Eine Retoure braucht mindestens einen Artikel.",
+            "ORDER_RETURN__RETURN_ITEM_ALREADY_PROCESSED": "Bearbeitete Artikel können nicht mehr aus der Retoure entfernt werden.",
+            "ORDER_RETURN__RETURN_LINE_ITEM_NOT_FOUND": "Eine der Retourenpositionen wurde nicht gefunden.",
+            "ORDER_RETURN__RETURN_NOT_EDITABLE": "Abgeschlossene Retouren können nicht mehr bearbeitet werden.",
+            "ORDER_RETURN__RETURN_QUANTITY_EXCEEDED": "Die Retourenmenge übersteigt die verfügbare Menge.",
+            "ORDER_RETURN__RETURN_REASON_NOT_FOUND": "Der ausgewählte Retourengrund existiert nicht mehr.",
+            "ORDER_RETURN__RETURN_SNAPSHOTS_MISSING": "Diese Retoure wurde erstellt, bevor Artikelstatus gespeichert wurden. Ihre Artikel können daher nicht automatisch freigegeben werden.",
+            "ORDER_RETURN__RETURN_TERMINAL": "Diese Retoure ist bereits abgeschlossen.",
             "ORGANIZATION_UNIT_FIELD_REQUIRED": "Dieses Feld darf nicht leer sein",
             "ORGANIZATION_UNIT_INVALID_EMAIL": "Bitte gib eine gültige E-Mail-Adresse ein.",
+            "PARTIAL_CANCELLATION_NO_RETURNED_ITEMS": "Die Retoure enthält keine retournierten Artikel für eine Teilstornierung.",
             "SHOPPING_LIST_FIELD_REQUIRED": "Dieses Feld darf nicht leer sein"
         },
         "sw-condition": {
@@ -384,11 +414,14 @@
                 "cartHasSubscriptionLineItemRule": "Artikel ist ein Abonnement",
                 "lineItemIsBundleItemRule": "Position ist Bundle-Bestandteil",
                 "lineItemOfBundleRule": "Position gehört zum ausgewählten Bundle",
+                "orderReturnDaysSinceStatusRule": "Zeit seit Retourenstatus",
+                "orderReturnStatusRule": "Retourenstatus",
                 "subscriptionCartRule": "Abonnement-Warenkorb",
                 "subscriptionIntervalRule": "Abonnement-Intervall",
                 "subscriptionPlanRule": "Abonnement-Plan"
             },
             "group": {
+                "return": "Retoure",
                 "subscription": "Abonnement"
             }
         },
@@ -2301,6 +2334,9 @@
                                 "request_change": "Kann Angebotsänderung anfordern",
                                 "request_line_item_price": "Angebotsposition Preisänderung anfordern"
                             },
+                            "return": {
+                                "manage": "Retouren verwalten"
+                            },
                             "role": {
                                 "create": "Kann Rollen anlegen",
                                 "delete": "Kann Rollen löschen",
@@ -2408,6 +2444,7 @@
             "accepted": "Akzeptiert",
             "adminRequested": "Admin angefragt",
             "approved": "Genehmigt",
+            "available": "Verfügbar",
             "budgetManagement": "Budgetverwaltung",
             "budgetNotification": "Budget-Benachrichtigung",
             "changeRequest": "Änderungsanfrage",
@@ -2421,6 +2458,7 @@
             "expired": "Abgelaufen",
             "inReview": "In Überprüfung",
             "invite": "Einladung",
+            "label": "Versandlabel",
             "lineItemsChanged": "Positionen geändert",
             "notification": "Benachrichtigung",
             "open": "Öffnen",
@@ -2909,6 +2947,13 @@
                     "partial_cancellation": "Teilstornierung"
                 }
             }
+        },
+        "documentModal": {
+            "partialCancellation": {
+                "helpTextReturn": "Die Teilstornierung enthält nur die Positionen und die erstatteten Versandkosten dieser Retoure. Mit allen Stornierungen enthält sie jede abgeschlossene oder angenommene Retoure und die in der Bestellung stornierten Positionen.",
+                "labelReturn": "Retoure",
+                "optionAllCancellations": "Alle Stornierungen der Bestellung"
+            }
         }
     },
     "sw-organization": {
@@ -3144,6 +3189,9 @@
             "quote": {
                 "label": "Angebotsmanagement"
             },
+            "return_management_settings": {
+                "label": "Retouren"
+            },
             "spatial_scene": {
                 "label": "Scene Editor"
             },
@@ -3309,6 +3357,13 @@
                 },
                 "order": {
                     "returnNumber": "Rücksendenummer"
+                },
+                "order_return": {
+                    "customerNumber": "Kundennummer",
+                    "email": "E-Mail-Adresse",
+                    "orderNumber": "Bestellnummer",
+                    "returnNumber": "Retourennummer",
+                    "trackingCode": "Sendungsnummer"
                 },
                 "quote": {
                     "company": "Firma",
@@ -3752,6 +3807,12 @@
             "errorSpatialSceneDuplicated": "Die Szene „{name}“ wurde bereits hinzugefügt.",
             "spatialSceneLabel": "Szene"
         },
+        "serviceBanner": {
+            "askAdministrator": "Bitte einen Administrator, die Berechtigungen in den Einstellungen unter Shopware Services zu erteilen.",
+            "description": "Der Scene Editor ist jetzt als Shopware Service verfügbar. Um auf die neue Version zu wechseln, erteile den Services die benötigten Berechtigungen. Deine Szenen, Einstellungen und Konfigurationen werden automatisch übernommen.",
+            "linkLabel": "Berechtigungen in Shopware Services erteilen",
+            "title": "Wechsle zum neuen Scene Editor"
+        },
         "sidebar": {
             "base": {
                 "position": {
@@ -4118,6 +4179,85 @@
         "typeLabel": "Protokoll",
         "typePlaceholder": "Protokoll auswählen ..."
     },
+    "sw-settings-return-management": {
+        "general": {
+            "title": "Retouren"
+        },
+        "notification": {
+            "eligibilityRuleNotFound": "Die gewählte Regel für Rückgabefähigkeit existiert nicht mehr. Wähle eine Regel für jeden Verkaufskanal mit aktivierten Self-Service-Retouren.",
+            "eligibilityRuleNotFoundForSalesChannel": "Die für den Verkaufskanal \"{salesChannel}\" gewählte Regel für Rückgabefähigkeit existiert nicht mehr. Wähle eine andere Regel.",
+            "eligibilityRuleRequired": "Wähle eine Regel für Rückgabefähigkeit für jeden Verkaufskanal mit aktivierten Self-Service-Retouren.",
+            "eligibilityRuleRequiredForSalesChannel": "Für den Verkaufskanal \"{salesChannel}\" sind Self-Service-Retouren aktiviert, aber es ist keine Regel für Rückgabefähigkeit ausgewählt.",
+            "saveSuccess": "Die Retoureneinstellungen wurden gespeichert."
+        },
+        "reasonsCard": {
+            "buttonAddReason": "Retourengrund hinzufügen",
+            "buttonRestoreInheritance": "Vererbung wiederherstellen",
+            "columnActive": "Aktiv",
+            "columnPosition": "Position",
+            "columnReason": "Grund",
+            "deleteModalText": "Möchtest Du den Retourengrund „{reason}“ wirklich löschen? Er ist dann für neue Retouren nicht mehr verfügbar. Bestehende Retouren, die diesen Grund bereits verwenden, sind davon nicht betroffen.",
+            "deleteModalTitle": "Retourengrund löschen",
+            "errorDuplicateReason": "Ein Retourengrund mit diesem Namen existiert bereits.",
+            "helpTextActive": "Aktive Retourengründe werden Kunden angezeigt und können für neue Retouren ausgewählt werden. Das Deaktivieren eines Grundes wirkt sich nicht auf bestehende Retouren aus.",
+            "messageDeleteError": "Der Retourengrund konnte nicht gelöscht werden.",
+            "messageRestoreError": "Die geerbten Retourengründe konnten nicht wiederhergestellt werden.",
+            "messageSaveError": "Die Retourengründe konnten nicht gespeichert werden.",
+            "placeholderReason": "Grund eingeben ...",
+            "restoreModalText": "Möchtest Du die Vererbung wirklich wiederherstellen? Alle eigenen Änderungen an den Retourengründen dieses Verkaufskanals werden verworfen und durch die geerbten Einstellungen ersetzt.",
+            "restoreModalTitle": "Geerbte Retourengründe wiederherstellen",
+            "subtitle": "Lege die Gründe fest, die Kunden beim Anfragen einer Retoure für einzelne Positionen auswählen können.",
+            "title": "Retourengründe",
+            "tooltipAddReasonSystemLanguage": "Neue Retourengründe können nur in der System-Standardsprache hinzugefügt werden."
+        },
+        "returnableProductsCard": {
+            "addModalTitle": "Rückgabebeschränkung hinzufügen",
+            "buttonAddRestriction": "Beschränkung hinzufügen",
+            "buttonRestoreInheritance": "Vererbung wiederherstellen",
+            "columnPosition": "Position",
+            "columnPriority": "Priorität",
+            "columnProductStream": "Dynamische Produktgruppe",
+            "columnReason": "Grund der Beschränkung",
+            "deleteModalText": "Möchtest Du die Rückgabebeschränkung für {productStream} wirklich löschen? Sind Produkte dieser Gruppe in den rückgabefähigen Produkten oben enthalten, können sie wieder zurückgegeben werden. Bestehende Retouren sind nicht betroffen.",
+            "deleteModalTitle": "Rückgabebeschränkung löschen",
+            "editModalTitle": "Beschränkung für {productStream} bearbeiten",
+            "emptyStateRestrictions": "Noch keine Rückgabebeschränkungen",
+            "helpTextMode": "Lege fest, welche Produkte Kunden per Self-Service zurückgeben können. In der Administration kannst Du weiterhin jedes Produkt manuell retournieren.",
+            "helpTextReason": "Wird kein Grund angegeben, wird den Kunden die allgemeine Meldung angezeigt: „Dieser Artikel kann nicht zurückgesendet werden.“",
+            "helpTextRestrictions": "Beschränkungen haben Vorrang vor der Auswahl rückgabefähiger Produkte oben. Passt ein Produkt zu mehreren Gruppen, liefert die Gruppe mit der höheren Priorität den Grund.",
+            "hintReason": "Wird Kunden angezeigt, wenn das Produkt nicht zurückgegeben werden kann.",
+            "labelMode": "Welche Produkte können Kunden zurückgeben?",
+            "labelModeAll": "Alle Produkte",
+            "labelModeProductStreams": "Nur Produkte in ausgewählten dynamischen Produktgruppen",
+            "labelProductStreams": "Dynamische Produktgruppen",
+            "labelReason": "Grund der Beschränkung",
+            "labelRestrictionProductStream": "Dynamische Produktgruppen",
+            "messageDeleteError": "Die Rückgabebeschränkung konnte nicht gelöscht werden.",
+            "messageRestoreError": "Die geerbten rückgabefähigen Produkte konnten nicht wiederhergestellt werden.",
+            "messageSaveAllSalesChannelsFirst": "Speichere die Änderungen für alle Verkaufskanäle, bevor Du die Vererbung aufhebst.",
+            "messageSaveError": "Die rückgabefähigen Produkte konnten nicht gespeichert werden.",
+            "placeholderProductStreams": "Dynamische Produktgruppen auswählen",
+            "placeholderReason": "z. B. Hygieneartikel können aus gesundheitlichen Gründen nicht zurückgegeben werden",
+            "placeholderRestrictionProductStream": "Dynamische Produktgruppe auswählen",
+            "restoreModalText": "Möchtest Du die Vererbung wirklich wiederherstellen? Alle eigenen Änderungen an den rückgabefähigen Produkten dieses Verkaufskanals werden verworfen und durch die geerbten Einstellungen ersetzt.",
+            "restoreModalTitle": "Geerbte rückgabefähige Produkte wiederherstellen",
+            "subtitleRestrictions": "Lege Produktgruppen fest, die nicht zurückgegeben werden können, und gib einen Grund an, der Kunden angezeigt wird.",
+            "textNoReason": "Kein Grund, die allgemeine Meldung wird angezeigt",
+            "title": "Rückgabefähige Produkte",
+            "titleRestrictions": "Rückgabebeschränkungen",
+            "tooltipAddRestrictionInherited": "Die Beschränkungen werden von allen Verkaufskanälen geerbt. Hebe die Vererbung auf, um Beschränkungen für diesen Verkaufskanal hinzuzufügen.",
+            "tooltipAddRestrictionSystemLanguage": "Neue Rückgabebeschränkungen können nur in der System-Standardsprache hinzugefügt werden.",
+            "tooltipAlreadyRestricted": "Bereits als Beschränkung hinzugefügt"
+        },
+        "settingsCard": {
+            "helpTextEnabled": "Wenn aktiviert, können Kunden in der Storefront Retouren beantragen. In der Administration kannst Du Retouren jederzeit manuell erstellen.",
+            "hintEligibilityRule": "Die ausgewählte Regel legt fest, wann Kunden in der Storefront eine Retoure beantragen können.",
+            "labelEligibilityRule": "Regel für Rückgabefähigkeit",
+            "labelEnabled": "Kunden erlauben, Retouren zu beantragen",
+            "placeholderEligibilityRule": "Regel auswählen ...",
+            "title": "Self-Service-Retouren"
+        }
+    },
     "sw-settings-search": {
         "notification": {
             "saveSuccess": "Einstellungen erfolgreich gespeichert."
@@ -4457,50 +4597,183 @@
     "swag-return-management": {
         "changeStateModal": {
             "buttonUpdateStatus": "Schreiben",
+            "cancel": {
+                "button": "Retoure abbrechen",
+                "description": "Soll die Retoure {returnNumber} wirklich abgebrochen werden? Alle Erstattungsbeträge werden automatisch auf {price} gesetzt. Alle Positionen dieser Retoure werden auf „Abgebrochen“ gesetzt und die Positionen der ursprünglichen Bestellung erhalten wieder ihren vorherigen Status.",
+                "descriptionWithoutRestore": "Soll die Retoure {returnNumber} wirklich abgebrochen werden? Alle Erstattungsbeträge werden automatisch auf {price} gesetzt. Alle Positionen dieser Retoure werden auf „Abgebrochen“ gesetzt.",
+                "title": "Retoure abbrechen"
+            },
+            "decline": {
+                "button": "Ablehnen",
+                "description": "Soll die Retoure {returnNumber} wirklich abgelehnt werden? Alle Erstattungsbeträge werden automatisch auf {price} gesetzt. Alle Positionen dieser Retoure werden auf „Abgelehnt“ gesetzt und die Positionen der ursprünglichen Bestellung erhalten wieder ihren vorherigen Status.",
+                "descriptionWithoutRestore": "Soll die Retoure {returnNumber} wirklich abgelehnt werden? Alle Erstattungsbeträge werden automatisch auf {price} gesetzt. Alle Positionen dieser Retoure werden auf „Abgelehnt“ gesetzt.",
+                "title": "Retoure ablehnen"
+            },
             "description": "Soll der Status der Retoure auf {state} geändert werden?",
+            "finalize": {
+                "button": "Abschließen",
+                "description": "Wenn Du den Entwurf abschließt, ist die Retoure für den Kunden in der Storefront sichtbar.",
+                "title": "Entwurf abschließen und an Kunden senden"
+            },
+            "restoreHint": {
+                "action": "Öffne nach dem Bestätigen den Tab „Allgemein“ der Bestellung und setze die Positionen mit „Positionsstatus setzen“ auf „Offen“ oder „Versendet“.",
+                "reason": "Der vorherige Status der Positionen dieser Retoure wurde nicht gespeichert und kann daher nicht automatisch wiederhergestellt werden."
+            },
+            "restoreQuantities": "Zurückgegebene Mengen für zukünftige Retouren wiederherstellen",
             "title": "Status aktualisieren"
         },
+        "condition": {
+            "daysSinceStatus": {
+                "statePlaceholder": "Retourenstatus"
+            }
+        },
         "deleteLineItemModal": {
-            "description": "Diese Position ist auch Teil einer Retoure. Soll diese wirklich aus der Bestellung und der Retoure gelöscht werden? | Diese Positionen sind auch Teile einer Retoure. Sollen diese wirklich aus der Bestellung und der Retoure gelöscht werden?"
+            "buttonDelete": "Position löschen | Positionen löschen",
+            "description": "Diese Position ist auch Teil einer Retoure. Soll diese wirklich aus der Bestellung und der Retoure gelöscht werden? | Diese Positionen sind auch Teile einer Retoure. Sollen diese wirklich aus der Bestellung und der Retoure gelöscht werden?",
+            "title": "Position löschen | Positionen löschen"
         },
         "deleteReturnItemModal": {
-            "description": "Möchten Sie diesen Artikel wirklich aus der Retoure entfernen? | Möchten Sie diese Artikel wirklich aus der Retoure entfernen?"
+            "description": "Möchten Sie diesen Artikel wirklich aus der Retoure entfernen? | Möchten Sie diese Artikel wirklich aus der Retoure entfernen?",
+            "quantitiesRestored": "Der Status der Positionen in der ursprünglichen Bestellung wird wiederhergestellt und die Retourenmengen können für zukünftige Retouren genutzt werden.",
+            "title": "Retourenposition entfernen | Retourenpositionen entfernen"
         },
         "deleteReturnModal": {
             "confirmation": "Soll die Retoure (#{returnNumber}) wirklich gelöscht werden?",
-            "warning": "Der Status der einzelnen Bestellpositionen wird nicht geändert.<br>Dies muss manuell erfolgen."
+            "quantitiesRestored": "Die Retourenmengen werden automatisch wiederhergestellt und können für zukünftige Retouren genutzt werden.",
+            "title": "Retoure löschen"
         },
         "detail": {
-            "buttonReturnItems": "Artikel zurückgeben",
+            "buttonCreateReturn": "Retoure erstellen",
             "buttonSetStatus": "Status setzen",
             "contextMenuSetStatus": "Status setzen",
             "messageErrorCreateReturnModal": "Nur Physisches Produkte und Custom Products, die nicht Teil der Retoure sind oder deren Status nicht „Abgebrochen“, „Retour“ oder „Teilretour“ lautet, können hinzugefügt werden.",
             "messageErrorSetStatusModal": "Der Status kann nur für Produkte oder Custom Products gesetzt werden",
-            "tooltipChangeItemStatusManually": "Dieser Artikel existiert nicht in der aktuellen Retoure entfernt oder wurde aus der Retoure entfernt, bitte aktualisieren Sie seinen Status (Offen oder Versendet)."
+            "tooltipChangeItemStatusManually": "Dieser Artikel existiert nicht in der aktuellen Retoure entfernt oder wurde aus der Retoure entfernt, bitte aktualisieren Sie seinen Status (Offen oder Versendet).",
+            "tooltipDeleteLineItemInReturn": "Diese Position ist Teil einer Retoure und kann nicht gelöscht werden. Entferne sie zuerst aus der Retoure.",
+            "tooltipDeleteSelectedItemsInReturn": "Einige ausgewählte Positionen sind Teil einer Retoure und können nicht gelöscht werden. Entferne sie zuerst aus der Retoure.",
+            "tooltipReturnInProgress": "Für diese Bestellung ist bereits eine Retoure in Bearbeitung."
         },
         "documentConfig": {
             "helpTextPartialCancellation": "Ohne eine Rechnung kann keine Teilstornierung erstellt werden."
         },
+        "filters": {
+            "amountTotalFilter": {
+                "label": "Gesamterstattung"
+            },
+            "customerNumberFilter": {
+                "label": "Kundennummer",
+                "placeholder": "Kundennummer eingeben ..."
+            },
+            "returnCreatedAtFilter": {
+                "label": "Erstelldatum"
+            },
+            "returnNumberFilter": {
+                "label": "Retourennummer",
+                "placeholder": "Retourennummer eingeben ..."
+            },
+            "salesChannelFilter": {
+                "label": "Verkaufskanäle",
+                "placeholder": "Verkaufskanäle auswählen ..."
+            },
+            "stateFilter": {
+                "label": "Retourenstatus",
+                "placeholder": "Retourenstatus auswählen ..."
+            }
+        },
+        "general": {
+            "mainMenuItemGeneral": "Retouren",
+            "placeholderSearchBar": "Durchsuche alle Retouren ..."
+        },
+        "itemDetailModal": {
+            "discountScope": {
+                "cart": "Rabatt auf den Warenkorb",
+                "delivery": "Rabatt auf die Versandkosten",
+                "set": "Rabatt auf ein Set",
+                "setgroup": "Rabatt auf eine Set-Gruppe"
+            },
+            "errorItemNotAvailable": "Diese Position ist nicht mehr für eine Retoure verfügbar. Entferne sie aus der Retoure.",
+            "errorQuantityExceeded": "Reduziere die Retourenmenge auf {quantity} oder weniger.",
+            "hintAvailableQuantity": "Für Retoure verfügbar: {quantity}",
+            "hintReasonDeleted": "Dieser Grund wurde gelöscht und kann nicht mehr ausgewählt werden.",
+            "hintRefundAmountExceeded": "Der Erstattungsbetrag übersteigt den berechneten Erstattungsbetrag.",
+            "labelCalculatedRefundAmount": "Berechneter Erstattungsbetrag",
+            "labelDiscount": "Rabatt „{name}“ {value}",
+            "labelDiscountWithoutValue": "Rabatt „{name}“",
+            "labelDiscountsFromOrder": "Rabatte aus der ursprünglichen Bestellung",
+            "labelReason": "Retourengrund",
+            "labelRefundAmount": "Erstattungsbetrag",
+            "placeholderReason": "Retourengrund auswählen",
+            "title": "Retourenposition {name} bearbeiten"
+        },
+        "list": {
+            "columnCustomerCompany": "Firma",
+            "columnCustomerName": "Kundenname",
+            "columnReturnAmountTotal": "Gesamterstattung",
+            "columnReturnCreatedAt": "Erstelldatum",
+            "columnReturnNumber": "Retourennummer",
+            "columnReturnOrder": "Bestellnummer",
+            "columnReturnStatus": "Retourenstatus",
+            "columnSalesChannel": "Verkaufskanal",
+            "messageEmpty": {
+                "description": "Retouren, die von Kunden oder im Admin erstellt werden, erscheinen hier.",
+                "title": "Noch keine Retouren"
+            },
+            "textBulkDeleteConfirm": "Soll diese Retoure wirklich gelöscht werden? Der Status der Positionen in der ursprünglichen Bestellung wird dadurch nicht geändert. Du musst ihn gegebenenfalls manuell anpassen. | Sollen diese {count} Retouren wirklich gelöscht werden? Der Status der Positionen in den ursprünglichen Bestellungen wird dadurch nicht geändert. Du musst ihn gegebenenfalls manuell anpassen.",
+            "textDeleteConfirm": "Soll die Retoure {orderReturnNumber} wirklich gelöscht werden? Der Status der Positionen in der ursprünglichen Bestellung wird dadurch nicht geändert. Du musst ihn gegebenenfalls manuell anpassen.",
+            "textReturns": "Retouren",
+            "titleSidebarItemRefresh": "Aktualisieren"
+        },
         "notification": {
+            "labelErrorItemStateChange": "Die Position wurde gespeichert, aber ihr Status konnte nicht geändert werden: {message}",
+            "labelErrorItemStateChangeWithoutReason": "Die Position wurde gespeichert, aber ihr Status konnte nicht geändert werden.",
             "labelErrorNoAction": "Kein neuer Zustand gewählt.",
+            "labelErrorRestoreCheck": "Beim Prüfen, ob der Status der Positionen wiederhergestellt werden kann, ist ein Fehler aufgetreten: {message}",
+            "labelErrorRestoreCheckWithoutReason": "Beim Prüfen, ob der Status der Positionen wiederhergestellt werden kann, ist ein Fehler aufgetreten.",
             "labelErrorStateChange": "Beim Setzen des Status ist ein Fehler aufgetreten: ",
+            "labelErrorStateChangeWithoutReason": "Beim Setzen des Status ist ein Fehler aufgetreten.",
+            "labelErrorUpdateItem": "Die Position konnte nicht gespeichert werden: {message}",
+            "labelErrorUpdateItemWithoutReason": "Die Position konnte nicht gespeichert werden.",
             "labelErrorUpdateRefund": "Beim Aktualisieren des Erstattungsbetrags ist ein Fehler aufgetreten",
             "messageErrorLineItemQuantity": "Die Menge der Bestellung muss mindestens der Menge der Retoure entsprechen: {returnQuantity}",
-            "requiredFields": "Bitte fülle alle Pflichtfelder aus."
+            "messageErrorLoadReturnQuantities": "Die Retourenmengen konnten nicht geladen werden.",
+            "messageErrorLoadReturnReasons": "Die Retourengründe konnten nicht geladen werden.",
+            "messageErrorLoadReturnStates": "Die Retourenstatus konnten nicht geladen werden."
         },
         "openReturnDetails": {
             "fieldComment": "Kommentar",
-            "fieldTotalAmount": "Summe"
+            "fieldStatus": "Status"
+        },
+        "orderList": {
+            "columnLatestReturn": "Letzte Retoure",
+            "filterLatestReturn": "Retourendatum"
         },
         "returnCard": {
+            "buttonFinalizeDraft": "Entwurf abschließen",
             "excludedTax": "ohne MwSt:",
             "generalTab": {
+                "headlineNotes": "Notizen & Kundeninformationen",
                 "headlineOrderState": "Retourenstatus",
-                "items": "(keine Artikel) | ({total} Artikel) | ({total} Artikel)",
-                "labelComment": "Kommentar",
+                "headlineShipping": "Versand",
+                "hintCustomerComment": "Wird dem Kunden in der Storefront angezeigt.",
+                "hintInternalComment": "Nur in der Administration sichtbar.",
+                "labelCreatedAt": "Erstellt am",
+                "labelCreatedBy": "Erstellt von",
+                "labelCustomerComment": "Zusätzliche Informationen",
                 "labelGeneralInformation": "Informationen",
-                "numberOfProducts": "Anzahl der Produkte",
-                "placeholderComment": "Kommentar eingeben..."
+                "labelInternalComment": "Interner Kommentar",
+                "labelLabelFormat": "Format des Versandlabels",
+                "labelReturnLabel": "Versandlabel",
+                "labelTotalItems": "Retournierte Positionen gesamt",
+                "labelTotalRefund": "Gesamterstattung",
+                "labelTrackingCode": "Sendungsnummer der Retoure",
+                "optionLabelFormatFile": "Datei",
+                "optionLabelFormatUrl": "URL",
+                "placeholderComment": "Kommentar eingeben...",
+                "placeholderCustomerComment": "Informationen für den Kunden hinzufügen ...",
+                "placeholderInternalComment": "Internen Kommentar hinzufügen ...",
+                "placeholderLabelUrl": "URL eingeben ...",
+                "placeholderTrackingCode": "Sendungsnummer eingeben ...",
+                "tooltipStateSelectBlocked": "Eine andere Retoure ist bereits offen. Schließe sie, bevor Du diese Retoure wieder öffnest."
             },
             "labelReturnCreated": "Retoure durch {user} angelegt am {time}",
             "labelTitle": "Retoure #{returnNumber}",
@@ -4517,29 +4790,32 @@
             "summaryLabelAmount": "Gesamt",
             "summaryLabelAmountTotal": "Gesamterstattung inkl. MwSt.",
             "summaryLabelAmountWithoutTaxes": "Gesamterstattung ohne MwSt.",
-            "summaryLabelShippingCosts": "Versandkosten",
-            "summaryLabelTaxes": "zzgl. {taxRate}% MwSt."
+            "summaryLabelItemsSubtotal": "Zwischensumme Positionen",
+            "summaryLabelRefundShippingCosts": "Versandkosten erstatten",
+            "summaryLabelTaxes": "zzgl. {taxRate}% MwSt.",
+            "tooltipFinalizeBlocked": "Eine andere Retoure ist bereits offen. Dieser Entwurf kann erst abgeschlossen werden, wenn die andere Retoure geschlossen ist.",
+            "tooltipFinalizeQuantitiesUnavailable": "Einige Positionen sind nicht mehr für eine Retoure verfügbar. Passe die Retourenmengen an, bevor Du den Entwurf abschließt."
         },
         "returnFilter": {
             "label": "Retouren Status",
             "placeholder": "Retourenstatus auswählen..."
         },
         "returnItemGrid": {
-            "buttonSetStatus": "Status setzen",
-            "buttonUpdateRefund": "Erstattung aktualisieren",
+            "buttonAddItems": "Positionen hinzufügen",
+            "buttonRemoveFromReturn": "Aus Retoure entfernen",
+            "columnDiscounted": "Rabattiert",
             "columnPriceGross": "Bruttopreis",
             "columnPriceNet": "Nettopreis",
             "columnPriceTaxFree": "Preis (steuerfrei)",
             "columnProductName": "Produktname",
             "columnQuantity": "Menge",
+            "columnReason": "Grund",
             "columnRefund": "Rückerstattung",
             "columnStatus": "Status",
             "columnSubTotal": "Gesamt",
             "columnTax": "Steuersatz",
             "contextMenuDelete": "Aus Retoure entfernen",
             "contextMenuOpenReturnDetails": "Details anzeigen",
-            "contextMenuReturn": "Artikel zurückgeben",
-            "contextMenuSetStatus": "Status setzen",
             "contextMenuShowProduct": "Produkt anzeigen",
             "discountWarning": {
                 "textCheckRefundAmount": "Bitte überprüfen und aktualisieren Sie die Erstattungen",
@@ -4547,7 +4823,9 @@
                 "textOrderHasDiscount": "Diese Bestellung enthält Rabatte und/oder Gutschriften:"
             },
             "placeholderSearchBarItem": "Durchsuche Positionen...",
-            "textNoItemFound": "Noch keine Positionen vorhanden",
+            "tooltipItemProcessed": "Retournierte oder abgelehnte Positionen können nicht entfernt werden.",
+            "tooltipRemoveAllItems": "Eine Retoure braucht mindestens eine Position. Lösche stattdessen die Retoure.",
+            "tooltipReturnClosed": "Abgeschlossene Retouren können nicht mehr geändert werden.",
             "tooltipSuggestedPrice": "Die Erstattung dieses Produktes kann durch Rabatte beeinflusst sein.<br>Vorschlagswert: {price}"
         },
         "returnModal": {
@@ -4559,15 +4837,33 @@
             "columnReturnQuantity": "Retourenmenge",
             "includesShippingCosts": "Inklusive Versandkosten",
             "messageErrorNoItemHasQuantity": "Es muss mindestens ein Artikel ausgewählt werden, um eine Retoure zu erstellen",
+            "messageErrorReturnQuantity": "Wähle für jede ausgewählte Position eine ganze Retourenmenge zwischen 1 und der verfügbaren Menge.",
             "messagePreventAddItem": "Dieser Artikel ist bereits Teil der Retoure oder im Status „Abgebrochen“, „Retour“ oder „Teilretour“.",
             "placeholderComment": "Kommentar eingeben ...",
-            "subtitle": "Retoure #{returnNumber} ({state}) durch {user} angelegt am {time}",
             "title": "Positionen",
-            "titleEmptyState": "Gewählte Positionen können nicht hinzugefügt werden"
+            "titleAddItems": "Positionen hinzufügen"
+        },
+        "selectReturnItemsModal": {
+            "columnAmount": "Menge",
+            "columnAvailable": "Verfügbar für Retoure",
+            "columnProduct": "Produkt",
+            "columnUnitPrice": "Stückpreis",
+            "labelReturnReason": "Retourengrund",
+            "labelSelectAll": "Alle zulässigen Positionen auswählen",
+            "placeholderReturnReason": "Retourengrund auswählen",
+            "title": "Positionen aus Bestellung {orderNumber} für die Retoure auswählen",
+            "tooltipAlreadyInReturn": "Diese Position wurde bereits hinzugefügt. Bearbeite oder entferne sie in der Retourenübersicht.",
+            "tooltipAlreadyReturned": "Für diese Position ist keine Menge mehr zur Rückgabe verfügbar.",
+            "tooltipCancelled": "Diese Position wurde abgebrochen und kann nicht retourniert werden."
+        },
+        "selfServiceAnnouncement": {
+            "buttonReviewSettings": "Einstellungen prüfen",
+            "text": "Prüfe Deine Retourengründe und die Einstellungen zur Rückgabefähigkeit, damit Retouren für Deine Kunden wie erwartet funktionieren.",
+            "title": "Neue Retoureneinstellungen verfügbar"
         },
         "setStatusModal": {
+            "buttonUpdateStatus": "Status aktualisieren",
             "labelStatus": "Status",
-            "positions": "{quantity} Positionen",
             "title": "Status setzen - Keine Position ausgewählt | Status setzen - {content} | Status setzen - {content} Positionen"
         },
         "tabReturns": "Retouren"

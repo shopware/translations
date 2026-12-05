@@ -11,6 +11,9 @@
         }
     },
     "commercial": {
+        "b2b": {
+            "backToCustomerDetails": "Datos del cliente"
+        },
         "checkout-sweetener": {
             "activateAiCopilot": "Activa los mensajes de pago generados por AI Copilot",
             "availabilityRule": "Regla de disponibilidad",
@@ -61,7 +64,8 @@
                     "labelPlans": "Planes de suscripción",
                     "placeholderPlans": "Selecciona planes de suscripción...",
                     "title": "Suscripciones"
-                }
+                },
+                "deleteWarning": "Al eliminar, se cancela la suscripción a {count} la próxima vez que vence y el cliente recibe el correo electrónico de cancelación. | Al eliminar, se cancelan las suscripciones a {count} la próxima vez que vencen, y cada cliente recibe el correo electrónico de cancelación."
             },
             "settings": {
                 "activeLabel": "Activo",
@@ -302,7 +306,9 @@
         "businessEvents": {
             "budget_management_budget_notification": "Notificación de presupuesto",
             "checkout_order_return_created": "Se ha creado una devolución de pedido",
+            "checkout_order_return_label_available": "Etiqueta de envío de devolución disponible",
             "checkout_subscription_placed": "Suscripción creada",
+            "order_approval_pending_order_line_items_changed": "Artículos de pedido pendientes modificados",
             "order_approval_pending_order_requested": "Pedido pendiente solicitado",
             "quote_admin_requested": "Presupuesto solicitado por el administrador",
             "quote_change_request": "Solicitud de cambio de cotización",
@@ -312,9 +318,11 @@
             "state_enter_b2b_components_pending_order_state_declined": "Pedido pendiente rechazado",
             "state_enter_b2b_components_pending_order_state_ordered": "Pedido pendiente",
             "state_enter_order_return_state_cancelled": "La devolución del pedido entra en estado cancelado",
+            "state_enter_order_return_state_declined": "La devolución entra en estado rechazada",
             "state_enter_order_return_state_done": "La devolución del pedido entra en estado realizado",
             "state_enter_order_return_state_in_progress": "La devolución del pedido entra en estado en curso",
             "state_enter_order_return_state_open": "La devolución del pedido entra en estado abierto",
+            "state_enter_order_return_state_requested": "La devolución entra en el estado solicitado",
             "state_enter_quote_state_accepted": "La cotización ingresa el estado de aceptada",
             "state_enter_quote_state_declined": "La cotización entra en estado rechazado",
             "state_enter_quote_state_draft": "La cotización entra en estado de borrador",
@@ -328,9 +336,11 @@
             "state_enter_subscription_state_flagged_cancelled": "La suscripción entra en estado marcado para su cancelación",
             "state_enter_subscription_state_paused": "La suscripción entra en estado pausado",
             "state_leave_order_return_state_cancelled": "La devolución del pedido deja el estado cancelado",
+            "state_leave_order_return_state_declined": "El estado de devolución deja de ser rechazado",
             "state_leave_order_return_state_done": "La devolución del pedido deja el estado realizado",
             "state_leave_order_return_state_in_progress": "La devolución del pedido deja el estado en curso",
             "state_leave_order_return_state_open": "La devolución del pedido deja el estado abierto",
+            "state_leave_order_return_state_requested": "Se solicita el estado de las licencias de devolución",
             "state_leave_quote_state_accepted": "La cotización deja el estado aceptado",
             "state_leave_quote_state_declined": "La cotización deja el estado rechazado",
             "state_leave_quote_state_draft": "La cotización deja el borrador de estado",
@@ -353,13 +363,15 @@
             "bundle": "Paquete | Paquetes",
             "bundle_item": "Artículo del paquete | Artículos del paquete",
             "export_assistant": "Auxiliar de exportación",
+            "order_return": "Devolución | Devoluciones",
             "quote": "Cita | Citas",
             "quote_line_item": "Partida de cotización | Partidas de cotización",
             "search_assistant": "Copiloto de IA",
             "spatial_scene": "Escenas",
             "subscription": "Suscripción",
             "subscription_interval": "Intervalo de suscripción",
-            "subscription_plan": "Plan de suscripción"
+            "subscription_plan": "Plan de suscripción",
+            "system_config": "Configuración del sistema | Configuración del sistema"
         },
         "error-codes": {
             "ADVANCED_SEARCH_ACTION_NAME_DUPLICATED": "Este nombre ya se ha utilizado en otra acción",
@@ -374,8 +386,27 @@
             "BUDGET_REVIEWER_ROLE_REQUIRED": "Este campo es obligatorio cuando la aprobación del pedido está habilitada.",
             "BUDGET_TRIGGER_VALUE_INVALID": "Introduzca un valor válido para este tipo de desencadenador.",
             "BUDGET_TRIGGER_VALUE_REQUIRED": "Este campo es obligatorio cuando las notificaciones están activadas.",
+            "CANNOT_AGGREGATION_ORDER_RETURN": "No se pudo calcular la rotación de clientes.",
+            "INVALID_RETURN_ITEM_STATES": "El estado de los elementos seleccionados no se puede cambiar.",
+            "ORDER_RETURN_NOT_FOUND": "No se encontró la devolución.",
+            "ORDER_RETURN__CUSTOMER_NOT_FOUND": "No se encontró al cliente.",
+            "ORDER_RETURN__LINE_ITEM_IN_RETURN": "Este artículo forma parte de una devolución y no se puede cambiar.",
+            "ORDER_RETURN__LINE_ITEM_NOT_RETURNABLE": "Uno de los artículos no se puede devolver.",
+            "ORDER_RETURN__ORDER_LINE_ITEM_NOT_FOUND": "No se encontró uno de los artículos del pedido.",
+            "ORDER_RETURN__ORDER_NOT_FOUND": "No se encontró el pedido.",
+            "ORDER_RETURN__RETURN_ALREADY_ACTIVE": "Este pedido ya tiene una devolución abierta.",
+            "ORDER_RETURN__RETURN_ALREADY_PROCESSED": "Esta devolución ya se está procesando y sus artículos ya no se pueden lanzar.",
+            "ORDER_RETURN__RETURN_ITEMS_REQUIRED": "Una devolución necesita al menos un artículo.",
+            "ORDER_RETURN__RETURN_ITEM_ALREADY_PROCESSED": "Los artículos procesados ya no se pueden retirar de la devolución.",
+            "ORDER_RETURN__RETURN_LINE_ITEM_NOT_FOUND": "No se encontró uno de los artículos devueltos.",
+            "ORDER_RETURN__RETURN_NOT_EDITABLE": "Las devoluciones cerradas ya no se pueden editar.",
+            "ORDER_RETURN__RETURN_QUANTITY_EXCEEDED": "La cantidad de devolución supera la cantidad disponible para la devolución.",
+            "ORDER_RETURN__RETURN_REASON_NOT_FOUND": "El motivo de devolución seleccionado ya no existe.",
+            "ORDER_RETURN__RETURN_SNAPSHOTS_MISSING": "Esta devolución se creó antes de guardar los estados de los artículos, por lo que sus artículos no se pueden lanzar automáticamente.",
+            "ORDER_RETURN__RETURN_TERMINAL": "Esta devolución ya está cerrada.",
             "ORGANIZATION_UNIT_FIELD_REQUIRED": "Este campo no debe estar vacío.",
             "ORGANIZATION_UNIT_INVALID_EMAIL": "Introduce una dirección de correo electrónico válida.",
+            "PARTIAL_CANCELLATION_NO_RETURNED_ITEMS": "La devolución no tiene artículos devueltos por una cancelación parcial.",
             "SHOPPING_LIST_FIELD_REQUIRED": "Este campo no debe estar vacío."
         },
         "sw-condition": {
@@ -383,11 +414,14 @@
                 "cartHasSubscriptionLineItemRule": "El artículo de línea es una suscripción",
                 "lineItemIsBundleItemRule": "El artículo es un artículo de paquete",
                 "lineItemOfBundleRule": "Artículo del paquete seleccionado",
+                "orderReturnDaysSinceStatusRule": "Tiempo transcurrido desde el estado de devolución",
+                "orderReturnStatusRule": "Estado de devolución",
                 "subscriptionCartRule": "Carrito de suscripción",
                 "subscriptionIntervalRule": "Intervalo de suscripción",
                 "subscriptionPlanRule": "Plan de suscripción"
             },
             "group": {
+                "return": "Regreso",
                 "subscription": "Suscripción"
             }
         },
@@ -887,6 +921,107 @@
                 }
             }
         }
+    },
+    "sw-b2b-categories-management-card": {
+        "addPlaceholder": "Añadir una categoría...",
+        "assignmentDocumentType": "Tipo de documento: {type}",
+        "assignmentHelpText": "Las categorías del sistema se asignan automáticamente en función del tipo de documento y se aplican a todos los portales de documentos. Las categorías locales se asignan manualmente.",
+        "assignmentManual": "Manualmente",
+        "assignmentsWarningDelete": "Esta categoría está actualmente asignada al archivo {count} . Puede reasignarlo antes de eliminar la categoría. De lo contrario, esta asignación se eliminará. | Esta categoría está actualmente asignada a los archivos {count} . Puede reasignarlos antes de eliminar la categoría. De lo contrario, esas asignaciones se eliminarán.",
+        "assignmentsWarningDisable": "Esta categoría está actualmente asignada al archivo {count} . Puede reasignarla antes de deshabilitar la categoría. De lo contrario, esta asignación se eliminará. | Esta categoría está actualmente asignada a los archivos {count} . Puede reasignarlos antes de deshabilitar la categoría. De lo contrario, esas asignaciones se eliminarán.",
+        "autoRenamedTooltip": "El sufijo «(1)» se agregó automáticamente después de crear una categoría global con el mismo nombre. Puede cambiar el nombre de la categoría local manualmente.",
+        "cardSubtitle": "Disponible para todos los clientes con Document Portal activado.",
+        "cardTitle": "Administrar categorías globales",
+        "columnAssignment": "Cesión",
+        "columnCategory": "Categoría",
+        "columnCreatedAt": "Creado en",
+        "columnCreatedBy": "Creado por",
+        "columnFileAssignments": "Asignaciones de archivos",
+        "columnSource": "Fuente",
+        "columnUpdatedAt": "Última actualización",
+        "createSuccess": "Categoría creada",
+        "createdByCustomer": "Cliente",
+        "createdBySystem": "Sistema",
+        "createdByUnknown": "Desconocido",
+        "deleteError": "No se pudo eliminar la categoría",
+        "deletePromptGlobal": "¿Estás seguro de que deseas eliminar la categoría global «{name}»? Esta categoría está disponible actualmente para todos los clientes que tengan activado Document Portal. Al eliminarla, la categoría se eliminará de todos los portales de documentos y también se eliminarán todas las asignaciones de archivos.",
+        "deletePromptLocal": "¿Estás seguro de que deseas eliminar la categoría «{name}»?",
+        "deleteSuccess": "Categoría eliminada",
+        "deleteTitle": "Eliminar categoría",
+        "disable": "Desactivar",
+        "disablePromptGlobal": "¿Estás seguro de que deseas deshabilitar la categoría global «{name}»? Esta categoría está disponible actualmente para todos los clientes que tengan activado Document Portal. Se ocultará en todos los portales de clientes y se eliminarán todas las asignaciones de archivos.",
+        "disablePromptLocal": "¿Estás seguro de que deseas deshabilitar la categoría «{name}»? Se ocultará para este cliente y ya no se podrá asignar a los archivos.",
+        "disableSuccess": "Categoría deshabilitada",
+        "disableTitle": "Desactivar categoría",
+        "documentTypes": {
+            "credit_note": "notas de crédito",
+            "delivery_note": "albaranes",
+            "invoice": "factura",
+            "partial_cancellation": "cancelación parcial",
+            "quotes": "cotización",
+            "storno": "factura de cancelación"
+        },
+        "enableLabel": "Habilitar categoría",
+        "enableSuccess": "Categoría habilitada",
+        "globalDeleteTooltip": "Las categorías globales solo se pueden eliminar en la configuración global",
+        "hiddenTooltipGlobal": "Esta categoría está oculta para todos los clientes. Muéstrala en el menú contextual para que vuelva a estar visible.",
+        "hiddenTooltipLocal": "Esta categoría está oculta para este cliente. Muéstrala en el menú contextual para que vuelva a estar visible.",
+        "loadError": "No se pudieron cargar las categorías",
+        "nameExistsError": "Ya existe una categoría con este nombre. Elige un nombre diferente.",
+        "nameLabel": "Nombre de la categoría",
+        "namePlaceholder": "Introduce un nombre de categoría",
+        "reassignCategoryLabel": "Categoría",
+        "reassignCategoryPlaceholder": "Selecciona una categoría",
+        "reassignFiles": "Reasignar archivos",
+        "rename": "Cambiar nombre",
+        "renameSuccess": "Categoría renombrada",
+        "renameTitle": "Cambiar el nombre de la categoría \"{name}»",
+        "saveError": "No se pudo guardar la categoría",
+        "sourceGlobal": "Global",
+        "sourceLocal": "Local",
+        "sourceSystem": "Sistema",
+        "systemDeleteTooltip": "Las categorías del sistema no se pueden eliminar",
+        "systemDisableTooltip": "Las categorías del sistema no se pueden deshabilitar"
+    },
+    "sw-b2b-folders-management-card": {
+        "cardSubtitle": "Gestione las carpetas de todos los portales de documentos. Los cambios se aplican automáticamente a los portales nuevos y existentes.",
+        "cardTitle": "Administrar carpetas globales",
+        "columnCreatedAt": "Creado en",
+        "columnCreatedBy": "Creado por",
+        "columnName": "Nombre de la carpeta",
+        "columnUpdatedAt": "Última actualización",
+        "create": "Crear",
+        "createButton": "Crear nueva carpeta",
+        "createDescription": "Esta carpeta se agregará a todos los portales de documentos nuevos y existentes.",
+        "createSubfolder": "Crear nueva subcarpeta",
+        "createSubfolderDescription": "Esta subcarpeta se agregará a todos los portales de documentos nuevos y existentes.",
+        "createSubfolderTitle": "Crear una nueva subcarpeta global",
+        "createSuccess": "Carpeta creada",
+        "createTitle": "Crear una nueva carpeta global",
+        "deleteChildrenTooltip": "Elimine todas las subcarpetas antes de eliminar la carpeta principal.",
+        "deleteError": "No se pudo eliminar la carpeta",
+        "deletePrompt": "¿Está seguro de que desea eliminar esta carpeta global? Se eliminará de todos los portales de documentos existentes. Las carpetas que contengan archivos o subcarpetas locales se convertirán en carpetas locales y no se eliminarán.",
+        "deleteRestrictedError": "Esta carpeta no se puede eliminar mientras contenga subcarpetas",
+        "deleteSuccess": "Carpeta eliminada",
+        "deleteTitle": "¿Eliminar la carpeta global «{name}»?",
+        "emptyStateDescription": "Gestiona tus carpetas globales aquí.",
+        "emptyStateTitle": "Aún no hay carpetas globales",
+        "loadError": "No se pudieron cargar las carpetas globales",
+        "nameLabel": "Nombre de la carpeta",
+        "namePlaceholder": "Introduzca un nombre de carpeta...",
+        "nameReservedError": "No se puede crear una carpeta llamada «{name}» en el primer nivel jerárquico.",
+        "nameTakenByFoldersError": "Ya existe una carpeta llamada «{name}» en este nivel en los portales de documentos existentes.",
+        "nameTakenError": "Ya existe una carpeta con este nombre en el mismo nivel jerárquico.",
+        "noResultsDescription": "Prueba con un término de búsqueda diferente.",
+        "noResultsTitle": "No se encontró ninguna carpeta",
+        "rename": "Cambiar nombre",
+        "renameDescription": "El nombre de la carpeta actualizado se utilizará en todos los portales de documentos nuevos y existentes.",
+        "renameSuccess": "Carpeta renombrada",
+        "renameTitle": "Cambiar el nombre de la carpeta global «{name}»",
+        "renameWarning": "Esto sobrescribirá el nombre de la carpeta en todos los portales de documentos existentes.",
+        "saveError": "No se pudo guardar la carpeta",
+        "searchPlaceholder": "Buscar en carpetas globales",
+        "toggleFolder": "Expandir o contraer la carpeta «{name}»"
     },
     "sw-budget": {
         "detail": {
@@ -1580,6 +1715,352 @@
             "columnOrganizationUnit": "Unidades organizativas",
             "columnOrganizationUnitEmpty": "Sin unidad"
         },
+        "documentPortal": {
+            "activityList": {
+                "loadingLabel": "Cargando actividades…"
+            },
+            "archive": {
+                "cancel": "Cancelar descarga",
+                "cancelMessage": "¿Está seguro de que desea cancelar la preparación de este archivo ZIP?",
+                "cancelTitle": "¿Cancelar la preparación del ZIP?",
+                "download": "Descargar",
+                "preparing": "Preparando el archivo ZIP",
+                "ready": "El archivo ZIP está listo"
+            },
+            "autoRenamedTooltip": "El sufijo «(1)» se agregó automáticamente después de crear una carpeta global con el mismo nombre. Puede cambiar el nombre de la carpeta local manualmente.",
+            "breadcrumb": {
+                "ariaLabel": "Navegación por carpetas",
+                "rootLabel": "Visión general"
+            },
+            "bulkDownloadError": "No se pudieron descargar los documentos seleccionados.",
+            "categoryColumn": "Categoría",
+            "categoryDeassignSuccess": "Se ha eliminado la asignación de categoría",
+            "categoryFilter": "Categoría",
+            "categoryFilterPlaceholder": "Categoría",
+            "categoryManagementSubtitle": "Los cambios se guardan automáticamente y se aplican inmediatamente.",
+            "categoryManagementTitle": "Categorías del portal de documentos",
+            "categoryReassignSuccess": "Categoría de archivo actualizada",
+            "contextMenu": {
+                "createSubfolder": "Crear nueva subcarpeta",
+                "download": "Descargar",
+                "jumpToSource": "Ir a la fuente",
+                "manageCategory": "Administrar categoría",
+                "preview": "Vista previa",
+                "rename": "Cambiar nombre",
+                "showHistory": "Mostrar historial"
+            },
+            "createFolder": "Crear carpeta",
+            "createFolderError": "No se pudo crear la carpeta",
+            "createFolderSuccess": "Carpeta creada",
+            "createFolderTitle": "Crear nueva carpeta",
+            "createNewFolder": "Crear nueva carpeta",
+            "createSubfolder": "Crear",
+            "createSubfolderSuccess": "Subcarpeta creada",
+            "createSubfolderTitle": "Crea una nueva subcarpeta en «{name}»",
+            "createdAtColumn": "Creado en",
+            "createdByColumn": "Creado por",
+            "dateFilter": {
+                "currentMonth": "Mes actual",
+                "currentYear": "Año actual",
+                "last12Months": "Últimos 12 meses",
+                "last3Months": "Últimos 3 meses",
+                "last6Months": "Últimos 6 meses",
+                "last7Days": "Últimos 7 días",
+                "lastYear": "El año pasado",
+                "placeholder": "Selecciona un intervalo de fechas",
+                "previousMonth": "Mes anterior",
+                "today": "Hoy",
+                "yesterday": "Ayer"
+            },
+            "deleteDocumentSuccess": "Archivo eliminado",
+            "deleteError": "«{name}» no se pudo eliminar",
+            "deleteFolderSuccess": "Carpeta eliminada",
+            "deleteModal": {
+                "fileDescription": "¿Estás seguro de que deseas borrar «{name}»?",
+                "fileTitle": "Eliminar documento",
+                "folderDescription": "¿Estás seguro de que deseas eliminar la carpeta «{name}»? Esto también eliminará todas las subcarpetas y los documentos que contenga.",
+                "folderTitle": "Eliminar carpeta"
+            },
+            "deselectItem": "Deseleccionar {name}",
+            "deselectingItems": "Anular la selección de los elementos",
+            "downloadError": "No se pudo descargar «{name}»",
+            "downloadSelected": "Descarga seleccionada",
+            "duplicateError": "«{name}» no se pudo duplicar",
+            "duplicateSuccess": "Archivo duplicado",
+            "editModal": {
+                "categoryLabel": "Categoría",
+                "categoryPlaceholder": "Selecciona una categoría...",
+                "fileFormatHelpText": "El formato del archivo se detecta en función de la extensión del archivo cargado. Si el formato detectado es incorrecto, puedes cambiarlo manualmente.",
+                "fileFormatLabel": "Formato de archivo",
+                "fileFormatPlaceholder": "Seleccione un formato de archivo...",
+                "fileNameCheckError": "No se pudo comprobar el nombre del archivo. Inténtelo de nuevo.",
+                "fileNameDuplicate": "Ya existe un archivo con este nombre en el mismo nivel jerárquico.",
+                "fileNameLabel": "Nombre del archivo",
+                "fileSaveSuccess": "Cambios de archivo guardados",
+                "fileTitle": "Editar archivo",
+                "folderNameLabel": "Nombre de la carpeta",
+                "folderSaveSuccess": "Cambios de carpeta guardados",
+                "folderTitle": "Editar carpeta",
+                "invalidCategoryReference": "La categoría seleccionada ya no está disponible. Selecciona otra categoría.",
+                "notifications": {
+                    "adminRecipientsLabel": "Destinatarios de usuarios administradores",
+                    "customerRecipientsLabel": "Destinatarios de usuarios clientes",
+                    "enableHelpText": "El usuario que suba el documento siempre recibirá una notificación por correo electrónico.",
+                    "enableLabel": "Habilitar las notificaciones",
+                    "recipientsLoadError": "No se pudieron cargar los destinatarios del cliente. Vuelva a intentarlo más tarde.",
+                    "recipientsPlaceholder": "Selecciona usuarios"
+                },
+                "relatedToLabel": "Relacionado con",
+                "relatedToPlaceholder": "Selecciona un pedido, cotización o devolución…",
+                "saveError": "No se pudieron guardar los cambios"
+            },
+            "emptyState": {
+                "noResultsDescription": "Edita los filtros o los términos de búsqueda para encontrar resultados.",
+                "noResultsHeadline": "No se ha encontrado ningún artículo",
+                "searchInAllFolders": "Buscar en todas las carpetas"
+            },
+            "fileFormatColumn": "Formato de archivo",
+            "fileFormatFilter": "Formato de archivo",
+            "fileNameExistsError": "Ya existe un archivo con este nombre en el nivel jerárquico",
+            "fileSizeColumn": "Tamaño del archivo",
+            "filterButtonLabel": "Más filtros",
+            "filterCreatedAt": "Creado en",
+            "filterCreatedBy": "Creado por",
+            "filterCreatedByPlaceholder": "Selecciona un creador",
+            "filterCurrency": "Moneda",
+            "filterCurrencyPlaceholder": "Selecciona una moneda",
+            "filterValue": "Valor",
+            "filterValueEndClearLabel": "Borrar valor final",
+            "filterValueEndPlaceholder": "Valor final",
+            "filterValueStartClearLabel": "Borrar valor inicial",
+            "filterValueStartPlaceholder": "Valor inicial",
+            "filtersTitle": "Filtros",
+            "folderFileFormat": "Carpeta",
+            "folderNameDuplicate": "Ya existe una carpeta con este nombre en el mismo nivel jerárquico.",
+            "folderNameExistsError": "Ya existe una carpeta con este nombre en el nivel jerárquico",
+            "folderNameLabel": "Nombre de la carpeta",
+            "folderNameRequired": "Introduzca un nombre de carpeta.",
+            "globalFolderCannotMove": "Las carpetas globales no se pueden mover",
+            "globalFolderDeleteTooltip": "Las carpetas globales no se pueden eliminar",
+            "globalFolderTooltip": "No se puede cambiar el nombre de las carpetas globales",
+            "invalidValueRange": "El valor inicial debe ser inferior o igual al valor final.",
+            "itemsSelected": "{count} artículo seleccionado | {count} artículos seleccionados",
+            "lastUpdatedColumn": "Última actualización",
+            "leaveModal": {
+                "leave": "Abandonar el portal",
+                "message": "Al salir, se cancelará la preparación del archivo ZIP. La descarga no se iniciará.",
+                "stay": "Permanezca en el portal",
+                "title": "¿Salir del portal de documentos?"
+            },
+            "loadError": "No se pudieron cargar los datos del portal de documentos",
+            "loadMore": "Cargar más",
+            "loadingMore": "Cargando más artículos…",
+            "manageCategoryError": "La categoría de «{name}» no se pudo cambiar",
+            "manageCategoryModal": {
+                "assignOption": "Asignar categoría al artículo seleccionado",
+                "assignSelectedItemsOption": "Asignar categoría a los artículos seleccionados",
+                "bulkTitle": "Administrar categoría de archivo - {count} item | Administrar categoría de archivo - {count} items",
+                "categoryLabel": "Categoría",
+                "categoryPlaceholder": "Selecciona una categoría",
+                "fileTitle": "Gestionar la categoría del archivo «{name}»",
+                "noCategoryTooltip": "Este archivo no tiene ninguna categoría que eliminar.",
+                "removeOption": "Eliminar categoría del artículo seleccionado",
+                "removeSelectedItemsOption": "Eliminar categoría de los artículos seleccionados"
+            },
+            "manageFileCategories": "Administrar categorías de archivos",
+            "moveError": "«{name}» no se pudo mover",
+            "moveSuccess": "«{name}» se trasladó a «{folder}»",
+            "nameColumn": "Nombre",
+            "navigationHistory": {
+                "backHistoryLabel": "Haga clic para volver",
+                "forwardHistoryLabel": "Haga clic para seguir adelante"
+            },
+            "noAssignment": "Sin asignación",
+            "organizationUnitColumn": "Unidad organizativa",
+            "previewError": "No se pudo abrir «{name}»",
+            "relatedFolderHelpText": "Enlaza esta carpeta a un pedido, cotización, devolución u otra referencia existente para proporcionar contexto adicional.",
+            "relatedFolderLabel": "Relacionado con",
+            "relatedFolderPlaceholder": "Seleccione una carpeta existente",
+            "relatedToColumn": "Relacionado con",
+            "relatedToFilter": "Relacionado con",
+            "renameError": "No se pudo cambiar el nombre de «{name}»",
+            "renameModal": {
+                "fileNameLabel": "Nombre del archivo",
+                "fileNameTakenError": "Ya existe un archivo con este nombre en el mismo nivel jerárquico.",
+                "fileTitle": "Cambiar el nombre del archivo «{name}»",
+                "folderNameLabel": "Nombre de la carpeta",
+                "folderNameTakenError": "Ya existe una carpeta con este nombre en el mismo nivel jerárquico.",
+                "folderTitle": "Cambiar el nombre de la carpeta «{name}»"
+            },
+            "renameSuccess": "Se cambió el nombre de «{name}» a «{newName}»",
+            "resetAllFilters": "Restablecer todos los filtros",
+            "searchPlaceholder": "Búsqueda",
+            "selectItem": "Selecciona {name}",
+            "selectedFiles": "{count} archivo seleccionado | {count} archivos seleccionados",
+            "selectingItems": "Selección de artículos",
+            "settingsButtonLabel": "Configuración del portal de documentos",
+            "sidebar": {
+                "closeLabel": "Cerrar detalles",
+                "history": {
+                    "actions": {
+                        "document_create": "Archivo creado",
+                        "document_delete": "Archivo eliminado",
+                        "document_download": "Archivo descargado",
+                        "document_duplicate": "Creado por duplicado",
+                        "document_update": "Archivo actualizado",
+                        "document_upload": "Archivo subido",
+                        "folder_create": "Carpeta creada",
+                        "folder_delete": "Carpeta eliminada",
+                        "folder_update": "Carpeta actualizada"
+                    },
+                    "afterLabel": "Nuevo valor:",
+                    "beforeLabel": "Valor anterior:",
+                    "changesLabel": "Cambios",
+                    "emptyStateDescription": "Las acciones relacionadas con este artículo se mostrarán aquí.",
+                    "emptyStateHeadline": "Aún no hay historia",
+                    "fields": {
+                        "categoryId": "Categoría:",
+                        "createdBy": "Creado por:",
+                        "documentFormat": "Formato de archivo:",
+                        "fileExtension": "Extensión de archivo:",
+                        "fileName": "Nombre del archivo:",
+                        "folderId": "Archivo movido:",
+                        "name": "Nombre de la carpeta:",
+                        "parentId": "Carpeta movida:",
+                        "relatedFolderId": "Relacionado con:"
+                    },
+                    "reasonLabel": "Motivo",
+                    "reasons": {
+                        "category_auto_assigned": "Asignado por la automatización global",
+                        "category_deactivated_global": "Categoría desactivada en la configuración global",
+                        "category_deactivated_local": "Categoría desactivada en la configuración local",
+                        "category_deactivated_reassigned_global": "Categoría desactivada y reasignada en la configuración global",
+                        "category_deactivated_reassigned_local": "Categoría desactivada y reasignada en la configuración local",
+                        "category_deleted_global": "Categoría eliminada en la configuración global",
+                        "category_deleted_local": "Categoría eliminada en la configuración local",
+                        "category_deleted_reassigned_global": "Categoría eliminada y reasignada en la configuración global",
+                        "category_deleted_reassigned_local": "Categoría eliminada y reasignada en la configuración local",
+                        "category_name_conflict": "Se cambió el nombre de la categoría debido a un conflicto global de nombres",
+                        "category_renamed_global": "Categoría renombrada en la configuración global",
+                        "category_renamed_local": "Categoría renombrada en la configuración local",
+                        "file_name_conflict": "Se cambió el nombre del archivo debido a un conflicto de nombres de archivos del sistema",
+                        "folder_created_global": "Carpeta creada en la configuración global",
+                        "folder_name_conflict": "Se cambió el nombre de la carpeta debido a un conflicto global de nombres de carpetas",
+                        "folder_released_global": "Carpeta global eliminada en la configuración B2B. Se conserva en este portal de documentos porque contiene archivos o subcarpetas personalizados.",
+                        "folder_renamed_global": "Se cambió el nombre de la carpeta en la configuración global"
+                    },
+                    "rootFolderLabel": "Visión general",
+                    "unassignedLabel": "Sin asignación",
+                    "unknownActorLabel": "Desconocido",
+                    "unknownReferenceLabel": "Referencia no disponible"
+                },
+                "messageComposer": {
+                    "deliveryNotice": "Los mensajes se enviarán al cliente de inmediato",
+                    "inputLabel": "Mensaje",
+                    "label": "Compositor de mensajes",
+                    "placeholder": "Escribe un mensaje...",
+                    "sendError": "No se ha podido enviar tu mensaje. Inténtalo de nuevo.",
+                    "sendLabel": "Enviar mensaje"
+                },
+                "messages": {
+                    "emptyDescription": "Los mensajes de este artículo aparecerán aquí.",
+                    "emptyHeadline": "Aún no hay mensajes",
+                    "listLabel": "Mensajes",
+                    "seenError": "No se han podido marcar los mensajes como leídos. Vuelva a abrirlos para volver a intentarlo.",
+                    "unreadLabel": "Mensaje no leído"
+                },
+                "metadata": {
+                    "additionalInformation": "Información adicional",
+                    "adminUserRecipients": "Destinatarios de usuarios administradores",
+                    "customerUserRecipients": "Destinatarios de usuarios clientes",
+                    "fileInformation": "Información del archivo",
+                    "folderInformation": "Información de la carpeta",
+                    "notificationRecipients": "Receptores de las notificaciones",
+                    "opensInNewTab": "Se abre en una pestaña nueva",
+                    "order": "Pedido",
+                    "permissionDenied": "No tiene permiso para ver esta información.",
+                    "quote": "Cita",
+                    "referenceUnavailable": "El registro vinculado ya no está disponible",
+                    "source": "Fuente"
+                },
+                "preview": {
+                    "openLabel": "Abre {name} (se abre en una pestaña nueva o descarga el archivo)",
+                    "unavailableLabel": "No hay vista previa de archivos disponible"
+                },
+                "tabListLabel": "Detalles del artículo",
+                "tabs": {
+                    "common": "Información",
+                    "history": "Historia",
+                    "messages": "Mensajes"
+                }
+            },
+            "sync": {
+                "available": "Hay documentos nuevos o actualizados disponibles.",
+                "backToOverview": "Volver al resumen",
+                "checking": "Comprobando si hay actualizaciones...",
+                "current": "Todos los documentos están actualizados.",
+                "error": "No se pudieron comprobar las actualizaciones. Vuelva a intentarlo.",
+                "folder-gone": "Se ha eliminado esta carpeta.",
+                "refresh": "Refrescar",
+                "refreshing": "Actualizando documentos...",
+                "retry": "Inténtalo de nuevo",
+                "success": "Los documentos se actualizaron correctamente."
+            },
+            "systemDocumentCannotMove": "Los archivos del sistema no se pueden mover",
+            "systemFileDeleteTooltip": "Los archivos del sistema no se pueden eliminar",
+            "systemFileDuplicateTooltip": "Los archivos del sistema no se pueden duplicar",
+            "systemFileRenameTooltip": "No se puede cambiar el nombre de los archivos del sistema",
+            "systemFolderCannotMove": "Las carpetas del sistema no se pueden mover",
+            "systemFolderDeleteTooltip": "Las carpetas del sistema no se pueden eliminar",
+            "systemFolderTooltip": "No se puede cambiar el nombre de las carpetas del sistema",
+            "tabLabel": "Portal de documentos",
+            "toggleItem": "Expandir o contraer {name}",
+            "treeTable": {
+                "general": {
+                    "treeHeadline": "Documentos"
+                }
+            },
+            "uploadDocument": "Cargar archivo",
+            "uploadModal": {
+                "categoryLabel": "Categoría",
+                "categoryPlaceholder": "Selecciona una categoría...",
+                "createError": "Se ha subido «{name}», pero no se ha podido añadir al portal de documentos",
+                "documentUploadLabel": "Carga de documentos",
+                "duplicateCheckError": "No se pudo comprobar el nombre del archivo. Inténtelo de nuevo.",
+                "duplicateNameError": "Ya existe un archivo llamado «{name}». Cambie el nombre del archivo e inténtelo de nuevo.",
+                "fileExtensionPlaceholder": "jpg",
+                "fileFormatHelpText": "El formato del archivo se detecta en función de la extensión del archivo cargado. Si el formato detectado es incorrecto, puedes cambiarlo manualmente.",
+                "fileFormatLabel": "Formato de archivo",
+                "fileFormatPlaceholder": "Seleccione un formato de archivo...",
+                "fileNameDuplicate": "Ya existe un archivo llamado «{name}» en esta carpeta.",
+                "fileNameLabel": "Nombre del archivo",
+                "fileSizeError": "El tamaño del archivo no debe superar el {limit}.",
+                "fileTypeError": "Formato de archivo no compatible. Cargue uno de los siguientes tipos de archivo: {types}.",
+                "maxFileSizeHint": "El tamaño máximo del archivo es {limit}.",
+                "notifications": {
+                    "adminRecipientsLabel": "Destinatarios de usuarios administradores",
+                    "customerRecipientsLabel": "Destinatarios de usuarios clientes",
+                    "enableHelpText": "El usuario que suba el documento siempre recibirá una notificación por correo electrónico.",
+                    "enableLabel": "Habilitar las notificaciones",
+                    "recipientsLoadError": "No se pudieron cargar los destinatarios del cliente. Desactiva y vuelve a activar las notificaciones para volver a intentarlo.",
+                    "recipientsPlaceholder": "Selecciona usuarios"
+                },
+                "relatedToHelpText": "Vincula el documento a la carpeta de un pedido o cotización. Permanece archivado en la carpeta que está viendo actualmente.",
+                "relatedToLabel": "Relacionado con",
+                "relatedToPlaceholder": "Selecciona un pedido, cotización o devolución…",
+                "submit": "Cargar",
+                "title": "Carga de archivos",
+                "uploadError": "No se pudo iniciar la carga del archivo",
+                "uploadFailedError": "No se pudo subir «{name}»",
+                "urlLabel": "URL"
+            },
+            "uploadOptionsLabel": "Mostrar opciones de carga",
+            "uploadRefreshError": "Se ha subido el archivo, pero sus detalles o el anuncio no se han podido actualizar. Actualiza la página para volver a intentarlo.",
+            "uploadSuccess": "Archivo subido",
+            "valueColumn": "Valor",
+            "zugferdEmbeddedPdf": "ZUGFeRD PDF",
+            "zugferdXml": "XML de ZUGFeRD"
+        },
         "employee": {
             "assign": {
                 "clearSearch": "Borrar búsqueda",
@@ -1648,6 +2129,7 @@
             "labelSalesChannelInvitation": "Canal de ventas utilizado para la invitación",
             "labelStatus": "Estado",
             "notification": {
+                "companyLoadFailed": "No se pudieron cargar las empresas.",
                 "existingEmployeeEmail": "La dirección de correo electrónico ya está en uso.",
                 "inviteFailedMessage": "No se ha podido enviar la invitación.",
                 "inviteSuccessMessage": "Se envió la invitación.",
@@ -1749,9 +2231,13 @@
                     "title": "Permisos",
                     "tooltipDependenciesTitle": "El permiso depende de:",
                     "tree": {
+                        "groupHelpTexts": {
+                            "document_portal": "Los usuarios con esta función solo pueden ver información sobre los empleados y sus unidades organizativas, los pedidos, las devoluciones y las cotizaciones en el Portal de documentos."
+                        },
                         "groups": {
                             "approval_rule": "Gestión de reglas de aprobación",
                             "budget": "Gestión presupuestaria",
+                            "document_portal": "Portal de documentos",
                             "employee": "Gestión de empleados",
                             "order": "Pedidos",
                             "organization_unit": "Unidades organizativas",
@@ -1784,6 +2270,11 @@
                                 "read": {
                                     "all": "Ver todos los presupuestos"
                                 }
+                            },
+                            "document_portal": {
+                                "create": "Cargar y crear artículos",
+                                "delete": "Eliminar artículos",
+                                "update": "Editar artículos"
                             },
                             "employee": {
                                 "create": "Puede crear empleados",
@@ -1827,6 +2318,7 @@
                             "pending_order": {
                                 "approve_decline": "Puede aprobar o rechazar pedidos pendientes",
                                 "approve_decline_all": "Puede aprobar o rechazar todos los pedidos pendientes",
+                                "edit_items": "Editar artículos de pedidos pendientes",
                                 "read_all": "Puede ver todos los pedidos pendientes"
                             },
                             "quote": {
@@ -1841,6 +2333,9 @@
                                 "request": "Puede solicitar cotización",
                                 "request_change": "Puede solicitar un cambio de cotización",
                                 "request_line_item_price": "Solicitar un cambio del precio del artículo de la línea de cotización"
+                            },
+                            "return": {
+                                "manage": "Gestiona las devoluciones"
                             },
                             "role": {
                                 "create": "Puede crear roles",
@@ -1949,11 +2444,13 @@
             "accepted": "Aceptado",
             "adminRequested": "Solicitado por el administrador",
             "approved": "Aprobado",
+            "available": "Disponible",
             "budgetManagement": "Gestión presupuestaria",
             "budgetNotification": "Notificación de presupuesto",
             "changeRequest": "Solicitud de cambio",
             "created": "Creado",
             "declined": "Rechazado",
+            "documentPortal": "Portal de documentos",
             "done": "Terminado",
             "draft": "Borrador",
             "draftCreated": "Borrador creado",
@@ -1961,6 +2458,9 @@
             "expired": "Caducado",
             "inReview": "En revisión",
             "invite": "Invitar",
+            "label": "Etiqueta de envío",
+            "lineItemsChanged": "Artículos modificados",
+            "notification": "Notificación",
             "open": "Abierto",
             "orderApproval": "Aprobación del pedido",
             "orderReturn": "Devolución de pedidos",
@@ -2048,6 +2548,7 @@
     },
     "sw-flow-custom-event": {
         "flow-list": {
+            "document_portal_notification": "Portal de documentos: notificación",
             "employee_invite": "Se invitó a un nuevo empleado de B2B",
             "employee_recovery_request": "El empleado solicita una nueva contraseña",
             "employee_status_changed": "Se cambió el estado del empleado B2B",
@@ -2267,6 +2768,7 @@
             "emptyStateTiersTitle": "No hay niveles de precios por volumen configurados",
             "errorActionAmountRequired": "El campo de importe de la acción es obligatorio.",
             "errorCompanyAssignmentsRequired": "Se requiere al menos una asignación de empresa cuando se selecciona «Clientes empresariales».",
+            "errorCustomerGroupsRequired": "Se requiere al menos un grupo de clientes cuando se selecciona «Grupos de clientes».",
             "errorDiscountTypeRequired": "El campo de tipo de descuento es obligatorio.",
             "errorLoadingEntity": "Se ha producido un error al cargar la regla de precios individual.",
             "errorNameRequired": "El campo de nombre es obligatorio.",
@@ -2277,6 +2779,7 @@
             "errorValidFromRequired": "La fecha «Válido desde» es obligatoria cuando el rango de validez está habilitado.",
             "errorValidUntilRequired": "La fecha «Válido hasta» es obligatoria cuando el rango de validez está habilitado.",
             "helpTextApplyToAllProducts": "Si está habilitada, esta regla de precios se aplicará a todos los productos. De lo contrario, se aplicarán los filtros de productos configurados.",
+            "helpTextAssignedCustomerGroups": "Solo los clientes de los grupos de clientes seleccionados recibirán los precios ajustados.",
             "helpTextAssignedCustomers": "Solo los usuarios de los destinos seleccionados recibirán los precios ajustados.",
             "helpTextAssignedTags": "Solo los usuarios con las etiquetas seleccionadas recibirán los precios ajustados.",
             "helpTextCanBeCombined": "Si está habilitada, esta regla de precios se puede aplicar junto con otras reglas de precios individuales",
@@ -2292,6 +2795,7 @@
             "labelApplyToAllProducts": "Aplicar a todos los productos",
             "labelCanBeCombined": "Se puede combinar con todas las demás reglas de precios individuales",
             "labelCombinationMode": "Modo combinado",
+            "labelCustomerGroups": "Grupos de clientes",
             "labelCustomers": "Clientes",
             "labelDescription": "Descripción",
             "labelDiscountType": "Tipo de descuento",
@@ -2308,10 +2812,12 @@
             "messageSaveSuccess": "Se han guardado los precios individuales.",
             "messageValidationError": "Rellene correctamente todos los campos obligatorios.",
             "optionBusinessCustomers": "Empresas y unidades organizativas",
+            "optionCustomerGroups": "Grupos de clientes",
             "optionCustomerTags": "Etiquetas",
             "placeholderActionAmount": "Ingresa la cantidad...",
             "placeholderActionValue": "Introduzca el valor de la acción...",
             "placeholderCombinationMode": "Selecciona el modo de combinación...",
+            "placeholderCustomerGroups": "Seleccione un grupo de clientes...",
             "placeholderCustomers": "Seleccione clientes...",
             "placeholderDescription": "Introducir descripción...",
             "placeholderDiscountType": "Selecciona el tipo de descuento...",
@@ -2323,6 +2829,7 @@
             "placeholderValidUntil": "Selecciona fecha...",
             "scopeAllOrgUnits": "Todas las unidades organizativas seleccionadas",
             "scopeWholeCompany": "Toda la empresa seleccionada",
+            "sectionTitleAssignedCustomerGroups": "Grupos de clientes asignados",
             "sectionTitleAssignedCustomers": "Empresas y unidades organizativas asignadas",
             "sectionTitleAssignedTags": "Etiquetas asignadas",
             "tabConditions": "Condiciones",
@@ -2338,6 +2845,10 @@
             "companyFilter": {
                 "label": "Empresa cliente objetivo",
                 "placeholder": "Seleccione la empresa del cliente..."
+            },
+            "customerGroupFilter": {
+                "label": "Grupos de clientes objetivo",
+                "placeholder": "Seleccione grupos de clientes..."
             },
             "nameFilter": {
                 "label": "Nombre",
@@ -2370,6 +2881,7 @@
             "gridHeaderName": "Nombre",
             "gridHeaderPriority": "Prioridad",
             "gridHeaderTargetCompany": "Empresa cliente objetivo",
+            "gridHeaderTargetCustomerGroup": "Grupo de clientes objetivo",
             "gridHeaderTargetTag": "Etiqueta de cliente objetivo",
             "gridHeaderValidFrom": "Válido desde",
             "gridHeaderValidUntil": "Válido hasta",
@@ -2434,6 +2946,13 @@
                 "documentTypes": {
                     "partial_cancellation": "Cancelación parcial"
                 }
+            }
+        },
+        "documentModal": {
+            "partialCancellation": {
+                "helpTextReturn": "La cancelación parcial contiene solo los artículos y el envío reembolsado de esta devolución. En todas las cancelaciones, contiene todas las devoluciones completadas o aceptadas y los artículos cancelados del pedido.",
+                "labelReturn": "Regreso",
+                "optionAllCancellations": "Todas las cancelaciones del pedido"
             }
         }
     },
@@ -2633,6 +3152,9 @@
             "b2b_components_budget": {
                 "label": "Gestión presupuestaria"
             },
+            "b2b_components_document_portal": {
+                "label": "Portal de documentos"
+            },
             "b2b_components_organization": {
                 "label": "Unidades organizativas"
             },
@@ -2666,6 +3188,9 @@
             },
             "quote": {
                 "label": "Gestión de cotizaciones"
+            },
+            "return_management_settings": {
+                "label": "Devoluciones"
             },
             "spatial_scene": {
                 "label": "Editor de escenas"
@@ -2833,6 +3358,13 @@
                 "order": {
                     "returnNumber": "Número de devolución"
                 },
+                "order_return": {
+                    "customerNumber": "Número de cliente",
+                    "email": "Dirección de correo electrónico",
+                    "orderNumber": "Número de pedido",
+                    "returnNumber": "Número de devolución",
+                    "trackingCode": "Número de seguimiento"
+                },
                 "quote": {
                     "company": "Empresa",
                     "customerNumber": "Número de cliente",
@@ -2971,6 +3503,7 @@
             "messageEmptyDocument": "Aún no se ha añadido ningún documento",
             "messageEmptyItem": "Todavía no existen partidas",
             "messageNoFoundItem": "No se encontró ningún artículo",
+            "messageQuoteDeleted": "Otro usuario ha eliminado esta cita. Los cambios que no hayas guardado no se pueden guardar.",
             "messageQuoteOutdated": "Este presupuesto lo acaba de enviar otro usuario. Vuelva a cargar la página para ver la versión más reciente.",
             "messageReopenSuccess": "La cita #{quoteNumber} se reabrió correctamente",
             "messageResolved": "Mensaje resuelto",
@@ -3274,6 +3807,12 @@
             "errorSpatialSceneDuplicated": "Ya se ha añadido la escena \"{name}».",
             "spatialSceneLabel": "Escena"
         },
+        "serviceBanner": {
+            "askAdministrator": "Pida a un administrador que conceda los permisos en la configuración de los Servicios de Shopware.",
+            "description": "El editor de escenas ahora está disponible como un servicio de Shopware. Para cambiar a la nueva versión, conceda a los Servicios los permisos necesarios. Sus escenas, ajustes y configuraciones se transfieren automáticamente.",
+            "linkLabel": "Otorgar permisos en Shopware Services",
+            "title": "Cambie al nuevo editor de escenas"
+        },
         "sidebar": {
             "base": {
                 "position": {
@@ -3567,6 +4106,11 @@
             "aisearchTab": "Copiloto de IA"
         }
     },
+    "sw-settings-b2b-components": {
+        "documentPortal": {
+            "tabLabel": "Portal de documentos"
+        }
+    },
     "sw-settings-basic-information": {
         "captcha": {
             "label": {
@@ -3590,6 +4134,7 @@
         "registration": {
             "activateCheckbox": {
                 "budget_management_activate_feature": "Habilite la administración del presupuesto de componentes B2B",
+                "document_portal_activate_feature": "Habilitar el portal de documentos de componentes B2B",
                 "employee_management_activate_feature": "Habilite la gestión de empleados del componente B2B",
                 "order_approval_activate_feature": "Habilitar la aprobación de pedidos de componentes B2B",
                 "organization_units_activate_feature": "Habilitar unidades organizativas de componentes B2B",
@@ -3600,6 +4145,7 @@
             "activateHelptext": {
                 "features": {
                     "budget_management_activate_feature": "Gestión del presupuesto",
+                    "document_portal_activate_feature": "Portal de documentos",
                     "employee_management_activate_feature": "Administración de empleados",
                     "order_approval_activate_feature": "Aprobación del pedido",
                     "organization_units_activate_feature": "Unidades organizativas",
@@ -3632,6 +4178,85 @@
         "typeHelpText": "No todos los proveedores de SSO admiten todos los protocolos disponibles.\nCompruebe de antemano si el protocolo seleccionado es compatible con el proveedor de SSO que desee.",
         "typeLabel": "Protocolo",
         "typePlaceholder": "Seleccione el protocolo..."
+    },
+    "sw-settings-return-management": {
+        "general": {
+            "title": "Devoluciones"
+        },
+        "notification": {
+            "eligibilityRuleNotFound": "La regla de elegibilidad de devolución seleccionada ya no existe. Selecciona una regla para cada canal de ventas que tenga habilitadas las devoluciones de autoservicio.",
+            "eligibilityRuleNotFoundForSalesChannel": "La regla de elegibilidad para devoluciones seleccionada para el canal de ventas \"{salesChannel}\" ya no existe. Selecciona otra regla.",
+            "eligibilityRuleRequired": "Selecciona una regla de elegibilidad de devolución para cada canal de ventas que tenga habilitadas las devoluciones de autoservicio.",
+            "eligibilityRuleRequiredForSalesChannel": "Las devoluciones de autoservicio están habilitadas para el canal de ventas \"{salesChannel}«, pero no se ha seleccionado ninguna regla de elegibilidad para devoluciones.",
+            "saveSuccess": "Se ha guardado la configuración de devolución."
+        },
+        "reasonsCard": {
+            "buttonAddReason": "Añadir motivo de devolución",
+            "buttonRestoreInheritance": "Restaurar la herencia",
+            "columnActive": "Activo",
+            "columnPosition": "Posición",
+            "columnReason": "Motivo",
+            "deleteModalText": "¿Estás seguro de que deseas eliminar el motivo de devolución «{reason}»? Ya no estará disponible para nuevas devoluciones. Las devoluciones existentes que ya utilizan este motivo no se ven afectadas.",
+            "deleteModalTitle": "Eliminar motivo de devolución",
+            "errorDuplicateReason": "Ya existe un motivo de devolución con este nombre.",
+            "helpTextActive": "Los motivos de devolución activos se muestran a los clientes y se pueden seleccionar para nuevas devoluciones. La desactivación de un motivo no afecta a las devoluciones existentes.",
+            "messageDeleteError": "No se pudo eliminar el motivo de la devolución.",
+            "messageRestoreError": "No se pudieron restablecer los motivos de devolución heredados.",
+            "messageSaveError": "No se han podido guardar los motivos de la devolución.",
+            "placeholderReason": "Introduce un motivo...",
+            "restoreModalText": "¿Está seguro de que desea restaurar la herencia? Todos los cambios personalizados en los motivos de devolución de este canal de ventas se descartarán y se sustituirán por los ajustes heredados.",
+            "restoreModalTitle": "Restablecer los motivos de devolución heredados",
+            "subtitle": "Define los motivos por los que los clientes pueden seleccionar productos individuales al solicitar una devolución.",
+            "title": "Motivos de devolución",
+            "tooltipAddReasonSystemLanguage": "Los nuevos motivos de devolución solo se pueden añadir en el idioma predeterminado del sistema."
+        },
+        "returnableProductsCard": {
+            "addModalTitle": "Añadir restricción de devolución",
+            "buttonAddRestriction": "Agregar restricción",
+            "buttonRestoreInheritance": "Restaurar la herencia",
+            "columnPosition": "Posición",
+            "columnPriority": "Prioridad",
+            "columnProductStream": "Grupo de productos dinámico",
+            "columnReason": "Motivo de restricción",
+            "deleteModalText": "¿Estás seguro de que deseas eliminar la restricción de devolución para {productStream}? Si los productos de este grupo se incluyen en los productos retornables anteriores, volverán a ser retornables. Las devoluciones actuales no se ven afectadas.",
+            "deleteModalTitle": "Eliminar la restricción de devolución",
+            "editModalTitle": "Restricción de edición para {productStream}",
+            "emptyStateRestrictions": "Aún no hay restricciones de devolución",
+            "helpTextMode": "Elige qué productos pueden devolver los clientes mediante el autoservicio. Los administradores aún pueden devolver cualquier producto de forma manual.",
+            "helpTextReason": "Si no se proporciona ningún motivo, los clientes verán el mensaje genérico: «Este artículo no es apto para devolución».",
+            "helpTextRestrictions": "Las restricciones anulan la selección de productos retornables que se indica más arriba. Si un producto coincide con varios grupos, el grupo de mayor prioridad explica el motivo.",
+            "hintReason": "Se muestra a los clientes cuando el producto no es apto para devolución.",
+            "labelMode": "¿Qué productos pueden devolver los clientes?",
+            "labelModeAll": "Todos los productos",
+            "labelModeProductStreams": "Solo productos de grupos de productos dinámicos seleccionados",
+            "labelProductStreams": "Grupos de productos dinámicos",
+            "labelReason": "Motivo de restricción",
+            "labelRestrictionProductStream": "Grupos de productos dinámicos",
+            "messageDeleteError": "No se pudo eliminar la restricción de devolución.",
+            "messageRestoreError": "Los productos retornables heredados no se pudieron restaurar.",
+            "messageSaveAllSalesChannelsFirst": "Guarde los cambios para todos los canales de venta antes de eliminar la herencia.",
+            "messageSaveError": "No se pudieron guardar los productos retornables.",
+            "placeholderProductStreams": "Seleccione grupos de productos dinámicos",
+            "placeholderReason": "p. ej., los productos de higiene no se pueden devolver por motivos de salud",
+            "placeholderRestrictionProductStream": "Seleccione un grupo de productos dinámico",
+            "restoreModalText": "¿Está seguro de que desea restaurar la herencia? Todos los cambios personalizados en los productos retornables de este canal de ventas se descartarán y se reemplazarán por los ajustes heredados.",
+            "restoreModalTitle": "Restaure los productos retornables heredados",
+            "subtitleRestrictions": "Defina los grupos de productos que no se pueden devolver y proporcione un motivo para mostrárselo a los clientes.",
+            "textNoReason": "Sin motivo, se muestra el mensaje genérico",
+            "title": "Productos retornables",
+            "titleRestrictions": "Restricciones de devolución",
+            "tooltipAddRestrictionInherited": "Las restricciones se heredan de todos los canales de venta. Elimine la herencia para añadir restricciones a este canal de ventas.",
+            "tooltipAddRestrictionSystemLanguage": "Las nuevas restricciones de devolución solo se pueden agregar en el idioma predeterminado del sistema.",
+            "tooltipAlreadyRestricted": "Ya se ha añadido como restricción"
+        },
+        "settingsCard": {
+            "helpTextEnabled": "Cuando está habilitada, los clientes pueden solicitar devoluciones en el escaparate. Las devoluciones siempre se pueden crear manualmente en la Administración.",
+            "hintEligibilityRule": "La regla seleccionada determina cuándo los clientes pueden solicitar una devolución en la tienda.",
+            "labelEligibilityRule": "Regla de elegibilidad para devoluciones",
+            "labelEnabled": "Permitir a los clientes solicitar devoluciones",
+            "placeholderEligibilityRule": "Selecciona una regla...",
+            "title": "Devoluciones de autoservicio"
+        }
     },
     "sw-settings-search": {
         "notification": {
@@ -3848,6 +4473,8 @@
     "swag-b2b-features": {
         "budgetManagementDescription": "Sus clientes pueden definir y administrar los límites presupuestarios para controlar mejor los gastos de sus unidades organizativas.",
         "budgetManagementName": "Presupuestos",
+        "documentPortalDescription": "Sus clientes pueden acceder a los documentos de la empresa, cargarlos, descargarlos y colaborar en ellos en un portal de autoservicio.",
+        "documentPortalName": "Portal de documentos",
         "employeeManagementDescription": "Sus clientes pueden crear cuentas de empleados con funciones y permisos para realizar procesos de pedidos individuales.",
         "employeeManagementName": "Administración de empleados",
         "globalDefaults": {
@@ -3855,7 +4482,8 @@
             "description": "Seleccione los componentes B2B que deben estar habilitados de forma predeterminada para los clientes comerciales recién creados. Los cambios realizados después de la creación del cliente deben gestionarse en la configuración de la empresa correspondiente.",
             "emptyStateTitle": "No hay componentes B2B disponibles",
             "loadErrorTitle": "No se pudieron cargar los componentes B2B",
-            "saveSuccess": "Los componentes B2B predeterminados se guardaron correctamente."
+            "saveSuccess": "Los componentes B2B predeterminados se guardaron correctamente.",
+            "tabLabel": "Componentes B2B predeterminados"
         },
         "individualPricingDescription": "Gestione las reglas de precios individuales para los clientes B2B.",
         "individualPricingName": "Precios individuales",
@@ -3873,6 +4501,7 @@
             "activateHelpText": {
                 "features": {
                     "BUDGET_MANAGEMENT": "Gestión presupuestaria",
+                    "DOCUMENT_PORTAL": "Portal de documentos",
                     "EMPLOYEE_MANAGEMENT": "Administración de empleados",
                     "ORDER_APPROVAL": "Aprobación del pedido",
                     "ORGANIZATION_UNITS": "Unidades organizativas",
@@ -3968,50 +4597,183 @@
     "swag-return-management": {
         "changeStateModal": {
             "buttonUpdateStatus": "Actualizar",
+            "cancel": {
+                "button": "Cancelar devolución",
+                "description": "¿Estás seguro de que quieres cancelar la devolución {returnNumber}? Todos los precios de reembolso se establecerán automáticamente en {price}. Todos los artículos de esta devolución pasarán a ser «Cancelados» y los estados de los artículos del pedido original volverán a su estado anterior.",
+                "descriptionWithoutRestore": "¿Estás seguro de que quieres cancelar la devolución {returnNumber}? Todos los precios de reembolso se establecerán automáticamente en {price}. Todos los artículos de esta devolución se marcarán como «Cancelados».",
+                "title": "Cancelar devolución"
+            },
+            "decline": {
+                "button": "Declinación",
+                "description": "¿Estás seguro de que quieres rechazar la devolución {returnNumber}? Todos los precios de reembolso se establecerán automáticamente en {price}. Todos los artículos de esta devolución pasarán a ser «Rechazados» y los estados de los artículos del pedido original volverán a su estado anterior.",
+                "descriptionWithoutRestore": "¿Estás seguro de que quieres rechazar la devolución {returnNumber}? Todos los precios de reembolso se establecerán automáticamente en {price}. Todos los artículos de esta devolución se marcarán como «Rechazados».",
+                "title": "Rechazar devolución"
+            },
             "description": "¿Estás seguro de que quieres cambiar el estado de esta devolución a {state}?",
+            "finalize": {
+                "button": "Finalizar",
+                "description": "Al finalizar el borrador, la devolución estará disponible para el cliente en la tienda.",
+                "title": "Finaliza el borrador y envíalo al cliente"
+            },
+            "restoreHint": {
+                "action": "Tras confirmar, abre la pestaña general del pedido y utiliza «Establecer estado del artículo» para volver a poner los artículos en Abierto o Enviado.",
+                "reason": "El estado anterior de los artículos de esta devolución no se guardó, por lo que no se puede restaurar automáticamente."
+            },
+            "restoreQuantities": "Restaurar las cantidades devueltas para futuras devoluciones",
             "title": "Cambiar estado"
         },
+        "condition": {
+            "daysSinceStatus": {
+                "statePlaceholder": "Estado de devolución"
+            }
+        },
         "deleteLineItemModal": {
-            "description": "Este artículo ya se ha añadido a la devolución. ¿De verdad quieres eliminarlo del pedido y devolverlo? | Estos artículos ya están agregados para ser devueltos. ¿De verdad quieres eliminarlos del pedido y devolverlos?"
+            "buttonDelete": "Eliminar artículo | Eliminar artículos",
+            "description": "Este artículo ya se ha añadido a la devolución. ¿De verdad quieres eliminarlo del pedido y devolverlo? | Estos artículos ya están agregados para ser devueltos. ¿De verdad quieres eliminarlos del pedido y devolverlos?",
+            "title": "Eliminar artículo | Eliminar artículos"
         },
         "deleteReturnItemModal": {
-            "description": "¿De verdad quieres eliminar este artículo de la devolución? | ¿De verdad quieres eliminar estos artículos de la devolución?"
+            "description": "¿De verdad quieres eliminar este artículo de la devolución? | ¿De verdad quieres eliminar estos artículos de la devolución?",
+            "quantitiesRestored": "Se restaurarán los estados de los artículos del pedido original y las cantidades devueltas se podrán utilizar para futuras devoluciones.",
+            "title": "Eliminar artículo devuelto | Eliminar artículos devueltos"
         },
         "deleteReturnModal": {
             "confirmation": "¿Realmente desea eliminar esta devolución (#{returnNumber})?",
-            "warning": "El estado de los artículos no se actualizará.<br>Esto debe hacerse manualmente."
+            "quantitiesRestored": "Las cantidades devueltas se restaurarán automáticamente y se podrán utilizar para futuras devoluciones.",
+            "title": "Eliminar devolución"
         },
         "detail": {
-            "buttonReturnItems": "Devolver artículos",
+            "buttonCreateReturn": "Crear devolución",
             "buttonSetStatus": "Establecer estado",
             "contextMenuSetStatus": "Establecer estado",
             "messageErrorCreateReturnModal": "Solo los productos físicos y los artículos personalizados que no formen parte de la devolución o que no estén en estado Cancelado, Devolución o Devolución parcial se pueden añadir a una devolución.",
             "messageErrorSetStatusModal": "Solo el artículo del producto o el artículo personalizado pueden establecer el estado",
-            "tooltipChangeItemStatusManually": "Este artículo no existe en la devolución del pedido actual o ya se ha eliminado de la devolución del pedido. Actualice su estado (Abierto o Enviado) manualmente"
+            "tooltipChangeItemStatusManually": "Este artículo no existe en la devolución del pedido actual o ya se ha eliminado de la devolución del pedido. Actualice su estado (Abierto o Enviado) manualmente",
+            "tooltipDeleteLineItemInReturn": "Este artículo forma parte de una devolución y no se puede eliminar. Retírelo primero de la devolución.",
+            "tooltipDeleteSelectedItemsInReturn": "Algunos artículos seleccionados forman parte de una devolución y no se pueden eliminar. Elimínalos primero de la devolución.",
+            "tooltipReturnInProgress": "Ya hay una devolución en curso para este pedido."
         },
         "documentConfig": {
             "helpTextPartialCancellation": "No se puede crear una factura de cancelación parcial sin una factura."
         },
+        "filters": {
+            "amountTotalFilter": {
+                "label": "Reembolso total"
+            },
+            "customerNumberFilter": {
+                "label": "Número de cliente",
+                "placeholder": "Ingresa el número de cliente..."
+            },
+            "returnCreatedAtFilter": {
+                "label": "Creado en"
+            },
+            "returnNumberFilter": {
+                "label": "Número de devolución",
+                "placeholder": "Introduce el número de devolución..."
+            },
+            "salesChannelFilter": {
+                "label": "Canales de venta",
+                "placeholder": "Seleccione los canales de venta..."
+            },
+            "stateFilter": {
+                "label": "Estado de devolución",
+                "placeholder": "Selecciona el estado de la devolución..."
+            }
+        },
+        "general": {
+            "mainMenuItemGeneral": "Devoluciones",
+            "placeholderSearchBar": "Buscar todas las devoluciones..."
+        },
+        "itemDetailModal": {
+            "discountScope": {
+                "cart": "Descuento en el carrito de compras",
+                "delivery": "Descuento en los gastos de envío",
+                "set": "Descuento en un set",
+                "setgroup": "Descuento en un grupo determinado"
+            },
+            "errorItemNotAvailable": "Este artículo ya no está disponible para devolución. Retírelo de la devolución.",
+            "errorQuantityExceeded": "Reduce la cantidad de devolución a {quantity} o menos.",
+            "hintAvailableQuantity": "Disponible para devolución: {quantity}",
+            "hintReasonDeleted": "Este motivo se ha eliminado y ya no se puede seleccionar.",
+            "hintRefundAmountExceeded": "El importe del reembolso supera el importe del reembolso calculado.",
+            "labelCalculatedRefundAmount": "Importe de reembolso calculado",
+            "labelDiscount": "Descuento \"{name}\" {value}",
+            "labelDiscountWithoutValue": "Descuento \"{name}»",
+            "labelDiscountsFromOrder": "Descuentos con respecto al pedido original",
+            "labelReason": "Motivo de devolución",
+            "labelRefundAmount": "Importe del reembolso",
+            "placeholderReason": "Selecciona un motivo de devolución",
+            "title": "Editar artículo de devolución {name}"
+        },
+        "list": {
+            "columnCustomerCompany": "Empresa",
+            "columnCustomerName": "Nombre del cliente",
+            "columnReturnAmountTotal": "Reembolso total",
+            "columnReturnCreatedAt": "Creado en",
+            "columnReturnNumber": "Número de devolución",
+            "columnReturnOrder": "Número de pedido",
+            "columnReturnStatus": "Estado de devolución",
+            "columnSalesChannel": "Canal de ventas",
+            "messageEmpty": {
+                "description": "Las devoluciones creadas por clientes o administradores aparecerán aquí.",
+                "title": "Aún no hay devoluciones"
+            },
+            "textBulkDeleteConfirm": "¿Estás seguro de que quieres eliminar esta devolución? Eliminar esta devolución no actualizará el estado de los artículos en el pedido original. Puede que tengas que ajustarlos manualmente. | ¿Estás seguro de que quieres eliminar estas devoluciones de {count} ? La eliminación de estas devoluciones no actualizará el estado de los artículos en los pedidos originales. Es posible que tengas que ajustarlas manualmente.",
+            "textDeleteConfirm": "¿Estás seguro de que deseas eliminar la devolución {orderReturnNumber}? Eliminar esta devolución no actualizará el estado de los artículos en el pedido original. Es posible que tengas que ajustarlos manualmente.",
+            "textReturns": "Devoluciones",
+            "titleSidebarItemRefresh": "Refrescar"
+        },
         "notification": {
+            "labelErrorItemStateChange": "El elemento se guardó, pero no se pudo cambiar su estado: {message}",
+            "labelErrorItemStateChangeWithoutReason": "Se guardó el elemento, pero no se pudo cambiar su estado.",
             "labelErrorNoAction": "No se ha seleccionado ningún nuevo estado.",
+            "labelErrorRestoreCheck": "Se ha producido un error al comprobar si se puede restaurar el estado de los elementos: {message}",
+            "labelErrorRestoreCheckWithoutReason": "Se ha producido un error al comprobar si se puede restaurar el estado de los elementos.",
             "labelErrorStateChange": "Se ha producido un error al actualizar el estado: ",
+            "labelErrorStateChangeWithoutReason": "Se ha producido un error al actualizar el estado.",
+            "labelErrorUpdateItem": "No se pudo guardar el artículo: {message}",
+            "labelErrorUpdateItemWithoutReason": "No se pudo guardar el artículo.",
             "labelErrorUpdateRefund": "Se ha producido un error al actualizar el importe del reembolso",
             "messageErrorLineItemQuantity": "La cantidad del artículo pedido debe ser mayor o igual a la cantidad de devolución: {returnQuantity}",
-            "requiredFields": "Rellena todos los campos obligatorios."
+            "messageErrorLoadReturnQuantities": "No se han podido cargar las cantidades devueltas.",
+            "messageErrorLoadReturnReasons": "No se han podido cargar los motivos de la devolución.",
+            "messageErrorLoadReturnStates": "No se pudieron cargar los estados de devolución."
         },
         "openReturnDetails": {
             "fieldComment": "Comentario",
-            "fieldTotalAmount": "Importe total"
+            "fieldStatus": "Estado"
+        },
+        "orderList": {
+            "columnLatestReturn": "Última devolución",
+            "filterLatestReturn": "Fecha de devolución"
         },
         "returnCard": {
+            "buttonFinalizeDraft": "Finalizar el borrador",
             "excludedTax": "IVA excluido:",
             "generalTab": {
+                "headlineNotes": "Notas e información para el cliente",
                 "headlineOrderState": "Estado de devolución",
-                "items": "(Sin artículos) | ({total} artículo) | ({total} artículos)",
-                "labelComment": "Comentario",
+                "headlineShipping": "Envío",
+                "hintCustomerComment": "Se muestra al cliente en el escaparate.",
+                "hintInternalComment": "Solo visible en la Administración.",
+                "labelCreatedAt": "Creado en",
+                "labelCreatedBy": "Creado por",
+                "labelCustomerComment": "Información adicional",
                 "labelGeneralInformation": "Información",
-                "numberOfProducts": "Cantidad de productos",
-                "placeholderComment": "Introduce un comentario..."
+                "labelInternalComment": "Comentario interno",
+                "labelLabelFormat": "Formato de etiqueta de envío",
+                "labelReturnLabel": "Etiqueta de envío",
+                "labelTotalItems": "Total de artículos devueltos",
+                "labelTotalRefund": "Reembolso total",
+                "labelTrackingCode": "Número de seguimiento de devolución",
+                "optionLabelFormatFile": "Expediente",
+                "optionLabelFormatUrl": "URL",
+                "placeholderComment": "Introduce un comentario...",
+                "placeholderCustomerComment": "Agregar información para el cliente...",
+                "placeholderInternalComment": "Añadir un comentario interno...",
+                "placeholderLabelUrl": "Ingresa la URL...",
+                "placeholderTrackingCode": "Introduce el número de seguimiento...",
+                "tooltipStateSelectBlocked": "Ya hay otra devolución abierta. Ciérrala antes de volver a abrir esta devolución."
             },
             "labelReturnCreated": "Devolución creada el {time} por {user}",
             "labelTitle": "Regreso #{returnNumber}",
@@ -4028,29 +4790,32 @@
             "summaryLabelAmount": "Total",
             "summaryLabelAmountTotal": "Reembolso total con IVA incluido",
             "summaryLabelAmountWithoutTaxes": "Reembolso total sin IVA",
-            "summaryLabelShippingCosts": "Gastos de envío",
-            "summaryLabelTaxes": "más {taxRate} % IVA"
+            "summaryLabelItemsSubtotal": "Subtotal de artículos",
+            "summaryLabelRefundShippingCosts": "Reembolsar los gastos de envío",
+            "summaryLabelTaxes": "más {taxRate} % IVA",
+            "tooltipFinalizeBlocked": "Ya hay otra devolución abierta. Este borrador no puede finalizarse hasta que se cierre la otra declaración.",
+            "tooltipFinalizeQuantitiesUnavailable": "Algunos artículos ya no están disponibles para devolución. Ajusta las cantidades devueltas antes de finalizar el borrador."
         },
         "returnFilter": {
             "label": "Estado de devolución",
             "placeholder": "Selecciona el estado de la devolución..."
         },
         "returnItemGrid": {
-            "buttonSetStatus": "Establecer estado",
-            "buttonUpdateRefund": "Actualizar reembolso",
+            "buttonAddItems": "Añadir artículos",
+            "buttonRemoveFromReturn": "Eliminar de la devolución",
+            "columnDiscounted": "Con descuento",
             "columnPriceGross": "Precio bruto",
             "columnPriceNet": "Precio neto",
             "columnPriceTaxFree": "Precio (libre de impuestos)",
             "columnProductName": "Nombre del producto",
             "columnQuantity": "Cantidad",
+            "columnReason": "Motivo",
             "columnRefund": "Reembolso",
             "columnStatus": "Estado",
             "columnSubTotal": "Total",
             "columnTax": "Tipo impositivo",
             "contextMenuDelete": "Eliminar de la devolución",
             "contextMenuOpenReturnDetails": "Abrir detalle del artículo",
-            "contextMenuReturn": "Devolver artículo",
-            "contextMenuSetStatus": "Establecer estado",
             "contextMenuShowProduct": "Mostrar producto",
             "discountWarning": {
                 "textCheckRefundAmount": "Compruebe y actualice el importe del reembolso",
@@ -4058,7 +4823,9 @@
                 "textOrderHasDiscount": "Este pedido incluye artículos promocionales o de crédito:"
             },
             "placeholderSearchBarItem": "Buscar artículo...",
-            "textNoItemFound": "No se encontró ningún artículo",
+            "tooltipItemProcessed": "Los artículos devueltos o rechazados no se pueden retirar.",
+            "tooltipRemoveAllItems": "Una devolución necesita al menos un artículo. En su lugar, elimina la devolución.",
+            "tooltipReturnClosed": "Las devoluciones cerradas ya no se pueden cambiar.",
             "tooltipSuggestedPrice": "El precio de reembolso del producto depende de las promociones.<br>Precio sugerido: {price}"
         },
         "returnModal": {
@@ -4070,15 +4837,33 @@
             "columnReturnQuantity": "Cantidad de devolución",
             "includesShippingCosts": "Incluidos los gastos de envío",
             "messageErrorNoItemHasQuantity": "Debe tener al menos 1 artículo de línea con una cantidad superior a 0 para crear una devolución",
+            "messageErrorReturnQuantity": "Selecciona una cantidad de devolución completa entre 1 y la cantidad disponible para cada artículo seleccionado.",
             "messagePreventAddItem": "Este artículo ya forma parte de la devolución o su estado es Cancelado, Devolución o Devolución parcial.",
             "placeholderComment": "Introducir comentario...",
-            "subtitle": "Return #{returnNumber} ({state}) creado el {time} por {user}",
             "title": "Devolver artículos",
-            "titleEmptyState": "No se han añadido artículos aceptables"
+            "titleAddItems": "Añadir artículos"
+        },
+        "selectReturnItemsModal": {
+            "columnAmount": "Monto",
+            "columnAvailable": "Disponible para devolver",
+            "columnProduct": "Producto",
+            "columnUnitPrice": "Precio unitario",
+            "labelReturnReason": "Motivo de devolución",
+            "labelSelectAll": "Selecciona todos los artículos aptos",
+            "placeholderReturnReason": "Selecciona un motivo de devolución",
+            "title": "Selecciona los artículos del pedido {orderNumber} para devolver",
+            "tooltipAlreadyInReturn": "Este artículo ya se ha añadido. Edítalo o elimínalo de la devolución en el resumen de devoluciones.",
+            "tooltipAlreadyReturned": "No queda ninguna cantidad por devolver para este artículo.",
+            "tooltipCancelled": "Este artículo se canceló y no se puede devolver."
+        },
+        "selfServiceAnnouncement": {
+            "buttonReviewSettings": "Revisar la configuración",
+            "text": "Revisa los motivos de devolución y la configuración de elegibilidad para asegurarte de que las devoluciones funcionen según lo esperado para tus clientes.",
+            "title": "Nueva configuración de devolución disponible"
         },
         "setStatusModal": {
+            "buttonUpdateStatus": "Estado de actualización",
             "labelStatus": "Estado",
-            "positions": "posiciones {quantity}",
             "title": "Establecer estado - No hay elementos seleccionados | Establecer estado - {content} | Establecer estado - {content} posiciones"
         },
         "tabReturns": "Devoluciones"

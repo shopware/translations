@@ -11,6 +11,9 @@
         }
     },
     "commercial": {
+        "b2b": {
+            "backToCustomerDetails": "Müşteri detayları"
+        },
         "checkout-sweetener": {
             "activateAiCopilot": "AI Copilot tarafından oluşturulan ödeme mesajlarını etkinleştirme",
             "availabilityRule": "Kullanılabilirlik kuralı",
@@ -61,7 +64,8 @@
                     "labelPlans": "Abonelik planları",
                     "placeholderPlans": "Abonelik planlarını seçin...",
                     "title": "Abonelikler"
-                }
+                },
+                "deleteWarning": "Silme işlemi, bir sonraki vadesi geldiğinde {count} aboneliğini iptal eder ve müşteri iptal e-postasını alır. | Silme işlemi bir sonraki vadesi geldiğinde {count} aboneliklerini iptal eder ve her müşteri iptal e-postasını alır."
             },
             "settings": {
                 "activeLabel": "Aktif",
@@ -302,7 +306,9 @@
         "businessEvents": {
             "budget_management_budget_notification": "Bütçe bildirimi",
             "checkout_order_return_created": "Sipariş iadesi oluşturuldu",
+            "checkout_order_return_label_available": "İade nakliye etiketi mevcut",
             "checkout_subscription_placed": "Abonelik oluşturuldu",
+            "order_approval_pending_order_line_items_changed": "Bekleyen Sipariş Öğeleri Değiştirildi",
             "order_approval_pending_order_requested": "Bekleyen Sipariş Talep Edildi",
             "quote_admin_requested": "Teklif yöneticisi istendi",
             "quote_change_request": "Teklif değişikliği talebi",
@@ -312,9 +318,11 @@
             "state_enter_b2b_components_pending_order_state_declined": "Bekleyen Sipariş Reddedildi",
             "state_enter_b2b_components_pending_order_state_ordered": "Bekleyen Sipariş Sipariş",
             "state_enter_order_return_state_cancelled": "Sipariş iade durumu iptal edildi giriyor",
+            "state_enter_order_return_state_declined": "İade reddedilmiş durumuna girer",
             "state_enter_order_return_state_done": "Sipariş iadesi durumu bitti girer",
             "state_enter_order_return_state_in_progress": "Sipariş iadesi devam eden duruma giriyor",
             "state_enter_order_return_state_open": "Sipariş iadesi açık duruma girer",
+            "state_enter_order_return_state_requested": "İade istenen durumu girer",
             "state_enter_quote_state_accepted": "Teklif kabul edilmiş duruma girer",
             "state_enter_quote_state_declined": "Teklif reddedilmiş durumu girer",
             "state_enter_quote_state_draft": "Teklif durum taslağına girer",
@@ -328,9 +336,11 @@
             "state_enter_subscription_state_flagged_cancelled": "Abonelik iptal için işaretlenmiş duruma girer",
             "state_enter_subscription_state_paused": "Abonelik duraklatılmış duruma girer",
             "state_leave_order_return_state_cancelled": "Sipariş iadesi durumu iptal edildi",
+            "state_leave_order_return_state_declined": "İade bırakma durumu reddedildi",
             "state_leave_order_return_state_done": "Sipariş iadesi durumu bitti",
             "state_leave_order_return_state_in_progress": "Sipariş iadesi durumu devam etmekte",
             "state_leave_order_return_state_open": "Sipariş iadesi durumu açık bırakıyor",
+            "state_leave_order_return_state_requested": "İade bırakma durumu talep edildi",
             "state_leave_quote_state_accepted": "Teklif durumu kabul görüyor",
             "state_leave_quote_state_declined": "Teklif durumu reddedildi",
             "state_leave_quote_state_draft": "Teklif durum taslağını bırakıyor",
@@ -353,13 +363,15 @@
             "bundle": "Paket | Paketler",
             "bundle_item": "Paket Öğesi | Paket Öğeleri",
             "export_assistant": "İhracat asistanı",
+            "order_return": "İade | İadeler",
             "quote": "Alıntı | Alıntılar",
             "quote_line_item": "Teklif satırı öğesi | Teklif satırı öğeleri",
             "search_assistant": "AI Yardımcı Pilot",
             "spatial_scene": "Sahneler",
             "subscription": "Abonelik",
             "subscription_interval": "Abonelik aralığı",
-            "subscription_plan": "Abonelik planı"
+            "subscription_plan": "Abonelik planı",
+            "system_config": "Sistem yapılandırması | Sistem yapılandırması"
         },
         "error-codes": {
             "ADVANCED_SEARCH_ACTION_NAME_DUPLICATED": "Bu isim zaten başka bir eylemde kullanılmıştır",
@@ -374,8 +386,27 @@
             "BUDGET_REVIEWER_ROLE_REQUIRED": "Sipariş onayı etkinleştirildiğinde bu alan zorunludur.",
             "BUDGET_TRIGGER_VALUE_INVALID": "Lütfen bu tetikleyici türü için geçerli bir değer girin.",
             "BUDGET_TRIGGER_VALUE_REQUIRED": "Bildirimler etkinleştirildiğinde bu alan zorunludur.",
+            "CANNOT_AGGREGATION_ORDER_RETURN": "Müşteri cirosu hesaplanamadı.",
+            "INVALID_RETURN_ITEM_STATES": "Seçilen öğelerin durumu değiştirilemez.",
+            "ORDER_RETURN_NOT_FOUND": "Geri dönüş bulunamadı.",
+            "ORDER_RETURN__CUSTOMER_NOT_FOUND": "Müşteri bulunamadı.",
+            "ORDER_RETURN__LINE_ITEM_IN_RETURN": "Bu ürün iade işleminin bir parçasıdır ve değiştirilemez.",
+            "ORDER_RETURN__LINE_ITEM_NOT_RETURNABLE": "Ürünlerden biri iade edilemez.",
+            "ORDER_RETURN__ORDER_LINE_ITEM_NOT_FOUND": "Sipariş öğelerinden biri bulunamadı.",
+            "ORDER_RETURN__ORDER_NOT_FOUND": "Sipariş bulunamadı.",
+            "ORDER_RETURN__RETURN_ALREADY_ACTIVE": "Bu siparişin zaten açık bir iadesi var.",
+            "ORDER_RETURN__RETURN_ALREADY_PROCESSED": "Bu iade zaten işleniyor ve öğeleri artık serbest bırakılamıyor.",
+            "ORDER_RETURN__RETURN_ITEMS_REQUIRED": "İade en az bir öğeye ihtiyaç duyar.",
+            "ORDER_RETURN__RETURN_ITEM_ALREADY_PROCESSED": "İşlenmiş öğeler artık iadeden kaldırılamaz.",
+            "ORDER_RETURN__RETURN_LINE_ITEM_NOT_FOUND": "İade edilen ürünlerden biri bulunamadı.",
+            "ORDER_RETURN__RETURN_NOT_EDITABLE": "Kapalı iadeler artık düzenlenemez.",
+            "ORDER_RETURN__RETURN_QUANTITY_EXCEEDED": "İade miktarı iade için mevcut miktarı aşıyor.",
+            "ORDER_RETURN__RETURN_REASON_NOT_FOUND": "Seçilen dönüş nedeni artık mevcut değil.",
+            "ORDER_RETURN__RETURN_SNAPSHOTS_MISSING": "Bu dönüş, öğe durumları kaydedilmeden önce oluşturulmuştur, bu nedenle öğeleri otomatik olarak serbest bırakılamaz.",
+            "ORDER_RETURN__RETURN_TERMINAL": "Bu dönüş zaten kapandı.",
             "ORGANIZATION_UNIT_FIELD_REQUIRED": "Bu alan boş olmamalıdır.",
             "ORGANIZATION_UNIT_INVALID_EMAIL": "Geçerli bir e-posta adresi girin.",
+            "PARTIAL_CANCELLATION_NO_RETURNED_ITEMS": "İadede kısmi iptal için iade edilen ürün yoktur.",
             "SHOPPING_LIST_FIELD_REQUIRED": "Bu alan boş olmamalıdır."
         },
         "sw-condition": {
@@ -383,11 +414,14 @@
                 "cartHasSubscriptionLineItemRule": "Satır öğesi bir aboneliktir",
                 "lineItemIsBundleItemRule": "Öğe paket öğesidir",
                 "lineItemOfBundleRule": "Seçilen paketin öğesi",
+                "orderReturnDaysSinceStatusRule": "Dönüş durumundan bu yana geçen süre",
+                "orderReturnStatusRule": "İade durumu",
                 "subscriptionCartRule": "Abonelik Sepeti",
                 "subscriptionIntervalRule": "Abonelik aralığı",
                 "subscriptionPlanRule": "Abonelik planı"
             },
             "group": {
+                "return": "Geri dönüş",
                 "subscription": "Abonelik"
             }
         },
@@ -887,6 +921,107 @@
                 }
             }
         }
+    },
+    "sw-b2b-categories-management-card": {
+        "addPlaceholder": "Kategori ekle...",
+        "assignmentDocumentType": "Doküman türü: {type}",
+        "assignmentHelpText": "Sistem kategorileri belge türüne göre otomatik olarak atanır ve tüm belge portallarına uygulanır. Yerel kategoriler manuel olarak atanır.",
+        "assignmentManual": "El ile",
+        "assignmentsWarningDelete": "Bu kategori şu anda {count} dosyasına atanmıştır. Kategoriyi silmeden önce yeniden atayabilirsiniz. Aksi takdirde, bu atama kaldırılır. | Bu kategori şu anda {count} dosyalarına atanmıştır. Kategoriyi silmeden önce bunları yeniden atayabilirsiniz. Aksi takdirde, bu atamalar kaldırılacaktır.",
+        "assignmentsWarningDisable": "Bu kategori şu anda {count} dosyasına atanmıştır. Kategoriyi devre dışı bırakmadan önce yeniden atayabilirsiniz. Aksi takdirde, bu atama kaldırılır. | Bu kategori şu anda {count} dosyalarına atanmıştır. Kategoriyi devre dışı bırakmadan önce bunları yeniden atayabilirsiniz. Aksi takdirde, bu atamalar kaldırılacaktır.",
+        "autoRenamedTooltip": "“(1)” soneki, aynı ada sahip global bir kategori oluşturulduktan sonra otomatik olarak eklendi. Yerel kategoriyi manuel olarak yeniden adlandırabilirsiniz.",
+        "cardSubtitle": "Belge Portalı etkinleştirilmiş tüm müşteriler tarafından kullanılabilir.",
+        "cardTitle": "Global kategorileri yönetme",
+        "columnAssignment": "Ödev",
+        "columnCategory": "Kategoriler",
+        "columnCreatedAt": "Şurada oluşturuldu",
+        "columnCreatedBy": "Tarafından oluşturuldu",
+        "columnFileAssignments": "Dosya atamaları",
+        "columnSource": "Kaynak",
+        "columnUpdatedAt": "Son Güncelleme",
+        "createSuccess": "Kategori oluşturuldu",
+        "createdByCustomer": "Müşteri",
+        "createdBySystem": "Sistem",
+        "createdByUnknown": "Bilinmeyen",
+        "deleteError": "Kategori silinemedi",
+        "deletePromptGlobal": "“{name}” global kategorisini silmek istediğinizden emin misiniz? Bu kategori şu anda Belge Portalı etkin olan tüm müşteriler tarafından kullanılabilir. Silmek, kategoriyi tüm belge portallarından kaldıracak ve tüm dosya atamaları da kaldırılacaktır.",
+        "deletePromptLocal": "“{name}” kategorisini silmek istediğinizden emin misiniz?",
+        "deleteSuccess": "Kategori silindi",
+        "deleteTitle": "Kategoriyi sil",
+        "disable": "devre dışı bırak",
+        "disablePromptGlobal": "“{name}” küresel kategorisini devre dışı bırakmak istediğinizden emin misiniz? Bu kategori şu anda Belge Portalı etkin olan tüm müşteriler tarafından kullanılabilir. Tüm müşteri portallarından gizlenecek ve tüm dosya atamaları kaldırılacaktır.",
+        "disablePromptLocal": "“{name}” kategorisini devre dışı bırakmak istediğinizden emin misiniz? Bu müşteri için gizlenecek ve artık dosyalara atanamaz.",
+        "disableSuccess": "Kategori devre dışı",
+        "disableTitle": "Kategori devre dışı bırak",
+        "documentTypes": {
+            "credit_note": "kredi notları",
+            "delivery_note": "teslimat notları",
+            "invoice": "fatura",
+            "partial_cancellation": "kısmi iptal",
+            "quotes": "alıntı yapmak",
+            "storno": "iptal faturası"
+        },
+        "enableLabel": "Kategoriyi etkinleştir",
+        "enableSuccess": "Kategori etkin",
+        "globalDeleteTooltip": "Genel kategoriler yalnızca Genel Ayarlar'da silinebilir",
+        "hiddenTooltipGlobal": "Bu kategori tüm müşteriler için gizlidir. Tekrar görünür hale getirmek için içerik menüsünde gizleyin.",
+        "hiddenTooltipLocal": "Bu kategori bu müşteri için gizlidir. Tekrar görünür hale getirmek için içerik menüsünde gizleyin.",
+        "loadError": "Kategoriler yüklenemedi",
+        "nameExistsError": "Bu isme sahip bir kategori zaten var. Lütfen farklı bir isim seçin.",
+        "nameLabel": "Kategori adı",
+        "namePlaceholder": "Kategori adı girin",
+        "reassignCategoryLabel": "Kategoriler",
+        "reassignCategoryPlaceholder": "Bir kategori seçin",
+        "reassignFiles": "Dosyaları yeniden atayın",
+        "rename": "Yeniden Adlandır",
+        "renameSuccess": "Kategori yeniden adlandırıldı",
+        "renameTitle": "Kategoriyi yeniden adlandırın \"{name}\"",
+        "saveError": "Kategori kaydedilemedi",
+        "sourceGlobal": "Küresel",
+        "sourceLocal": "Yerel",
+        "sourceSystem": "Sistem",
+        "systemDeleteTooltip": "Sistem kategorileri silinemiyor",
+        "systemDisableTooltip": "Sistem kategorileri devre dışı bırakılamıyor"
+    },
+    "sw-b2b-folders-management-card": {
+        "cardSubtitle": "Tüm Belge Portalları için klasörleri yönetin. Değişiklikler otomatik olarak mevcut ve yeni portallara uygulanır.",
+        "cardTitle": "Genel klasörleri yönetme",
+        "columnCreatedAt": "Şurada oluşturuldu",
+        "columnCreatedBy": "Tarafından oluşturuldu",
+        "columnName": "Klasör adı",
+        "columnUpdatedAt": "Son Güncelleme",
+        "create": "Oluştur",
+        "createButton": "Yeni klasör oluştur",
+        "createDescription": "Bu klasör tüm mevcut ve yeni Belge Portallarına eklenecektir.",
+        "createSubfolder": "Yeni alt klasör oluştur",
+        "createSubfolderDescription": "Bu alt klasör tüm mevcut ve yeni Belge Portallarına eklenecektir.",
+        "createSubfolderTitle": "Yeni genel alt klasör oluştur",
+        "createSuccess": "Klasör oluşturuldu",
+        "createTitle": "Yeni genel klasör oluştur",
+        "deleteChildrenTooltip": "Üst klasörü silmeden önce tüm alt klasörleri silin.",
+        "deleteError": "Klasör silinemedi",
+        "deletePrompt": "Bu genel klasörü silmek istediğinizden emin misiniz? Mevcut tüm Belge Portallarından kaldırılacaktır. Yerel dosyaları veya alt klasörleri içeren klasörler yerel klasörler haline gelir ve silinmez.",
+        "deleteRestrictedError": "Bu klasör alt klasörler içerirken silinemez",
+        "deleteSuccess": "Klasör silindi",
+        "deleteTitle": "Genel klasörü “{name}” silin mi?",
+        "emptyStateDescription": "Genel klasörlerinizi buradan yönetin.",
+        "emptyStateTitle": "Henüz genel klasör yok",
+        "loadError": "Genel klasörler yüklenemedi",
+        "nameLabel": "Klasör adı",
+        "namePlaceholder": "Bir klasör adı girin...",
+        "nameReservedError": "İlk hiyerarşi düzeyinde “{name}” adlı bir klasör oluşturulamaz.",
+        "nameTakenByFoldersError": "Mevcut Belge Portallarında bu seviyede “{name}” adlı bir klasör zaten var.",
+        "nameTakenError": "Bu ada sahip bir klasör zaten aynı hiyerarşi düzeyinde mevcuttur.",
+        "noResultsDescription": "Farklı bir arama terimi deneyin.",
+        "noResultsTitle": "Klasör bulunamadı",
+        "rename": "Yeniden Adlandır",
+        "renameDescription": "Güncellenen klasör adı tüm mevcut ve yeni Belge Portallarında kullanılacaktır.",
+        "renameSuccess": "Klasör yeniden adlandırıldı",
+        "renameTitle": "Genel klasörü yeniden adlandırın “{name}”",
+        "renameWarning": "Bu, mevcut tüm Belge Portallarındaki klasör adının üzerine yazacaktır.",
+        "saveError": "Klasör kaydedilemedi",
+        "searchPlaceholder": "Genel klasörleri ara",
+        "toggleFolder": "“{name}\" klasörünü genişletin veya daraltın"
     },
     "sw-budget": {
         "detail": {
@@ -1580,6 +1715,352 @@
             "columnOrganizationUnit": "Organizasyon Birimleri",
             "columnOrganizationUnitEmpty": "Birim Yok"
         },
+        "documentPortal": {
+            "activityList": {
+                "loadingLabel": "Etkinlikler yükleniyor…"
+            },
+            "archive": {
+                "cancel": "İndirmeyi iptal et",
+                "cancelMessage": "Bu ZIP dosyasını hazırlamayı iptal etmek istediğinizden emin misiniz?",
+                "cancelTitle": "ZIP hazırlığını iptal etmek mi istiyorsunuz?",
+                "download": "İndir",
+                "preparing": "ZIP dosyası hazırlama",
+                "ready": "ZIP dosyası hazır"
+            },
+            "autoRenamedTooltip": "“(1)” soneki, aynı ada sahip genel bir klasör oluşturulduktan sonra otomatik olarak eklendi. Yerel klasörü manuel olarak yeniden adlandırabilirsiniz.",
+            "breadcrumb": {
+                "ariaLabel": "Klasör gezinme",
+                "rootLabel": "Genel Bakış"
+            },
+            "bulkDownloadError": "Seçilen belgeler indirilemedi.",
+            "categoryColumn": "Kategoriler",
+            "categoryDeassignSuccess": "Kategori ataması kaldırıldı",
+            "categoryFilter": "Kategoriler",
+            "categoryFilterPlaceholder": "Kategoriler",
+            "categoryManagementSubtitle": "Değişiklikler otomatik olarak kaydedilir ve hemen yürürlüğe girer.",
+            "categoryManagementTitle": "Belge Portalı kategorileri",
+            "categoryReassignSuccess": "Dosya kategorisi güncellendi",
+            "contextMenu": {
+                "createSubfolder": "Yeni alt klasör oluştur",
+                "download": "İndir",
+                "jumpToSource": "Kaynağa atla",
+                "manageCategory": "Kategoriyi yönet",
+                "preview": "Önizleme",
+                "rename": "Yeniden Adlandır",
+                "showHistory": "Geçmişi göster"
+            },
+            "createFolder": "Klasör oluştur",
+            "createFolderError": "Klasör oluşturulamadı",
+            "createFolderSuccess": "Klasör oluşturuldu",
+            "createFolderTitle": "Yeni klasör oluştur",
+            "createNewFolder": "Yeni klasör oluştur",
+            "createSubfolder": "Oluştur",
+            "createSubfolderSuccess": "Alt klasör oluşturuldu",
+            "createSubfolderTitle": "“{name}\" da yeni alt klasör oluştur",
+            "createdAtColumn": "Şurada oluşturuldu",
+            "createdByColumn": "Tarafından oluşturuldu",
+            "dateFilter": {
+                "currentMonth": "Geçerli ay",
+                "currentYear": "Geçerli yıl",
+                "last12Months": "Son 12 ay",
+                "last3Months": "Son 3 ay",
+                "last6Months": "Son 6 ay",
+                "last7Days": "Son 7 gün",
+                "lastYear": "Geçen yıl",
+                "placeholder": "Bir tarih aralığı seçin",
+                "previousMonth": "Önceki ay",
+                "today": "Bugün",
+                "yesterday": "Dün"
+            },
+            "deleteDocumentSuccess": "Dosya silindi",
+            "deleteError": "“{name}” silinemedi",
+            "deleteFolderSuccess": "Klasör silindi",
+            "deleteModal": {
+                "fileDescription": "“{name}” i silmek istediğinizden emin misiniz?",
+                "fileTitle": "Belgeyi sil",
+                "folderDescription": "“{name}” klasörünü silmek istediğinizden emin misiniz? Bu aynı zamanda tüm alt klasörleri ve içerdiği belgeleri de silecektir.",
+                "folderTitle": "Klasörü sil"
+            },
+            "deselectItem": "{name} seçeneğinin seçimini kaldır",
+            "deselectingItems": "Öğelerin seçimini kaldırma",
+            "downloadError": "“{name}” indirilemedi",
+            "downloadSelected": "Seçili indir",
+            "duplicateError": "“{name}” çoğaltılamadı",
+            "duplicateSuccess": "Dosya çoğaltıldı",
+            "editModal": {
+                "categoryLabel": "Kategoriler",
+                "categoryPlaceholder": "Bir kategori seçin...",
+                "fileFormatHelpText": "Dosya biçimi, yüklenen dosyanın uzantısına göre algılanır. Algılanan biçim yanlışsa, yine de manuel olarak değiştirebilirsiniz.",
+                "fileFormatLabel": "Dosya biçimi",
+                "fileFormatPlaceholder": "Bir dosya biçimi seçin...",
+                "fileNameCheckError": "Dosya adı kontrol edilemedi. Tekrar dene.",
+                "fileNameDuplicate": "Bu ada sahip bir dosya zaten aynı hiyerarşi düzeyinde mevcuttur.",
+                "fileNameLabel": "Dosya adı",
+                "fileSaveSuccess": "Dosya değişiklikleri kaydedildi",
+                "fileTitle": "Dosyayı düzenle",
+                "folderNameLabel": "Klasör adı",
+                "folderSaveSuccess": "Klasör değişiklikleri kaydedildi",
+                "folderTitle": "Klasörü düzenle",
+                "invalidCategoryReference": "Seçilen kategori artık mevcut değil. Başka bir kategori seçin.",
+                "notifications": {
+                    "adminRecipientsLabel": "Yönetici kullanıcı alıcıları",
+                    "customerRecipientsLabel": "Müşteri kullanıcı alıcıları",
+                    "enableHelpText": "Belgeyi yükleyen kullanıcı her zaman bir e-posta bildirimi alır.",
+                    "enableLabel": "Bildirimleri etkinleştir",
+                    "recipientsLoadError": "Müşteri alıcıları yüklenemedi. Daha sonra tekrar deneyin.",
+                    "recipientsPlaceholder": "Kullanıcıları seç"
+                },
+                "relatedToLabel": "İle ilgili",
+                "relatedToPlaceholder": "Bir sipariş seçin, teklif veya iade edin…",
+                "saveError": "Değişiklikler kaydedilemedi"
+            },
+            "emptyState": {
+                "noResultsDescription": "Sonuçları bulmak için filtrelerinizi veya arama terimlerinizi düzenleyin.",
+                "noResultsHeadline": "Öğe bulunamadı",
+                "searchInAllFolders": "Tüm klasörlerde ara"
+            },
+            "fileFormatColumn": "Dosya biçimi",
+            "fileFormatFilter": "Dosya biçimi",
+            "fileNameExistsError": "Bu ada sahip bir dosya hiyerarşi düzeyinde zaten var",
+            "fileSizeColumn": "Dosya boyutu",
+            "filterButtonLabel": "Daha fazla filtre",
+            "filterCreatedAt": "Şurada oluşturuldu",
+            "filterCreatedBy": "Tarafından oluşturuldu",
+            "filterCreatedByPlaceholder": "Bir içerik oluşturucu seçin",
+            "filterCurrency": "Para Birimi",
+            "filterCurrencyPlaceholder": "Bir para birimi seçin",
+            "filterValue": "Değer",
+            "filterValueEndClearLabel": "Bitiş değerini temizle",
+            "filterValueEndPlaceholder": "Bitiş değeri",
+            "filterValueStartClearLabel": "Başlangıç değerini temizle",
+            "filterValueStartPlaceholder": "Başlangıç değeri",
+            "filtersTitle": "Filtreler",
+            "folderFileFormat": "Klasör",
+            "folderNameDuplicate": "Bu ada sahip bir klasör zaten aynı hiyerarşi düzeyinde mevcuttur.",
+            "folderNameExistsError": "Bu ada sahip bir klasör hiyerarşi düzeyinde zaten var",
+            "folderNameLabel": "Klasör adı",
+            "folderNameRequired": "Bir klasör adı girin.",
+            "globalFolderCannotMove": "Genel klasörler taşınamıyor",
+            "globalFolderDeleteTooltip": "Genel klasörler silinemiyor",
+            "globalFolderTooltip": "Genel klasörler yeniden adlandırılamıyor",
+            "invalidValueRange": "Başlangıç değeri bitiş değerinden küçük veya ona eşit olmalıdır.",
+            "itemsSelected": "{count} öğe seçildi | {count} öğe seçildi",
+            "lastUpdatedColumn": "Son Güncelleme",
+            "leaveModal": {
+                "leave": "Portaldan ayrılın",
+                "message": "Ayrılmak ZIP dosyası hazırlığını iptal edecektir. İndirme işleminiz başlamayacak.",
+                "stay": "Portalda kalın",
+                "title": "Belge portalından ayrılmak mı?"
+            },
+            "loadError": "Belge Portalı verileri yüklenemedi",
+            "loadMore": "Daha fazla yükle",
+            "loadingMore": "Daha fazla öğe yükleniyor…",
+            "manageCategoryError": "“{name}” kategorisi değiştirilemedi",
+            "manageCategoryModal": {
+                "assignOption": "Seçili öğeye kategori atama",
+                "assignSelectedItemsOption": "Seçili öğelere kategori atama",
+                "bulkTitle": "Dosya kategorisini yönet - {count} öğesi | Dosya kategorisini yönet - {count} öğeleri",
+                "categoryLabel": "Kategoriler",
+                "categoryPlaceholder": "Bir kategori seçin",
+                "fileTitle": "“{name}\" dosya kategorisini yönetin",
+                "noCategoryTooltip": "Bu dosyanın kaldırılacak kategorisi yok.",
+                "removeOption": "Seçili öğeden kategoriyi kaldır",
+                "removeSelectedItemsOption": "Seçili öğelerden kategoriyi kaldır"
+            },
+            "manageFileCategories": "Dosya kategorilerini yönetme",
+            "moveError": "“{name}” taşınamadı",
+            "moveSuccess": "“{name}” “{folder}” konumuna taşındı",
+            "nameColumn": "İsim",
+            "navigationHistory": {
+                "backHistoryLabel": "Geri dönmek için tıklayın",
+                "forwardHistoryLabel": "İlerlemek için tıklayın"
+            },
+            "noAssignment": "Ödev yok",
+            "organizationUnitColumn": "Organizasyon birimi",
+            "previewError": "“{name}” açılamadı",
+            "relatedFolderHelpText": "Ek bağlam sağlamak için bu klasörü mevcut bir sipariş, teklif, iade veya başka bir referansa bağlayın.",
+            "relatedFolderLabel": "İle ilgili",
+            "relatedFolderPlaceholder": "Mevcut bir klasör seçin",
+            "relatedToColumn": "İle ilgili",
+            "relatedToFilter": "İle ilgili",
+            "renameError": "“{name}” yeniden adlandırılamadı",
+            "renameModal": {
+                "fileNameLabel": "Dosya adı",
+                "fileNameTakenError": "Bu ada sahip bir dosya zaten aynı hiyerarşi düzeyinde mevcuttur.",
+                "fileTitle": "Dosyayı yeniden adlandırın “{name}”",
+                "folderNameLabel": "Klasör adı",
+                "folderNameTakenError": "Bu ada sahip bir klasör zaten aynı hiyerarşi düzeyinde mevcuttur.",
+                "folderTitle": "Klasörü yeniden adlandırın “{name}”"
+            },
+            "renameSuccess": "“{name}”, “{newName}” olarak yeniden adlandırıldı",
+            "resetAllFilters": "Tüm filtreleri sıfırla",
+            "searchPlaceholder": "Arama",
+            "selectItem": "{name} öğesini seçin",
+            "selectedFiles": "{count} seçilmiş dosya | {count} seçilmiş dosyalar",
+            "selectingItems": "Öğeleri seçme",
+            "settingsButtonLabel": "Belge Portalı ayarları",
+            "sidebar": {
+                "closeLabel": "Ayrıntıları kapat",
+                "history": {
+                    "actions": {
+                        "document_create": "Oluşturulan dosya",
+                        "document_delete": "Silinen dosya",
+                        "document_download": "İndirilen dosya",
+                        "document_duplicate": "Yinelenen ile oluşturuldu",
+                        "document_update": "Güncellenmiş dosya",
+                        "document_upload": "Yüklenen dosya",
+                        "folder_create": "Oluşturulan klasör",
+                        "folder_delete": "Silinen klasör",
+                        "folder_update": "Güncellenmiş klasör"
+                    },
+                    "afterLabel": "Yeni değer:",
+                    "beforeLabel": "Önceki değer:",
+                    "changesLabel": "Değişiklikler",
+                    "emptyStateDescription": "Bu öğe üzerindeki eylemler burada görünecektir.",
+                    "emptyStateHeadline": "Henüz tarih yok",
+                    "fields": {
+                        "categoryId": "Kategori:",
+                        "createdBy": "Oluşturan:",
+                        "documentFormat": "Dosya biçimi:",
+                        "fileExtension": "Dosya uzantısı:",
+                        "fileName": "Dosya adı:",
+                        "folderId": "Dosya taşındı:",
+                        "name": "Klasör adı:",
+                        "parentId": "Klasör taşındı:",
+                        "relatedFolderId": "İle ilgili:"
+                    },
+                    "reasonLabel": "Sebep",
+                    "reasons": {
+                        "category_auto_assigned": "Global Automation tarafından atandı",
+                        "category_deactivated_global": "Kategori genel ayarlarda devre dışı bırakıldı",
+                        "category_deactivated_local": "Kategori yerel ayarlarda devre dışı bırakıldı",
+                        "category_deactivated_reassigned_global": "Kategori devre dışı bırakıldı ve genel ayarlarda yeniden atandı",
+                        "category_deactivated_reassigned_local": "Kategori devre dışı bırakıldı ve yerel ayarlarda yeniden atandı",
+                        "category_deleted_global": "Kategori genel ayarlarda silindi",
+                        "category_deleted_local": "Kategori yerel ayarlarda silindi",
+                        "category_deleted_reassigned_global": "Kategori genel ayarlarda silindi ve yeniden atandı",
+                        "category_deleted_reassigned_local": "Kategori yerel ayarlarda silindi ve yeniden atandı",
+                        "category_name_conflict": "Genel kategori adlandırma çakışması nedeniyle kategori yeniden adlandırıldı",
+                        "category_renamed_global": "Kategori genel ayarlarda yeniden adlandırıldı",
+                        "category_renamed_local": "Kategori yerel ayarlarda yeniden adlandırıldı",
+                        "file_name_conflict": "Sistem dosyası adlandırma çakışması nedeniyle dosya yeniden adlandırıldı",
+                        "folder_created_global": "Genel ayarlarda oluşturulan klasör",
+                        "folder_name_conflict": "Genel klasör adlandırma çakışması nedeniyle klasör yeniden adlandırıldı",
+                        "folder_released_global": "B2B ayarlarında genel klasör silindi. Özel dosyalar veya alt klasörler içerdiğinden bu Belge Portalında saklanır.",
+                        "folder_renamed_global": "Klasör genel ayarlarda yeniden adlandırıldı"
+                    },
+                    "rootFolderLabel": "Genel Bakış",
+                    "unassignedLabel": "Ödev yok",
+                    "unknownActorLabel": "Bilinmeyen",
+                    "unknownReferenceLabel": "Kullanılamayan referans"
+                },
+                "messageComposer": {
+                    "deliveryNotice": "Mesajlar müşteriye derhal gönderilecektir",
+                    "inputLabel": "Mesaj",
+                    "label": "Mesaj besteci",
+                    "placeholder": "Mesaj yaz...",
+                    "sendError": "Mesajınız gönderilemedi. Tekrar dene.",
+                    "sendLabel": "Mesaj gönder"
+                },
+                "messages": {
+                    "emptyDescription": "Bu öğe için mesajlar burada görünecektir.",
+                    "emptyHeadline": "Henüz mesaj yok",
+                    "listLabel": "Mesajlar",
+                    "seenError": "Mesajlar okundu olarak işaretlenemedi. Tekrar denemek için tekrar açın.",
+                    "unreadLabel": "Okunmamış mesaj"
+                },
+                "metadata": {
+                    "additionalInformation": "Ek bilgi",
+                    "adminUserRecipients": "Yönetici kullanıcı alıcıları",
+                    "customerUserRecipients": "Müşteri kullanıcı alıcıları",
+                    "fileInformation": "Dosya bilgileri",
+                    "folderInformation": "Klasör bilgileri",
+                    "notificationRecipients": "Bildirim alıcıları",
+                    "opensInNewTab": "Yeni bir sekmede açılır",
+                    "order": "Sipariş",
+                    "permissionDenied": "Bu bilgileri görüntüleme izniniz yok.",
+                    "quote": "Alıntı",
+                    "referenceUnavailable": "Bağlantılı kayıt artık kullanılamıyor",
+                    "source": "Kaynak"
+                },
+                "preview": {
+                    "openLabel": "{name} 'ı açın (yeni bir sekmede açılır veya dosyayı indirir)",
+                    "unavailableLabel": "Dosya önizlemesi mevcut değil"
+                },
+                "tabListLabel": "Öğe detayları",
+                "tabs": {
+                    "common": "Bilgi",
+                    "history": "Tarihçe",
+                    "messages": "Mesajlar"
+                }
+            },
+            "sync": {
+                "available": "Yeni veya güncellenmiş belgeler mevcuttur.",
+                "backToOverview": "Genel bakışa geri dön",
+                "checking": "Güncellemeleri kontrol ediyor...",
+                "current": "Tüm belgeler günceldir.",
+                "error": "Güncellemeler kontrol edilemedi. Lütfen tekrar deneyin.",
+                "folder-gone": "Bu klasör silindi.",
+                "refresh": "Yenile",
+                "refreshing": "Belgeler güncelleniyor...",
+                "retry": "Tekrar dene",
+                "success": "Belgeler başarıyla güncellendi."
+            },
+            "systemDocumentCannotMove": "Sistem dosyaları taşınamıyor",
+            "systemFileDeleteTooltip": "Sistem dosyaları silinemiyor",
+            "systemFileDuplicateTooltip": "Sistem dosyaları çoğaltılamıyor",
+            "systemFileRenameTooltip": "Sistem dosyaları yeniden adlandırılamıyor",
+            "systemFolderCannotMove": "Sistem klasörleri taşınamıyor",
+            "systemFolderDeleteTooltip": "Sistem klasörleri silinemiyor",
+            "systemFolderTooltip": "Sistem klasörleri yeniden adlandırılamıyor",
+            "tabLabel": "Belge Portalı",
+            "toggleItem": "Genişletin veya daraltın {name}",
+            "treeTable": {
+                "general": {
+                    "treeHeadline": "Belgeler"
+                }
+            },
+            "uploadDocument": "Dosya yükle",
+            "uploadModal": {
+                "categoryLabel": "Kategoriler",
+                "categoryPlaceholder": "Bir kategori seçin...",
+                "createError": "“{name}” yüklendi ancak Belge Portalına eklenemedi",
+                "documentUploadLabel": "Belge yükleme",
+                "duplicateCheckError": "Dosya adı kontrol edilemedi. Tekrar dene.",
+                "duplicateNameError": "“{name}” adlı bir dosya zaten var. Dosyayı yeniden adlandırın ve tekrar deneyin.",
+                "fileExtensionPlaceholder": "jpg",
+                "fileFormatHelpText": "Dosya biçimi, yüklenen dosyanın uzantısına göre algılanır. Algılanan biçim yanlışsa, yine de manuel olarak değiştirebilirsiniz.",
+                "fileFormatLabel": "Dosya biçimi",
+                "fileFormatPlaceholder": "Bir dosya biçimi seçin...",
+                "fileNameDuplicate": "Bu klasörde “{name}” adlı bir dosya zaten var.",
+                "fileNameLabel": "Dosya adı",
+                "fileSizeError": "Dosya boyutu {limit} 'ı geçmemelidir.",
+                "fileTypeError": "Desteklenmeyen dosya biçimi. Lütfen aşağıdaki dosya türlerinden birini yükleyin: {types}.",
+                "maxFileSizeHint": "Maksimum dosya boyutu {limit} 'dir.",
+                "notifications": {
+                    "adminRecipientsLabel": "Yönetici kullanıcı alıcıları",
+                    "customerRecipientsLabel": "Müşteri kullanıcı alıcıları",
+                    "enableHelpText": "Belgeyi yükleyen kullanıcı her zaman bir e-posta bildirimi alır.",
+                    "enableLabel": "Bildirimleri etkinleştir",
+                    "recipientsLoadError": "Müşteri alıcıları yüklenemedi. Tekrar denemek için bildirimleri kapatın ve tekrar açın.",
+                    "recipientsPlaceholder": "Kullanıcıları seç"
+                },
+                "relatedToHelpText": "Belgeyi bir siparişin veya teklifin klasörüne bağlar. Şu anda görüntülediğiniz klasörde dosyalanmış kalır.",
+                "relatedToLabel": "İle ilgili",
+                "relatedToPlaceholder": "Bir sipariş seçin, teklif veya iade edin…",
+                "submit": "Yükleme",
+                "title": "Dosya yükleme",
+                "uploadError": "Dosya yükleme başlatılamadı",
+                "uploadFailedError": "“{name}” yüklenemedi",
+                "urlLabel": "URL"
+            },
+            "uploadOptionsLabel": "Yükleme seçeneklerini göster",
+            "uploadRefreshError": "Dosya yüklendi, ancak ayrıntıları veya liste yenilenemedi. Tekrar denemek için sayfayı yenileyin.",
+            "uploadSuccess": "Dosya yüklendi",
+            "valueColumn": "Değer",
+            "zugferdEmbeddedPdf": "ZugFerd PDF",
+            "zugferdXml": "Kurşun XML"
+        },
         "employee": {
             "assign": {
                 "clearSearch": "Aramayı temizle",
@@ -1648,6 +2129,7 @@
             "labelSalesChannelInvitation": "Davet için kullanılan satış kanalı",
             "labelStatus": "Durum",
             "notification": {
+                "companyLoadFailed": "Şirketler yüklenemedi.",
                 "existingEmployeeEmail": "E-posta adresi zaten kullanımda.",
                 "inviteFailedMessage": "Davetiye gönderilemedi.",
                 "inviteSuccessMessage": "Davetiye gönderildi.",
@@ -1749,9 +2231,13 @@
                     "title": "İzinler",
                     "tooltipDependenciesTitle": "İzin şunlara bağlıdır:",
                     "tree": {
+                        "groupHelpTexts": {
+                            "document_portal": "Bu role sahip kullanıcılar, çalışanlar ve kuruluş birimleri, siparişler, iadeler ve teklifler hakkındaki bilgileri yalnızca Belge Portalı'nda görebilir."
+                        },
                         "groups": {
                             "approval_rule": "Onay Kuralı Yönetimi",
                             "budget": "Bütçe yönetimi",
+                            "document_portal": "Belge Portalı",
                             "employee": "Çalışan yönetimi",
                             "order": "Siparişler",
                             "organization_unit": "Organizasyon Birimleri",
@@ -1784,6 +2270,11 @@
                                 "read": {
                                     "all": "Tüm bütçeleri görüntüleyin"
                                 }
+                            },
+                            "document_portal": {
+                                "create": "Öğeleri yükleyin ve oluşturun",
+                                "delete": "Öğeleri sil",
+                                "update": "Öğeleri düzenle"
                             },
                             "employee": {
                                 "create": "Çalışan oluşturabilir",
@@ -1827,6 +2318,7 @@
                             "pending_order": {
                                 "approve_decline": "Bekleyen siparişleri onaylayabilir/reddedebilir",
                                 "approve_decline_all": "Bekleyen tüm siparişleri onaylayabilir/reddedebilir",
+                                "edit_items": "Bekleyen siparişlerin öğelerini düzenleme",
                                 "read_all": "Bekleyen tüm siparişleri görüntüleyebilir"
                             },
                             "quote": {
@@ -1841,6 +2333,9 @@
                                 "request": "Teklif isteyebilirsiniz",
                                 "request_change": "Teklif değişikliği talep edebilir",
                                 "request_line_item_price": "Teklif satırı ürün fiyatının değiştirilmesini talep edin"
+                            },
+                            "return": {
+                                "manage": "İadeleri yönetin"
                             },
                             "role": {
                                 "create": "Rol oluşturabilir",
@@ -1949,11 +2444,13 @@
             "accepted": "Kabul",
             "adminRequested": "Yönetici istedi",
             "approved": "Onaylandı",
+            "available": "Mevcut",
             "budgetManagement": "Bütçe yönetimi",
             "budgetNotification": "Bütçe bildirimi",
             "changeRequest": "Değişim isteği",
             "created": "Oluşturuldu",
             "declined": "Reddedilen",
+            "documentPortal": "Belge Portalı",
             "done": "Bitti",
             "draft": "Taslak",
             "draftCreated": "Taslak oluşturuldu",
@@ -1961,6 +2458,9 @@
             "expired": "Süresi Doldu",
             "inReview": "İncelemede",
             "invite": "Davet et",
+            "label": "Nakliye etiketi",
+            "lineItemsChanged": "Değiştirilen öğeler",
+            "notification": "Bildirim",
             "open": "Açık",
             "orderApproval": "Sipariş Onayı",
             "orderReturn": "Sipariş iadesi",
@@ -2048,6 +2548,7 @@
     },
     "sw-flow-custom-event": {
         "flow-list": {
+            "document_portal_notification": "Belge Portalı: bildirim",
             "employee_invite": "Yeni B2B çalışanı davet edildi",
             "employee_recovery_request": "Çalışan yeni şifre istiyor",
             "employee_status_changed": "B2B çalışan durumu değişti",
@@ -2267,6 +2768,7 @@
             "emptyStateTiersTitle": "Toplu fiyatlandırma katmanları yapılandırılmadı",
             "errorActionAmountRequired": "İşlem miktarı alanı zorunludur.",
             "errorCompanyAssignmentsRequired": "“Kurumsal müşteriler” seçildiğinde en az bir şirket ataması gerekir.",
+            "errorCustomerGroupsRequired": "“Müşteri grupları” seçildiğinde en az bir müşteri grubu gereklidir.",
             "errorDiscountTypeRequired": "İndirim türü alanı zorunludur.",
             "errorLoadingEntity": "Bireysel fiyatlandırma kuralı yüklenirken bir hata oluştu.",
             "errorNameRequired": "İsim alanı zorunludur.",
@@ -2277,6 +2779,7 @@
             "errorValidFromRequired": "Geçerlilik aralığı etkinleştirildiğinde “Geçerli” tarihi gereklidir.",
             "errorValidUntilRequired": "Geçerlilik aralığı etkinleştirildiğinde “Kadar geçerli” tarihi gereklidir.",
             "helpTextApplyToAllProducts": "Etkinleştirilirse, bu fiyatlandırma kuralı tüm ürünlere uygulanır. Aksi takdirde, yapılandırılmış ürün filtreleri uygulanacaktır.",
+            "helpTextAssignedCustomerGroups": "Yalnızca seçilen müşteri gruplarındaki müşteriler düzeltilmiş fiyatları alır.",
             "helpTextAssignedCustomers": "Yalnızca seçilen hedeflerden kullanıcılar düzeltilmiş fiyatları alır.",
             "helpTextAssignedTags": "Yalnızca seçilen etiketlere sahip kullanıcılar ayarlanmış fiyatları alır.",
             "helpTextCanBeCombined": "Etkinleştirilirse, bu fiyatlandırma kuralı diğer bireysel fiyatlandırma kurallarıyla birlikte uygulanabilir",
@@ -2292,6 +2795,7 @@
             "labelApplyToAllProducts": "Tüm ürünlere uygulayın",
             "labelCanBeCombined": "Diğer tüm bireysel fiyatlandırma kuralları ile birleştirilebilir",
             "labelCombinationMode": "Kombinasyon modu",
+            "labelCustomerGroups": "Müşteri grupları",
             "labelCustomers": "Müşteriler",
             "labelDescription": "Açıklama",
             "labelDiscountType": "İndirim türü",
@@ -2308,10 +2812,12 @@
             "messageSaveSuccess": "Bireysel fiyatlandırma kaydedildi.",
             "messageValidationError": "Lütfen gerekli tüm alanları doğru bir şekilde doldurun.",
             "optionBusinessCustomers": "Şirketler ve organizasyon birimleri",
+            "optionCustomerGroups": "Müşteri grupları",
             "optionCustomerTags": "Etiketler",
             "placeholderActionAmount": "Miktarı girin...",
             "placeholderActionValue": "Eylem değerini girin...",
             "placeholderCombinationMode": "Kombinasyon modunu seçin...",
+            "placeholderCustomerGroups": "Bir müşteri grubu seçin...",
             "placeholderCustomers": "Müşterileri seçin...",
             "placeholderDescription": "Açıklamayı girin...",
             "placeholderDiscountType": "İndirim türünü seçin...",
@@ -2323,6 +2829,7 @@
             "placeholderValidUntil": "Tarih seç...",
             "scopeAllOrgUnits": "Seçilen tüm organizasyon birimleri",
             "scopeWholeCompany": "Tüm şirket seçildi",
+            "sectionTitleAssignedCustomerGroups": "Atanmış müşteri grupları",
             "sectionTitleAssignedCustomers": "Atanan şirketler ve organizasyon birimleri",
             "sectionTitleAssignedTags": "Atanmış etiketler",
             "tabConditions": "Koşullar",
@@ -2338,6 +2845,10 @@
             "companyFilter": {
                 "label": "Hedef müşteri şirketi",
                 "placeholder": "Müşteri şirketini seçin..."
+            },
+            "customerGroupFilter": {
+                "label": "Hedef müşteri grupları",
+                "placeholder": "Müşteri gruplarını seçin..."
             },
             "nameFilter": {
                 "label": "İsim",
@@ -2370,6 +2881,7 @@
             "gridHeaderName": "İsim",
             "gridHeaderPriority": "Öncelik",
             "gridHeaderTargetCompany": "Hedef müşteri şirketi",
+            "gridHeaderTargetCustomerGroup": "Hedef müşteri grubu",
             "gridHeaderTargetTag": "Hedef müşteri etiketi",
             "gridHeaderValidFrom": "Geçerlilik",
             "gridHeaderValidUntil": "Kadar geçerlidir",
@@ -2434,6 +2946,13 @@
                 "documentTypes": {
                     "partial_cancellation": "Kısmi iptal"
                 }
+            }
+        },
+        "documentModal": {
+            "partialCancellation": {
+                "helpTextReturn": "Kısmi iptal, yalnızca öğeleri ve bu iadenin iade edilen nakliyesini içerir. Tüm iptallerde, tamamlanan veya kabul edilen her iadeyi ve siparişte iptal edilen ürünleri içerir.",
+                "labelReturn": "Geri dönüş",
+                "optionAllCancellations": "Siparişin tüm iptalleri"
             }
         }
     },
@@ -2633,6 +3152,9 @@
             "b2b_components_budget": {
                 "label": "Bütçe yönetimi"
             },
+            "b2b_components_document_portal": {
+                "label": "Belge Portalı"
+            },
             "b2b_components_organization": {
                 "label": "Organizasyon Birimleri"
             },
@@ -2666,6 +3188,9 @@
             },
             "quote": {
                 "label": "Teklif Yönetimi"
+            },
+            "return_management_settings": {
+                "label": "İadeler"
             },
             "spatial_scene": {
                 "label": "Sahne Düzenleyici"
@@ -2833,6 +3358,13 @@
                 "order": {
                     "returnNumber": "İade numarası"
                 },
+                "order_return": {
+                    "customerNumber": "Müşteri numarası",
+                    "email": "E-posta adresi",
+                    "orderNumber": "Sipariş numarası",
+                    "returnNumber": "İade numarası",
+                    "trackingCode": "Takip numarası"
+                },
                 "quote": {
                     "company": "Şirket",
                     "customerNumber": "Müşteri numarası",
@@ -2971,6 +3503,7 @@
             "messageEmptyDocument": "Henüz belge eklenmedi",
             "messageEmptyItem": "Henüz ürün eklenmedi",
             "messageNoFoundItem": "Öğe bulunamadı",
+            "messageQuoteDeleted": "Bu alıntı başka bir kullanıcı tarafından silindi. Kaydedilmemiş değişiklikleriniz kaydedilemez.",
             "messageQuoteOutdated": "Bu teklif başka bir kullanıcı tarafından gönderildi. En son sürümü görmek için lütfen sayfayı yeniden yükleyin.",
             "messageReopenSuccess": "Teklif #{quoteNumber} başarıyla yeniden açıldı",
             "messageResolved": "Mesaj çözüldü",
@@ -3274,6 +3807,12 @@
             "errorSpatialSceneDuplicated": "Sahne \"{name}\" zaten eklendi.",
             "spatialSceneLabel": "Sahne"
         },
+        "serviceBanner": {
+            "askAdministrator": "Bir yöneticiden Shopware Hizmetleri ayarlarında izinleri vermesini isteyin.",
+            "description": "Sahne Düzenleyicisi artık bir Shopware Hizmeti olarak kullanılabilir. Yeni sürüme geçmek için Hizmetlere gerekli izinleri verin. Sahneleriniz, ayarlarınız ve yapılandırmalarınız otomatik olarak taşınır.",
+            "linkLabel": "Shopware Hizmetlerinde izin verme",
+            "title": "Yeni Sahne Düzenleyiciye geç"
+        },
         "sidebar": {
             "base": {
                 "position": {
@@ -3567,6 +4106,11 @@
             "aisearchTab": "AI Yardımcı Pilot"
         }
     },
+    "sw-settings-b2b-components": {
+        "documentPortal": {
+            "tabLabel": "Belge Portalı"
+        }
+    },
     "sw-settings-basic-information": {
         "captcha": {
             "label": {
@@ -3590,6 +4134,7 @@
         "registration": {
             "activateCheckbox": {
                 "budget_management_activate_feature": "B2B Bileşen Bütçe Yönetimini Etkinleştir",
+                "document_portal_activate_feature": "B2B Bileşen Belge portalını etkinleştir",
                 "employee_management_activate_feature": "B2B Bileşeni Çalışan Yönetimini Etkinleştir",
                 "order_approval_activate_feature": "B2B Bileşen Sipariş Onayını Etkinleştir",
                 "organization_units_activate_feature": "B2B Bileşen Organizasyon Birimlerini Etkinleştir",
@@ -3600,6 +4145,7 @@
             "activateHelptext": {
                 "features": {
                     "budget_management_activate_feature": "Bütçe Yönetimi",
+                    "document_portal_activate_feature": "Belge portalı",
                     "employee_management_activate_feature": "Çalışan Yönetimi",
                     "order_approval_activate_feature": "Sipariş Onayı",
                     "organization_units_activate_feature": "Organizasyon Birimleri",
@@ -3632,6 +4178,85 @@
         "typeHelpText": "Her SSO sağlayıcısı mevcut tüm protokolleri desteklemez.\nSeçilen protokolün istediğiniz SSO sağlayıcısıyla uyumlu olup olmadığını önceden kontrol edin.",
         "typeLabel": "Protokol",
         "typePlaceholder": "Protokol seç..."
+    },
+    "sw-settings-return-management": {
+        "general": {
+            "title": "İadeler"
+        },
+        "notification": {
+            "eligibilityRuleNotFound": "Seçilen iade uygunluk kuralı artık mevcut değil. Self servis iadelerinin etkin olduğu her Satış Kanalı için bir kural seçin.",
+            "eligibilityRuleNotFoundForSalesChannel": "Satış Kanalı \"{salesChannel}\" için seçilen iade uygunluk kuralı artık mevcut değil. Başka bir kural seçin.",
+            "eligibilityRuleRequired": "Self servis iadelerin etkin olduğu her Satış Kanalı için iade uygunluğu kuralı seçin.",
+            "eligibilityRuleRequiredForSalesChannel": "Satış Kanalı \"{salesChannel}“için self servis iadeler etkinleştirilmiştir, ancak iade uygunluk kuralı seçilmemiştir.",
+            "saveSuccess": "Dönüş ayarları kaydedildi."
+        },
+        "reasonsCard": {
+            "buttonAddReason": "İade sebebi ekle",
+            "buttonRestoreInheritance": "Kalıtımı geri yükle",
+            "columnActive": "Aktif",
+            "columnPosition": "Pozisyon",
+            "columnReason": "Sebep",
+            "deleteModalText": "“{reason}\" dönüş nedenini silmek istediğinizden emin misiniz? Artık yeni iadeler için mevcut olmayacak. Zaten bu nedeni kullanan mevcut iadeler etkilenmez.",
+            "deleteModalTitle": "İade nedenini sil",
+            "errorDuplicateReason": "Bu isimle bir dönüş nedeni zaten var.",
+            "helpTextActive": "Aktif iade nedenleri müşterilere gösterilir ve yeni iadeler için seçilebilir. Bir nedeni devre dışı bırakmak mevcut iadeleri etkilemez.",
+            "messageDeleteError": "İade nedeni silinemedi.",
+            "messageRestoreError": "Kalıtsal geri dönüş nedenleri geri alınamadı.",
+            "messageSaveError": "İade nedenleri kaydedilemedi.",
+            "placeholderReason": "Bir sebep girin...",
+            "restoreModalText": "Mirası geri almak istediğinizden emin misiniz? Bu Satış Kanalı için iade nedenlerinde yapılan tüm özel değişiklikler atılacak ve devralınan ayarlarla değiştirilecektir.",
+            "restoreModalTitle": "Kalıtsal iade nedenlerini geri yükle",
+            "subtitle": "Müşterilerin iade talebinde bulunurken bireysel ürünler için seçebilecekleri nedenleri tanımlayın.",
+            "title": "İade nedenleri",
+            "tooltipAddReasonSystemLanguage": "Yeni dönüş nedenleri yalnızca sistem varsayılan dilinde eklenebilir."
+        },
+        "returnableProductsCard": {
+            "addModalTitle": "Dönüş kısıtlaması ekle",
+            "buttonAddRestriction": "Kısıtlama ekle",
+            "buttonRestoreInheritance": "Kalıtımı geri yükle",
+            "columnPosition": "Pozisyon",
+            "columnPriority": "Öncelik",
+            "columnProductStream": "Dinamik ürün grubu",
+            "columnReason": "Kısıtlama nedeni",
+            "deleteModalText": "{productStream}için dönüş kısıtlamasını silmek istediğinizden emin misiniz? Bu gruptaki ürünler yukarıdaki iade edilebilir ürünlere dahil edilirse, tekrar iade edilebilir hale gelecektir. Mevcut iadeler etkilenmez.",
+            "deleteModalTitle": "İade kısıtlamasını sil",
+            "editModalTitle": "{productStream} için düzenleme kısıtlaması",
+            "emptyStateRestrictions": "Henüz iade kısıtlaması yok",
+            "helpTextMode": "Müşterilerin self servis yoluyla hangi ürünleri iade edebileceğini seçin. Yöneticiler yine de herhangi bir ürünü manuel olarak iade edebilir.",
+            "helpTextReason": "Herhangi bir sebep belirtilmezse, müşteriler genel mesajı görür: “Bu ürün iade için uygun değildir.”",
+            "helpTextRestrictions": "Kısıtlamalar, yukarıdaki iade edilebilir ürün seçimini geçersiz kılar. Bir ürün birden fazla grupla eşleşiyorsa, daha yüksek öncelikli grup nedenini sağlar.",
+            "hintReason": "Ürün iade için uygun olmadığında müşterilere gösterilir.",
+            "labelMode": "Müşteriler hangi ürünleri iade edebilir?",
+            "labelModeAll": "Tüm ürünler",
+            "labelModeProductStreams": "Yalnızca seçili dinamik ürün gruplarındaki ürünler",
+            "labelProductStreams": "Dinamik ürün grupları",
+            "labelReason": "Kısıtlama nedeni",
+            "labelRestrictionProductStream": "Dinamik ürün grupları",
+            "messageDeleteError": "İade kısıtlaması silinemedi.",
+            "messageRestoreError": "Miras alınan iade edilebilir ürünler geri yüklenemedi.",
+            "messageSaveAllSalesChannelsFirst": "Mirası kaldırmadan önce tüm Satış Kanalları için değişiklikleri kaydedin.",
+            "messageSaveError": "İade edilebilir ürünler kaydedilemedi.",
+            "placeholderProductStreams": "Dinamik ürün gruplarını seçin",
+            "placeholderReason": "örn. hijyen ürünleri sağlık nedenleriyle iade edilemez",
+            "placeholderRestrictionProductStream": "Dinamik bir ürün grubu seçin",
+            "restoreModalText": "Mirası geri almak istediğinizden emin misiniz? Bu Satış Kanalı için iade edilebilir ürünlerde yapılan tüm özel değişiklikler atılacak ve devralınan ayarlarla değiştirilecektir.",
+            "restoreModalTitle": "Devralınan iade edilebilir ürünleri geri yükleyin",
+            "subtitleRestrictions": "İade edilemeyen ürün gruplarını tanımlayın ve müşterilere gösterilen bir neden sağlayın.",
+            "textNoReason": "Sebep yok, genel mesaj gösterilir",
+            "title": "İade edilebilir ürünler",
+            "titleRestrictions": "İade kısıtlamaları",
+            "tooltipAddRestrictionInherited": "Kısıtlamalar tüm Satış Kanallarından miras alınır. Bu Satış Kanalı için kısıtlamalar eklemek için mirası kaldırın.",
+            "tooltipAddRestrictionSystemLanguage": "Yeni dönüş kısıtlamaları yalnızca sistem varsayılan dilinde eklenebilir.",
+            "tooltipAlreadyRestricted": "Zaten kısıtlama olarak eklendi"
+        },
+        "settingsCard": {
+            "helpTextEnabled": "Etkinleştirildiğinde, müşteriler Vitrin'de iade talebinde bulunabilir. İadeler her zaman Yönetimde manuel olarak oluşturulabilir.",
+            "hintEligibilityRule": "Seçilen kural, müşterilerin Vitrin'de ne zaman iade talebinde bulunabileceğini belirler.",
+            "labelEligibilityRule": "İade uygunluk kuralı",
+            "labelEnabled": "Müşterilerin iade talebinde bulunmasına izin verin",
+            "placeholderEligibilityRule": "Bir kural seçin...",
+            "title": "Self servis iadeleri"
+        }
     },
     "sw-settings-search": {
         "notification": {
@@ -3848,6 +4473,8 @@
     "swag-b2b-features": {
         "budgetManagementDescription": "Müşterileriniz, kuruluş birimlerinin harcamalarını daha iyi kontrol etmek için bütçe sınırlarını tanımlayabilir ve yönetebilir.",
         "budgetManagementName": "Bütçeler",
+        "documentPortalDescription": "Müşterileriniz tek bir self servis portalında şirket belgelerine erişebilir, bunları yükleyebilir, indirebilir ve üzerinde işbirliği yapabilir.",
+        "documentPortalName": "Belge portalı",
         "employeeManagementDescription": "Müşterileriniz, bireysel sipariş süreçlerini gerçekleştirmek için rol ve izinlere sahip çalışan hesapları oluşturabilir.",
         "employeeManagementName": "Çalışan Yönetimi",
         "globalDefaults": {
@@ -3855,7 +4482,8 @@
             "description": "Yeni oluşturulan ticari müşteriler için varsayılan olarak etkinleştirilmesi gereken B2B Bileşenlerini seçin. Müşteri oluşturulduktan sonra yapılan değişiklikler ilgili şirket ayarlarında yönetilmelidir.",
             "emptyStateTitle": "B2B Bileşenleri mevcut değil",
             "loadErrorTitle": "B2B Bileşenleri yüklenemedi",
-            "saveSuccess": "Varsayılan B2B bileşenleri başarıyla kaydedildi."
+            "saveSuccess": "Varsayılan B2B bileşenleri başarıyla kaydedildi.",
+            "tabLabel": "Varsayılan B2B Bileşenleri"
         },
         "individualPricingDescription": "B2B müşterileri için bireysel fiyatlandırma kurallarını yönetin.",
         "individualPricingName": "Bireysel Fiyatlandırma",
@@ -3873,6 +4501,7 @@
             "activateHelpText": {
                 "features": {
                     "BUDGET_MANAGEMENT": "Bütçe yönetimi",
+                    "DOCUMENT_PORTAL": "Belge portalı",
                     "EMPLOYEE_MANAGEMENT": "Çalışan Yönetimi",
                     "ORDER_APPROVAL": "Sipariş Onayı",
                     "ORGANIZATION_UNITS": "Organizasyon Birimleri",
@@ -3968,50 +4597,183 @@
     "swag-return-management": {
         "changeStateModal": {
             "buttonUpdateStatus": "Güncelleme",
+            "cancel": {
+                "button": "İadeyi iptal et",
+                "description": "{returnNumber}iadesini iptal etmek istediğinizden emin misiniz? Tüm iade fiyatları otomatik olarak {price}olarak ayarlanacaktır. Bu iadedeki tüm öğeler “İptal Edildi” olarak ayarlanacak ve orijinal sipariş öğesi durumları önceki durumlarına geri yüklenecektir.",
+                "descriptionWithoutRestore": "{returnNumber}iadesini iptal etmek istediğinizden emin misiniz? Tüm para iadesi fiyatları otomatik olarak {price}olarak ayarlanacaktır. Bu iadedeki tüm öğeler “İptal Edildi” olarak ayarlanacaktır.",
+                "title": "İadeyi iptal et"
+            },
+            "decline": {
+                "button": "Düşüş",
+                "description": "Geri dönüşü reddetmek istediğinizden emin misiniz {returnNumber}? Tüm para iadesi fiyatları otomatik olarak {price}olarak ayarlanacaktır. Bu iadedeki tüm öğeler “Reddedildi” olarak ayarlanacak ve orijinal sipariş öğesi durumları önceki durumlarına geri yüklenecektir.",
+                "descriptionWithoutRestore": "Geri dönüşü reddetmek istediğinizden emin misiniz {returnNumber}? Tüm iade fiyatları otomatik olarak {price}olarak ayarlanacaktır. Bu iadedeki tüm öğeler “Reddedildi” olarak ayarlanacaktır.",
+                "title": "Geri dönüşü reddedin"
+            },
             "description": "Bu dönüşün durumunu {state}olarak değiştirmek istediğinizden emin misiniz?",
+            "finalize": {
+                "button": "Sonlandırmak",
+                "description": "Taslağın tamamlanması, iadeyi Vitrin'de müşteriye sunar.",
+                "title": "Taslağı tamamlayın ve müşteriye gönderin"
+            },
+            "restoreHint": {
+                "action": "Onayladıktan sonra, siparişin genel sekmesini açın ve öğeleri tekrar Açık veya Gönderilmiş olarak ayarlamak için “Öğe durumunu ayarla” seçeneğini kullanın.",
+                "reason": "Bu iadedeki öğelerin önceki durumu kaydedilmedi, bu nedenle otomatik olarak geri yüklenemez."
+            },
+            "restoreQuantities": "Gelecekteki iadeler için iade edilen miktarları geri yükle",
             "title": "Durumu değiştir"
         },
+        "condition": {
+            "daysSinceStatus": {
+                "statePlaceholder": "İade durumu"
+            }
+        },
         "deleteLineItemModal": {
-            "description": "Bu öğe iade için zaten eklendi. Gerçekten siparişten silmek ve iade etmek istiyor musunuz? | Bu öğeler iade için zaten eklendi. Onları gerçekten siparişten silmek ve iade etmek istiyor musunuz?"
+            "buttonDelete": "Öğeyi sil | Öğeleri sil",
+            "description": "Bu öğe iade için zaten eklendi. Gerçekten siparişten silmek ve iade etmek istiyor musunuz? | Bu öğeler iade için zaten eklendi. Onları gerçekten siparişten silmek ve iade etmek istiyor musunuz?",
+            "title": "Öğeyi sil | Öğeleri sil"
         },
         "deleteReturnItemModal": {
-            "description": "Bu öğeyi gerçekten iadeden kaldırmak istiyor musunuz? | Bu öğeleri gerçekten iadeden kaldırmak istiyor musunuz?"
+            "description": "Bu öğeyi gerçekten iadeden kaldırmak istiyor musunuz? | Bu öğeleri gerçekten iadeden kaldırmak istiyor musunuz?",
+            "quantitiesRestored": "Orijinal siparişteki ürün durumları geri yüklenecek ve iade miktarları gelecekteki iadeler için kullanılabilir.",
+            "title": "İade öğesini kaldır | İade edilen öğeleri kaldır"
         },
         "deleteReturnModal": {
             "confirmation": "Bu dönüşü gerçekten silmek istiyor musunuz (#{returnNumber})?",
-            "warning": "Öğelerin durumu güncellenmeyecektir.<br>Bunun manuel olarak yapılması gerekiyor."
+            "quantitiesRestored": "İade miktarları otomatik olarak geri yüklenecek ve gelecekteki iadeler için kullanılabilir.",
+            "title": "Geri dönüşü sil"
         },
         "detail": {
-            "buttonReturnItems": "Ürünleri iade edin",
+            "buttonCreateReturn": "Geri dönüş oluştur",
             "buttonSetStatus": "Durumu ayarla",
             "contextMenuSetStatus": "Durumu ayarla",
             "messageErrorCreateReturnModal": "Yalnızca iadenin parçası olmayan fiziksel ürün ve özel ürünler veya İptal Edildi, İade Edildi veya Kısmen İade Edilmiş olmayan özel ürünler eklenebilir.",
             "messageErrorSetStatusModal": "Yalnızca ürün öğesi veya özel öğe durumu ayarlayabilir",
-            "tooltipChangeItemStatusManually": "Bu ürün geçerli sipariş iadesinde mevcut değil veya sipariş iadesinden zaten kaldırıldı, lütfen durumunu manuel olarak güncelleyin (Açık veya Gönderildi)"
+            "tooltipChangeItemStatusManually": "Bu ürün geçerli sipariş iadesinde mevcut değil veya sipariş iadesinden zaten kaldırıldı, lütfen durumunu manuel olarak güncelleyin (Açık veya Gönderildi)",
+            "tooltipDeleteLineItemInReturn": "Bu öğe iadenin parçasıdır ve silinemez. Önce geri dönüşten çıkarın.",
+            "tooltipDeleteSelectedItemsInReturn": "Bazı seçili öğeler bir iadenin parçasıdır ve silinemez. Önce geri dönüşten çıkarın.",
+            "tooltipReturnInProgress": "Bu sipariş için zaten bir iade devam ediyor."
         },
         "documentConfig": {
             "helpTextPartialCancellation": "Fatura olmadan kısmi iptal faturası oluşturulamaz."
         },
+        "filters": {
+            "amountTotalFilter": {
+                "label": "Toplam geri ödeme"
+            },
+            "customerNumberFilter": {
+                "label": "Müşteri numarası",
+                "placeholder": "Müşteri numarasını girin..."
+            },
+            "returnCreatedAtFilter": {
+                "label": "Şurada oluşturuldu"
+            },
+            "returnNumberFilter": {
+                "label": "İade numarası",
+                "placeholder": "İade numarasını girin..."
+            },
+            "salesChannelFilter": {
+                "label": "Satış Kanalları",
+                "placeholder": "Satış Kanallarını Seçin..."
+            },
+            "stateFilter": {
+                "label": "İade durumu",
+                "placeholder": "İade durumunu seç..."
+            }
+        },
+        "general": {
+            "mainMenuItemGeneral": "İadeler",
+            "placeholderSearchBar": "Tüm iadeleri ara..."
+        },
+        "itemDetailModal": {
+            "discountScope": {
+                "cart": "Alışveriş sepetinde indirim",
+                "delivery": "Nakliye masraflarında indirim",
+                "set": "Bir sette indirim",
+                "setgroup": "Belirli bir grupta indirim"
+            },
+            "errorItemNotAvailable": "Bu ürün artık iade için mevcut değil. Geri dönüşten çıkarın.",
+            "errorQuantityExceeded": "İade miktarını {quantity} veya daha azına düşürün.",
+            "hintAvailableQuantity": "Geri dönüş için uygun: {quantity}",
+            "hintReasonDeleted": "Bu sebep silindi ve artık seçilemiyor.",
+            "hintRefundAmountExceeded": "Geri ödeme tutarı hesaplanan geri ödeme tutarını aşıyor.",
+            "labelCalculatedRefundAmount": "Hesaplanan geri ödeme tutarı",
+            "labelDiscount": "İndirim \"{name}\" {value}",
+            "labelDiscountWithoutValue": "İndirim \"{name}\"",
+            "labelDiscountsFromOrder": "Orijinal siparişten indirimler",
+            "labelReason": "İade sebebi",
+            "labelRefundAmount": "Geri ödeme tutarı",
+            "placeholderReason": "Bir iade nedeni seçin",
+            "title": "Dönüş öğesini düzenle {name}"
+        },
+        "list": {
+            "columnCustomerCompany": "ŞİRKETİ",
+            "columnCustomerName": "Müşteri adı",
+            "columnReturnAmountTotal": "Toplam geri ödeme",
+            "columnReturnCreatedAt": "Şurada oluşturuldu",
+            "columnReturnNumber": "İade numarası",
+            "columnReturnOrder": "Sipariş numarası",
+            "columnReturnStatus": "İade durumu",
+            "columnSalesChannel": "Satış Kanalı",
+            "messageEmpty": {
+                "description": "Müşteriler veya yöneticiler tarafından oluşturulan iadeler burada görünecektir.",
+                "title": "Henüz geri dönüş yok"
+            },
+            "textBulkDeleteConfirm": "Bu iadeyi silmek istediğinizden emin misiniz? Bu iadeyi silmek, öğe durumlarını orijinal sırayla güncellemeyecektir. Bunları manuel olarak ayarlamanız gerekebilir. | Bu {count} dönüşlerini silmek istediğinizden emin misiniz? Bu iadeleri silmek, orijinal siparişlerdeki ürün durumlarını güncellemeyecektir. Bunları manuel olarak ayarlamanız gerekebilir.",
+            "textDeleteConfirm": "Return {orderReturnNumber}'i silmek istediğinizden emin misiniz? Bu iadeyi silmek, öğe durumlarını orijinal sırayla güncellemeyecektir. Bunları manuel olarak ayarlamanız gerekebilir.",
+            "textReturns": "İadeler",
+            "titleSidebarItemRefresh": "Yenile"
+        },
         "notification": {
+            "labelErrorItemStateChange": "Öğe kaydedildi, ancak durumu değiştirilemedi: {message}",
+            "labelErrorItemStateChangeWithoutReason": "Öğe kaydedildi, ancak durumu değiştirilemedi.",
             "labelErrorNoAction": "Durum değişmedi.",
+            "labelErrorRestoreCheck": "Öğe durumlarının geri yüklenip geri yüklenemeyeceğini kontrol ederken bir hata oluştu: {message}",
+            "labelErrorRestoreCheckWithoutReason": "Öğe durumlarının geri yüklenip geri yüklenemeyeceğini kontrol ederken bir hata oluştu.",
             "labelErrorStateChange": "Durum güncellenirken bir hata oluştu: ",
+            "labelErrorStateChangeWithoutReason": "Durum güncellenirken bir hata oluştu.",
+            "labelErrorUpdateItem": "Öğe kaydedilemedi: {message}",
+            "labelErrorUpdateItemWithoutReason": "Öğe kaydedilemedi.",
             "labelErrorUpdateRefund": "Geri ödeme tutarı güncellenirken bir hata oluştu",
             "messageErrorLineItemQuantity": "Sipariş edilen ürünün miktarı iade miktarından daha büyük veya ona eşit olmalıdır: {returnQuantity}",
-            "requiredFields": "Lütfen tüm gerekli alanları doldurunuz."
+            "messageErrorLoadReturnQuantities": "İade miktarları yüklenemedi.",
+            "messageErrorLoadReturnReasons": "İade nedenleri yüklenemedi.",
+            "messageErrorLoadReturnStates": "Dönüş durumları yüklenemedi."
         },
         "openReturnDetails": {
             "fieldComment": "Yorum",
-            "fieldTotalAmount": "Toplam tutar"
+            "fieldStatus": "Durum"
+        },
+        "orderList": {
+            "columnLatestReturn": "Son dönüş",
+            "filterLatestReturn": "Dönüş tarihi"
         },
         "returnCard": {
+            "buttonFinalizeDraft": "Taslağı tamamla",
             "excludedTax": "KDV hariç:",
             "generalTab": {
+                "headlineNotes": "Notlar ve müşteri bilgileri",
                 "headlineOrderState": "İade durumu",
-                "items": "(Öğe yok) | ({total} öğe) | ({total} öğe)",
-                "labelComment": "Yorum",
+                "headlineShipping": "Nakliye",
+                "hintCustomerComment": "Mağazada müşteriye gösterilir.",
+                "hintInternalComment": "Sadece Yönetimde görülebilir.",
+                "labelCreatedAt": "Şurada oluşturuldu",
+                "labelCreatedBy": "Tarafından oluşturuldu",
+                "labelCustomerComment": "Ek bilgi",
                 "labelGeneralInformation": "Genel bilgiler",
-                "numberOfProducts": "Ürün sayısı",
-                "placeholderComment": "Bir yorum girin..."
+                "labelInternalComment": "İç yorum",
+                "labelLabelFormat": "Nakliye etiketi formatı",
+                "labelReturnLabel": "Nakliye etiketi",
+                "labelTotalItems": "İade edilen toplam ürün",
+                "labelTotalRefund": "Toplam geri ödeme",
+                "labelTrackingCode": "İade takip numarası",
+                "optionLabelFormatFile": "Dosya",
+                "optionLabelFormatUrl": "URL",
+                "placeholderComment": "Bir yorum girin...",
+                "placeholderCustomerComment": "Müşteri için bilgi ekleyin...",
+                "placeholderInternalComment": "Dahili bir yorum ekle...",
+                "placeholderLabelUrl": "URL girin...",
+                "placeholderTrackingCode": "Takip numarasını girin...",
+                "tooltipStateSelectBlocked": "Başka bir dönüş zaten açık. Bu dönüşü yeniden açmadan önce kapatın."
             },
             "labelReturnCreated": "{time} tarihinde {user}tarafından oluşturulmuş dönüş",
             "labelTitle": "Dönüş #{returnNumber}",
@@ -4028,29 +4790,32 @@
             "summaryLabelAmount": "Toplam",
             "summaryLabelAmountTotal": "KDV dahil toplam iade",
             "summaryLabelAmountWithoutTaxes": "KDV hariç toplam iade",
-            "summaryLabelShippingCosts": "artı nakliye masrafları",
-            "summaryLabelTaxes": "artı {taxRate}%KDV"
+            "summaryLabelItemsSubtotal": "Öğeler ara toplamı",
+            "summaryLabelRefundShippingCosts": "Nakliye masraflarını iade edin",
+            "summaryLabelTaxes": "artı {taxRate}%KDV",
+            "tooltipFinalizeBlocked": "Başka bir dönüş zaten açık. Bu taslak, diğer dönüş kapatılana kadar kesinleşemez.",
+            "tooltipFinalizeQuantitiesUnavailable": "Bazı ürünler artık iade edilemez. Taslağı tamamlamadan önce iade miktarlarını ayarlayın."
         },
         "returnFilter": {
             "label": "İade durumu",
             "placeholder": "İade durumunu seç..."
         },
         "returnItemGrid": {
-            "buttonSetStatus": "Durumu ayarla",
-            "buttonUpdateRefund": "Geri ödemeyi güncelle",
+            "buttonAddItems": "Öğe ekle",
+            "buttonRemoveFromReturn": "Geri dönüşten kaldır",
+            "columnDiscounted": "İndirimli",
             "columnPriceGross": "Fiyat (brüt)",
             "columnPriceNet": "Fiyat (net)",
             "columnPriceTaxFree": "Fiyat (vergiden muaf)",
             "columnProductName": "Ürün adı",
             "columnQuantity": "Miktar",
+            "columnReason": "Sebep",
             "columnRefund": "Para İadesi",
             "columnStatus": "Durum",
             "columnSubTotal": "ara toplam",
             "columnTax": "FIÇI",
             "contextMenuDelete": "Geri dönüşten kaldır",
             "contextMenuOpenReturnDetails": "Öğe detayını aç",
-            "contextMenuReturn": "Öğeyi iade et",
-            "contextMenuSetStatus": "Durumu ayarla",
             "contextMenuShowProduct": "Ürünü göster",
             "discountWarning": {
                 "textCheckRefundAmount": "Lütfen geri ödeme tutarını kontrol edin ve güncelleyin",
@@ -4058,7 +4823,9 @@
                 "textOrderHasDiscount": "Bu siparişin promosyon veya kredi öğeleri vardır:"
             },
             "placeholderSearchBarItem": "Öğeyi ara...",
-            "textNoItemFound": "Öğe bulunamadı",
+            "tooltipItemProcessed": "İade edilen veya reddedilen ürünler kaldırılamaz.",
+            "tooltipRemoveAllItems": "İade en az bir öğeye ihtiyaç duyar. Bunun yerine iadeyi silin.",
+            "tooltipReturnClosed": "Kapalı iadeler artık değiştirilemez.",
             "tooltipSuggestedPrice": "Ürün iade fiyatı promosyonlardan etkilenir.<br>Önerilen fiyat: {price}"
         },
         "returnModal": {
@@ -4070,15 +4837,33 @@
             "columnReturnQuantity": "İade miktarı",
             "includesShippingCosts": "Nakliye masrafları dahil",
             "messageErrorNoItemHasQuantity": "İade oluşturmak için en az 1 satır öğenin miktarı 0'dan fazla olmalıdır",
+            "messageErrorReturnQuantity": "Seçilen her ürün için 1 ile mevcut miktar arasında tam bir iade miktarı seçin.",
             "messagePreventAddItem": "Bu ürün zaten iadenin bir parçasıdır veya durumu İptal Edildi, İade Edildi veya Kısmen İade Edildi.",
             "placeholderComment": "Yorum girin...",
-            "subtitle": "#{returnNumber} ({state}) () {time} tarihinde {user}tarafından oluşturulmuş dönüş",
             "title": "Ürünleri iade edin",
-            "titleEmptyState": "Kabul edilebilir öğe eklenmedi"
+            "titleAddItems": "Öğe ekle"
+        },
+        "selectReturnItemsModal": {
+            "columnAmount": "Miktar",
+            "columnAvailable": "Geri dönüş için uygun",
+            "columnProduct": "Ürün",
+            "columnUnitPrice": "Birim fiyatı",
+            "labelReturnReason": "İade sebebi",
+            "labelSelectAll": "Tüm uygun öğeleri seçin",
+            "placeholderReturnReason": "Bir iade nedeni seçin",
+            "title": "Siparişten iade edilecek ürünleri seçin {orderNumber}",
+            "tooltipAlreadyInReturn": "Bu öğe zaten eklendi. Dönüş genel bakışındaki dönüş bölümünden düzenleyin veya kaldırın.",
+            "tooltipAlreadyReturned": "Bu ürün için iade edilecek miktar kalmadı.",
+            "tooltipCancelled": "Bu ürün iptal edildi ve iade edilemez."
+        },
+        "selfServiceAnnouncement": {
+            "buttonReviewSettings": "Ayarları gözden geçir",
+            "text": "İadelerin müşterileriniz için beklendiği gibi çalıştığından emin olmak için iade nedenlerinizi ve uygunluk ayarlarınızı inceleyin.",
+            "title": "Yeni dönüş ayarları mevcut"
         },
         "setStatusModal": {
+            "buttonUpdateStatus": "Durumu güncelle",
             "labelStatus": "Durum",
-            "positions": "{quantity} pozisyonları",
             "title": "Durumu ayarla - Seçilen öğe yok | Durumu ayarla - {content} | Durumu ayarla - {content} pozisyonları"
         },
         "tabReturns": "İadeler"

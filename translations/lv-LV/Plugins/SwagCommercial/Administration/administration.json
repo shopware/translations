@@ -11,6 +11,9 @@
         }
     },
     "commercial": {
+        "b2b": {
+            "backToCustomerDetails": "Klienta informācija"
+        },
         "checkout-sweetener": {
             "activateAiCopilot": "Aktivizējiet AI radītos norēķinu ziņojumus",
             "availabilityRule": "Pieejamības noteikums",
@@ -61,7 +64,8 @@
                     "labelPlans": "Abonēšanas plāni",
                     "placeholderPlans": "Izvēlieties abonēšanas plānus...",
                     "title": "Abonementi"
-                }
+                },
+                "deleteWarning": "Dzēšot atceļ {count} abonementu, kad tas ir nākamais termiņš, un klients saņem atcelšanas e-pastu. | Dzēšot {count} abonementus, kad tie ir nākamais termiņš, un katrs klients saņem atcelšanas e-pastu."
             },
             "settings": {
                 "activeLabel": "Aktīvs",
@@ -302,6 +306,7 @@
         "businessEvents": {
             "budget_management_budget_notification": "Budžeta paziņojums",
             "checkout_order_return_created": "Izveidota pasūtījuma atgriešana",
+            "checkout_order_return_label_available": "Pieejama atgriešanas piegādes etiķ",
             "checkout_subscription_placed": "Izveidots abonements",
             "order_approval_pending_order_line_items_changed": "Grozīti negaidāmie pasūtījuma vienumi",
             "order_approval_pending_order_requested": "Pieprasīts negaidāms pasūtījums",
@@ -313,9 +318,11 @@
             "state_enter_b2b_components_pending_order_state_declined": "Gaidāmais pasūtījums noraidīts",
             "state_enter_b2b_components_pending_order_state_ordered": "Gaidāms pasūtījums pasūtīts",
             "state_enter_order_return_state_cancelled": "Pasūtījuma atgriešanas statuss tiek atcelts",
+            "state_enter_order_return_state_declined": "Atgriešanās ievada statusu noraidīts",
             "state_enter_order_return_state_done": "Pasūtījuma atgriešana ievada statusu pabeigts",
             "state_enter_order_return_state_in_progress": "Pasūtījuma atgriešana nonāk nepabeigtajā statusā",
             "state_enter_order_return_state_open": "Pasūtījuma atgriešana ievada atvērtā statusu",
+            "state_enter_order_return_state_requested": "Atgriešanās ievada pieprasīto statusu",
             "state_enter_quote_state_accepted": "Citāts ievada statusu pieņemts",
             "state_enter_quote_state_declined": "Citāts ievada statusu noraidīts",
             "state_enter_quote_state_draft": "Citāts ievada statusa melnrakstu",
@@ -329,9 +336,11 @@
             "state_enter_subscription_state_flagged_cancelled": "Abonements ievada statusu, kas atzīmēts ar atzīmi atcelšanai",
             "state_enter_subscription_state_paused": "Abonements ievada statusu apturēts",
             "state_leave_order_return_state_cancelled": "Pasūtījuma atgriešana atstāj statusu atceltu",
+            "state_leave_order_return_state_declined": "Atgriešanas atstāšanas statuss ir samazināts",
             "state_leave_order_return_state_done": "Pasūtījuma atgriešana atstāj statusu pabeigtu",
             "state_leave_order_return_state_in_progress": "Pasūtījuma atgriešana atstāj nepabeigtu statusu",
             "state_leave_order_return_state_open": "Pasūtījuma atgriešana atstāj statusu atvērtu",
+            "state_leave_order_return_state_requested": "Pieprasīts atgriešanas atstāšanas statuss",
             "state_leave_quote_state_accepted": "Citāts atstāj statusu pieņemtu",
             "state_leave_quote_state_declined": "Citāts atstāj statusu noraidītu",
             "state_leave_quote_state_draft": "Citāts atstāj statusa melnrakstu",
@@ -354,13 +363,15 @@
             "bundle": "Komplekts | Komplekti",
             "bundle_item": "Komplekta prece | Komplekta preces",
             "export_assistant": "Eksporta palīgs",
+            "order_return": "Atgriešana | Atgriešana",
             "quote": "Citāts | Citāti",
             "quote_line_item": "Citāta līnijas vienums | Citāta līnijas vienumi",
             "search_assistant": "AI kopilots",
             "spatial_scene": "Scēnas",
             "subscription": "Abonements",
             "subscription_interval": "Abonēšanas intervāls",
-            "subscription_plan": "Abonēšanas plāns"
+            "subscription_plan": "Abonēšanas plāns",
+            "system_config": "Sistēmas konfigurācija | Sistēmas konfigurācija"
         },
         "error-codes": {
             "ADVANCED_SEARCH_ACTION_NAME_DUPLICATED": "Šis nosaukums jau ir izmantots citā darbībā",
@@ -375,8 +386,27 @@
             "BUDGET_REVIEWER_ROLE_REQUIRED": "Šis lauks ir nepieciešams, ja ir iespējota pasūtījuma apstiprināšana.",
             "BUDGET_TRIGGER_VALUE_INVALID": "Lūdzu, ievadiet derīgu vērtību šim sprūda tipam.",
             "BUDGET_TRIGGER_VALUE_REQUIRED": "Šis lauks ir obligāts, ja paziņojumi ir iespējoti.",
+            "CANNOT_AGGREGATION_ORDER_RETURN": "Klientu apgrozījumu nevarēja aprēķināt.",
+            "INVALID_RETURN_ITEM_STATES": "Atlasīto vienumu statusu nevar mainīt.",
+            "ORDER_RETURN_NOT_FOUND": "Atgriešanos nevarēja atrast.",
+            "ORDER_RETURN__CUSTOMER_NOT_FOUND": "Klientu nevarēja atrast.",
+            "ORDER_RETURN__LINE_ITEM_IN_RETURN": "Šis vienums ir daļa no atgriešanas, un to nevar mainīt.",
+            "ORDER_RETURN__LINE_ITEM_NOT_RETURNABLE": "Vienu no precēm nevar atgriezt.",
+            "ORDER_RETURN__ORDER_LINE_ITEM_NOT_FOUND": "Vienu no pasūtījuma vienībām nevarēja atrast.",
+            "ORDER_RETURN__ORDER_NOT_FOUND": "Pasūtījumu nevarēja atrast.",
+            "ORDER_RETURN__RETURN_ALREADY_ACTIVE": "Šim pasūtījumam jau ir atvērta atgriešanās.",
+            "ORDER_RETURN__RETURN_ALREADY_PROCESSED": "Šī atgriešana jau tiek apstrādāta, un tās preces vairs nevar tikt izlaistas.",
+            "ORDER_RETURN__RETURN_ITEMS_REQUIRED": "Atgriešanai ir nepieciešams vismaz viens priekšmets.",
+            "ORDER_RETURN__RETURN_ITEM_ALREADY_PROCESSED": "Apstrādātās preces vairs nevar noņemt no atgriešanas.",
+            "ORDER_RETURN__RETURN_LINE_ITEM_NOT_FOUND": "Vienu no atgriešanajām precēm nevarēja atrast.",
+            "ORDER_RETURN__RETURN_NOT_EDITABLE": "Slēgto atgriešanu vairs nevar rediģēt.",
+            "ORDER_RETURN__RETURN_QUANTITY_EXCEEDED": "Atgriešanās daudzums pārsniedz atgriešanai pieejamo daudzumu.",
+            "ORDER_RETURN__RETURN_REASON_NOT_FOUND": "Izvēlētais atgriešanās iemesls vairs nepastāv.",
+            "ORDER_RETURN__RETURN_SNAPSHOTS_MISSING": "Šī atgriešana tika izveidota pirms vienumu statusa saglabāšanas, tāpēc tās vienumus nevar automātiski atbrīvot.",
+            "ORDER_RETURN__RETURN_TERMINAL": "Šī atgriešanās jau ir slēgta.",
             "ORGANIZATION_UNIT_FIELD_REQUIRED": "Šis lauks nedrīkst būt tukšs.",
             "ORGANIZATION_UNIT_INVALID_EMAIL": "Ievadiet derīgu e-pasta adresi.",
+            "PARTIAL_CANCELLATION_NO_RETURNED_ITEMS": "Atgriešanai nav atgrieztas preces daļējai atcelšanai.",
             "SHOPPING_LIST_FIELD_REQUIRED": "Šis lauks nedrīkst būt tukšs."
         },
         "sw-condition": {
@@ -384,11 +414,14 @@
                 "cartHasSubscriptionLineItemRule": "Līnijas vienums ir abonements",
                 "lineItemIsBundleItemRule": "Vienība ir komplekta vienība",
                 "lineItemOfBundleRule": "Izvēlētā komplekta vienība",
+                "orderReturnDaysSinceStatusRule": "Laiks kopš atgriešanās statusa",
+                "orderReturnStatusRule": "Atgriešanās statuss",
                 "subscriptionCartRule": "Abonēšanas grozs",
                 "subscriptionIntervalRule": "Abonēšanas intervāls",
                 "subscriptionPlanRule": "Abonēšanas plāns"
             },
             "group": {
+                "return": "Atgriešanās",
                 "subscription": "Abonements"
             }
         },
@@ -2301,6 +2334,9 @@
                                 "request_change": "Var pieprasīt cenu maiņu",
                                 "request_line_item_price": "Pieprasiet cenas piedāvājuma līnijas cenas maiņu"
                             },
+                            "return": {
+                                "manage": "Pārvaldīt atgriešanos"
+                            },
                             "role": {
                                 "create": "Var izveidot lomas",
                                 "delete": "Var izdzēst lomas",
@@ -2408,6 +2444,7 @@
             "accepted": "Pieņemts",
             "adminRequested": "Admin pieprasīja",
             "approved": "Apstiprināts",
+            "available": "Pieejams",
             "budgetManagement": "Budžeta vadība",
             "budgetNotification": "Budžeta paziņojums",
             "changeRequest": "Mainīt pieprasījumu",
@@ -2421,6 +2458,7 @@
             "expired": "Beidzies",
             "inReview": "Pārskatā",
             "invite": "Uzaicināt",
+            "label": "Piegādes etiķete",
             "lineItemsChanged": "Grozīti posteņi",
             "notification": "Paziņojums",
             "open": "Atvērt",
@@ -2730,6 +2768,7 @@
             "emptyStateTiersTitle": "Nav konfigurēti apjoma cenu līmeņi",
             "errorActionAmountRequired": "Darbības summa lauks ir obligāts.",
             "errorCompanyAssignmentsRequired": "Ja tiek izvēlēts “Biznesa klienti”, ir nepieciešams vismaz viens uzņēmuma uzdevums.",
+            "errorCustomerGroupsRequired": "Ja tiek izvēlēta “Klientu grupas”, ir nepieciešama vismaz viena klientu grupa.",
             "errorDiscountTypeRequired": "Atlaides veida lauks ir obligāts.",
             "errorLoadingEntity": "Ielādējot individuālo cenu noteikumu, radās kļūda.",
             "errorNameRequired": "Nosaukuma lauks ir obligāts.",
@@ -2740,6 +2779,7 @@
             "errorValidFromRequired": "Ja ir iespējots derīguma diapazons, ir nepieciešams datums “Derīgs no”.",
             "errorValidUntilRequired": "Ja ir iespējots derīguma diapazons, ir nepieciešams datums “Derīgs līdz”.",
             "helpTextApplyToAllProducts": "Ja tas ir iespējots, šis cenu noteikums tiks piemērots visiem produktiem. Pretējā gadījumā tiks izmantoti konfigurēti produktu filtri.",
+            "helpTextAssignedCustomerGroups": "Izlīdzinātās cenas saņems tikai izvēlēto klientu grupu klienti.",
             "helpTextAssignedCustomers": "Tikai lietotāji no izvēlētajiem mērķiem saņems koriģētās cenas.",
             "helpTextAssignedTags": "Tikai lietotāji ar atlasītajiem tagiem saņems koriģētās cenas.",
             "helpTextCanBeCombined": "Ja tas ir iespējots, šo cenu noteikumu var piemērot kopā ar citiem atsevišķiem noteikumiem par cenu noteikšanu",
@@ -2755,6 +2795,7 @@
             "labelApplyToAllProducts": "Attiecas uz visiem produktiem",
             "labelCanBeCombined": "Var kombinēt ar visiem citiem individuālajiem cenu noteikšanas noteikumiem",
             "labelCombinationMode": "Kombinētais režīms",
+            "labelCustomerGroups": "Klientu grupas",
             "labelCustomers": "Klienti",
             "labelDescription": "Apraksts",
             "labelDiscountType": "Atlaides veids",
@@ -2771,10 +2812,12 @@
             "messageSaveSuccess": "Individuālās cenas ir saglabātas.",
             "messageValidationError": "Lūdzu, aizpildiet visus nepieciešamos laukus pareizi.",
             "optionBusinessCustomers": "Uzņēmumi un organizācijas vienības",
+            "optionCustomerGroups": "Klientu grupas",
             "optionCustomerTags": "Tagi",
             "placeholderActionAmount": "Ievadiet summu...",
             "placeholderActionValue": "Ievadiet darbības vērtību...",
             "placeholderCombinationMode": "Izvēlieties kombinācijas režīmu...",
+            "placeholderCustomerGroups": "Izvēlieties klientu grupu...",
             "placeholderCustomers": "Izvēlieties klientus...",
             "placeholderDescription": "Ievadiet aprakstu...",
             "placeholderDiscountType": "Izvēlieties atlaides veidu...",
@@ -2786,6 +2829,7 @@
             "placeholderValidUntil": "Izvēlieties datumu...",
             "scopeAllOrgUnits": "Visas atlasītās organizācijas vienības",
             "scopeWholeCompany": "Izvēlēts viss uzņēmums",
+            "sectionTitleAssignedCustomerGroups": "Piešķirtās klientu grupas",
             "sectionTitleAssignedCustomers": "Piešķirtie uzņēmumi un organizācijas vienības",
             "sectionTitleAssignedTags": "Piešķirtie tagi",
             "tabConditions": "Nosacījumi",
@@ -2801,6 +2845,10 @@
             "companyFilter": {
                 "label": "Mērķa klientu uzņēmums",
                 "placeholder": "Izvēlieties klientu uzņēmumu..."
+            },
+            "customerGroupFilter": {
+                "label": "Mērķa klientu grupas",
+                "placeholder": "Izvēlieties klientu grupas..."
             },
             "nameFilter": {
                 "label": "Nosaukums",
@@ -2833,6 +2881,7 @@
             "gridHeaderName": "Nosaukums",
             "gridHeaderPriority": "Prioritāte",
             "gridHeaderTargetCompany": "Mērķa klientu uzņēmums",
+            "gridHeaderTargetCustomerGroup": "Mērķa klientu grupa",
             "gridHeaderTargetTag": "Mērķa klienta atzīme",
             "gridHeaderValidFrom": "Derīgs no",
             "gridHeaderValidUntil": "Derīgs līdz",
@@ -2897,6 +2946,13 @@
                 "documentTypes": {
                     "partial_cancellation": "Daļēja atcelšana"
                 }
+            }
+        },
+        "documentModal": {
+            "partialCancellation": {
+                "helpTextReturn": "Daļējā atcelšana ietver tikai preces un atmaksāto šīs atgriešanas piegādi. Ar visām atcelšanām tajā ir iekļauta katra pabeigta vai pieņemta atgriešana un pasūtījumā atceltās preces.",
+                "labelReturn": "Atgriešanās",
+                "optionAllCancellations": "Visi pasūtījuma atcelšanas gadījumi"
             }
         }
     },
@@ -3133,6 +3189,9 @@
             "quote": {
                 "label": "Citātu pārvaldība"
             },
+            "return_management_settings": {
+                "label": "Atgriešanās"
+            },
             "spatial_scene": {
                 "label": "Ainas redaktors"
             },
@@ -3299,6 +3358,13 @@
                 "order": {
                     "returnNumber": "Atgriešanās numurs"
                 },
+                "order_return": {
+                    "customerNumber": "Klienta numurs",
+                    "email": "E-pasta adrese",
+                    "orderNumber": "Pasūtījuma numurs",
+                    "returnNumber": "Atgriešanās numurs",
+                    "trackingCode": "Izsekošanas numurs"
+                },
                 "quote": {
                     "company": "Uzņēmums",
                     "customerNumber": "Klienta numurs",
@@ -3437,6 +3503,7 @@
             "messageEmptyDocument": "Vēl nav pievienots neviens dokuments",
             "messageEmptyItem": "Nav pievienotas nevienas vienības",
             "messageNoFoundItem": "Nav atrasta prece",
+            "messageQuoteDeleted": "Šo citātu izdzēsa cits lietotājs. Nesaglabātās izmaiņas nevar saglabāt.",
             "messageQuoteOutdated": "Šo citātu tikko nosūtīja cits lietotājs. Lūdzu, atkārtoti ielādējiet lapu, lai redzētu jaunāko versiju.",
             "messageReopenSuccess": "Citāts #{quoteNumber} veiksmīgi atsākts",
             "messageResolved": "Ziņojums atrisināts",
@@ -3739,6 +3806,12 @@
         "productMediaForm": {
             "errorSpatialSceneDuplicated": "Aina \"{name}\" jau ir pievienota.",
             "spatialSceneLabel": "Aina"
+        },
+        "serviceBanner": {
+            "askAdministrator": "Palūdziet administratoram piešķirt atļaujas Shopware Services iestatījumos.",
+            "description": "Ainu redaktors tagad ir pieejams kā veikala programmatūras pakalpojums. Lai pārslēgtos uz jauno versiju, piešķiriet Pakalpojumiem nepieciešamās atļaujas. Jūsu ainas, iestatījumi un konfigurācijas tiek pārnestas automātiski.",
+            "linkLabel": "Piešķiriet atļaujas veikalā Shopware Services",
+            "title": "Pārslēgties uz jauno ainu redaktoru"
         },
         "sidebar": {
             "base": {
@@ -4106,6 +4179,85 @@
         "typeLabel": "Protokols",
         "typePlaceholder": "Atlasiet protokolu..."
     },
+    "sw-settings-return-management": {
+        "general": {
+            "title": "Atgriešanās"
+        },
+        "notification": {
+            "eligibilityRuleNotFound": "Izvēlētais atgriešanas atbilstības noteikums vairs nepastāv. Atlasiet kārtulu katram pārdošanas kanālam ar iespējotu pašapkalpošanās atgriešanu.",
+            "eligibilityRuleNotFoundForSalesChannel": "Pārdošanas kanālā \"{salesChannel}\" izvēlētais atgriešanās atbilstības noteikums vairs nepastāv. Izvēlieties citu noteikumu.",
+            "eligibilityRuleRequired": "Atlasiet atgriešanas atbilstības noteikumu katram pārdošanas kanālam ar iespējotu pašapkalpošanās atgriešanu.",
+            "eligibilityRuleRequiredForSalesChannel": "Pārdošanas kanālā \"{salesChannel}“ir iespējota pašapkalpošanās atgriešana, taču nav atlasīts atgriešanas atbilstības noteikums.",
+            "saveSuccess": "Atgriešanās iestatījumi ir saglabāti."
+        },
+        "reasonsCard": {
+            "buttonAddReason": "Pievienojiet atgriešanas iemeslu",
+            "buttonRestoreInheritance": "Atjaunot mantojumu",
+            "columnActive": "Aktīvs",
+            "columnPosition": "Pozīcija",
+            "columnReason": "Iemesls",
+            "deleteModalText": "Vai tiešām vēlaties dzēst atgriešanās iemeslu “{reason}”? Tas vairs nebūs pieejams jaunām atgriešanām. Esošās peļņas, kas jau izmanto šo iemeslu, netiek ietekmētas.",
+            "deleteModalTitle": "Dzēst atgriešanas iemeslu",
+            "errorDuplicateReason": "Atgriešanās iemesls ar šo nosaukumu jau pastāv.",
+            "helpTextActive": "Aktīvie atgriešanas iemesli tiek parādīti klientiem, un tos var izvēlēties jaunām atgriešanām. Iemesla atspējošana neietekmē esošo atdevi.",
+            "messageDeleteError": "Atgriešanās iemeslu nevarēja izdzēst.",
+            "messageRestoreError": "Mantotos atgriešanās iemeslus nevarēja atjaunot.",
+            "messageSaveError": "Atgriešanās iemeslus nevarēja saglabāt.",
+            "placeholderReason": "Ievadiet iemeslu...",
+            "restoreModalText": "Vai esat pārliecināts, ka vēlaties atjaunot mantojumu? Visas pielāgotas izmaiņas šī pārdošanas kanāla atgriešanās iemesliem tiks izmestas un aizstātas ar mantotajiem iestatījumiem.",
+            "restoreModalTitle": "Atjaunojiet mantotos atgriešanās",
+            "subtitle": "Nosakiet iemeslus, kāpēc klienti var izvēlēties atsevišķus produktus, pieprasot atgriešanu.",
+            "title": "Atgriešanās iemesli",
+            "tooltipAddReasonSystemLanguage": "Jaunus atgriešanās iemeslus var pievienot tikai sistēmas noklusējuma valodā."
+        },
+        "returnableProductsCard": {
+            "addModalTitle": "Pievienot atgriešanās ierobež",
+            "buttonAddRestriction": "Pievienot ierobežojumu",
+            "buttonRestoreInheritance": "Atjaunot mantojumu",
+            "columnPosition": "Pozīcija",
+            "columnPriority": "Prioritāte",
+            "columnProductStream": "Dinamiska produktu grupa",
+            "columnReason": "Ierobežojuma iemesls",
+            "deleteModalText": "Vai tiešām vēlaties dzēst atgriešanās ierobežojumu {productStream}? Ja šīs grupas produkti ir iekļauti iepriekš minētajos atgriezeniskajos produktos, tie atkal kļūs atgriezējami. Esošā peļņa netiek ietekmēta.",
+            "deleteModalTitle": "Dzēst atgriešanās ierobež",
+            "editModalTitle": "Rediģēt ierobežojumu {productStream}",
+            "emptyStateRestrictions": "Pagaidām nav atgriešanas ierobežojumu",
+            "helpTextMode": "Izvēlieties, kurus produktus klienti var atgriezt, izmantojot pašapkalpošanos. Administratori joprojām var atgriezt jebkuru produktu manuāli.",
+            "helpTextReason": "Ja iemesls nav norādīts, klienti redzēs vispārīgu ziņojumu: “Šī prece nav piemērota atgriešanai.”",
+            "helpTextRestrictions": "Ierobežojumi ignorē iepriekš minēto atgriezenisko produktu izvēli. Ja produkts atbilst vairākām grupām, iemeslu norāda augstākas prioritātes grupa.",
+            "hintReason": "Tiek parādīts klientiem, kad prece nav piemērota atgriešanai.",
+            "labelMode": "Kādus produktus klienti var atgriezt?",
+            "labelModeAll": "Visi produkti",
+            "labelModeProductStreams": "Tikai produkti atlasītajās dinamiskās produktu grupās",
+            "labelProductStreams": "Dinamiskas produktu grupas",
+            "labelReason": "Ierobežojuma iemesls",
+            "labelRestrictionProductStream": "Dinamiskas produktu grupas",
+            "messageDeleteError": "Atgriešanās ierobežojumu nevarēja dzēst.",
+            "messageRestoreError": "Mantotos atgriešamos produktus nevarēja atjaunot.",
+            "messageSaveAllSalesChannelsFirst": "Pirms mantojuma noņemšanas saglabājiet izmaiņas visiem pārdošanas kanāliem.",
+            "messageSaveError": "Atgriešamos produktus nevarēja saglabāt.",
+            "placeholderProductStreams": "Izvēlieties dinamiskas produktu grupas",
+            "placeholderReason": "piemēram, higiēnas līdzekļus veselības apsvērumu dēļ nevar atgriezt",
+            "placeholderRestrictionProductStream": "Izvēlieties dinamisku produktu grupu",
+            "restoreModalText": "Vai esat pārliecināts, ka vēlaties atjaunot mantojumu? Visas pielāgotas izmaiņas atgriezamajos produktos šim pārdošanas kanālam tiks izmestas un aizstātas ar mantotajiem iestatījumiem.",
+            "restoreModalTitle": "Atjaunojiet mantotos atgriezeniskos produktus",
+            "subtitleRestrictions": "Definējiet produktu grupas, kuras nevar atgriezt, un norādiet iemeslu, kas tiek parādīts klientiem.",
+            "textNoReason": "Nav iemesla, tiek parādīts vispārīgais ziņojums",
+            "title": "Atgriezējami produkti",
+            "titleRestrictions": "Atgriešanas ierobežojumi",
+            "tooltipAddRestrictionInherited": "Ierobežojumi tiek mantoti no visiem pārdošanas kanāliem. Noņemiet mantojumu, lai pievienotu ierobežojumus šim pārdošanas kanālam.",
+            "tooltipAddRestrictionSystemLanguage": "Jaunus atgriešanās ierobežojumus var pievienot tikai sistēmas noklusējuma valodā.",
+            "tooltipAlreadyRestricted": "Jau pievienots kā ierobežojums"
+        },
+        "settingsCard": {
+            "helpTextEnabled": "Kad tas ir iespējots, klienti var pieprasīt atgriešanu veikalā. Atgriešanos vienmēr var izveidot manuāli administrācijā.",
+            "hintEligibilityRule": "Izvēlētais noteikums nosaka, kad klienti var pieprasīt atgriešanu veikalā.",
+            "labelEligibilityRule": "Atgriešanas atbilstības noteikums",
+            "labelEnabled": "Ļauj klientiem pieprasīt atgriešanu",
+            "placeholderEligibilityRule": "Izvēlieties kārtulu...",
+            "title": "Pašapkalpošanās atgriešana"
+        }
+    },
     "sw-settings-search": {
         "notification": {
             "saveSuccess": "Iestatījumi veiksmīgi saglabāti."
@@ -4445,50 +4597,183 @@
     "swag-return-management": {
         "changeStateModal": {
             "buttonUpdateStatus": "Atjaunināt",
+            "cancel": {
+                "button": "Atcelt atgriešanu",
+                "description": "Vai tiešām vēlaties atcelt atgriešanu {returnNumber}? Visas atmaksas cenas automātiski tiks iestatītas uz {price}. Visas šīs deklarācijas preces tiks iestatītas uz “Atcelts”, un sākotnējie pasūtījuma vienumu statusi tiks atjaunoti iepriekšējā stāvoklī.",
+                "descriptionWithoutRestore": "Vai tiešām vēlaties atcelt atgriešanu {returnNumber}? Visas atmaksas cenas automātiski tiks iestatītas uz {price}. Visas šīs deklarācijas preces tiks iestatītas uz “Atcelts”.",
+                "title": "Atcelt atgriešanu"
+            },
+            "decline": {
+                "button": "Samazināšanās",
+                "description": "Vai esat pārliecināts, ka vēlaties atteikties no atgriešanās {returnNumber}? Visas atmaksas cenas automātiski tiks iestatītas uz {price}. Visi šīs deklarācijas vienumi tiks iestatīti uz “Noraidīti”, un sākotnējie pasūtījuma vienumu statusi tiks atjaunoti iepriekšējā stāvoklī.",
+                "descriptionWithoutRestore": "Vai esat pārliecināts, ka vēlaties atteikties no atgriešanās {returnNumber}? Visas atmaksas cenas automātiski tiks iestatītas uz {price}. Visi šīs deklarācijas vienumi tiks iestatīti uz “Noraidīts”.",
+                "title": "Atteikties atgriešanai"
+            },
             "description": "Vai tiešām vēlaties mainīt šīs atgriešanās statusu uz {state}?",
+            "finalize": {
+                "button": "Pabeigt",
+                "description": "Projekta pabeigšana nodrošina atgriešanu klientam pieejamu veikalā.",
+                "title": "Pabeigt projektu un nosūtīt klientam"
+            },
+            "restoreHint": {
+                "action": "Pēc apstiprināšanas atveriet pasūtījuma cilni Vispārīgi un izmantojiet “Iestatīt preces statusu”, lai iestatītu preces atpakaļ uz Atvērt vai Nosūtīt.",
+                "reason": "Iepriekšējais vienumu statuss šajā atgriešanā netika saglabāts, tāpēc to nevar automātiski atjaunot."
+            },
+            "restoreQuantities": "Atjaunojiet atgrieztos daudzumus nākotnes atgriešanai",
             "title": "Mainīt statusu"
         },
+        "condition": {
+            "daysSinceStatus": {
+                "statePlaceholder": "Atgriešanās statuss"
+            }
+        },
         "deleteLineItemModal": {
-            "description": "Šis vienums jau ir pievienots atgriešanai. Vai tiešām vēlaties to izdzēst no pasūtījuma un atgriezt? | Šīs preces jau ir pievienotas atgriešanai. Vai tiešām vēlaties tos izdzēst no pasūtījuma un atgriezt?"
+            "buttonDelete": "Dzēst vienumu | Dzēst vienumus",
+            "description": "Šis vienums jau ir pievienots atgriešanai. Vai tiešām vēlaties to izdzēst no pasūtījuma un atgriezt? | Šīs preces jau ir pievienotas atgriešanai. Vai tiešām vēlaties tos izdzēst no pasūtījuma un atgriezt?",
+            "title": "Dzēst vienumu | Dzēst vienumus"
         },
         "deleteReturnItemModal": {
-            "description": "Vai tiešām vēlaties noņemt šo vienumu no atgriešanas? | Vai tiešām vēlaties noņemt šos priekšmetus no atgriešanas?"
+            "description": "Vai tiešām vēlaties noņemt šo vienumu no atgriešanas? | Vai tiešām vēlaties noņemt šos priekšmetus no atgriešanas?",
+            "quantitiesRestored": "Preces statusi sākotnējā pasūtījumā tiks atjaunoti, un atgriešanās daudzumus varēs izmantot turpmākai atgriešanai.",
+            "title": "Noņemt atgriešanās preces | Noņemt atgriešanās"
         },
         "deleteReturnModal": {
             "confirmation": "Vai tiešām vēlaties dzēst šo atgriešanos (#{returnNumber})?",
-            "warning": "Vienumu statuss netiks atjaunināts.<br>Tas jādara manuāli."
+            "quantitiesRestored": "Atgriešanās daudzumi tiks automātiski atjaunoti, un tos var izmantot turpmākai atgriešanai.",
+            "title": "Dzēst atgriešanos"
         },
         "detail": {
-            "buttonReturnItems": "Preces atgriešana",
+            "buttonCreateReturn": "Izveidot atgriešanos",
             "buttonSetStatus": "Iestatīt statusu",
             "contextMenuSetStatus": "Iestatīt statusu",
             "messageErrorCreateReturnModal": "Atgriešanai var pievienot tikai fiziskus produktus un pielāgotus priekšmetus, kas nav daļa no atgriešanas vai statusa, kas nav Atcelts, Atgriezts vai Atgriezts daļēji.",
             "messageErrorSetStatusModal": "Statusu var iestatīt tikai produkta vienumu vai pielāgotu vienumu",
-            "tooltipChangeItemStatusManually": "Šī prece neeksistē pašreizējā pasūtījuma atgriešanā vai jau ir noņemta no pasūtījuma atgriešanas, lūdzu, atjauniniet tā statusu (Atvērt vai nosūtīt) manuāli"
+            "tooltipChangeItemStatusManually": "Šī prece neeksistē pašreizējā pasūtījuma atgriešanā vai jau ir noņemta no pasūtījuma atgriešanas, lūdzu, atjauniniet tā statusu (Atvērt vai nosūtīt) manuāli",
+            "tooltipDeleteLineItemInReturn": "Šis vienums ir daļa no atgriešanas, un to nevar izdzēst. Vispirms noņemiet to no atgriešanās.",
+            "tooltipDeleteSelectedItemsInReturn": "Daži atlasītie vienumi ir daļa no atgriešanās, un tos nevar izdzēst. Vispirms noņemiet tos no atgriešanās.",
+            "tooltipReturnInProgress": "Šim pasūtījumam jau notiek atgriešanās."
         },
         "documentConfig": {
             "helpTextPartialCancellation": "Daļēju atcelšanas rēķinu nevar izveidot bez rēķina."
         },
+        "filters": {
+            "amountTotalFilter": {
+                "label": "Kopējā atmaksa"
+            },
+            "customerNumberFilter": {
+                "label": "Klienta numurs",
+                "placeholder": "Ievadiet klienta numuru..."
+            },
+            "returnCreatedAtFilter": {
+                "label": "Izveidots vietnē"
+            },
+            "returnNumberFilter": {
+                "label": "Atgriešanās numurs",
+                "placeholder": "Ievadiet atgriešanās numuru..."
+            },
+            "salesChannelFilter": {
+                "label": "Pārdošanas kanāli",
+                "placeholder": "Atlasiet Pārdošanas kanālus..."
+            },
+            "stateFilter": {
+                "label": "Atgriešanās statuss",
+                "placeholder": "Izvēlieties atgriešanās statusu..."
+            }
+        },
+        "general": {
+            "mainMenuItemGeneral": "Atgriešanās",
+            "placeholderSearchBar": "Meklēt visas atgriešanas..."
+        },
+        "itemDetailModal": {
+            "discountScope": {
+                "cart": "Atlaide iepirkumu grozam",
+                "delivery": "Atlaide piegādes izmaksām",
+                "set": "Atlaide komplektam",
+                "setgroup": "Atlaide noteiktai grupai"
+            },
+            "errorItemNotAvailable": "Šī prece vairs nav pieejama atgriešanai. Noņemiet to no atgriešanās.",
+            "errorQuantityExceeded": "Samaziniet atgriešanās daudzumu līdz {quantity} vai mazāk.",
+            "hintAvailableQuantity": "Pieejams atgriešanai: {quantity}",
+            "hintReasonDeleted": "Šis iemesls ir svītrots, un to vairs nevar izvēlēties.",
+            "hintRefundAmountExceeded": "Kompensācijas summa pārsniedz aprēķināto kompensācijas summu.",
+            "labelCalculatedRefundAmount": "Aprēķinātā kompensācijas summa",
+            "labelDiscount": "Atlaide \"{name}\" {value}",
+            "labelDiscountWithoutValue": "Atlaide \"{name}”",
+            "labelDiscountsFromOrder": "Atlaides no sākotnējā pasūtījuma",
+            "labelReason": "Atgriešanās iemesls",
+            "labelRefundAmount": "Atmaksas summa",
+            "placeholderReason": "Izvēlieties atgriešanās iemeslu",
+            "title": "Rediģēt atgriešanas vienumu {name}"
+        },
+        "list": {
+            "columnCustomerCompany": "Uzņēmums",
+            "columnCustomerName": "Klienta vārds",
+            "columnReturnAmountTotal": "Kopējā atmaksa",
+            "columnReturnCreatedAt": "Izveidots vietnē",
+            "columnReturnNumber": "Atgriešanās numurs",
+            "columnReturnOrder": "Pasūtījuma numurs",
+            "columnReturnStatus": "Atgriešanās statuss",
+            "columnSalesChannel": "Pārdošanas kanāls",
+            "messageEmpty": {
+                "description": "Šeit parādīsies klientu vai administratoru izveidotā atgriešana.",
+                "title": "Pagaidām nav atgriešanās"
+            },
+            "textBulkDeleteConfirm": "Vai esat pārliecināts, ka vēlaties dzēst šo atgriešanos? Dzēšot šo atgriešanos, vienumu statusi sākotnējā secībā netiek atjaunināti. Jums var būt nepieciešams tos pielāgot manuāli. | Vai tiešām vēlaties dzēst šos {count} atgriešanās datus? Dzēšot šīs atgriešanās, sākotnējos pasūtījumos netiks atjaunināti vienumu statusi. Jums var būt nepieciešams tos pielāgot manuāli.",
+            "textDeleteConfirm": "Vai tiešām vēlaties dzēst atgriešanos {orderReturnNumber}? Dzēšot šo atgriešanos, vienumu statusi sākotnējā secībā netiek atjaunināti. Jums var būt nepieciešams tos pielāgot manuāli.",
+            "textReturns": "Atgriešanās",
+            "titleSidebarItemRefresh": "Atsvaidzināt"
+        },
         "notification": {
+            "labelErrorItemStateChange": "Vienums tika saglabāts, bet tā statusu nevarēja mainīt: {message}",
+            "labelErrorItemStateChangeWithoutReason": "Vienums tika saglabāts, bet tā statusu nevarēja mainīt.",
             "labelErrorNoAction": "Statuss nav mainīts.",
+            "labelErrorRestoreCheck": "Pārbaudot, vai vienuma statusus var atjaunot, radās kļūda: {message}",
+            "labelErrorRestoreCheckWithoutReason": "Pārbaudot, vai vienuma statusus var atjaunot, radās kļūda.",
             "labelErrorStateChange": "Atjauninot statusu, radās kļūda: ",
+            "labelErrorStateChangeWithoutReason": "Atjauninot statusu, radās kļūda.",
+            "labelErrorUpdateItem": "Vienumu nevarēja saglabāt: {message}",
+            "labelErrorUpdateItemWithoutReason": "Vienumu nevarēja saglabāt.",
             "labelErrorUpdateRefund": "Atjauninot atmaksas summu, radās kļūda",
             "messageErrorLineItemQuantity": "Pasūtītās preces daudzumam jābūt lielākam vai vienādam ar tās atgriešanas daudzumu: {returnQuantity}",
-            "requiredFields": "Lūdzu aizpildiet visus obligātos laukus."
+            "messageErrorLoadReturnQuantities": "Atgriešanās daudzumus nevarēja iekraut.",
+            "messageErrorLoadReturnReasons": "Atgriešanās iemeslus nevarēja ielādēt.",
+            "messageErrorLoadReturnStates": "Atgriešanās stāvokļus nevarēja ielādēt."
         },
         "openReturnDetails": {
             "fieldComment": "Komentārs",
-            "fieldTotalAmount": "Kopējā summa"
+            "fieldStatus": "Statuss"
+        },
+        "orderList": {
+            "columnLatestReturn": "Pēdējā atgriešanās",
+            "filterLatestReturn": "Atgriešanās datums"
         },
         "returnCard": {
+            "buttonFinalizeDraft": "Pabeigt projektu",
             "excludedTax": "Bez PVN:",
             "generalTab": {
+                "headlineNotes": "Piezīmes un informācija par klientiem",
                 "headlineOrderState": "Atgriešanās statuss",
-                "items": "(Nav vienību) | ({total} vienība) | ({total} vienības)",
-                "labelComment": "Komentārs",
+                "headlineShipping": "Piegāde",
+                "hintCustomerComment": "Parādīts klientam veikalā.",
+                "hintInternalComment": "Redzams tikai administrācijā.",
+                "labelCreatedAt": "Izveidots vietnē",
+                "labelCreatedBy": "Izveidojis",
+                "labelCustomerComment": "Papildu informācija",
                 "labelGeneralInformation": "Pamatinformācija",
-                "numberOfProducts": "Produktu skaits",
-                "placeholderComment": "Ievadiet komentāru..."
+                "labelInternalComment": "Iekšējais komentārs",
+                "labelLabelFormat": "Piegādes etiķetes formāts",
+                "labelReturnLabel": "Piegādes etiķete",
+                "labelTotalItems": "Kopējais atgriezto vienumu skaits",
+                "labelTotalRefund": "Kopējā atmaksa",
+                "labelTrackingCode": "Atgriešanās izsekošanas numurs",
+                "optionLabelFormatFile": "Fails",
+                "optionLabelFormatUrl": "URL",
+                "placeholderComment": "Ievadiet komentāru...",
+                "placeholderCustomerComment": "Pievienojiet informāciju klientam...",
+                "placeholderInternalComment": "Pievienot iekšējo komentāru...",
+                "placeholderLabelUrl": "Ievadiet URL...",
+                "placeholderTrackingCode": "Ievadiet izsekošanas numuru...",
+                "tooltipStateSelectBlocked": "Vēl viena atgriešanās jau ir atvērta. Aizveriet to pirms šīs atgriešanās atkārtotas atvēršanas."
             },
             "labelReturnCreated": "Atgriešanos {time} izveidoja {user}",
             "labelTitle": "Atgriešanās #{returnNumber}",
@@ -4505,29 +4790,32 @@
             "summaryLabelAmount": "Kopā",
             "summaryLabelAmountTotal": "Kopējā atmaksa ieskaitot PVN",
             "summaryLabelAmountWithoutTaxes": "Kopējā atmaksa bez PVN",
-            "summaryLabelShippingCosts": "plus piegādes izmaksas",
-            "summaryLabelTaxes": "plus {taxRate}% PVN"
+            "summaryLabelItemsSubtotal": "Vienumu starpsumma",
+            "summaryLabelRefundShippingCosts": "Atmaksājiet piegādes izmaksas",
+            "summaryLabelTaxes": "plus {taxRate}% PVN",
+            "tooltipFinalizeBlocked": "Vēl viena atgriešanās jau ir atvērta. Šo projektu nevar pabeigt, kamēr nav pabeigta otra deklarācija.",
+            "tooltipFinalizeQuantitiesUnavailable": "Dažas preces vairs nav pieejamas atgriešanai. Pirms projekta pabeigšanas koriģējiet atgriešanās daudzumus."
         },
         "returnFilter": {
             "label": "Atgriešanās statuss",
             "placeholder": "Izvēlieties atgriešanās statusu..."
         },
         "returnItemGrid": {
-            "buttonSetStatus": "Iestatīt statusu",
-            "buttonUpdateRefund": "Atjaunināt atmaksu",
+            "buttonAddItems": "Pievienot vienumus",
+            "buttonRemoveFromReturn": "Noņemt no atgriešanās",
+            "columnDiscounted": "Atlaide",
             "columnPriceGross": "Cena (bruto)",
             "columnPriceNet": "Cena (neto)",
             "columnPriceTaxFree": "Cena (bez nodokļiem)",
             "columnProductName": "Produkta nosaukums",
             "columnQuantity": "Skaits",
+            "columnReason": "Iemesls",
             "columnRefund": "Atmaksāt",
             "columnStatus": "Statuss",
             "columnSubTotal": "Starpsumma",
             "columnTax": "PVN",
             "contextMenuDelete": "Noņemt no atgriešanās",
             "contextMenuOpenReturnDetails": "Atvērt vienuma detaļu",
-            "contextMenuReturn": "Atgriezt preci",
-            "contextMenuSetStatus": "Iestatīt statusu",
             "contextMenuShowProduct": "Rādīt produktu",
             "discountWarning": {
                 "textCheckRefundAmount": "Lūdzu, pārbaudiet un atjauniniet atmaksas summu",
@@ -4535,7 +4823,9 @@
                 "textOrderHasDiscount": "Šim pasūtījumam ir akcijas vai kredīta vienumi:"
             },
             "placeholderSearchBarItem": "Meklēt vienumu...",
-            "textNoItemFound": "Nav atrasta prece",
+            "tooltipItemProcessed": "Atgrieztos vai noraidītos vienumus nevar noņemt.",
+            "tooltipRemoveAllItems": "Atgriešanai ir nepieciešams vismaz viens priekšmets. Tā vietā izdzēsiet atgriešanos.",
+            "tooltipReturnClosed": "Slēgto atgriešanu vairs nevar mainīt.",
             "tooltipSuggestedPrice": "Produkta atmaksas cenu ietekmē akcijas.<br>Ieteiktā cena: {price}"
         },
         "returnModal": {
@@ -4547,15 +4837,33 @@
             "columnReturnQuantity": "Atgriešanās daudzums",
             "includesShippingCosts": "Ieskaitot piegādes izmaksas",
             "messageErrorNoItemHasQuantity": "Lai izveidotu atgriešanos, jābūt vismaz 1 rindas vienumam ir daudzums lielāks par 0",
+            "messageErrorReturnQuantity": "Izvēlieties visu atgriešanās daudzumu no 1 līdz pieejamajam daudzumam katrai atlasītajai precei.",
             "messagePreventAddItem": "Šī prece jau ir daļa no atgriešanas vai tā statuss ir atcelts, atgriezts vai daļēji atgriezts.",
             "placeholderComment": "Ievadiet komentāru...",
-            "subtitle": "Return #{returnNumber} ({state}) izveidots {time} ar {user}",
             "title": "Preces atgriešana",
-            "titleEmptyState": "Nav pievienoti pieņemami priekšmeti"
+            "titleAddItems": "Pievienot vienumus"
+        },
+        "selectReturnItemsModal": {
+            "columnAmount": "Summa",
+            "columnAvailable": "Pieejams atgriešanai",
+            "columnProduct": "Produkts",
+            "columnUnitPrice": "Vienības cena",
+            "labelReturnReason": "Atgriešanās iemesls",
+            "labelSelectAll": "Atlasiet visus atbilstošos vienumus",
+            "placeholderReturnReason": "Izvēlieties atgriešanās iemeslu",
+            "title": "Izvēlieties preces, kuras atgriezt no pasūtījuma {orderNumber}",
+            "tooltipAlreadyInReturn": "Šis vienums jau tika pievienots. Rediģējiet vai noņemiet to no atgriešanās atgriešanās pārskatā.",
+            "tooltipAlreadyReturned": "Šai precei nav atlicis daudzums, ko atgriezt.",
+            "tooltipCancelled": "Šī prece tika atcelta un to nevar atgriezt."
+        },
+        "selfServiceAnnouncement": {
+            "buttonReviewSettings": "Pārskatīt iestatījumus",
+            "text": "Pārskatiet savus atgriešanas iemeslus un atbilstības iestatījumus, lai pārliecinātos, ka atgriešana darbojas atbilstoši jūsu klientiem.",
+            "title": "Pieejami jauni atgriešanās iestatījumi"
         },
         "setStatusModal": {
+            "buttonUpdateStatus": "Atjaunināt statusu",
             "labelStatus": "Statuss",
-            "positions": "{quantity} pozīcijas",
             "title": "Iestatīt statusu - nav atlasīti vienumi | Iestatīt statusu - {content} | Iestatīt statusu - {content} pozīcijas"
         },
         "tabReturns": "Atgriešanās"
