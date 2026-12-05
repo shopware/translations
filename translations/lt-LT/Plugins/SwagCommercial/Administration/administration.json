@@ -11,6 +11,9 @@
         }
     },
     "commercial": {
+        "b2b": {
+            "backToCustomerDetails": "Kliento duomenys"
+        },
         "checkout-sweetener": {
             "activateAiCopilot": "Suaktyvinkite AI Copilot sugeneruotus atsiskaitymo pranešimus",
             "availabilityRule": "Prieinamumo",
@@ -61,7 +64,8 @@
                     "labelPlans": "Prenumeratos planai",
                     "placeholderPlans": "Pasirinkite prenumeratos planus...",
                     "title": "Prenumeratos"
-                }
+                },
+                "deleteWarning": "Ištrynimas atšaukia {count} prenumeratą, kai jis yra kitas terminas, ir klientas gauna atšaukimo el. laišką. | Ištrynus atšaukiamos {count} prenumeratos, kai jos yra kitos mokėtinos, ir kiekvienas klientas gauna atšaukimo el."
             },
             "settings": {
                 "activeLabel": "aktyvus",
@@ -302,7 +306,9 @@
         "businessEvents": {
             "budget_management_budget_notification": "Pranešimas apie biudžetą",
             "checkout_order_return_created": "Sukurta užsakymo grąža",
+            "checkout_order_return_label_available": "Galima grąžinti siuntimo etiketę",
             "checkout_subscription_placed": "Sukurta prenumerata",
+            "order_approval_pending_order_line_items_changed": "Pakeisti laukiantys užsakymo elementai",
             "order_approval_pending_order_requested": "Prašomas laukiantis užsakymas",
             "quote_admin_requested": "Citata prašoma administratoriaus",
             "quote_change_request": "Užklausa dėl pasiūlymo keitimo",
@@ -312,9 +318,11 @@
             "state_enter_b2b_components_pending_order_state_declined": "Laukiamas užsakymas atmestas",
             "state_enter_b2b_components_pending_order_state_ordered": "Užsakytas laukiantis užsakymas",
             "state_enter_order_return_state_cancelled": "Užsakymo grąžinimo statusas atšauktas",
+            "state_enter_order_return_state_declined": "Grąžinimas įveda būseną atsisakyta",
             "state_enter_order_return_state_done": "Užsakymo grąžinimas įveda būseną baigtą",
             "state_enter_order_return_state_in_progress": "Užsakymo grąžinimas įeina į vykdomą statusą",
             "state_enter_order_return_state_open": "Užsakymo grąžinimas įeina į būseną atvirą",
+            "state_enter_order_return_state_requested": "Grąžinimas įveda prašomą būseną",
             "state_enter_quote_state_accepted": "Citata įveda statusą priimta",
             "state_enter_quote_state_declined": "Citata įveda būseną atsisakyta",
             "state_enter_quote_state_draft": "Citata įeina į būsenos juodraštį",
@@ -328,9 +336,11 @@
             "state_enter_subscription_state_flagged_cancelled": "Prenumerata įveda būseną, pažymėtą atšaukimui",
             "state_enter_subscription_state_paused": "Prenumerata įveda būseną pristabdyta",
             "state_leave_order_return_state_cancelled": "Užsakymo grąžinimas palieka būseną atšauktą",
+            "state_leave_order_return_state_declined": "Grąžinimo palieka būsena sumažėjo",
             "state_leave_order_return_state_done": "Užsakymo grąžinimas palieka būseną baigtą",
             "state_leave_order_return_state_in_progress": "Užsakymo grąžinimas palieka nebaigtą statusą",
             "state_leave_order_return_state_open": "Užsakymo grąžinimas palieka būseną atvirą",
+            "state_leave_order_return_state_requested": "Prašoma grąžinti palieka būseną",
             "state_leave_quote_state_accepted": "Citata palieka statusą priimtą",
             "state_leave_quote_state_declined": "Citata palieka statusą sumažintą",
             "state_leave_quote_state_draft": "Citata palieka būsenos juodraštį",
@@ -353,13 +363,15 @@
             "bundle": "Rinkinys | Paketai",
             "bundle_item": "Komplekto prekė | Komplekto prekės",
             "export_assistant": "Eksporto asistentas",
+            "order_return": "Grąžinimas | Grąžinimas",
             "quote": "Citata | Citatos",
             "quote_line_item": "Citatos eilutės elementas | Cituoti eilutės elementus",
             "search_assistant": "AI kopilotas",
             "spatial_scene": "Scenos",
             "subscription": "Prenumerata",
             "subscription_interval": "Prenumeratos intervalas",
-            "subscription_plan": "Prenumeratos planas"
+            "subscription_plan": "Prenumeratos planas",
+            "system_config": "Sistemos konfigūracija | Sistemos konfigūracija"
         },
         "error-codes": {
             "ADVANCED_SEARCH_ACTION_NAME_DUPLICATED": "Šis pavadinimas jau buvo naudojamas kitame veiksme",
@@ -374,8 +386,27 @@
             "BUDGET_REVIEWER_ROLE_REQUIRED": "Šis laukas reikalingas, kai įgalintas užsakymo patvirtinimas.",
             "BUDGET_TRIGGER_VALUE_INVALID": "Įveskite galiojančią šio trigerio tipo reikšmę.",
             "BUDGET_TRIGGER_VALUE_REQUIRED": "Šis laukas yra būtinas, kai pranešimai įgalinti.",
+            "CANNOT_AGGREGATION_ORDER_RETURN": "Klientų apyvartos nebuvo galima apskaičiuoti.",
+            "INVALID_RETURN_ITEM_STATES": "Pasirinktų elementų būsenos pakeisti negalima.",
+            "ORDER_RETURN_NOT_FOUND": "Grąžinimo nepavyko rasti.",
+            "ORDER_RETURN__CUSTOMER_NOT_FOUND": "Kliento nepavyko rasti.",
+            "ORDER_RETURN__LINE_ITEM_IN_RETURN": "Ši prekė yra grąžinimo dalis ir negali būti pakeista.",
+            "ORDER_RETURN__LINE_ITEM_NOT_RETURNABLE": "Vienos prekės negali būti grąžintos.",
+            "ORDER_RETURN__ORDER_LINE_ITEM_NOT_FOUND": "Vieno iš užsakymo elementų nepavyko rasti.",
+            "ORDER_RETURN__ORDER_NOT_FOUND": "Užsakymo nepavyko rasti.",
+            "ORDER_RETURN__RETURN_ALREADY_ACTIVE": "Šis užsakymas jau turi atvirą grąžą.",
+            "ORDER_RETURN__RETURN_ALREADY_PROCESSED": "Ši grąža jau apdorojama ir jos prekės nebegali būti išleidžiamos.",
+            "ORDER_RETURN__RETURN_ITEMS_REQUIRED": "Grąžinimui reikia bent vienos prekės.",
+            "ORDER_RETURN__RETURN_ITEM_ALREADY_PROCESSED": "Apdorotų daiktų nebegalima pašalinti iš grąžinimo.",
+            "ORDER_RETURN__RETURN_LINE_ITEM_NOT_FOUND": "Vieno iš grąžinamų prekių nepavyko rasti.",
+            "ORDER_RETURN__RETURN_NOT_EDITABLE": "Uždarytos grąžos nebegalima redaguoti.",
+            "ORDER_RETURN__RETURN_QUANTITY_EXCEEDED": "Grąžinamas kiekis viršija grąžinamą kiekį.",
+            "ORDER_RETURN__RETURN_REASON_NOT_FOUND": "Pasirinkta grąžinimo priežastis nebėra.",
+            "ORDER_RETURN__RETURN_SNAPSHOTS_MISSING": "Ši grąža buvo sukurta prieš įrašant elemento būsenas, todėl jos elementų negalima paleisti automatiškai.",
+            "ORDER_RETURN__RETURN_TERMINAL": "Šis grąžinimas jau uždarytas.",
             "ORGANIZATION_UNIT_FIELD_REQUIRED": "Laukas negali būti tuščias.",
             "ORGANIZATION_UNIT_INVALID_EMAIL": "Įveskite galiojantį el. Pašto adresą.",
+            "PARTIAL_CANCELLATION_NO_RETURNED_ITEMS": "Grąžinant nėra grąžintų prekių, kurias būtų galima iš dalies atšaukti.",
             "SHOPPING_LIST_FIELD_REQUIRED": "Laukas negali būti tuščias."
         },
         "sw-condition": {
@@ -383,11 +414,14 @@
                 "cartHasSubscriptionLineItemRule": "Linijos elementas yra prenumerata",
                 "lineItemIsBundleItemRule": "Prekė yra paketo elementas",
                 "lineItemOfBundleRule": "Pasirinkto paketo elementas",
+                "orderReturnDaysSinceStatusRule": "Laikas nuo grąžinimo būsenos",
+                "orderReturnStatusRule": "Grąžinimo būsena",
                 "subscriptionCartRule": "Prenumeratos krepšelis",
                 "subscriptionIntervalRule": "Prenumeratos intervalas",
                 "subscriptionPlanRule": "Prenumeratos planas"
             },
             "group": {
+                "return": "Grįžti",
                 "subscription": "Prenumerata"
             }
         },
@@ -887,6 +921,107 @@
                 }
             }
         }
+    },
+    "sw-b2b-categories-management-card": {
+        "addPlaceholder": "Pridėti kategoriją...",
+        "assignmentDocumentType": "Dokumento tipas: {type}",
+        "assignmentHelpText": "Sistemos kategorijos priskiriamos automatiškai pagal dokumento tipą ir taikomos visiems dokumentų portalams. Vietinės kategorijos priskiriamos rankiniu būdu.",
+        "assignmentManual": "Rankiniu būdu",
+        "assignmentsWarningDelete": "Šiuo metu ši kategorija yra priskirta {count} failui. Prieš ištrindami kategoriją, galite jį iš naujo priskirti. Priešingu atveju ši priskyrimas bus pašalintas. | Ši kategorija šiuo metu priskirta {count} failams. Prieš ištrindami kategoriją, galite juos iš naujo priskirti. Priešingu atveju tos užduotys bus pašalintos.",
+        "assignmentsWarningDisable": "Šiuo metu ši kategorija yra priskirta {count} failui. Prieš išjungdami kategoriją, galite jį iš naujo priskirti. Priešingu atveju ši priskyrimas bus pašalintas. | Ši kategorija šiuo metu priskirta {count} failams. Prieš išjungdami kategoriją, galite juos iš naujo priskirti. Priešingu atveju tos užduotys bus pašalintos.",
+        "autoRenamedTooltip": "Priesaga “(1)” buvo pridėta automatiškai po to, kai buvo sukurta pasaulinė kategorija su tuo pačiu pavadinimu. Vietinę kategoriją galite pervadinti rankiniu būdu.",
+        "cardSubtitle": "Prieinama visiems klientams su įjungtu dokumentų portalu.",
+        "cardTitle": "Tvarkykite pasaulines kategorijas",
+        "columnAssignment": "Užduotis",
+        "columnCategory": "Kategorija",
+        "columnCreatedAt": "Sukurta adresu",
+        "columnCreatedBy": "Sukūrė",
+        "columnFileAssignments": "Failų priskyrimai",
+        "columnSource": "Šaltinis",
+        "columnUpdatedAt": "Paskutinį kartą atnaujinta",
+        "createSuccess": "Sukurta kategorija",
+        "createdByCustomer": "Klientas",
+        "createdBySystem": "sistema",
+        "createdByUnknown": "Nežinomas",
+        "deleteError": "Kategorija negali būti ištrinta",
+        "deletePromptGlobal": "Ar tikrai norite ištrinti pasaulinę kategoriją “{name}”? Ši kategorija šiuo metu prieinama visiems klientams, kuriems įgalintas Dokumentų portalas. Jį ištrynus bus pašalinta kategorija iš visų dokumentų portalų ir visi failų priskyrimai bus pašalinti taip pat.",
+        "deletePromptLocal": "Ar tikrai norite panaikinti kategoriją “{name}”?",
+        "deleteSuccess": "Kategorija išbraukta",
+        "deleteTitle": "Ištrinti kategoriją",
+        "disable": "Išjungti",
+        "disablePromptGlobal": "Ar tikrai norite išjungti pasaulinę kategoriją “{name}”? Ši kategorija šiuo metu prieinama visiems klientams, kuriems įgalintas Dokumentų portalas. Jis bus paslėptas nuo visų klientų portalų ir visi failų priskyrimai bus pašalinti.",
+        "disablePromptLocal": "Ar tikrai norite išjungti kategoriją “{name}”? Jis bus paslėptas šiam klientui ir nebebus galima priskirti failams.",
+        "disableSuccess": "Kategorija išjungta",
+        "disableTitle": "Išjungti kategoriją",
+        "documentTypes": {
+            "credit_note": "kreditiniai užrašai",
+            "delivery_note": "pristatymo žiniaraščiai",
+            "invoice": "sąskaita",
+            "partial_cancellation": "dalinis atšaukimas",
+            "quotes": "citata",
+            "storno": "atšaukimo sąskaita"
+        },
+        "enableLabel": "Įgalinti kategoriją",
+        "enableSuccess": "Kategorija įjungta",
+        "globalDeleteTooltip": "Visuotines kategorijas galima ištrinti tik visuotiniuose nustatymuose",
+        "hiddenTooltipGlobal": "Ši kategorija yra paslėpta visiems klientams. Paslėpkite jį kontekstiniame meniu, kad jis vėl būtų matomas.",
+        "hiddenTooltipLocal": "Ši kategorija yra paslėpta šiam klientui. Paslėpkite jį kontekstiniame meniu, kad jis vėl būtų matomas.",
+        "loadError": "Kategorijų nepavyko įkelti",
+        "nameExistsError": "Kategorija su šiuo pavadinimu jau egzistuoja. Pasirinkite kitą pavadinimą.",
+        "nameLabel": "Kategorijos pavadinimas",
+        "namePlaceholder": "Įveskite kategorijos pavadinimą",
+        "reassignCategoryLabel": "Kategorija",
+        "reassignCategoryPlaceholder": "Pasirinkite kategoriją",
+        "reassignFiles": "Perskirkite failus",
+        "rename": "Pervardyti",
+        "renameSuccess": "Kategorija pervadinta",
+        "renameTitle": "Pervardyti kategoriją \"{name}”",
+        "saveError": "Kategorija negalėjo būti išsaugota",
+        "sourceGlobal": "Pasaulinis",
+        "sourceLocal": "Vietinis",
+        "sourceSystem": "sistema",
+        "systemDeleteTooltip": "Sistemos kategorijų negalima ištrinti",
+        "systemDisableTooltip": "Sistemos kategorijos negali būti išjungtos"
+    },
+    "sw-b2b-folders-management-card": {
+        "cardSubtitle": "Tvarkykite visų dokumentų portalų aplankus. Pakeitimai automatiškai taikomi esamiems ir naujiems portalams.",
+        "cardTitle": "Tvarkykite visuotinius aplankus",
+        "columnCreatedAt": "Sukurta adresu",
+        "columnCreatedBy": "Sukūrė",
+        "columnName": "Aplanko pavadinimas",
+        "columnUpdatedAt": "Paskutinį kartą atnaujinta",
+        "create": "Sukurti",
+        "createButton": "Sukurti naują aplanką",
+        "createDescription": "Šis aplankas bus pridėtas prie visų esamų ir naujų dokumentų portalų.",
+        "createSubfolder": "Sukurti naują poaplankį",
+        "createSubfolderDescription": "Šis poaplankis bus įtrauktas į visus esamus ir naujus Dokumentų portalus.",
+        "createSubfolderTitle": "Sukurkite naują visuotinį poaplankį",
+        "createSuccess": "Sukurtas aplankas",
+        "createTitle": "Sukurkite naują visuotinį aplanką",
+        "deleteChildrenTooltip": "Ištrinkite visus poaplankius prieš ištrinant pirminį aplanką.",
+        "deleteError": "Aplanko nepavyko ištrinti",
+        "deletePrompt": "Ar tikrai norite ištrinti šį visuotinį aplanką? Jis bus pašalintas iš visų esamų dokumentų portalų. Aplankai, kuriuose yra vietinių failų ar poaplankių, taps vietiniais aplankais ir nebus ištrinti.",
+        "deleteRestrictedError": "Šio aplanko negalima ištrinti, kol jame yra poaplankių",
+        "deleteSuccess": "Aplankas ištrintas",
+        "deleteTitle": "Ištrinti visuotinį aplanką “{name}”?",
+        "emptyStateDescription": "Tvarkykite savo pasaulinius aplankus čia.",
+        "emptyStateTitle": "Kol kas nėra visuotinių aplankų",
+        "loadError": "Nepavyko įkelti visuotinių aplankų",
+        "nameLabel": "Aplanko pavadinimas",
+        "namePlaceholder": "Įveskite aplanko pavadinimą...",
+        "nameReservedError": "Pirmame hierarchijos lygyje negalima sukurti aplanko pavadinimu “{name}”.",
+        "nameTakenByFoldersError": "Aplankas pavadinimu “{name}” jau egzistuoja šiame lygmenyje esamuose Dokumentų portaluose.",
+        "nameTakenError": "Aplankas su šiuo pavadinimu jau egzistuoja tame pačiame hierarchijos lygmenyje.",
+        "noResultsDescription": "Išbandykite kitą paieškos terminą.",
+        "noResultsTitle": "Nerasta aplankų",
+        "rename": "Pervardyti",
+        "renameDescription": "Atnaujintas aplanko pavadinimas bus naudojamas visuose esamuose ir naujuose Dokumentų portaluose.",
+        "renameSuccess": "Aplankas pervadintas",
+        "renameTitle": "Pervardyti visuotinį aplanką “{name}”",
+        "renameWarning": "Tai perrašys aplanko pavadinimą visuose esamuose Dokumentų portaluose.",
+        "saveError": "Nepavyko išsaugoti aplanko",
+        "searchPlaceholder": "Ieškoti pasaulinių aplankų",
+        "toggleFolder": "Išplėsti arba sutraukti aplanką “{name}”"
     },
     "sw-budget": {
         "detail": {
@@ -1580,6 +1715,352 @@
             "columnOrganizationUnit": "Organizacijos padaliniai",
             "columnOrganizationUnitEmpty": "Nėra vieneto"
         },
+        "documentPortal": {
+            "activityList": {
+                "loadingLabel": "Pakrovimo veikla…"
+            },
+            "archive": {
+                "cancel": "Atšaukti atsisiuntimą",
+                "cancelMessage": "Ar tikrai norite atšaukti šio ZIP failo paruošimą?",
+                "cancelTitle": "Atšaukti ZIP paruošimą?",
+                "download": "Parsisiųsti",
+                "preparing": "ZIP failo paruošimas",
+                "ready": "ZIP failas yra paruoštas"
+            },
+            "autoRenamedTooltip": "Priesaga “(1)” buvo pridėta automatiškai po to, kai buvo sukurtas visuotinis aplankas su tuo pačiu pavadinimu. Vietinį aplanką galite pervadinti rankiniu būdu.",
+            "breadcrumb": {
+                "ariaLabel": "Aplanko navigacija",
+                "rootLabel": "Apžvalga"
+            },
+            "bulkDownloadError": "Pasirinktų dokumentų nepavyko atsisiųsti.",
+            "categoryColumn": "Kategorija",
+            "categoryDeassignSuccess": "Kategorijų priskyrimas pašalintas",
+            "categoryFilter": "Kategorija",
+            "categoryFilterPlaceholder": "Kategorija",
+            "categoryManagementSubtitle": "Pakeitimai įrašomi automatiškai ir įsigalioja nedelsiant.",
+            "categoryManagementTitle": "Dokumentų portalo kategorijos",
+            "categoryReassignSuccess": "Atnaujinta failo kategorija",
+            "contextMenu": {
+                "createSubfolder": "Sukurti naują poaplankį",
+                "download": "Parsisiųsti",
+                "jumpToSource": "Pereiti prie šaltinio",
+                "manageCategory": "Tvarkyti kategoriją",
+                "preview": "Peržiūra",
+                "rename": "Pervardyti",
+                "showHistory": "Rodyti istoriją"
+            },
+            "createFolder": "Sukurti aplanką",
+            "createFolderError": "Nepavyko sukurti aplanko",
+            "createFolderSuccess": "Sukurtas aplankas",
+            "createFolderTitle": "Sukurti naują aplanką",
+            "createNewFolder": "Sukurti naują aplanką",
+            "createSubfolder": "Sukurti",
+            "createSubfolderSuccess": "Sukurtas poaplankis",
+            "createSubfolderTitle": "Sukurkite naują poaplankį “{name}”",
+            "createdAtColumn": "Sukurta adresu",
+            "createdByColumn": "Sukūrė",
+            "dateFilter": {
+                "currentMonth": "Einamasis mėnuo",
+                "currentYear": "Einamieji metai",
+                "last12Months": "Paskutiniai 12 mėnesių",
+                "last3Months": "Paskutiniai 3 mėnesiai",
+                "last6Months": "Paskutiniai 6 mėnesiai",
+                "last7Days": "Paskutinės 7 dienos",
+                "lastYear": "Praėjusiais metais",
+                "placeholder": "Pasirinkite datų diapazoną",
+                "previousMonth": "Ankstesnis mėnuo",
+                "today": "Šiandien",
+                "yesterday": "Vakar"
+            },
+            "deleteDocumentSuccess": "Failas ištrintas",
+            "deleteError": "Nepavyko ištrinti “{name}”",
+            "deleteFolderSuccess": "Aplankas ištrintas",
+            "deleteModal": {
+                "fileDescription": "Ar tikrai norite ištrinti “{name}”?",
+                "fileTitle": "Ištrinti dokumentą",
+                "folderDescription": "Ar tikrai norite ištrinti aplanką “{name}”? Tai taip pat ištrins visus poaplankius ir esančius dokumentus.",
+                "folderTitle": "Ištrinti aplanką"
+            },
+            "deselectItem": "Panaikinti {name}",
+            "deselectingItems": "Elementų atrinkimas",
+            "downloadError": "Nepavyko atsisiųsti “{name}”",
+            "downloadSelected": "Parsisiųsti pasirinktą",
+            "duplicateError": "“{name}” nepavyksta dubliuoti",
+            "duplicateSuccess": "Failas dubliuotas",
+            "editModal": {
+                "categoryLabel": "Kategorija",
+                "categoryPlaceholder": "Pasirinkite kategoriją...",
+                "fileFormatHelpText": "Failo formatas nustatomas pagal įkelto failo plėtinį. Jei aptiktas formatas yra neteisingas, vis tiek galite jį pakeisti rankiniu būdu.",
+                "fileFormatLabel": "Failo formatas",
+                "fileFormatPlaceholder": "Pasirinkite failo formatą...",
+                "fileNameCheckError": "Failo pavadinimo nepavyko patikrinti. Pabandykite dar kartą.",
+                "fileNameDuplicate": "Failas su šiuo pavadinimu jau egzistuoja tame pačiame hierarchijos lygmenyje.",
+                "fileNameLabel": "Failo pavadinimas",
+                "fileSaveSuccess": "Failo pakeitimai išsaugoti",
+                "fileTitle": "Redaguoti failą",
+                "folderNameLabel": "Aplanko pavadinimas",
+                "folderSaveSuccess": "Aplanko pakeitimai išsaugoti",
+                "folderTitle": "Redaguoti aplanką",
+                "invalidCategoryReference": "Pasirinkta kategorija nebėra prieinama. Pasirinkite kitą kategoriją.",
+                "notifications": {
+                    "adminRecipientsLabel": "Administratoriaus naudotojų gavėjai",
+                    "customerRecipientsLabel": "Klientų naudotojų gavėjai",
+                    "enableHelpText": "Vartotojas, įkėlęs dokumentą, visada gaus pranešimą el. paštu.",
+                    "enableLabel": "Įgalinti pranešimus",
+                    "recipientsLoadError": "Klientų gavėjų nepavyko įkelti. Pabandykite dar kartą vėliau.",
+                    "recipientsPlaceholder": "Pasirinkite vartotojus"
+                },
+                "relatedToLabel": "Susijęs su",
+                "relatedToPlaceholder": "Pasirinkite užsakymą, pasiūlą arba grąžinkite…",
+                "saveError": "Pakeitimų nepavyko išsaugoti"
+            },
+            "emptyState": {
+                "noResultsDescription": "Redaguokite filtrus arba paieškos terminus, kad rastumėte rezultatus.",
+                "noResultsHeadline": "Prekių nerasta",
+                "searchInAllFolders": "Ieškoti visuose aplankuose"
+            },
+            "fileFormatColumn": "Failo formatas",
+            "fileFormatFilter": "Failo formatas",
+            "fileNameExistsError": "Failas su šiuo pavadinimu jau egzistuoja hierarchijos lygmenyje",
+            "fileSizeColumn": "Failo dydis",
+            "filterButtonLabel": "Daugiau filtrų",
+            "filterCreatedAt": "Sukurta adresu",
+            "filterCreatedBy": "Sukūrė",
+            "filterCreatedByPlaceholder": "Pasirinkite kūrėją",
+            "filterCurrency": "Valiuta",
+            "filterCurrencyPlaceholder": "Pasirinkite valiutą",
+            "filterValue": "Vertė",
+            "filterValueEndClearLabel": "Išvalyti galutinę vertę",
+            "filterValueEndPlaceholder": "Galutinė vertė",
+            "filterValueStartClearLabel": "Išvalyti pradinę vertę",
+            "filterValueStartPlaceholder": "Pradinė vertė",
+            "filtersTitle": "Filtrai",
+            "folderFileFormat": "Aplankas",
+            "folderNameDuplicate": "Aplankas su šiuo pavadinimu jau egzistuoja tame pačiame hierarchijos lygmenyje.",
+            "folderNameExistsError": "Aplankas su šiuo pavadinimu jau egzistuoja hierarchijos lygmeniu",
+            "folderNameLabel": "Aplanko pavadinimas",
+            "folderNameRequired": "Įveskite aplanko pavadinimą.",
+            "globalFolderCannotMove": "Visuotinių aplankų negalima perkelti",
+            "globalFolderDeleteTooltip": "Visuotinių aplankų negalima ištrinti",
+            "globalFolderTooltip": "Visuotinių aplankų negalima pervadinti",
+            "invalidValueRange": "Pradinė vertė turi būti mažesnė arba lygi galutinei vertei.",
+            "itemsSelected": "{count} prekė pasirinkta | {count} prekės pasirinktos",
+            "lastUpdatedColumn": "Paskutinį kartą atnaujinta",
+            "leaveModal": {
+                "leave": "Palikite portalą",
+                "message": "Palikimas atšauks ZIP failo paruošimą. Jūsų atsisiuntimas nebus pradėtas.",
+                "stay": "Būkite portale",
+                "title": "Išeiti iš dokumentų portalo?"
+            },
+            "loadError": "Nepavyko įkelti dokumentų portalo duomenų",
+            "loadMore": "Įkelti daugiau",
+            "loadingMore": "Įkeliama daugiau prekių…",
+            "manageCategoryError": "“{name}” kategorija negalėjo būti pakeista",
+            "manageCategoryModal": {
+                "assignOption": "Priskirkite kategoriją pasirinktam elementui",
+                "assignSelectedItemsOption": "Priskirkite kategoriją pasirinktiems elementams",
+                "bulkTitle": "Tvarkyti failo kategoriją - {count} item | Tvarkyti failo kategoriją - {count} daiktai",
+                "categoryLabel": "Kategorija",
+                "categoryPlaceholder": "Pasirinkite kategoriją",
+                "fileTitle": "Tvarkyti failo kategoriją “{name}”",
+                "noCategoryTooltip": "Šis failas neturi kategorijos, kurią būtų galima pašalinti.",
+                "removeOption": "Pašalinti kategoriją iš pasirinkto elemento",
+                "removeSelectedItemsOption": "Pašalinti kategoriją iš pasirinktų elementų"
+            },
+            "manageFileCategories": "Tvarkyti failų kategorijas",
+            "moveError": "“{name}” negalėjo būti perkeltas",
+            "moveSuccess": "“{name}” buvo perkeltas į “{folder}”",
+            "nameColumn": "Pavadinimas",
+            "navigationHistory": {
+                "backHistoryLabel": "Spustelėkite, kad grįžtumėte",
+                "forwardHistoryLabel": "Spustelėkite, kad eitumėte į priekį"
+            },
+            "noAssignment": "Nėra užduoties",
+            "organizationUnitColumn": "Organizacijos padalinys",
+            "previewError": "“{name}” negalėjo būti atidarytas",
+            "relatedFolderHelpText": "Susiekite šį aplanką su esamu užsakymu, citata, grąžinimu ar kita nuoroda, kad pateiktumėte papildomą kontekstą.",
+            "relatedFolderLabel": "Susijęs su",
+            "relatedFolderPlaceholder": "Pasirinkite esamą aplanką",
+            "relatedToColumn": "Susijęs su",
+            "relatedToFilter": "Susijęs su",
+            "renameError": "“{name}” negalėjo būti pervadintas",
+            "renameModal": {
+                "fileNameLabel": "Failo pavadinimas",
+                "fileNameTakenError": "Failas su šiuo pavadinimu jau egzistuoja tame pačiame hierarchijos lygmenyje.",
+                "fileTitle": "Pervardyti failą “{name}”",
+                "folderNameLabel": "Aplanko pavadinimas",
+                "folderNameTakenError": "Aplankas su šiuo pavadinimu jau egzistuoja tame pačiame hierarchijos lygmenyje.",
+                "folderTitle": "Pervardyti aplanką “{name}”"
+            },
+            "renameSuccess": "“{name}” buvo pervadintas į “{newName}”",
+            "resetAllFilters": "Iš naujo nustatyti visus filtrus",
+            "searchPlaceholder": "Paieška",
+            "selectItem": "Pasirinkite {name}",
+            "selectedFiles": "{count} pasirinktas failas | {count} pasirinkti failai",
+            "selectingItems": "Elementų pasirinkimas",
+            "settingsButtonLabel": "Dokumentų portalo nustatymai",
+            "sidebar": {
+                "closeLabel": "Uždaryti išsamią informaciją",
+                "history": {
+                    "actions": {
+                        "document_create": "Sukurtas failas",
+                        "document_delete": "Ištrintas failas",
+                        "document_download": "Atsisiųstas failas",
+                        "document_duplicate": "Sukurta per dublikatą",
+                        "document_update": "Atnaujintas failas",
+                        "document_upload": "Įkeltas failas",
+                        "folder_create": "Sukurtas aplankas",
+                        "folder_delete": "Ištrintas aplankas",
+                        "folder_update": "Atnaujintas aplankas"
+                    },
+                    "afterLabel": "Nauja vertė:",
+                    "beforeLabel": "Ankstesnė vertė:",
+                    "changesLabel": "Pokyčiai",
+                    "emptyStateDescription": "Veiksmai su šiuo elementu bus rodomi čia.",
+                    "emptyStateHeadline": "Dar nėra istorijos",
+                    "fields": {
+                        "categoryId": "Kategorija:",
+                        "createdBy": "Sukūrė:",
+                        "documentFormat": "Failo formatas:",
+                        "fileExtension": "Failo plėtinys:",
+                        "fileName": "Failo pavadinimas:",
+                        "folderId": "Failas perkeltas:",
+                        "name": "Aplanko pavadinimas:",
+                        "parentId": "Aplankas perkeltas:",
+                        "relatedFolderId": "Susijęs su:"
+                    },
+                    "reasonLabel": "Priežastis",
+                    "reasons": {
+                        "category_auto_assigned": "Priskirta visuotinė automatika",
+                        "category_deactivated_global": "Kategorija išjungta visuotiniuose nustatymuose",
+                        "category_deactivated_local": "Kategorija išjungta vietiniuose nustatymuose",
+                        "category_deactivated_reassigned_global": "Kategorija išjungta ir perskirta visuotiniuose nustatymuose",
+                        "category_deactivated_reassigned_local": "Kategorija išjungta ir perskirta vietiniuose nustatymuose",
+                        "category_deleted_global": "Kategorija ištrinta visuotiniuose nustatymuose",
+                        "category_deleted_local": "Kategorija ištrinta vietiniuose nustatymuose",
+                        "category_deleted_reassigned_global": "Kategorija panaikinta ir perskirta visuotiniuose nustatymuose",
+                        "category_deleted_reassigned_local": "Kategorija ištrinta ir perpaskirta vietiniuose nustatymuose",
+                        "category_name_conflict": "Kategorija pervadinta dėl visuotinio kategorijų įvardijimo konflikto",
+                        "category_renamed_global": "Kategorija pervadinta visuotiniuose nustatymuose",
+                        "category_renamed_local": "Kategorija pervadinta vietiniuose nustatymuose",
+                        "file_name_conflict": "Failas pervadintas dėl sistemos failų pavadinimo konflikto",
+                        "folder_created_global": "Aplankas sukurtas visuotiniuose nustatymuose",
+                        "folder_name_conflict": "Aplankas pervadintas dėl visuotinio aplankų pavadinimo konflikto",
+                        "folder_released_global": "Visuotinis aplankas ištrintas B2B nustatymuose. Išsaugomi šiame dokumentų portale, nes jame yra pasirinktinių failų arba poaplankių.",
+                        "folder_renamed_global": "Aplankas pervadintas visuotiniuose nustatymuose"
+                    },
+                    "rootFolderLabel": "Apžvalga",
+                    "unassignedLabel": "Nėra užduoties",
+                    "unknownActorLabel": "Nežinomas",
+                    "unknownReferenceLabel": "Nepasiekiama nuoroda"
+                },
+                "messageComposer": {
+                    "deliveryNotice": "Pranešimai klientui bus išsiųsti nedelsiant",
+                    "inputLabel": "Pranešimas",
+                    "label": "Žinutės kompozitorius",
+                    "placeholder": "Parašykite žinutę...",
+                    "sendError": "Jūsų žinutės nepavyko išsiųsti. Pabandykite dar kartą.",
+                    "sendLabel": "Siųsti žinutę"
+                },
+                "messages": {
+                    "emptyDescription": "Pranešimai apie šį elementą bus rodomi čia.",
+                    "emptyHeadline": "Kol kas nėra pranešimų",
+                    "listLabel": "Žinutės",
+                    "seenError": "Pranešimų nebuvo galima pažymėti kaip perskaitytus. Atidarykite juos dar kartą, kad bandytumėte iš naujo.",
+                    "unreadLabel": "Neskaityta žinutė"
+                },
+                "metadata": {
+                    "additionalInformation": "Papildoma informacija",
+                    "adminUserRecipients": "Administratoriaus naudotojų gavėjai",
+                    "customerUserRecipients": "Klientų naudotojų gavėjai",
+                    "fileInformation": "Informacija apie failą",
+                    "folderInformation": "Informacija apie aplanką",
+                    "notificationRecipients": "Pranešimų gavėjai",
+                    "opensInNewTab": "Atidaromas naujame skirtuke",
+                    "order": "Užsakyti",
+                    "permissionDenied": "Jūs neturite leidimo peržiūrėti šią informaciją.",
+                    "quote": "Citata",
+                    "referenceUnavailable": "Susietas įrašas nebėra prieinamas",
+                    "source": "Šaltinis"
+                },
+                "preview": {
+                    "openLabel": "Atidarykite {name} (atsidaro naujame skirtuke arba atsisiunčia failą)",
+                    "unavailableLabel": "Nėra failo peržiūros"
+                },
+                "tabListLabel": "Prekės informacija",
+                "tabs": {
+                    "common": "Informacija",
+                    "history": "Istorija",
+                    "messages": "Žinutės"
+                }
+            },
+            "sync": {
+                "available": "Galimi nauji arba atnaujinti dokumentai.",
+                "backToOverview": "Grįžti į apžvalgą",
+                "checking": "Atnaujinimų tikrinimas...",
+                "current": "Visi dokumentai yra atnaujinti.",
+                "error": "Atnaujinimų nepavyko patikrinti. Prašome pabandyti dar kartą.",
+                "folder-gone": "Šis aplankas buvo ištrintas.",
+                "refresh": "Atnaujinti",
+                "refreshing": "Dokumentų atnaujinimas...",
+                "retry": "Pabandykite dar kartą",
+                "success": "Dokumentai sėkmingai atnaujinti."
+            },
+            "systemDocumentCannotMove": "Sistemos failai negali būti perkelti",
+            "systemFileDeleteTooltip": "Sistemos failų negalima ištrinti",
+            "systemFileDuplicateTooltip": "Sistemos failų negalima dubliuoti",
+            "systemFileRenameTooltip": "Sistemos failų negalima pervadinti",
+            "systemFolderCannotMove": "Sistemos aplankų negalima perkelti",
+            "systemFolderDeleteTooltip": "Sistemos aplankų negalima ištrinti",
+            "systemFolderTooltip": "Sistemos aplankų negalima pervadinti",
+            "tabLabel": "Dokumentų portalas",
+            "toggleItem": "Išplėsti arba sutraukti {name}",
+            "treeTable": {
+                "general": {
+                    "treeHeadline": "Dokumentai"
+                }
+            },
+            "uploadDocument": "Įkelti failą",
+            "uploadModal": {
+                "categoryLabel": "Kategorija",
+                "categoryPlaceholder": "Pasirinkite kategoriją...",
+                "createError": "“{name}” buvo įkelta, bet negalėjo būti įtraukta į Dokumentų portalą",
+                "documentUploadLabel": "Dokumento įkėlimas",
+                "duplicateCheckError": "Failo pavadinimo nepavyko patikrinti. Pabandykite dar kartą.",
+                "duplicateNameError": "Failas pavadinimu “{name}” jau egzistuoja. Pervardykite failą ir bandykite dar kartą.",
+                "fileExtensionPlaceholder": "jpg",
+                "fileFormatHelpText": "Failo formatas nustatomas pagal įkelto failo plėtinį. Jei aptiktas formatas yra neteisingas, vis tiek galite jį pakeisti rankiniu būdu.",
+                "fileFormatLabel": "Failo formatas",
+                "fileFormatPlaceholder": "Pasirinkite failo formatą...",
+                "fileNameDuplicate": "Šiame aplanke jau yra failas pavadinimu “{name}”.",
+                "fileNameLabel": "Failo pavadinimas",
+                "fileSizeError": "Failo dydis neturi viršyti {limit}.",
+                "fileTypeError": "Nepalaikomas failo formatas. Prašome įkelti vieną iš šių failų tipų: {types}.",
+                "maxFileSizeHint": "Maksimalus failo dydis yra {limit}.",
+                "notifications": {
+                    "adminRecipientsLabel": "Administratoriaus naudotojų gavėjai",
+                    "customerRecipientsLabel": "Klientų naudotojų gavėjai",
+                    "enableHelpText": "Vartotojas, įkėlęs dokumentą, visada gaus pranešimą el. paštu.",
+                    "enableLabel": "Įgalinti pranešimus",
+                    "recipientsLoadError": "Klientų gavėjų nepavyko įkelti. Išjunkite ir vėl įjunkite pranešimus, kad bandytumėte iš naujo.",
+                    "recipientsPlaceholder": "Pasirinkite vartotojus"
+                },
+                "relatedToHelpText": "Susieja dokumentą su užsakymo ar citatos aplanku. Jis lieka įrašytas aplanke, kurį šiuo metu žiūrite.",
+                "relatedToLabel": "Susijęs su",
+                "relatedToPlaceholder": "Pasirinkite užsakymą, pasiūlą arba grąžinkite…",
+                "submit": "Įkelti",
+                "title": "Failo įkėlimas",
+                "uploadError": "Nepavyko pradėti failų įkėlimo",
+                "uploadFailedError": "Nepavyko įkelti “{name}”",
+                "urlLabel": "URL"
+            },
+            "uploadOptionsLabel": "Rodyti įkėlimo parinktis",
+            "uploadRefreshError": "Failas buvo įkeltas, tačiau jo detalių ar sąrašo atnaujinti nepavyko. Atnaujinkite puslapį, kad bandytumėte dar kartą.",
+            "uploadSuccess": "Failas įkeltas",
+            "valueColumn": "Vertė",
+            "zugferdEmbeddedPdf": "Zugferd PDF",
+            "zugferdXml": "Zugferd XML"
+        },
         "employee": {
             "assign": {
                 "clearSearch": "Išvalyti paiešką",
@@ -1648,6 +2129,7 @@
             "labelSalesChannelInvitation": "Pardavimo kanalas, naudojamas kvietimui",
             "labelStatus": "Būsena",
             "notification": {
+                "companyLoadFailed": "Kompanijų nepavyko pakrauti.",
                 "existingEmployeeEmail": "Elektroninio pašto adresas jau naudojamas.",
                 "inviteFailedMessage": "Kvietimo išsiųsti nepavyko.",
                 "inviteSuccessMessage": "Kvietimas buvo išsiųstas.",
@@ -1749,9 +2231,13 @@
                     "title": "Leidimai",
                     "tooltipDependenciesTitle": "Leidimas priklauso nuo:",
                     "tree": {
+                        "groupHelpTexts": {
+                            "document_portal": "Šį vaidmenį atliekantys vartotojai gali matyti informaciją apie darbuotojus ir jų organizacijos padalinius, užsakymus, grąžinimus ir citatas tik Dokumentų portale."
+                        },
                         "groups": {
                             "approval_rule": "Patvirtinimo taisyklių valdymas",
                             "budget": "Biudžeto valdymas",
+                            "document_portal": "Dokumentų portalas",
                             "employee": "Darbuotojų valdymas",
                             "order": "užsakymai",
                             "organization_unit": "Organizacijos padaliniai",
@@ -1784,6 +2270,11 @@
                                 "read": {
                                     "all": "Peržiūrėti visus biudžetus"
                                 }
+                            },
+                            "document_portal": {
+                                "create": "Įkelkite ir kurkite elementus",
+                                "delete": "Ištrinti elementus",
+                                "update": "Redaguoti elementus"
                             },
                             "employee": {
                                 "create": "Gali sukurti darbuotojus",
@@ -1827,6 +2318,7 @@
                             "pending_order": {
                                 "approve_decline": "Gali patvirtinti/atmesti laukiančius užsakymus",
                                 "approve_decline_all": "Gali patvirtinti/atmesti visus laukiančius užsakymus",
+                                "edit_items": "Redaguoti laukiančių užsakymų elementus",
                                 "read_all": "Gali peržiūrėti visus laukiančius užsakymus"
                             },
                             "quote": {
@@ -1841,6 +2333,9 @@
                                 "request": "Gali paprašyti kainos",
                                 "request_change": "Gali prašyti pakeisti pasiūlymą",
                                 "request_line_item_price": "Prašyti pakeisti pasiūlymo eilutės prekės kainą"
+                            },
+                            "return": {
+                                "manage": "Tvarkykite grąžinimus"
                             },
                             "role": {
                                 "create": "Gali kurti vaidmenis",
@@ -1949,11 +2444,13 @@
             "accepted": "Priimta",
             "adminRequested": "Administratorius paprašė",
             "approved": "Patvirtinta",
+            "available": "Galimas",
             "budgetManagement": "Biudžeto valdymas",
             "budgetNotification": "Pranešimas apie biudžetą",
             "changeRequest": "Pakeisti užklausą",
             "created": "Sukurta",
             "declined": "Atsisakė",
+            "documentPortal": "Dokumentų portalas",
             "done": "Atlikta",
             "draft": "Juodraštis",
             "draftCreated": "Sukurtas projektas",
@@ -1961,6 +2458,9 @@
             "expired": "Pasibaigė",
             "inReview": "Apžvalgoje",
             "invite": "Pakviesti",
+            "label": "Siuntimo etiketė",
+            "lineItemsChanged": "Pakeisti punktai",
+            "notification": "Pranešimas",
             "open": "Atidaryti",
             "orderApproval": "Užsakymo patvirtinimas",
             "orderReturn": "Užsakymo grąžinimas",
@@ -2048,6 +2548,7 @@
     },
     "sw-flow-custom-event": {
         "flow-list": {
+            "document_portal_notification": "Dokumentų portalas: pranešimas",
             "employee_invite": "Pakviestas naujas B2B darbuotojas",
             "employee_recovery_request": "Darbuotojas prašo naujo slaptažodžio",
             "employee_status_changed": "Pasikeitė B2B darbuotojo statusas",
@@ -2267,6 +2768,7 @@
             "emptyStateTiersTitle": "Nėra sukonfigūruotų tūrio kainų pakopų",
             "errorActionAmountRequired": "Veiksmo sumos laukas yra būtinas.",
             "errorCompanyAssignmentsRequired": "Pasirinkus “Verslo klientus”, reikalingas bent vienas įmonės priskyrimas.",
+            "errorCustomerGroupsRequired": "Pasirinkus “Klientų grupes”, reikalinga bent viena klientų grupė.",
             "errorDiscountTypeRequired": "Nuolaidos tipo laukas yra būtinas.",
             "errorLoadingEntity": "Įkeliant individualią kainodaros taisyklę įvyko klaida.",
             "errorNameRequired": "Pavadinimo laukas yra būtinas.",
@@ -2277,6 +2779,7 @@
             "errorValidFromRequired": "Data “Galioja nuo” reikalinga, kai įjungtas galiojimo intervalas.",
             "errorValidUntilRequired": "Kai įjungtas galiojimo intervalas, reikalinga data “Galioja iki”.",
             "helpTextApplyToAllProducts": "Jei įjungta, ši kainodaros taisyklė bus taikoma visiems produktams. Priešingu atveju bus taikomi sukonfigūruoti produktų filtrai.",
+            "helpTextAssignedCustomerGroups": "Pakoreguotas kainas gaus tik pasirinktos klientų grupės klientai.",
             "helpTextAssignedCustomers": "Tik vartotojai iš pasirinktų tikslų gaus pakoreguotas kainas.",
             "helpTextAssignedTags": "Tik vartotojai, turintys pasirinktas žymes, gaus pakoreguotas kainas.",
             "helpTextCanBeCombined": "Jei įjungta, ši kainodaros taisyklė gali būti taikoma kartu su kitomis individualiomis kainodaros taisyklėmis",
@@ -2292,6 +2795,7 @@
             "labelApplyToAllProducts": "Taikyti visiems produktams",
             "labelCanBeCombined": "Galima derinti su visomis kitomis individualiomis kainodaros taisyklėmis",
             "labelCombinationMode": "Kombinuotas režimas",
+            "labelCustomerGroups": "Klientų grupės",
             "labelCustomers": "Klientai",
             "labelDescription": "Aprašymas",
             "labelDiscountType": "Nuolaidos tipas",
@@ -2308,10 +2812,12 @@
             "messageSaveSuccess": "Individualios kainos buvo išsaugotos.",
             "messageValidationError": "Prašome teisingai užpildyti visus privalomus laukus.",
             "optionBusinessCustomers": "Įmonės ir organizacijos padaliniai",
+            "optionCustomerGroups": "Klientų grupės",
             "optionCustomerTags": "Žymės",
             "placeholderActionAmount": "Įveskite sumą...",
             "placeholderActionValue": "Įveskite veiksmo reikšmę...",
             "placeholderCombinationMode": "Pasirinkite kombinacijos režimą...",
+            "placeholderCustomerGroups": "Pasirinkite klientų grupę...",
             "placeholderCustomers": "Pasirinkite klientus...",
             "placeholderDescription": "Įvesti aprašą...",
             "placeholderDiscountType": "Pasirinkite nuolaidos tipą...",
@@ -2323,6 +2829,7 @@
             "placeholderValidUntil": "Pasirinkite datą...",
             "scopeAllOrgUnits": "Visi atrinkti organizacijos padaliniai",
             "scopeWholeCompany": "Pasirinkta visa įmonė",
+            "sectionTitleAssignedCustomerGroups": "Priskirtos klientų grupės",
             "sectionTitleAssignedCustomers": "Priskirtos įmonės ir organizacijos padaliniai",
             "sectionTitleAssignedTags": "Priskirtos žymos",
             "tabConditions": "Sąlygos",
@@ -2338,6 +2845,10 @@
             "companyFilter": {
                 "label": "Tikslinė klientų įmonė",
                 "placeholder": "Pasirinkite kliento įmonę..."
+            },
+            "customerGroupFilter": {
+                "label": "Tikslinės klientų grupės",
+                "placeholder": "Pasirinkite klientų grupes..."
             },
             "nameFilter": {
                 "label": "Pavadinimas",
@@ -2370,6 +2881,7 @@
             "gridHeaderName": "Pavadinimas",
             "gridHeaderPriority": "Prioritetas",
             "gridHeaderTargetCompany": "Tikslinė klientų įmonė",
+            "gridHeaderTargetCustomerGroup": "Tikslinė klientų grupė",
             "gridHeaderTargetTag": "Tikslinės kliento žyma",
             "gridHeaderValidFrom": "Galioja nuo",
             "gridHeaderValidUntil": "Galioja iki",
@@ -2434,6 +2946,13 @@
                 "documentTypes": {
                     "partial_cancellation": "Dalinis atšaukimas"
                 }
+            }
+        },
+        "documentModal": {
+            "partialCancellation": {
+                "helpTextReturn": "Dalinis atšaukimas apima tik prekes ir grąžintą šio grąžinimo siuntimą. Atšaukus visus atšaukimus, jame yra kiekvienas užpildytas ar priimtas grąžinimas ir užsakyme atšauktos prekės.",
+                "labelReturn": "Grįžti",
+                "optionAllCancellations": "Visi užsakymo atšaukimai"
             }
         }
     },
@@ -2633,6 +3152,9 @@
             "b2b_components_budget": {
                 "label": "Biudžeto valdymas"
             },
+            "b2b_components_document_portal": {
+                "label": "Dokumentų portalas"
+            },
             "b2b_components_organization": {
                 "label": "Organizacijos padaliniai"
             },
@@ -2666,6 +3188,9 @@
             },
             "quote": {
                 "label": "Citatų valdymas"
+            },
+            "return_management_settings": {
+                "label": "Grąžinimai"
             },
             "spatial_scene": {
                 "label": "Scenos redaktorius"
@@ -2833,6 +3358,13 @@
                 "order": {
                     "returnNumber": "Grąžinimo numeris"
                 },
+                "order_return": {
+                    "customerNumber": "Kliento numeris",
+                    "email": "Elektroninio pašto adresas",
+                    "orderNumber": "Užsakymo numeris",
+                    "returnNumber": "Grąžinimo numeris",
+                    "trackingCode": "Stebėjimo numeris"
+                },
                 "quote": {
                     "company": "Įmonė",
                     "customerNumber": "Kliento numeris",
@@ -2971,6 +3503,7 @@
             "messageEmptyDocument": "Dokumentų dar nėra pridėta",
             "messageEmptyItem": "Nesate pridėję produktų",
             "messageNoFoundItem": "Prekių nerasta",
+            "messageQuoteDeleted": "Šią citatą ištrynė kitas vartotojas. Jūsų neišsaugotų pakeitimų neįmanoma išsaugoti.",
             "messageQuoteOutdated": "Šią citatą ką tik atsiuntė kitas vartotojas. Prašome iš naujo įkelti puslapį, kad pamatytumėte naujausią versiją.",
             "messageReopenSuccess": "Citata #{quoteNumber} sėkmingai atidaryta",
             "messageResolved": "Pranešimas išspręstas",
@@ -3274,6 +3807,12 @@
             "errorSpatialSceneDuplicated": "Scena \"{name}\" jau pridėta.",
             "spatialSceneLabel": "scena"
         },
+        "serviceBanner": {
+            "askAdministrator": "Paprašykite administratoriaus suteikti leidimus “Shopware Services” nustatymuose.",
+            "description": "Scenos redaktorius dabar prieinamas kaip “Shopware” paslauga. Norėdami pereiti prie naujos versijos, suteikite Paslaugoms reikiamus leidimus. Jūsų scenos, nustatymai ir konfigūracijos perduodamos automatiškai.",
+            "linkLabel": "Suteikite leidimus “Shopware Services”",
+            "title": "Perjungti į naują scenos redaktorių"
+        },
         "sidebar": {
             "base": {
                 "position": {
@@ -3567,6 +4106,11 @@
             "aisearchTab": "AI kopilotas"
         }
     },
+    "sw-settings-b2b-components": {
+        "documentPortal": {
+            "tabLabel": "Dokumentų portalas"
+        }
+    },
     "sw-settings-basic-information": {
         "captcha": {
             "label": {
@@ -3590,6 +4134,7 @@
         "registration": {
             "activateCheckbox": {
                 "budget_management_activate_feature": "Įgalinti B2B komponentų biudžeto valdymą",
+                "document_portal_activate_feature": "Įgalinti B2B komponentų dokumentų portalą",
                 "employee_management_activate_feature": "Įgalinti B2B komponentų darbuotojų valdymą",
                 "order_approval_activate_feature": "Įgalinti B2B komponentų užsakymo patvirtinimą",
                 "organization_units_activate_feature": "Įgalinti B2B komponentų organizavimo padalinius",
@@ -3600,6 +4145,7 @@
             "activateHelptext": {
                 "features": {
                     "budget_management_activate_feature": "Biudžeto valdymas",
+                    "document_portal_activate_feature": "Dokumentų portalas",
                     "employee_management_activate_feature": "Darbuotojų valdymas",
                     "order_approval_activate_feature": "Užsakymo patvirtinimas",
                     "organization_units_activate_feature": "Organizacijos padaliniai",
@@ -3632,6 +4178,85 @@
         "typeHelpText": "Ne kiekvienas SSO teikėjas palaiko visus galimus protokolus.\nIš anksto patikrinkite, ar pasirinktas protokolas suderinamas su jūsų pageidaujamu SSO teikėju.",
         "typeLabel": "Protokolas",
         "typePlaceholder": "Pasirinkite protokolą..."
+    },
+    "sw-settings-return-management": {
+        "general": {
+            "title": "Grąžinimai"
+        },
+        "notification": {
+            "eligibilityRuleNotFound": "Pasirinkta grąžinimo tinkamumo taisyklė nebėra. Pasirinkite taisyklę kiekvienam Pardavimo kanalui su įjungtais savitarnos grąžinimais.",
+            "eligibilityRuleNotFoundForSalesChannel": "Pardavimo kanalui \"{salesChannel}\" pasirinkta grąžinimo tinkamumo taisyklė nebėra. Pasirinkite kitą taisyklę.",
+            "eligibilityRuleRequired": "Pasirinkite grąžinimo tinkamumo taisyklę kiekvienam pardavimo kanalui su įjungtu savitarnos grąžinimu.",
+            "eligibilityRuleRequiredForSalesChannel": "Savitarnos grąžinimai įgalinti pardavimo kanalui \"{salesChannel}“, tačiau nepasirinkta grąžinimo tinkamumo taisyklė.",
+            "saveSuccess": "Grąžinimo nustatymai buvo išsaugoti."
+        },
+        "reasonsCard": {
+            "buttonAddReason": "Pridėti grąžinimo priežastį",
+            "buttonRestoreInheritance": "Atkurkite paveldėjimą",
+            "columnActive": "Aktyvus",
+            "columnPosition": "Pozicija",
+            "columnReason": "Priežastis",
+            "deleteModalText": "Ar tikrai norite ištrinti grąžinimo priežastį “{reason}”? Jis nebebus prieinamas naujiems grąžinimams. Esamoms grąžoms, kurios jau naudoja šią priežastį, įtakos neturi.",
+            "deleteModalTitle": "Ištrinti grąžinimo priežastį",
+            "errorDuplicateReason": "Grąžinimo priežastis su šiuo pavadinimu jau egzistuoja.",
+            "helpTextActive": "Aktyvios grąžinimo priežastys rodomos klientams ir gali būti pasirenkamos naujiems grąžinimams. Priežasties išjungimas neturi įtakos esamai grąžai.",
+            "messageDeleteError": "Grąžinimo priežasties nepavyko ištrinti.",
+            "messageRestoreError": "Paveldėtos grąžinimo priežastys negalėjo būti atkurtos.",
+            "messageSaveError": "Grąžinimo priežasčių nepavyko išsaugoti.",
+            "placeholderReason": "Įveskite priežastį...",
+            "restoreModalText": "Ar tikrai norite atkurti paveldėjimą? Visi pasirinktiniai šio Pardavimo kanalo grąžinimo priežasčių pakeitimai bus atmesti ir pakeisti paveldėtais nustatymais.",
+            "restoreModalTitle": "Atkurkite paveldėtas grąžinimo priežastis",
+            "subtitle": "Apibrėžkite priežastis, dėl kurių klientai gali pasirinkti atskiriems produktams prašydami grąžinti.",
+            "title": "Grąžinimo priežastys",
+            "tooltipAddReasonSystemLanguage": "Naujos grąžinimo priežastys gali būti įtrauktos tik numatytąja sistemos kalba."
+        },
+        "returnableProductsCard": {
+            "addModalTitle": "Pridėti grąžinimo apribojimą",
+            "buttonAddRestriction": "Pridėti apribojimą",
+            "buttonRestoreInheritance": "Atkurkite paveldėjimą",
+            "columnPosition": "Pozicija",
+            "columnPriority": "Prioritetas",
+            "columnProductStream": "Dinaminė produktų grupė",
+            "columnReason": "Apribojimo priežastis",
+            "deleteModalText": "Ar tikrai norite ištrinti {productStream}grąžinimo apribojimą? Jei šios grupės produktai yra įtraukti į aukščiau pateiktus grąžinamus produktus, jie vėl taps grąžintini. Esamai grąžai įtakos neturi.",
+            "deleteModalTitle": "Ištrinti grąžinimo apribojimą",
+            "editModalTitle": "Redaguoti apribojimą {productStream}",
+            "emptyStateRestrictions": "Kol kas nėra grąžinimo apribojimų",
+            "helpTextMode": "Pasirinkite, kuriuos produktus klientai gali grąžinti per savitarną. Administratoriai vis tiek gali grąžinti bet kurį produktą rankiniu būdu.",
+            "helpTextReason": "Jei priežastis nepateikiama, klientai matys bendrąjį pranešimą: “Ši prekė netinkama grąžinti”.",
+            "helpTextRestrictions": "Apribojimai nepaiso aukščiau pateikto grąžintino produkto pasirinkimo. Jei produktas atitinka kelias grupes, aukštesnio prioriteto grupė nurodo priežastį.",
+            "hintReason": "Parodoma klientams, kai produktas negali būti grąžinamas.",
+            "labelMode": "Kokius produktus klientai gali grąžinti?",
+            "labelModeAll": "Visi produktai",
+            "labelModeProductStreams": "Tik pasirinktose dinaminių produktų grupėse esantys produktai",
+            "labelProductStreams": "Dinaminės produktų grupės",
+            "labelReason": "Apribojimo priežastis",
+            "labelRestrictionProductStream": "Dinaminės produktų grupės",
+            "messageDeleteError": "Grąžinimo apribojimas negalėjo būti ištrintas.",
+            "messageRestoreError": "Paveldėtų grąžinamų produktų nepavyko atkurti.",
+            "messageSaveAllSalesChannelsFirst": "Prieš pašalindami paveldėjimą, išsaugokite visų pardavimo kanalų pakeitimus.",
+            "messageSaveError": "Grąžinamų produktų nepavyko išsaugoti.",
+            "placeholderProductStreams": "Pasirinkite dinamines produktų grupes",
+            "placeholderReason": "pvz., higienos produktai negali būti grąžinami dėl sveikatos priežasčių",
+            "placeholderRestrictionProductStream": "Pasirinkite dinamišką produktų grupę",
+            "restoreModalText": "Ar tikrai norite atkurti paveldėjimą? Visi pasirinktiniai grąžinamų produktų pakeitimai šiam Pardavimo kanalui bus atmesti ir pakeisti paveldėtais nustatymais.",
+            "restoreModalTitle": "Atkurkite paveldėtus grąžinamus produktus",
+            "subtitleRestrictions": "Apibrėžkite produktų grupes, kurių negalima grąžinti, ir pateikite klientams parodytą priežastį.",
+            "textNoReason": "Nėra priežasties, rodomas bendras pranešimas",
+            "title": "Grąžinami produktai",
+            "titleRestrictions": "Grąžinimo apribojimai",
+            "tooltipAddRestrictionInherited": "Apribojimai paveldimi iš visų pardavimo kanalų. Pašalinkite paveldėjimą, kad pridėtumėte apribojimus šiam pardavimo kanalui.",
+            "tooltipAddRestrictionSystemLanguage": "Nauji grąžinimo apribojimai gali būti įtraukti tik numatytąja sistemos kalba.",
+            "tooltipAlreadyRestricted": "Jau pridėtas kaip apribojimas"
+        },
+        "settingsCard": {
+            "helpTextEnabled": "Kai įgalinta, klientai gali prašyti grąžinti parduotuvėje. Grąžinimai visada gali būti sukurti rankiniu būdu administracijoje.",
+            "hintEligibilityRule": "Pasirinkta taisyklė nustato, kada klientai gali prašyti grąžinti parduotuvėje.",
+            "labelEligibilityRule": "Grąžinimo tinkamumo taisyklė",
+            "labelEnabled": "Leisti klientams prašyti grąžinimo",
+            "placeholderEligibilityRule": "Pasirinkite taisyklę...",
+            "title": "Savitarnos grąžinimas"
+        }
     },
     "sw-settings-search": {
         "notification": {
@@ -3848,6 +4473,8 @@
     "swag-b2b-features": {
         "budgetManagementDescription": "Jūsų klientai gali apibrėžti ir valdyti biudžeto limitus, kad geriau kontroliuotų savo organizacijos padalinių išlaidas.",
         "budgetManagementName": "Biudžetai",
+        "documentPortalDescription": "Jūsų klientai gali pasiekti, įkelti, atsisiųsti ir bendradarbiauti su įmonės dokumentais viename savitarnos portale.",
+        "documentPortalName": "Dokumentų portalas",
         "employeeManagementDescription": "Jūsų klientai gali kurti darbuotojų paskyras su vaidmenimis ir leidimais individualiems užsakymų procesams realizuoti.",
         "employeeManagementName": "Darbuotojų valdymas",
         "globalDefaults": {
@@ -3855,7 +4482,8 @@
             "description": "Pasirinkite B2B komponentus, kurie turėtų būti įgalinti pagal numatytuosius nustatymus naujai sukurtiems komerciniams klientams. Pakeitimai, atlikti po kliento sukūrimo, turi būti valdomi atitinkamuose įmonės nustatymuose.",
             "emptyStateTitle": "Nėra B2B komponentų",
             "loadErrorTitle": "Nepavyko įkelti B2B komponentų",
-            "saveSuccess": "Numatytieji B2B komponentai buvo sėkmingai išsaugoti."
+            "saveSuccess": "Numatytieji B2B komponentai buvo sėkmingai išsaugoti.",
+            "tabLabel": "Numatytieji B2B komponentai"
         },
         "individualPricingDescription": "Tvarkykite individualias kainų nustatymo taisykles B2B klientams.",
         "individualPricingName": "Individuali kainodara",
@@ -3873,6 +4501,7 @@
             "activateHelpText": {
                 "features": {
                     "BUDGET_MANAGEMENT": "Biudžeto valdymas",
+                    "DOCUMENT_PORTAL": "Dokumentų portalas",
                     "EMPLOYEE_MANAGEMENT": "Darbuotojų valdymas",
                     "ORDER_APPROVAL": "Užsakymo patvirtinimas",
                     "ORGANIZATION_UNITS": "Organizacijos padaliniai",
@@ -3968,50 +4597,183 @@
     "swag-return-management": {
         "changeStateModal": {
             "buttonUpdateStatus": "Atnaujinti",
+            "cancel": {
+                "button": "Atšaukti grąžinimą",
+                "description": "Ar tikrai norite atšaukti grąžinimą {returnNumber}? Visos grąžinimo kainos automatiškai bus nustatytos kaip {price}. Visos prekės šioje deklaracijoje bus nustatytos kaip “Atšauktos”, o pradinės užsakymo elementų būsenos bus atkurtos į ankstesnę būseną.",
+                "descriptionWithoutRestore": "Ar tikrai norite atšaukti grąžinimą {returnNumber}? Visos grąžinimo kainos automatiškai bus nustatytos kaip {price}. Visos šios deklaracijos prekės bus nustatytos kaip “Atšaukta”.",
+                "title": "Atšaukti grąžinimą"
+            },
+            "decline": {
+                "button": "Sumažėjimas",
+                "description": "Ar tikrai norite atsisakyti grąžos {returnNumber}? Visos grąžinimo kainos automatiškai bus nustatytos kaip {price}. Visos šios grąžos prekės bus nustatytos kaip “Atsisakyta”, o pradinės užsakymo elementų būsenos bus atkurtos į ankstesnę būseną.",
+                "descriptionWithoutRestore": "Ar tikrai norite atsisakyti grąžos {returnNumber}? Visos grąžinimo kainos automatiškai bus nustatytos kaip {price}. Visi šios deklaracijos elementai bus nustatyti kaip “Atmesta”.",
+                "title": "Sumažinti grąžą"
+            },
             "description": "Ar tikrai norite pakeisti šio grąžinimo statusą į {state}?",
+            "finalize": {
+                "button": "Užbaigti",
+                "description": "Pabaigus projektą, grąžinimas klientui prieinamas parduotuvės parduotuvėje.",
+                "title": "Užbaigti projektą ir išsiųsti klientui"
+            },
+            "restoreHint": {
+                "action": "Patvirtinę atidarykite užsakymo bendrąjį skirtuką ir naudokite “Nustatyti prekės būseną”, kad nustatytumėte prekes atgal į Atidaryta arba Išsiųsta.",
+                "reason": "Ankstesnė šioje deklaracijoje esančių elementų būsena nebuvo išsaugota, todėl jos negalima atkurti automatiškai."
+            },
+            "restoreQuantities": "Grąžintų kiekių atkūrimas būsimoms grąžinimams",
             "title": "Keisti būseną"
         },
+        "condition": {
+            "daysSinceStatus": {
+                "statePlaceholder": "Grąžinimo būsena"
+            }
+        },
         "deleteLineItemModal": {
-            "description": "Šis elementas jau pridėtas grąžinimui. Ar tikrai norite jį ištrinti iš užsakymo ir grąžinti? | Šios prekės jau pridėtos grąžinimui. Ar tikrai norite juos ištrinti iš užsakymo ir grąžinti?"
+            "buttonDelete": "Ištrinti elementą | Ištrinti elementus",
+            "description": "Šis elementas jau pridėtas grąžinimui. Ar tikrai norite jį ištrinti iš užsakymo ir grąžinti? | Šios prekės jau pridėtos grąžinimui. Ar tikrai norite juos ištrinti iš užsakymo ir grąžinti?",
+            "title": "Ištrinti elementą | Ištrinti elementus"
         },
         "deleteReturnItemModal": {
-            "description": "Ar tikrai norite pašalinti šį elementą iš grąžinimo? | Ar tikrai norite pašalinti šiuos daiktus iš grąžinimo?"
+            "description": "Ar tikrai norite pašalinti šį elementą iš grąžinimo? | Ar tikrai norite pašalinti šiuos daiktus iš grąžinimo?",
+            "quantitiesRestored": "Prekių būsenos pradiniame užsakyme bus atkurtos, o grąžinami kiekiai gali būti panaudoti būsimiems grąžinimams.",
+            "title": "Pašalinti grąžinamą prekę | Pašalinti grąžinamas prekes"
         },
         "deleteReturnModal": {
             "confirmation": "Ar tikrai norite ištrinti šią grąžą (#{returnNumber})?",
-            "warning": "Elementų būsena nebus atnaujinta.<br>Tai reikia padaryti rankiniu būdu."
+            "quantitiesRestored": "Grąžinami kiekiai bus automatiškai atkurti ir gali būti naudojami būsimiems grąžinimams.",
+            "title": "Ištrinti grąžinimą"
         },
         "detail": {
-            "buttonReturnItems": "Prekių grąžinimas",
+            "buttonCreateReturn": "Sukurkite grąžą",
             "buttonSetStatus": "Nustatyti būseną",
             "contextMenuSetStatus": "Nustatyti būseną",
             "messageErrorCreateReturnModal": "Prie grąžinimo galima pridėti tik fizinį produktą ir pasirinktinius elementus, kurie nėra grąžinimo dalis arba būsena, kuri nėra Atšaukta, Grąžinta arba Grąžinta iš dalies.",
             "messageErrorSetStatusModal": "Būseną galima nustatyti tik produkto elementą arba pasirinktinį elementą",
-            "tooltipChangeItemStatusManually": "Ši prekė neegzistuoja dabartiniame užsakymo grąžinime arba jau buvo pašalinta iš užsakymo grąžinimo, prašome atnaujinti jos būseną (Atidaryta arba Išsiųsta) rankiniu būdu"
+            "tooltipChangeItemStatusManually": "Ši prekė neegzistuoja dabartiniame užsakymo grąžinime arba jau buvo pašalinta iš užsakymo grąžinimo, prašome atnaujinti jos būseną (Atidaryta arba Išsiųsta) rankiniu būdu",
+            "tooltipDeleteLineItemInReturn": "Šis elementas yra grąžinimo dalis ir negali būti ištrintas. Pirmiausia pašalinkite jį iš grąžinimo.",
+            "tooltipDeleteSelectedItemsInReturn": "Kai kurie pasirinkti elementai yra grąžinimo dalis ir negali būti ištrinti. Pirmiausia pašalinkite juos iš grąžinimo.",
+            "tooltipReturnInProgress": "Šios tvarkos grąžinimas jau vykdomas."
         },
         "documentConfig": {
             "helpTextPartialCancellation": "Dalinio atšaukimo sąskaitos faktūros negalima sukurti be sąskaitos faktūros."
         },
+        "filters": {
+            "amountTotalFilter": {
+                "label": "Visa grąžinamoji išmoka"
+            },
+            "customerNumberFilter": {
+                "label": "Kliento numeris",
+                "placeholder": "Įveskite kliento numerį..."
+            },
+            "returnCreatedAtFilter": {
+                "label": "Sukurta adresu"
+            },
+            "returnNumberFilter": {
+                "label": "Grąžinimo numeris",
+                "placeholder": "Įveskite grąžinimo numerį..."
+            },
+            "salesChannelFilter": {
+                "label": "Pardavimo kanalai",
+                "placeholder": "Pasirinkite pardavimo kanalus..."
+            },
+            "stateFilter": {
+                "label": "Grąžinimo būsena",
+                "placeholder": "Pasirinkite grąžinimo būseną..."
+            }
+        },
+        "general": {
+            "mainMenuItemGeneral": "Grąžinimai",
+            "placeholderSearchBar": "Ieškokite visų grąžinimų..."
+        },
+        "itemDetailModal": {
+            "discountScope": {
+                "cart": "Nuolaida pirkinių krepšeliui",
+                "delivery": "Nuolaida siuntimo išlaidoms",
+                "set": "Nuolaida rinkiniui",
+                "setgroup": "Nuolaida nustatytai grupei"
+            },
+            "errorItemNotAvailable": "Šios prekės nebegalima grąžinti. Pašalinkite jį iš grąžinimo.",
+            "errorQuantityExceeded": "Sumažinkite grąžinamą kiekį iki {quantity} ar mažiau.",
+            "hintAvailableQuantity": "Galima grąžinti: {quantity}",
+            "hintReasonDeleted": "Ši priežastis buvo ištrinta ir jos nebegalima pasirinkti.",
+            "hintRefundAmountExceeded": "Grąžinimo suma viršija apskaičiuotą grąžinamosios išmokos sumą.",
+            "labelCalculatedRefundAmount": "Apskaičiuota grąžinamosios išmokos suma",
+            "labelDiscount": "Nuolaida \"{name}\" {value}",
+            "labelDiscountWithoutValue": "Nuolaida \"{name}”",
+            "labelDiscountsFromOrder": "Nuolaidos nuo originalaus užsakymo",
+            "labelReason": "Grąžinimo priežastis",
+            "labelRefundAmount": "Grąžinimo suma",
+            "placeholderReason": "Pasirinkite grąžinimo priežastį",
+            "title": "Redaguoti grąžinamą prekę {name}"
+        },
+        "list": {
+            "columnCustomerCompany": "Įmonė",
+            "columnCustomerName": "Kliento vardas",
+            "columnReturnAmountTotal": "Visa grąžinamoji išmoka",
+            "columnReturnCreatedAt": "Sukurta adresu",
+            "columnReturnNumber": "Grąžinimo numeris",
+            "columnReturnOrder": "Užsakymo numeris",
+            "columnReturnStatus": "Grąžinimo būsena",
+            "columnSalesChannel": "Pardavimų kanalas",
+            "messageEmpty": {
+                "description": "Čia bus rodomi klientų ar administratorių sukurti grąžinimai.",
+                "title": "Dar nėra grąžos"
+            },
+            "textBulkDeleteConfirm": "Ar tikrai norite ištrinti šią grąžą? Ištrynus šią grąžą, elemento būsenos nebus atnaujintos pradine tvarka. Jums gali tekti juos pakoreguoti rankiniu būdu. | Ar tikrai norite ištrinti šias {count} grąžas? Ištrynus šiuos grąžinimus, nebus atnaujintos pradinių užsakymų elementų būsenos. Jums gali tekti juos pakoreguoti rankiniu būdu.",
+            "textDeleteConfirm": "Ar tikrai norite ištrinti return {orderReturnNumber}? Ištrynus šią grąžą, elemento būsenos nebus atnaujintos pradine tvarka. Jums gali tekti juos pakoreguoti rankiniu būdu.",
+            "textReturns": "Grąžinimai",
+            "titleSidebarItemRefresh": "Atnaujinti"
+        },
         "notification": {
+            "labelErrorItemStateChange": "Prekė buvo išsaugota, tačiau jos būsenos pakeisti nepavyko: {message}",
+            "labelErrorItemStateChangeWithoutReason": "Elementas buvo išsaugotas, tačiau jo būsenos nepavyko pakeisti.",
             "labelErrorNoAction": "Statusas nepasikeitęs.",
+            "labelErrorRestoreCheck": "Tikrinant, ar galima atkurti elemento būsenas, įvyko klaida: {message}",
+            "labelErrorRestoreCheckWithoutReason": "Tikrinant, ar elemento būsenas galima atkurti, įvyko klaida.",
             "labelErrorStateChange": "Atnaujinant būseną įvyko klaida: ",
+            "labelErrorStateChangeWithoutReason": "Atnaujinant būseną įvyko klaida.",
+            "labelErrorUpdateItem": "Prekė negali būti išsaugota: {message}",
+            "labelErrorUpdateItemWithoutReason": "Elementas negalėjo būti išsaugotas.",
             "labelErrorUpdateRefund": "Atnaujinant grąžinamą sumą įvyko klaida",
             "messageErrorLineItemQuantity": "Užsakytos prekės kiekis turi būti didesnis arba lygus jos grąžinamam kiekiui: {returnQuantity}",
-            "requiredFields": "Prašome užpildyti visus privalomus laukus."
+            "messageErrorLoadReturnQuantities": "Grąžinamų kiekių nepavyko pakrauti.",
+            "messageErrorLoadReturnReasons": "Grąžinimo priežasčių nepavyko įkelti.",
+            "messageErrorLoadReturnStates": "Grąžinimo būsenos negalėjo būti įkeltos."
         },
         "openReturnDetails": {
             "fieldComment": "Pastaba",
-            "fieldTotalAmount": "Bendra suma"
+            "fieldStatus": "Būsena"
+        },
+        "orderList": {
+            "columnLatestReturn": "Naujausia grąža",
+            "filterLatestReturn": "Grąžinimo data"
         },
         "returnCard": {
+            "buttonFinalizeDraft": "Pabaigti projektą",
             "excludedTax": "Be PVM:",
             "generalTab": {
+                "headlineNotes": "Pastabos ir informacija apie klientus",
                 "headlineOrderState": "Grąžinimo būsena",
-                "items": "(Nėra prekių) | ({total} prekė) | ({total} prekės)",
-                "labelComment": "Pastaba",
+                "headlineShipping": "Pristatymas",
+                "hintCustomerComment": "Parodyta klientui parduotuvės fronte.",
+                "hintInternalComment": "Matoma tik administracijoje.",
+                "labelCreatedAt": "Sukurta adresu",
+                "labelCreatedBy": "Sukūrė",
+                "labelCustomerComment": "Papildoma informacija",
                 "labelGeneralInformation": "Bendroji informacija",
-                "numberOfProducts": "Produktų skaičius",
-                "placeholderComment": "Įveskite komentarą..."
+                "labelInternalComment": "Vidinis komentaras",
+                "labelLabelFormat": "Siuntimo etiketės formatas",
+                "labelReturnLabel": "Siuntimo etiketė",
+                "labelTotalItems": "Iš viso grąžintų prekių",
+                "labelTotalRefund": "Visa grąžinamoji išmoka",
+                "labelTrackingCode": "Grąžinimo stebėjimo numeris",
+                "optionLabelFormatFile": "Failas",
+                "optionLabelFormatUrl": "URL",
+                "placeholderComment": "Įveskite komentarą...",
+                "placeholderCustomerComment": "Pridėkite informaciją klientui...",
+                "placeholderInternalComment": "Pridėti vidinį komentarą...",
+                "placeholderLabelUrl": "Įveskite URL...",
+                "placeholderTrackingCode": "Įveskite stebėjimo numerį...",
+                "tooltipStateSelectBlocked": "Kitas grįžimas jau atviras. Uždarykite jį prieš iš naujo atidarydami šį grąžinimą."
             },
             "labelReturnCreated": "Grąžinimą {time} sukūrė {user}",
             "labelTitle": "Grįžti #{returnNumber}",
@@ -4028,29 +4790,32 @@
             "summaryLabelAmount": "Viso",
             "summaryLabelAmountTotal": "Visa grąžinamoji išmoka su PVM",
             "summaryLabelAmountWithoutTaxes": "Visa grąžinamoji išmoka be PVM",
-            "summaryLabelShippingCosts": "pristatymo išlaidos",
-            "summaryLabelTaxes": "su {taxRate}% PVM"
+            "summaryLabelItemsSubtotal": "Elementų tarpinė suma",
+            "summaryLabelRefundShippingCosts": "Grąžinkite siuntimo išlaidas",
+            "summaryLabelTaxes": "su {taxRate}% PVM",
+            "tooltipFinalizeBlocked": "Kitas grįžimas jau atviras. Šis projektas negali būti galutinai parengtas, kol nebus baigta kita deklaracija.",
+            "tooltipFinalizeQuantitiesUnavailable": "Kai kurių prekių nebegalima grąžinti. Prieš baigiant projektą patikslinti grąžinamus kiekius."
         },
         "returnFilter": {
             "label": "Grąžinimo būsena",
             "placeholder": "Pasirinkite grąžinimo būseną..."
         },
         "returnItemGrid": {
-            "buttonSetStatus": "Nustatyti būseną",
-            "buttonUpdateRefund": "Atnaujinkite grąžinimą",
+            "buttonAddItems": "Pridėti elementus",
+            "buttonRemoveFromReturn": "Pašalinti iš grąžinimo",
+            "columnDiscounted": "Nuolaidos",
             "columnPriceGross": "Kaina (su PVM)",
             "columnPriceNet": "Kaina (be PVM)",
             "columnPriceTaxFree": "Kaina (neapmokestinama)",
             "columnProductName": "Produkto pavadinimas",
             "columnQuantity": "Kiekis",
+            "columnReason": "Priežastis",
             "columnRefund": "grąžinimas",
             "columnStatus": "Būsena",
             "columnSubTotal": "Tarpinė suma",
             "columnTax": "PVM",
             "contextMenuDelete": "Pašalinti iš grąžinimo",
             "contextMenuOpenReturnDetails": "Atidaryti elemento detalę",
-            "contextMenuReturn": "Grąžinti prekę",
-            "contextMenuSetStatus": "Nustatyti būseną",
             "contextMenuShowProduct": "Rodyti produktus",
             "discountWarning": {
                 "textCheckRefundAmount": "Patikrinkite ir atnaujinkite grąžinimo sumą",
@@ -4058,7 +4823,9 @@
                 "textOrderHasDiscount": "Šis užsakymas turi reklamos ar kredito elementus:"
             },
             "placeholderSearchBarItem": "Ieškokite elemento...",
-            "textNoItemFound": "Prekių nerasta",
+            "tooltipItemProcessed": "Grąžintų ar atsisakytų elementų pašalinti negalima.",
+            "tooltipRemoveAllItems": "Grąžinimui reikia bent vienos prekės. Vietoj to ištrinkite grąžinimą.",
+            "tooltipReturnClosed": "Uždarytos grąžos nebegali būti keičiamos.",
             "tooltipSuggestedPrice": "Produkto grąžinimo kainai įtakos turi akcijos.<br>Siūloma kaina: {price}"
         },
         "returnModal": {
@@ -4070,15 +4837,33 @@
             "columnReturnQuantity": "Grąžinimo kiekis",
             "includesShippingCosts": "Įskaitant siuntimo išlaidas",
             "messageErrorNoItemHasQuantity": "Turėtų turėti bent 1 eilutės elementas turi kiekį daugiau nei 0 sukurti grąžą",
+            "messageErrorReturnQuantity": "Pasirinkite visą grąžinamą kiekį tarp 1 ir turimo kiekio kiekvienai pasirinktai prekei.",
             "messagePreventAddItem": "Ši prekė jau yra grąžinimo dalis arba jos būsena yra Atšaukta, Grąžinta arba Grąžinta iš dalies.",
             "placeholderComment": "Įvesti komentarą...",
-            "subtitle": "Grįžti #{returnNumber} ({state}) sukūrė {time} {user}",
             "title": "Prekių grąžinimas",
-            "titleEmptyState": "Pridėta jokių priimtinų elementų"
+            "titleAddItems": "Pridėti elementus"
+        },
+        "selectReturnItemsModal": {
+            "columnAmount": "Suma",
+            "columnAvailable": "Galima grąžinti",
+            "columnProduct": "Produktas",
+            "columnUnitPrice": "Vieneto kaina",
+            "labelReturnReason": "Grąžinimo priežastis",
+            "labelSelectAll": "Pasirinkite visus reikalavimus atitinkančius elementus",
+            "placeholderReturnReason": "Pasirinkite grąžinimo priežastį",
+            "title": "Pasirinkite prekes, kurias norite grąžinti iš užsakymo {orderNumber}",
+            "tooltipAlreadyInReturn": "Šis elementas jau buvo pridėtas. Redaguokite arba pašalinkite jį iš grąžinimo apžvalgoje.",
+            "tooltipAlreadyReturned": "Už šią prekę nėra jokio kiekio, kurį reikia grąžinti.",
+            "tooltipCancelled": "Ši prekė buvo atšaukta ir negali būti grąžinta."
+        },
+        "selfServiceAnnouncement": {
+            "buttonReviewSettings": "Peržiūrėkite nustatymus",
+            "text": "Peržiūrėkite grąžinimo priežastis ir tinkamumo nustatymus, kad įsitikintumėte, jog grąžinimas veikia taip, kaip tikėtasi jūsų klientams.",
+            "title": "Galimi nauji grąžinimo nustatymai"
         },
         "setStatusModal": {
+            "buttonUpdateStatus": "Atnaujinti būseną",
             "labelStatus": "Būsena",
-            "positions": "{quantity} pozicijos",
             "title": "Nustatyti būseną - Nėra pasirinktų elementų | Nustatyti būseną - {content} | Nustatyti būseną - {content} pozicijos"
         },
         "tabReturns": "Grąžinimai"

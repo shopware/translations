@@ -11,6 +11,9 @@
         }
     },
     "commercial": {
+        "b2b": {
+            "backToCustomerDetails": "Ügyfél adatai"
+        },
         "checkout-sweetener": {
             "activateAiCopilot": "Aktiválja az AI Copilot által generált fizetési üzeneteket",
             "availabilityRule": "Rendelkezésre állás szabály",
@@ -61,7 +64,8 @@
                     "labelPlans": "Előfizetési csomagok",
                     "placeholderPlans": "Válassza ki az előfizetési csomagokat...",
                     "title": "Előfizetések"
-                }
+                },
+                "deleteWarning": "A törlés a következő esedékességi időpontban törli a {count} előfizetést, és az ügyfél megkapja a lemondási e-mailt. | A törlése a következő esedékességkor törli a {count} előfizetéseket, és minden ügyfél megkapja a lemondási e-mailt."
             },
             "settings": {
                 "activeLabel": "Aktív",
@@ -302,7 +306,9 @@
         "businessEvents": {
             "budget_management_budget_notification": "Költségvetés",
             "checkout_order_return_created": "Megrendelés-visszatérítés létrehozása",
+            "checkout_order_return_label_available": "Visszatérési címke elérhető",
             "checkout_subscription_placed": "Előfizetés létrehozása",
+            "order_approval_pending_order_line_items_changed": "Függőben lévő megrendelési tételek",
             "order_approval_pending_order_requested": "Kért függőben lévő megrendelés",
             "quote_admin_requested": "Idézet adminisztrátor kért",
             "quote_change_request": "Árajánlat módosítási kérelem",
@@ -312,9 +318,11 @@
             "state_enter_b2b_components_pending_order_state_declined": "Függőben lévő rendelés elutas",
             "state_enter_b2b_components_pending_order_state_ordered": "Megrendelt függőben lévő rendelés",
             "state_enter_order_return_state_cancelled": "A rendelés visszaküldése állapotba lép",
+            "state_enter_order_return_state_declined": "Visszatérés állapota elutasítva",
             "state_enter_order_return_state_done": "A megrendelés visszaküldése beírja a",
             "state_enter_order_return_state_in_progress": "A megrendelés visszatérítése folyamatban lévő állapotba lép",
             "state_enter_order_return_state_open": "A megrendelés visszatérítése nyitott állapotba kerül",
+            "state_enter_order_return_state_requested": "A visszatérés megadja a kért állapotot",
             "state_enter_quote_state_accepted": "Az árajánlat elfogadott állapotba kerül",
             "state_enter_quote_state_declined": "Az árajánlat elutasította az állapotot",
             "state_enter_quote_state_draft": "Az árajánlat állapottervezetbe kerül",
@@ -328,9 +336,11 @@
             "state_enter_subscription_state_flagged_cancelled": "Az előfizetés a lemondásra jelölt állapotba kerül",
             "state_enter_subscription_state_paused": "Az előfizetés szünetelt állapotba lép",
             "state_leave_order_return_state_cancelled": "A rendelés visszaküldése törli az állapotot",
+            "state_leave_order_return_state_declined": "Visszatérés állapota visszautasította",
             "state_leave_order_return_state_done": "A rendelés visszaküldésének állapota kész",
             "state_leave_order_return_state_in_progress": "A rendelés visszaküldése folyamatban hagyja az állapotot",
             "state_leave_order_return_state_open": "A rendelés visszaadása nyitva hagyja az állapotot",
+            "state_leave_order_return_state_requested": "Visszatérés kérelmezett állapota",
             "state_leave_quote_state_accepted": "Az árajánlat elfogadja az állapotot",
             "state_leave_quote_state_declined": "Az árajánlat elutasítja az állapotot",
             "state_leave_quote_state_draft": "Az idézet állapottervezetet hagy",
@@ -353,13 +363,15 @@
             "bundle": "Csomag | Csomagok",
             "bundle_item": "Csomag tétel | Csomagtételek",
             "export_assistant": "Exportasszisztens",
+            "order_return": "Vissza | Visszatérés",
             "quote": "Idézet | Idézetek",
             "quote_line_item": "Idézetsor tétel | Idézetsor tételei",
             "search_assistant": "AI Copilot",
             "spatial_scene": "jelenetek",
             "subscription": "Előfizetés",
             "subscription_interval": "Előfizetési intervallum",
-            "subscription_plan": "Előfizetési csomag"
+            "subscription_plan": "Előfizetési csomag",
+            "system_config": "Rendszerkonfiguráció | Rendszerkonfiguráció"
         },
         "error-codes": {
             "ADVANCED_SEARCH_ACTION_NAME_DUPLICATED": "Ezt a nevet már használták egy másik műveletben",
@@ -374,8 +386,27 @@
             "BUDGET_REVIEWER_ROLE_REQUIRED": "Ez a mező akkor szükséges, ha a megrendelés jóváhagyása engedélyezve van.",
             "BUDGET_TRIGGER_VALUE_INVALID": "Adjon meg egy érvényes értéket ehhez a triggertípushoz.",
             "BUDGET_TRIGGER_VALUE_REQUIRED": "Ez a mező akkor kötelező, ha az értesítések engedélyezve vannak.",
+            "CANNOT_AGGREGATION_ORDER_RETURN": "Az ügyfelek forgalmát nem lehetett kiszámítani.",
+            "INVALID_RETURN_ITEM_STATES": "A kiválasztott elemek állapota nem változtatható meg.",
+            "ORDER_RETURN_NOT_FOUND": "A visszatérést nem sikerült megtalálni.",
+            "ORDER_RETURN__CUSTOMER_NOT_FOUND": "Az ügyfelet nem találták meg.",
+            "ORDER_RETURN__LINE_ITEM_IN_RETURN": "Ez az elem a visszaküldés része, és nem változtatható meg.",
+            "ORDER_RETURN__LINE_ITEM_NOT_RETURNABLE": "Az egyik tételt nem lehet visszaküldeni.",
+            "ORDER_RETURN__ORDER_LINE_ITEM_NOT_FOUND": "Az egyik megrendelési elem nem található.",
+            "ORDER_RETURN__ORDER_NOT_FOUND": "A megrendelést nem találták meg.",
+            "ORDER_RETURN__RETURN_ALREADY_ACTIVE": "Ez a megrendelés már nyitott visszatéréssel rendelkezik.",
+            "ORDER_RETURN__RETURN_ALREADY_PROCESSED": "Ezt a visszaküldést már feldolgozzák, és tételei már nem adhatók ki.",
+            "ORDER_RETURN__RETURN_ITEMS_REQUIRED": "A visszaküldéshez legalább egy tétel szükséges.",
+            "ORDER_RETURN__RETURN_ITEM_ALREADY_PROCESSED": "A feldolgozott tételeket már nem lehet eltávolítani a visszaküldésből.",
+            "ORDER_RETURN__RETURN_LINE_ITEM_NOT_FOUND": "A visszaküldött tételek egyikét nem találták meg.",
+            "ORDER_RETURN__RETURN_NOT_EDITABLE": "A zárt visszatérítések már nem szerkeszthetők.",
+            "ORDER_RETURN__RETURN_QUANTITY_EXCEEDED": "A visszaküldési mennyiség meghaladja a visszaküldésre rendelkezésre álló mennyiséget.",
+            "ORDER_RETURN__RETURN_REASON_NOT_FOUND": "A kiválasztott visszatérési ok már nem létezik.",
+            "ORDER_RETURN__RETURN_SNAPSHOTS_MISSING": "Ezt a visszatérítést az elemállapotok mentése előtt hozták létre, így az elemek nem adhatók ki automatikusan.",
+            "ORDER_RETURN__RETURN_TERMINAL": "Ez a visszatérés már lezárult.",
             "ORGANIZATION_UNIT_FIELD_REQUIRED": "Ez a mező nem lehet üres.",
             "ORGANIZATION_UNIT_INVALID_EMAIL": "Adjon meg egy érvényes e-mail címet.",
+            "PARTIAL_CANCELLATION_NO_RETURNED_ITEMS": "A visszaküldés részleges lemondás esetén nem tartalmaz visszaküldött tételeket.",
             "SHOPPING_LIST_FIELD_REQUIRED": "Ez a mező nem lehet üres."
         },
         "sw-condition": {
@@ -383,11 +414,14 @@
                 "cartHasSubscriptionLineItemRule": "A vonal elem előfizetés",
                 "lineItemIsBundleItemRule": "Az elem egy csomag elem",
                 "lineItemOfBundleRule": "A kiválasztott csomag tétele",
+                "orderReturnDaysSinceStatusRule": "A visszatérési állapot óta eltelt idő",
+                "orderReturnStatusRule": "Visszatérési állapot",
                 "subscriptionCartRule": "Előfizetési kosár",
                 "subscriptionIntervalRule": "Előfizetési intervallum",
                 "subscriptionPlanRule": "Előfizetési csomag"
             },
             "group": {
+                "return": "Visszatérés",
                 "subscription": "Előfizetés"
             }
         },
@@ -887,6 +921,107 @@
                 }
             }
         }
+    },
+    "sw-b2b-categories-management-card": {
+        "addPlaceholder": "Kategória hozzáadása...",
+        "assignmentDocumentType": "Dokumentum típusa: {type}",
+        "assignmentHelpText": "A rendszerkategóriák automatikusan hozzárendelhetők a dokumentumtípus alapján, és minden dokumentumportálra vonatkoznak. A helyi kategóriák manuálisan vannak hozzárendelve.",
+        "assignmentManual": "Manuálisan",
+        "assignmentsWarningDelete": "Ez a kategória jelenleg a {count} fájlhoz van hozzárendelve. A kategória törlése előtt újra hozzárendelheti. Ellenkező esetben ez a hozzárendelés eltávolításra kerül. | Ez a kategória jelenleg a {count} fájlokhoz van hozzárendelve. A kategória törlése előtt újra hozzárendelheti őket. Ellenkező esetben ezek a feladatok eltávolításra kerülnek.",
+        "assignmentsWarningDisable": "Ez a kategória jelenleg a {count} fájlhoz van hozzárendelve. A kategória letiltása előtt újra hozzárendelheti. Ellenkező esetben ez a hozzárendelés eltávolításra kerül. | Ez a kategória jelenleg a {count} fájlokhoz van hozzárendelve. A kategória letiltása előtt újra hozzárendelheti őket. Ellenkező esetben ezek a feladatok eltávolításra kerülnek.",
+        "autoRenamedTooltip": "Az „(1)” utótag automatikusan hozzáadódott egy azonos nevű globális kategória létrehozása után. A helyi kategóriát manuálisan átnevezheti.",
+        "cardSubtitle": "Minden ügyfél számára elérhető, ha engedélyezve van a Dokumentportál.",
+        "cardTitle": "Globális kategóriák kezelése",
+        "columnAssignment": "Feladat",
+        "columnCategory": "Kategória",
+        "columnCreatedAt": "Létrehozva itt:",
+        "columnCreatedBy": "Készítette",
+        "columnFileAssignments": "Fájlhozzárendelések",
+        "columnSource": "Forrás",
+        "columnUpdatedAt": "Utolsó frissítés",
+        "createSuccess": "Kategória létrehozása",
+        "createdByCustomer": "Ügyfél",
+        "createdBySystem": "Rendszer",
+        "createdByUnknown": "Ismeretlen",
+        "deleteError": "A kategória nem törölhető",
+        "deletePromptGlobal": "Biztosan törölni szeretné a (z) „{name}” globális kategóriát? Ez a kategória jelenleg minden olyan ügyfél számára elérhető, akinek engedélyezve van a Dokumentumportál. A törlése eltávolítja a kategóriát az összes dokumentumportálról, és az összes fájlhozzárendelés is eltávolításra kerül.",
+        "deletePromptLocal": "Tényleg törölni szeretné a (z) „{name}” kategóriát?",
+        "deleteSuccess": "Kategória törölve",
+        "deleteTitle": "Kategória törlése",
+        "disable": "Letiltás",
+        "disablePromptGlobal": "Biztosan le szeretné tiltani a „{name}” globális kategóriát? Ez a kategória jelenleg minden olyan ügyfél számára elérhető, akinek engedélyezve van a Dokumentumportál. Az összes ügyfélportál elől el lesz rejtve, és minden fájlhozzárendelés eltávolításra kerül.",
+        "disablePromptLocal": "Biztosan le szeretné tiltani a „{name}” kategóriát? Ez rejtve lesz az ügyfél számára, és már nem lehet hozzárendelni a fájlokhoz.",
+        "disableSuccess": "Kategória letiltva",
+        "disableTitle": "Kategória letiltása",
+        "documentTypes": {
+            "credit_note": "hiteljegyzetek",
+            "delivery_note": "kézbesítési jegyzetek",
+            "invoice": "számla",
+            "partial_cancellation": "részleges törlés",
+            "quotes": "idézet",
+            "storno": "lemondási számla"
+        },
+        "enableLabel": "Kategória engedélyezése",
+        "enableSuccess": "Kategória engedélyezve",
+        "globalDeleteTooltip": "A globális kategóriák csak a Globális beállításokból törölhetők",
+        "hiddenTooltipGlobal": "Ez a kategória minden ügyfél számára rejtett. Rejtse el a helyi menüben, hogy újra láthatóvá váljon.",
+        "hiddenTooltipLocal": "Ez a kategória rejtett az ügyfél számára. Rejtse el a helyi menüben, hogy újra láthatóvá váljon.",
+        "loadError": "Kategóriák betöltése nem sikerült",
+        "nameExistsError": "Egy ilyen névvel rendelkező kategória már létezik. Kérjük, válasszon egy másik nevet.",
+        "nameLabel": "Kategória neve",
+        "namePlaceholder": "Adjon meg egy kategória nevét",
+        "reassignCategoryLabel": "Kategória",
+        "reassignCategoryPlaceholder": "Válasszon kategóriát",
+        "reassignFiles": "Fájlok újrarendelése",
+        "rename": "Átnevezés",
+        "renameSuccess": "Kategória átnevezése",
+        "renameTitle": "Kategória átnevezése \"{name}”",
+        "saveError": "A kategóriát nem sikerült menteni",
+        "sourceGlobal": "Globális",
+        "sourceLocal": "Helyi",
+        "sourceSystem": "Rendszer",
+        "systemDeleteTooltip": "A rendszerkategóriák nem törölhetők",
+        "systemDisableTooltip": "A rendszerkategóriák nem tilthatók le"
+    },
+    "sw-b2b-folders-management-card": {
+        "cardSubtitle": "Az összes dokumentumportál mappáinak kezelése. A változások automatikusan érvényesek a meglévő és új portálokra.",
+        "cardTitle": "Globális mappák kezelése",
+        "columnCreatedAt": "Létrehozva itt:",
+        "columnCreatedBy": "Készítette",
+        "columnName": "Mappa neve",
+        "columnUpdatedAt": "Utolsó frissítés",
+        "create": "Létrehozás",
+        "createButton": "Új mappa létrehozása",
+        "createDescription": "Ez a mappa hozzáadódik az összes meglévő és új dokumentumportálhoz.",
+        "createSubfolder": "Új almappa létrehozása",
+        "createSubfolderDescription": "Ez az almappa hozzáadódik az összes meglévő és új dokumentumportálhoz.",
+        "createSubfolderTitle": "Új globális almappa létrehozása",
+        "createSuccess": "Létrehozott mappa",
+        "createTitle": "Új globális mappa létrehozása",
+        "deleteChildrenTooltip": "Törölje az összes almappát a szülőmappa törlése előtt.",
+        "deleteError": "A mappa nem törölhető",
+        "deletePrompt": "Biztosan törölni szeretné ezt a globális mappát? Ez eltávolításra kerül az összes meglévő dokumentumportálról. A helyi fájlokat vagy almappákat tartalmazó mappák helyi mappákká válnak, és nem törlődnek.",
+        "deleteRestrictedError": "Ez a mappa nem törölhető, ha almappákat tartalmaz",
+        "deleteSuccess": "Mappa törölve",
+        "deleteTitle": "Törölje a „{name}” globális mappát?",
+        "emptyStateDescription": "Kezelje globális mappáit itt.",
+        "emptyStateTitle": "Még nincsenek globális mappák",
+        "loadError": "A globális mappák betöltése nem sikerült",
+        "nameLabel": "Mappa neve",
+        "namePlaceholder": "Adjon meg egy mappa nevét...",
+        "nameReservedError": "A „{name}” nevű mappa nem hozható létre az első hierarchia szintjén.",
+        "nameTakenByFoldersError": "Ezen a szinten már létezik egy „{name}” nevű mappa a meglévő dokumentumportálokon.",
+        "nameTakenError": "Egy ilyen nevű mappa már létezik ugyanazon a hierarchia szintjén.",
+        "noResultsDescription": "Próbáljon ki egy másik keresési kifejezést.",
+        "noResultsTitle": "Nem találtak mappákat",
+        "rename": "Átnevezés",
+        "renameDescription": "A frissített mappa nevét az összes meglévő és új dokumentumportálon fogja használni.",
+        "renameSuccess": "Mappa átnevezve",
+        "renameTitle": "„{name}” globális mappa átnevezése",
+        "renameWarning": "Ez felülírja a mappa nevét az összes meglévő dokumentumportálon.",
+        "saveError": "A mappát nem sikerült menteni",
+        "searchPlaceholder": "Globális mappák keresése",
+        "toggleFolder": "„{name}” mappa bontása vagy összehúzása"
     },
     "sw-budget": {
         "detail": {
@@ -1580,6 +1715,352 @@
             "columnOrganizationUnit": "Szervezeti egységek",
             "columnOrganizationUnitEmpty": "Nincs egység"
         },
+        "documentPortal": {
+            "activityList": {
+                "loadingLabel": "Betöltési tevékenységek…"
+            },
+            "archive": {
+                "cancel": "Letöltés törlése",
+                "cancelMessage": "Biztos, hogy le akarja mondani a ZIP fájl előkészítését?",
+                "cancelTitle": "Törölni a ZIP előkészítést?",
+                "download": "Letöltés",
+                "preparing": "ZIP fájl előkészítése",
+                "ready": "A ZIP fájl készen áll"
+            },
+            "autoRenamedTooltip": "Az „(1)” utótag automatikusan hozzáadódott egy azonos nevű globális mappa létrehozása után. A helyi mappát manuálisan átnevezheti.",
+            "breadcrumb": {
+                "ariaLabel": "Mappa navigáció",
+                "rootLabel": "Áttekintés"
+            },
+            "bulkDownloadError": "A kiválasztott dokumentumok nem tölthetők le.",
+            "categoryColumn": "Kategória",
+            "categoryDeassignSuccess": "Kategória hozzárendelés eltávolítva",
+            "categoryFilter": "Kategória",
+            "categoryFilterPlaceholder": "Kategória",
+            "categoryManagementSubtitle": "A módosítások automatikusan mentésre kerülnek, és azonnal hatályba lépnek.",
+            "categoryManagementTitle": "Dokumentumportál kategóriák",
+            "categoryReassignSuccess": "Fájlkategória frissítve",
+            "contextMenu": {
+                "createSubfolder": "Új almappa létrehozása",
+                "download": "Letöltés",
+                "jumpToSource": "Ugrás a forráshoz",
+                "manageCategory": "Kategória kezelése",
+                "preview": "Előnézet",
+                "rename": "Átnevezés",
+                "showHistory": "Előzmények megjelenítése"
+            },
+            "createFolder": "Mappa létrehozása",
+            "createFolderError": "Nem sikerült létrehozni a mappát",
+            "createFolderSuccess": "Létrehozott mappa",
+            "createFolderTitle": "Új mappa létrehozása",
+            "createNewFolder": "Új mappa létrehozása",
+            "createSubfolder": "Létrehozás",
+            "createSubfolderSuccess": "Almappa létrehozása",
+            "createSubfolderTitle": "Új almappa létrehozása a „{name}” -ban",
+            "createdAtColumn": "Létrehozva itt:",
+            "createdByColumn": "Készítette",
+            "dateFilter": {
+                "currentMonth": "Aktuális hónap",
+                "currentYear": "Jelenlegi év",
+                "last12Months": "Utolsó 12 hónap",
+                "last3Months": "Utolsó 3 hónap",
+                "last6Months": "Utolsó 6 hónap",
+                "last7Days": "Utolsó 7 nap",
+                "lastYear": "Tavaly",
+                "placeholder": "Dátumtartomány kiválasztása",
+                "previousMonth": "Előző hónap",
+                "today": "Ma",
+                "yesterday": "Tegnap"
+            },
+            "deleteDocumentSuccess": "Fájl törölve",
+            "deleteError": "„{name}” nem törölhető",
+            "deleteFolderSuccess": "Mappa törölve",
+            "deleteModal": {
+                "fileDescription": "Tényleg törölni szeretné a „{name}” -t?",
+                "fileTitle": "Dokumentum törlése",
+                "folderDescription": "Biztosan törölni szeretné a „{name}” mappát? Ez törli az összes almappát és a benne lévő dokumentumot is.",
+                "folderTitle": "Mappa törlése"
+            },
+            "deselectItem": "Törölje a {name} jelölését",
+            "deselectingItems": "Elemek kiválasztásának törlése",
+            "downloadError": "„{name}” letöltése sikertelen",
+            "downloadSelected": "Kiválasztott letöltés",
+            "duplicateError": "„{name}” nem sikerült megismételni",
+            "duplicateSuccess": "Fájl ismétlődött",
+            "editModal": {
+                "categoryLabel": "Kategória",
+                "categoryPlaceholder": "Válasszon egy kategóriát...",
+                "fileFormatHelpText": "A fájlformátumot a feltöltött fájl kiterjesztése alapján észlelik. Ha az észlelt formátum helytelen, akkor is módosíthatja manuálisan.",
+                "fileFormatLabel": "Fájlformátum",
+                "fileFormatPlaceholder": "Válasszon ki egy fájlformátumot...",
+                "fileNameCheckError": "A fájl nevét nem sikerült ellenőrizni. Próbáld újra.",
+                "fileNameDuplicate": "Egy ilyen nevű fájl már létezik ugyanazon a hierarchia szintjén.",
+                "fileNameLabel": "Fájlnév",
+                "fileSaveSuccess": "Fájlmódosítások mentése",
+                "fileTitle": "Fájl szerkesztése",
+                "folderNameLabel": "Mappa neve",
+                "folderSaveSuccess": "Mentett mappaváltozások",
+                "folderTitle": "Mappa szerkesztése",
+                "invalidCategoryReference": "A kiválasztott kategória már nem érhető el. Válasszon másik kategóriát.",
+                "notifications": {
+                    "adminRecipientsLabel": "Admin felhasználói címzettek",
+                    "customerRecipientsLabel": "Ügyfélfelhasználói címzettek",
+                    "enableHelpText": "A dokumentumot feltöltő felhasználó mindig e-mailben értesítést kap.",
+                    "enableLabel": "Értékelések engedélyezése",
+                    "recipientsLoadError": "Az ügyfél címzettjeit nem sikerült betölteni. Próbáld újra később.",
+                    "recipientsPlaceholder": "Felhasználók kiválasztása"
+                },
+                "relatedToLabel": "Kapcsolódó",
+                "relatedToPlaceholder": "Válasszon rendelést, árajánlatot vagy visszaküldést…",
+                "saveError": "A változtatásokat nem sikerült menteni"
+            },
+            "emptyState": {
+                "noResultsDescription": "Az eredmények megtalálásához szerkesztheti szűrőit vagy keresési kifejezéseit.",
+                "noResultsHeadline": "Nem található tétel",
+                "searchInAllFolders": "Keresés az összes mappában"
+            },
+            "fileFormatColumn": "Fájlformátum",
+            "fileFormatFilter": "Fájlformátum",
+            "fileNameExistsError": "Egy ilyen nevű fájl már létezik hierarchia szintjén",
+            "fileSizeColumn": "Fájl méret",
+            "filterButtonLabel": "További szűrők",
+            "filterCreatedAt": "Létrehozva itt:",
+            "filterCreatedBy": "Készítette",
+            "filterCreatedByPlaceholder": "Válasszon egy alkotót",
+            "filterCurrency": "Pénznem",
+            "filterCurrencyPlaceholder": "Válasszon egy pénznemet",
+            "filterValue": "Érték",
+            "filterValueEndClearLabel": "Végeredmény törlése",
+            "filterValueEndPlaceholder": "Végérték",
+            "filterValueStartClearLabel": "Kezdő érték törlése",
+            "filterValueStartPlaceholder": "Kezdő érték",
+            "filtersTitle": "Szűrők",
+            "folderFileFormat": "Mappa",
+            "folderNameDuplicate": "Egy ilyen nevű mappa már létezik ugyanazon a hierarchia szintjén.",
+            "folderNameExistsError": "Egy ilyen nevű mappa már létezik hierarchia szintjén",
+            "folderNameLabel": "Mappa neve",
+            "folderNameRequired": "Adjon meg egy mappa nevét.",
+            "globalFolderCannotMove": "A globális mappák nem mozgathatók",
+            "globalFolderDeleteTooltip": "A globális mappák nem törölhetők",
+            "globalFolderTooltip": "A globális mappák nem nevezhetők át",
+            "invalidValueRange": "A kezdő értéknek kisebbnek vagy egyenlőnek kell lennie a végértékkel.",
+            "itemsSelected": "{count} elem kiválasztva | {count} elem kiválasztva",
+            "lastUpdatedColumn": "Utolsó frissítés",
+            "leaveModal": {
+                "leave": "Hagyja el a portált",
+                "message": "A távozás megszünteti a ZIP fájl előkészítését. A letöltés nem indul el.",
+                "stay": "Maradjon a portálon",
+                "title": "Elhagyja a dokumentumportált?"
+            },
+            "loadError": "A dokumentumportál adatainak betöltése nem sikerült",
+            "loadMore": "Töltsön be többet",
+            "loadingMore": "További elemek betöltése…",
+            "manageCategoryError": "A „{name}” kategóriája nem változtatható meg",
+            "manageCategoryModal": {
+                "assignOption": "Kategória hozzárendelése a kijelölt elemhez",
+                "assignSelectedItemsOption": "Kategória hozzárendelése a kijelölt elemekhez",
+                "bulkTitle": "Fájlkategória kezelése - {count} elem | Fájlkategória kezelése - {count} tételek",
+                "categoryLabel": "Kategória",
+                "categoryPlaceholder": "Válasszon kategóriát",
+                "fileTitle": "Fájlkategória „{name}” kezelése",
+                "noCategoryTooltip": "Ennek a fájlnak nincs eltávolítható kategóriája.",
+                "removeOption": "Kategória eltávolítása a kiválasztott elemből",
+                "removeSelectedItemsOption": "Kategória eltávolítása a kiválasztott elemekből"
+            },
+            "manageFileCategories": "Fájlkategóriák kezelése",
+            "moveError": "„{name}” nem sikerült áthelyezni",
+            "moveSuccess": "„{name}” lett áthelyezve a „{folder}” -ra",
+            "nameColumn": "Név",
+            "navigationHistory": {
+                "backHistoryLabel": "Kattintson vissza a visszatéréshez",
+                "forwardHistoryLabel": "Kattintson a továbblépéshez"
+            },
+            "noAssignment": "Nincs hozzárendelés",
+            "organizationUnitColumn": "Szervezeti egység",
+            "previewError": "„{name}” nem nyitható meg",
+            "relatedFolderHelpText": "Csatlakoztassa ezt a mappát egy meglévő megrendeléshez, árajánlathoz, visszaküldéshez vagy más hivatkozáshoz, hogy további környezetet biztosítson.",
+            "relatedFolderLabel": "Kapcsolódó",
+            "relatedFolderPlaceholder": "Válasszon ki egy meglévő mappát",
+            "relatedToColumn": "Kapcsolódó",
+            "relatedToFilter": "Kapcsolódó",
+            "renameError": "A „{name}” átnevezése nem sikerült",
+            "renameModal": {
+                "fileNameLabel": "Fájlnév",
+                "fileNameTakenError": "Egy ilyen nevű fájl már létezik ugyanazon a hierarchia szintjén.",
+                "fileTitle": "Fájl átnevezése „{name}”",
+                "folderNameLabel": "Mappa neve",
+                "folderNameTakenError": "Egy ilyen nevű mappa már létezik ugyanazon a hierarchia szintjén.",
+                "folderTitle": "„{name}” mappa átnevezése"
+            },
+            "renameSuccess": "„{name}” -ot átnevezték „{newName}” -ra",
+            "resetAllFilters": "Összes szűrő visszaállítása",
+            "searchPlaceholder": "Keresés",
+            "selectItem": "Válassza ki a {name} lehetőséget",
+            "selectedFiles": "{count} kiválasztott fájl | {count} kiválasztott fájlok",
+            "selectingItems": "Elemek kiválasztása",
+            "settingsButtonLabel": "Dokumentumportál beállításai",
+            "sidebar": {
+                "closeLabel": "Részletek bezárása",
+                "history": {
+                    "actions": {
+                        "document_create": "Létrehozott fájl",
+                        "document_delete": "Törölt fájl",
+                        "document_download": "Letöltött fájl",
+                        "document_duplicate": "Másolattal létrehozva",
+                        "document_update": "Frissített fájl",
+                        "document_upload": "Feltöltött fájl",
+                        "folder_create": "Létrehozott mappa",
+                        "folder_delete": "Törölt mappa",
+                        "folder_update": "Frissített mappa"
+                    },
+                    "afterLabel": "Új érték:",
+                    "beforeLabel": "Korábbi érték:",
+                    "changesLabel": "Változások",
+                    "emptyStateDescription": "Az elemre vonatkozó műveletek itt jelennek meg.",
+                    "emptyStateHeadline": "Még nincs történelem",
+                    "fields": {
+                        "categoryId": "Kategória:",
+                        "createdBy": "Készítette:",
+                        "documentFormat": "Fájlformátum:",
+                        "fileExtension": "Fájlkiterjesztés:",
+                        "fileName": "Fájl név:",
+                        "folderId": "Fájl áthelyezése:",
+                        "name": "Mappa neve:",
+                        "parentId": "Mappa áthelyezve:",
+                        "relatedFolderId": "Kapcsolódó:"
+                    },
+                    "reasonLabel": "Ok",
+                    "reasons": {
+                        "category_auto_assigned": "A globális automatizálás hozzárendelése",
+                        "category_deactivated_global": "Kategória deaktiválva a globális beállításokban",
+                        "category_deactivated_local": "Kategória deaktiválva a helyi beállításokban",
+                        "category_deactivated_reassigned_global": "Kategória deaktiválva és átcsoportosítva a globális beállításokban",
+                        "category_deactivated_reassigned_local": "Kategória deaktiválva és újrarendelve a helyi beállításokban",
+                        "category_deleted_global": "Kategória törölve a globális beállításokban",
+                        "category_deleted_local": "Kategória törölve a helyi beállításokban",
+                        "category_deleted_reassigned_global": "A globális beállításokban törölt és újrarendelt kategória",
+                        "category_deleted_reassigned_local": "Kategória törölve és újrarendelve a helyi beállításokban",
+                        "category_name_conflict": "Kategória átnevezése a globális kategóriaelnevezési konfliktus miatt",
+                        "category_renamed_global": "A globális beállításokban átnevezett kategória",
+                        "category_renamed_local": "Kategória átnevezése a helyi beállításokban",
+                        "file_name_conflict": "Fájl átnevezése a rendszerfájl-elnevezési ütközés miatt",
+                        "folder_created_global": "Globális beállításokban létrehozott mappa",
+                        "folder_name_conflict": "A mappa átnevezése a globális mappanevési konfliktus miatt",
+                        "folder_released_global": "A globális mappa törölve a B2B beállításokban. Ebben a Dokumentumportálban megmarad, mert egyéni fájlokat vagy almappákat tartalmaz.",
+                        "folder_renamed_global": "A globális beállításokban átnevezett mappa"
+                    },
+                    "rootFolderLabel": "Áttekintés",
+                    "unassignedLabel": "Nincs hozzárendelés",
+                    "unknownActorLabel": "Ismeretlen",
+                    "unknownReferenceLabel": "Nem elérhető referencia"
+                },
+                "messageComposer": {
+                    "deliveryNotice": "Az üzeneteket azonnal elküldjük az ügyfélnek",
+                    "inputLabel": "Üzenet",
+                    "label": "Üzenet zeneszerző",
+                    "placeholder": "Írj üzenetet...",
+                    "sendError": "Az üzenetet nem sikerült elküldeni. Próbáld újra.",
+                    "sendLabel": "Üzenet küldése"
+                },
+                "messages": {
+                    "emptyDescription": "Az elem üzenetei itt jelennek meg.",
+                    "emptyHeadline": "Még nincsenek üzenetek",
+                    "listLabel": "Üzenetek",
+                    "seenError": "Az üzeneteket nem lehetett olvasottként megjelölni. Nyissa meg újra, hogy újra megpróbálkozzon.",
+                    "unreadLabel": "Olvasatlan üzenet"
+                },
+                "metadata": {
+                    "additionalInformation": "További információk",
+                    "adminUserRecipients": "Admin felhasználói címzettek",
+                    "customerUserRecipients": "Ügyfélfelhasználói címzettek",
+                    "fileInformation": "Fájl információk",
+                    "folderInformation": "Mappafelentések",
+                    "notificationRecipients": "Értesítési címzettek",
+                    "opensInNewTab": "Új lapon nyílik meg",
+                    "order": "Rendelés",
+                    "permissionDenied": "Önnek nincs engedélye ezen információk megtekintésére.",
+                    "quote": "Idézet",
+                    "referenceUnavailable": "A csatolt rekord már nem érhető el",
+                    "source": "Forrás"
+                },
+                "preview": {
+                    "openLabel": "Nyissa meg a {name} fájlt (új lapon nyílik meg, vagy letölti a fájlt)",
+                    "unavailableLabel": "Nincs elérhető fájl előnézet"
+                },
+                "tabListLabel": "Tétel részletei",
+                "tabs": {
+                    "common": "Információ",
+                    "history": "Történelem",
+                    "messages": "Üzenetek"
+                }
+            },
+            "sync": {
+                "available": "Új vagy frissített dokumentumok állnak rendelkezésre.",
+                "backToOverview": "Vissza az áttekintéshez",
+                "checking": "Frissítések keresése...",
+                "current": "Minden dokumentum naprakész.",
+                "error": "A frissítéseket nem sikerült ellenőrizni. Kérjük, próbálkozzon újra.",
+                "folder-gone": "Ezt a mappát törölték.",
+                "refresh": "Frissítés",
+                "refreshing": "Dokumentumok frissítése...",
+                "retry": "Próbáld újra",
+                "success": "A dokumentumok sikeresen frissültek."
+            },
+            "systemDocumentCannotMove": "A rendszerfájlokat nem lehet áthelyezni",
+            "systemFileDeleteTooltip": "A rendszerfájlokat nem lehet törölni",
+            "systemFileDuplicateTooltip": "A rendszerfájlokat nem lehet ismételni",
+            "systemFileRenameTooltip": "A rendszerfájlokat nem lehet átnevezni",
+            "systemFolderCannotMove": "A rendszermappák nem mozgathatók",
+            "systemFolderDeleteTooltip": "A rendszermappák nem törölhetők",
+            "systemFolderTooltip": "A rendszermappák nem nevezhetők át",
+            "tabLabel": "Dokumentumportál",
+            "toggleItem": "Kibontás vagy összecsukás {name}",
+            "treeTable": {
+                "general": {
+                    "treeHeadline": "Dokumentumok"
+                }
+            },
+            "uploadDocument": "Fájl feltöltése",
+            "uploadModal": {
+                "categoryLabel": "Kategória",
+                "categoryPlaceholder": "Válasszon egy kategóriát...",
+                "createError": "A „{name}” feltöltésre került, de nem sikerült hozzáadni a Dokumentumportálhoz",
+                "documentUploadLabel": "Dokumentum feltöltése",
+                "duplicateCheckError": "A fájl nevét nem sikerült ellenőrizni. Próbáld újra.",
+                "duplicateNameError": "A „{name}” nevű fájl már létezik. Nevezze át a fájlt, és próbálja újra.",
+                "fileExtensionPlaceholder": "jpg",
+                "fileFormatHelpText": "A fájlformátumot a feltöltött fájl kiterjesztése alapján észlelik. Ha az észlelt formátum helytelen, akkor is módosíthatja manuálisan.",
+                "fileFormatLabel": "Fájlformátum",
+                "fileFormatPlaceholder": "Válasszon ki egy fájlformátumot...",
+                "fileNameDuplicate": "Ebben a mappában már létezik egy „{name}” nevű fájl.",
+                "fileNameLabel": "Fájlnév",
+                "fileSizeError": "A fájl mérete nem haladhatja meg a {limit} értéket.",
+                "fileTypeError": "Nem támogatott fájlformátum. Kérjük, töltse fel az alábbi fájltípusok egyikét: {types}.",
+                "maxFileSizeHint": "A maximális fájlméret {limit}.",
+                "notifications": {
+                    "adminRecipientsLabel": "Admin felhasználói címzettek",
+                    "customerRecipientsLabel": "Ügyfélfelhasználói címzettek",
+                    "enableHelpText": "A dokumentumot feltöltő felhasználó mindig e-mailben értesítést kap.",
+                    "enableLabel": "Értékelések engedélyezése",
+                    "recipientsLoadError": "Az ügyfél címzettjeit nem sikerült betölteni. Az újrapróbáláshoz kapcsolja ki és kapcsolja be újra az értesítéseket.",
+                    "recipientsPlaceholder": "Felhasználók kiválasztása"
+                },
+                "relatedToHelpText": "Összekapcsolja a dokumentumot a megrendelés vagy árajánlat mappájához. Az aktuálisan megtekintett mappában marad benyújtva.",
+                "relatedToLabel": "Kapcsolódó",
+                "relatedToPlaceholder": "Válasszon rendelést, árajánlatot vagy visszaküldést…",
+                "submit": "Feltöltés",
+                "title": "Fájl feltöltése",
+                "uploadError": "A fájl feltöltése nem indítható",
+                "uploadFailedError": "„{name}” feltöltése sikertelen",
+                "urlLabel": "URL"
+            },
+            "uploadOptionsLabel": "Feltöltési lehetőségek megjelenítése",
+            "uploadRefreshError": "A fájlt feltöltötték, de részleteit vagy listáját nem sikerült frissíteni. Frissítse az oldalt az újbóli próbálkozáshoz.",
+            "uploadSuccess": "Fájl feltöltése",
+            "valueColumn": "Érték",
+            "zugferdEmbeddedPdf": "Zugferd PDF",
+            "zugferdXml": "Zugferd XML"
+        },
         "employee": {
             "assign": {
                 "clearSearch": "Keresés törlése",
@@ -1648,6 +2129,7 @@
             "labelSalesChannelInvitation": "A meghíváshoz használt értékesítési csatorna",
             "labelStatus": "státusz",
             "notification": {
+                "companyLoadFailed": "A vállalatokat nem lehetett betölteni.",
                 "existingEmployeeEmail": "Az e-mail cím már használatban van.",
                 "inviteFailedMessage": "A meghívót nem sikerült elküldeni.",
                 "inviteSuccessMessage": "A meghívót elküldtük.",
@@ -1749,9 +2231,13 @@
                     "title": "Jogosultságok",
                     "tooltipDependenciesTitle": "Az engedély a következőktől függ:",
                     "tree": {
+                        "groupHelpTexts": {
+                            "document_portal": "Az ilyen szerepkörrel rendelkező felhasználók csak a Dokumentumportálon láthatják az alkalmazottakkal és szervezeti egységükkel kapcsolatos információkat, megrendeléseket, visszaküldéseket és árajánlatokat."
+                        },
                         "groups": {
                             "approval_rule": "Jóváhagyási szabálykezelés",
                             "budget": "A költségvetés-kezelés",
+                            "document_portal": "Dokumentumportál",
                             "employee": "Munkavállalói vezetés",
                             "order": "Rendelések",
                             "organization_unit": "Szervezeti egységek",
@@ -1784,6 +2270,11 @@
                                 "read": {
                                     "all": "Összes költségvetés megtekintése"
                                 }
+                            },
+                            "document_portal": {
+                                "create": "Elemek feltöltése és létrehozása",
+                                "delete": "Elemek törlése",
+                                "update": "Elemek szerkesztése"
                             },
                             "employee": {
                                 "create": "Létrehozhat alkalmazottakat",
@@ -1827,6 +2318,7 @@
                             "pending_order": {
                                 "approve_decline": "Jóváhagyhat/visszautasíthatja a függőben lévő",
                                 "approve_decline_all": "Minden függőben lévő megrendelést jóváhagyhat/elutasíthatja",
+                                "edit_items": "Függőben lévő megrendelések elemeinek szerkesztése",
                                 "read_all": "Megtekintheti az összes függőben lévő megrendelést"
                             },
                             "quote": {
@@ -1841,6 +2333,9 @@
                                 "request": "Kérhet árajánlatot",
                                 "request_change": "Kérheti az árajánlat módosítását",
                                 "request_line_item_price": "Kérje az árajánlatsor tételárának módosítását"
+                            },
+                            "return": {
+                                "manage": "Visszatérések kezelése"
                             },
                             "role": {
                                 "create": "Szerepeket hozhat létre",
@@ -1949,11 +2444,13 @@
             "accepted": "Elfogadva",
             "adminRequested": "Admin kért",
             "approved": "Jóváhagyott",
+            "available": "Elérhető",
             "budgetManagement": "A költségvetés-kezelés",
             "budgetNotification": "Költségvetés",
             "changeRequest": "Módosítási kérelem",
             "created": "Létrehozott",
             "declined": "Elutasította",
+            "documentPortal": "Dokumentumportál",
             "done": "Kész",
             "draft": "Tervezet",
             "draftCreated": "Létrehozott vázlat",
@@ -1961,6 +2458,9 @@
             "expired": "Lejárt",
             "inReview": "Felülvizsgálat alatt",
             "invite": "Meghívd",
+            "label": "Szállítási címke",
+            "lineItemsChanged": "Módosított tételek",
+            "notification": "Értesítés",
             "open": "Nyissa meg",
             "orderApproval": "Megrendelés jóváhagyása",
             "orderReturn": "Rendelés visszatérítése",
@@ -2048,6 +2548,7 @@
     },
     "sw-flow-custom-event": {
         "flow-list": {
+            "document_portal_notification": "Dokumentumportál: értesítés",
             "employee_invite": "Új B2B alkalmazottat hívtak meg",
             "employee_recovery_request": "Az alkalmazott új jelszót kér",
             "employee_status_changed": "Megváltozott a B2B alkalmazottak státusza",
@@ -2267,6 +2768,7 @@
             "emptyStateTiersTitle": "Nincs konfigurálva a mennyiségi árazási szint",
             "errorActionAmountRequired": "A műveleti összeg mező kötelező.",
             "errorCompanyAssignmentsRequired": "Legalább egy vállalati megbízásra van szükség az „Üzleti ügyfelek” kiválasztásakor.",
+            "errorCustomerGroupsRequired": "Legalább egy ügyfélcsoport szükséges az „Ügyfélcsoportok” kiválasztásakor.",
             "errorDiscountTypeRequired": "A kedvezmény típusa mező kötelező.",
             "errorLoadingEntity": "Hiba történt az egyedi árszabály betöltésekor.",
             "errorNameRequired": "A név mező kötelező.",
@@ -2277,6 +2779,7 @@
             "errorValidFromRequired": "Az érvényességi tartomány engedélyezésekor a „Érvényes attól” dátum szükséges.",
             "errorValidUntilRequired": "Az érvényességi tartomány engedélyezésekor a „Érvényes áig” dátum szükséges.",
             "helpTextApplyToAllProducts": "Ha engedélyezve van, ez az árszabály minden termékre vonatkozik. Ellenkező esetben a konfigurált termékszűrők kerülnek alkalmazásra.",
+            "helpTextAssignedCustomerGroups": "Csak a kiválasztott ügyfélcsoportok ügyfelei kapják meg a korrigált árakat.",
             "helpTextAssignedCustomers": "Csak a kiválasztott célok felhasználói kapják meg a kiigazított árakat.",
             "helpTextAssignedTags": "Csak a kiválasztott címkékkel rendelkező felhasználók kapják meg a módosított árakat.",
             "helpTextCanBeCombined": "Ha engedélyezve van, ez az árszabály más egyedi árazási szabályokkal együtt alkalmazható",
@@ -2292,6 +2795,7 @@
             "labelApplyToAllProducts": "Alkalmazza az összes termékre",
             "labelCanBeCombined": "Kombinálható minden más egyedi árképzési szabállyal",
             "labelCombinationMode": "Kombinált mód",
+            "labelCustomerGroups": "Ügyfélcsoportok",
             "labelCustomers": "Ügyfelek",
             "labelDescription": "Leírás",
             "labelDiscountType": "Kedvezmény típusa",
@@ -2308,10 +2812,12 @@
             "messageSaveSuccess": "Az egyéni árképzés megmentésre került.",
             "messageValidationError": "Kérjük, töltse ki helyesen az összes kötelező mezőt.",
             "optionBusinessCustomers": "Vállalatok és szervezeti egységek",
+            "optionCustomerGroups": "Ügyfélcsoportok",
             "optionCustomerTags": "Címkék",
             "placeholderActionAmount": "Adja meg az összeget...",
             "placeholderActionValue": "Adja meg a művelet értékét...",
             "placeholderCombinationMode": "Válassza ki a kombinációs módot...",
+            "placeholderCustomerGroups": "Válasszon ki egy ügyfélcsoportot...",
             "placeholderCustomers": "Válassza ki az ügyfeleket...",
             "placeholderDescription": "Adja meg a leírást...",
             "placeholderDiscountType": "Válassza ki a kedvezmény típusát...",
@@ -2323,6 +2829,7 @@
             "placeholderValidUntil": "Válassza ki a dátumot...",
             "scopeAllOrgUnits": "Minden kiválasztott szervezeti egység",
             "scopeWholeCompany": "Egész cég kiválasztása",
+            "sectionTitleAssignedCustomerGroups": "Hozzárendelt ügyfélcsoportok",
             "sectionTitleAssignedCustomers": "Kijelölt vállalatok és szervezeti egységek",
             "sectionTitleAssignedTags": "Hozzárendelt címkék",
             "tabConditions": "Feltételek",
@@ -2338,6 +2845,10 @@
             "companyFilter": {
                 "label": "Célügyfélvállalat",
                 "placeholder": "Válassza ki az ügyfélcéget..."
+            },
+            "customerGroupFilter": {
+                "label": "Cél ügyfélcsoportok",
+                "placeholder": "Válassza ki az ügyfélcsoportokat..."
             },
             "nameFilter": {
                 "label": "Név",
@@ -2370,6 +2881,7 @@
             "gridHeaderName": "Név",
             "gridHeaderPriority": "prioritás",
             "gridHeaderTargetCompany": "Célügyfélvállalat",
+            "gridHeaderTargetCustomerGroup": "Célügyfélcsoport",
             "gridHeaderTargetTag": "Cél ügyfélcímke",
             "gridHeaderValidFrom": "Érvényes",
             "gridHeaderValidUntil": "Érvényes",
@@ -2434,6 +2946,13 @@
                 "documentTypes": {
                     "partial_cancellation": "Részleges törlés"
                 }
+            }
+        },
+        "documentModal": {
+            "partialCancellation": {
+                "helpTextReturn": "A részleges lemondás csak a tételeket és a visszaküldés visszatérített szállítását tartalmazza. Minden lemondás esetén minden kitöltött vagy elfogadott visszaküldést és a megrendelésben törölt tételeket tartalmazza.",
+                "labelReturn": "Visszatérés",
+                "optionAllCancellations": "A megrendelés minden lemondása"
             }
         }
     },
@@ -2633,6 +3152,9 @@
             "b2b_components_budget": {
                 "label": "A költségvetés-kezelés"
             },
+            "b2b_components_document_portal": {
+                "label": "Dokumentumportál"
+            },
             "b2b_components_organization": {
                 "label": "Szervezeti egységek"
             },
@@ -2666,6 +3188,9 @@
             },
             "quote": {
                 "label": "Árajánlatkezelés"
+            },
+            "return_management_settings": {
+                "label": "Visszatér"
             },
             "spatial_scene": {
                 "label": "Jelenetszerkesztő"
@@ -2833,6 +3358,13 @@
                 "order": {
                     "returnNumber": "Visszatérési szám"
                 },
+                "order_return": {
+                    "customerNumber": "Ügyfél száma",
+                    "email": "E-mail cím",
+                    "orderNumber": "Rendelési szám",
+                    "returnNumber": "Visszatérési szám",
+                    "trackingCode": "Nyomkövetési szám"
+                },
                 "quote": {
                     "company": "Cég",
                     "customerNumber": "Ügyfélszám",
@@ -2971,6 +3503,7 @@
             "messageEmptyDocument": "Még nincs hozzáadott dokumentum",
             "messageEmptyItem": "Még nincs hozzáadott elem",
             "messageNoFoundItem": "Nem található tétel",
+            "messageQuoteDeleted": "Ezt az idézetet egy másik felhasználó törölte. A nem mentett módosításokat nem lehet menteni.",
             "messageQuoteOutdated": "Ezt az árajánlatot éppen egy másik felhasználó küldte el. Kérjük, töltse be újra az oldalt a legújabb verzió megtekintéséhez.",
             "messageReopenSuccess": "A #{quoteNumber} idézet sikeresen újra megnyílt",
             "messageResolved": "Üzenet megoldódott",
@@ -3274,6 +3807,12 @@
             "errorSpatialSceneDuplicated": "A \"{name}\" jelenet már hozzáadásra került.",
             "spatialSceneLabel": "jelenet"
         },
+        "serviceBanner": {
+            "askAdministrator": "Kérje meg a rendszergazdát, hogy adja meg az engedélyeket a Shopware Services beállításaiban.",
+            "description": "A Scene Editor már elérhető Shopware szolgáltatásként. Az új verzióra való váltáshoz adja meg a Szolgáltatásoknak a szükséges engedélyeket. A jelenetek, beállítások és konfigurációk automatikusan átkerülnek.",
+            "linkLabel": "Engedélyek megadása a Shopware Services szolgáltatásokban",
+            "title": "Váltás az új jelenetszerkesztőre"
+        },
         "sidebar": {
             "base": {
                 "position": {
@@ -3567,6 +4106,11 @@
             "aisearchTab": "AI Copilot"
         }
     },
+    "sw-settings-b2b-components": {
+        "documentPortal": {
+            "tabLabel": "Dokumentumportál"
+        }
+    },
     "sw-settings-basic-information": {
         "captcha": {
             "label": {
@@ -3590,6 +4134,7 @@
         "registration": {
             "activateCheckbox": {
                 "budget_management_activate_feature": "A B2B komponens költségvetés-kezelésének engedélyezése",
+                "document_portal_activate_feature": "A B2B Component Document Portal engedélyezése",
                 "employee_management_activate_feature": "A B2B komponens alkalmazottakezelésének engedélyezése",
                 "order_approval_activate_feature": "B2B alkatrészrendelés jóváhagyásának engedélyezése",
                 "organization_units_activate_feature": "B2B összetevőszervezési egységek engedélyezése",
@@ -3600,6 +4145,7 @@
             "activateHelptext": {
                 "features": {
                     "budget_management_activate_feature": "Költségvetés kezel",
+                    "document_portal_activate_feature": "Dokumentumportál",
                     "employee_management_activate_feature": "Alkalmazottak vezetése",
                     "order_approval_activate_feature": "Megrendelés jóváhagyása",
                     "organization_units_activate_feature": "Szervezeti egységek",
@@ -3632,6 +4178,85 @@
         "typeHelpText": "Nem minden SSO szolgáltató támogatja az összes rendelkezésre álló protokollt.\nElőzetesen ellenőrizze, hogy a kiválasztott protokoll kompatibilis-e a kívánt SSO-szolgáltatóval.",
         "typeLabel": "Protokoll",
         "typePlaceholder": "Válassza ki a protokollt..."
+    },
+    "sw-settings-return-management": {
+        "general": {
+            "title": "Visszatér"
+        },
+        "notification": {
+            "eligibilityRuleNotFound": "A kiválasztott visszatérési jogosultsági szabály már nem létezik. Válasszon egy szabályt minden értékesítési csatornához, ahol engedélyezve van az önkiszolgáló visszatérítések.",
+            "eligibilityRuleNotFoundForSalesChannel": "A \"{salesChannel}\" értékesítési csatornához kiválasztott visszatérési jogosultsági szabály már nem létezik. Válasszon másik szabályt.",
+            "eligibilityRuleRequired": "Válasszon egy visszaküldési jogosultsági szabályt minden értékesítési csatornához, ahol engedélyezve van az önkiszolgáló",
+            "eligibilityRuleRequiredForSalesChannel": "Az önkiszolgáló visszaküldések engedélyezve vannak az \"{salesChannel}„értékesítési csatornán, de nincs kiválasztva a visszatérítési jogosultsági szabály.",
+            "saveSuccess": "A visszatérési beállítások mentésre kerültek."
+        },
+        "reasonsCard": {
+            "buttonAddReason": "Visszatérési ok hozzáadása",
+            "buttonRestoreInheritance": "Az öröklés helyreállítása",
+            "columnActive": "Aktív",
+            "columnPosition": "Pozíció",
+            "columnReason": "Ok",
+            "deleteModalText": "Biztosan törölni szeretné a „{reason}” visszatérési okot? Az új visszatérítéshez már nem lesz elérhető. A meglévő hozamokat, amelyek már ezt az okot használják, nem érintik.",
+            "deleteModalTitle": "Visszatérési ok törlése",
+            "errorDuplicateReason": "Ezzel a névvel már létezik visszatérési ok.",
+            "helpTextActive": "Az aktív visszaküldési okok megjelennek az ügyfelek számára, és kiválaszthatók az új visszaküldésekhez. Az ok letiltása nem befolyásolja a meglévő hozamokat.",
+            "messageDeleteError": "A visszatérési okot nem lehetett törölni.",
+            "messageRestoreError": "Az öröklött visszatérési okokat nem sikerült helyreállítani.",
+            "messageSaveError": "A visszatérési okokat nem sikerült megmenteni.",
+            "placeholderReason": "Adjon meg egy okot...",
+            "restoreModalText": "Biztos, hogy vissza akarja állítani az örökséget? Az értékesítési csatorna visszaküldési okokának minden egyéni módosítását elvetjük, és az öröklött beállításokkal helyettesítjük.",
+            "restoreModalTitle": "Az öröklött visszatérési okok helyreállítása",
+            "subtitle": "Határozza meg, hogy az ügyfelek milyen okokat választhatnak az egyes termékekhez, amikor visszaküldést kérnek.",
+            "title": "Visszatérési okok",
+            "tooltipAddReasonSystemLanguage": "Új visszatérési okok csak a rendszer alapértelmezett nyelvén adhatók hozzá."
+        },
+        "returnableProductsCard": {
+            "addModalTitle": "Visszatérési korlátozás hozzáadása",
+            "buttonAddRestriction": "Korlátozás hozzáadása",
+            "buttonRestoreInheritance": "Az öröklés helyreállítása",
+            "columnPosition": "Pozíció",
+            "columnPriority": "Prioritás",
+            "columnProductStream": "Dinamikus termékcsoport",
+            "columnReason": "Korlátozási ok",
+            "deleteModalText": "Biztosan törölni szeretné a {productStream}visszaküldési korlátozását? Ha az ebbe a csoportba tartozó termékek szerepelnek a fenti visszatérítendő termékekbe, akkor ismét visszaküldésre kerülnek. A meglévő hozamokat nem érinti.",
+            "deleteModalTitle": "A visszatérési korlátozás törlése",
+            "editModalTitle": "A {productStream} korlátozásának szerkesztése",
+            "emptyStateRestrictions": "Még nincsenek visszatérési korlátozások",
+            "helpTextMode": "Válassza ki, mely termékeket vehetnek vissza az ügyfelek önkiszolgálással. Az adminisztrátorok továbbra is kézzel visszaküldhessenek bármely terméket.",
+            "helpTextReason": "Ha nincs ok megadása, az ügyfeleknek az általános üzenet jelenik meg: „Ez a termék nem jogosult visszaküldésre.”",
+            "helpTextRestrictions": "A korlátozások felülírják a fenti visszatéríthető termékválasztást. Ha egy termék több csoporthoz egyezik, a magasabb prioritású csoport adja meg az okot.",
+            "hintReason": "Megjeleníti az ügyfeleknek, ha a termék nem jogosult visszaküldésre.",
+            "labelMode": "Mely termékeket tudnak visszaadni az ügyfelek?",
+            "labelModeAll": "Összes termék",
+            "labelModeProductStreams": "Csak a kiválasztott dinamikus termékcsoportokba tartozó termékek",
+            "labelProductStreams": "Dinamikus termékcsoportok",
+            "labelReason": "Korlátozási ok",
+            "labelRestrictionProductStream": "Dinamikus termékcsoportok",
+            "messageDeleteError": "A visszatérési korlátozás nem törölhető.",
+            "messageRestoreError": "Az örökölt visszatéríthető termékeket nem lehetett helyreállítani.",
+            "messageSaveAllSalesChannelsFirst": "Az öröklés eltávolítása előtt mentse el az összes értékesítési csatorna módosításait.",
+            "messageSaveError": "A visszatéríthető termékeket nem sikerült megmenteni.",
+            "placeholderProductStreams": "Dinamikus termékcsoportok kiválasztása",
+            "placeholderReason": "pl. A higiéniai termékeket egészségügyi okokból nem lehet visszaküldeni",
+            "placeholderRestrictionProductStream": "Válasszon ki egy dinamikus termékcsoportot",
+            "restoreModalText": "Biztos, hogy vissza akarja állítani az örökséget? Az értékesítési csatorna visszaküldési termékeinek minden egyéni módosítását elvetjük, és az öröklött beállításokkal helyettesítjük.",
+            "restoreModalTitle": "Az örökölt visszatéríthető termékek visszaállítása",
+            "subtitleRestrictions": "Határozza meg azokat a termékcsoportokat, amelyeket nem lehet visszaküldeni, és adja meg az ügyfelek számára bemutatott indokot.",
+            "textNoReason": "Nincs ok, az általános üzenet jelenik meg",
+            "title": "Visszatérhető termékek",
+            "titleRestrictions": "Visszaadási korlátozások",
+            "tooltipAddRestrictionInherited": "A korlátozások minden értékesítési csatornán öröklődnek. Távolítsa el az öröklést, hogy korlátozásokat adjon hozzá ehhez az értékesítési csatornához.",
+            "tooltipAddRestrictionSystemLanguage": "Új visszatérési korlátozások csak a rendszer alapértelmezett nyelvén adhatók hozzá.",
+            "tooltipAlreadyRestricted": "Már hozzáadva korlátozásként"
+        },
+        "settingsCard": {
+            "helpTextEnabled": "Ha engedélyezve van, az ügyfelek visszaküldést kérhetnek az üzletfronton. A visszaküldések mindig manuálisan hozhatók létre az Adminisztrációban.",
+            "hintEligibilityRule": "A kiválasztott szabály határozza meg, hogy az ügyfelek mikor kérhetnek visszaküldést a Storefront oldalon.",
+            "labelEligibilityRule": "Visszatérési jogosultság",
+            "labelEnabled": "Engedélyezze az ügyfelek számára a visszatérítést",
+            "placeholderEligibilityRule": "Válasszon ki egy szabályt...",
+            "title": "Önkiszolgáló visszatérítések"
+        }
     },
     "sw-settings-search": {
         "notification": {
@@ -3848,6 +4473,8 @@
     "swag-b2b-features": {
         "budgetManagementDescription": "Ügyfelei meghatározhatják és kezelhetik a költségvetési korlátokat, hogy jobban ellenőrizhessék szervezeti egységeik kiadásait.",
         "budgetManagementName": "A költségvetések",
+        "documentPortalDescription": "Ügyfelei egy önkiszolgáló portálon hozzáférhetnek, feltölthetik, letölthetik és együttműködhetnek a vállalati dokumentumokon.",
+        "documentPortalName": "Dokumentumportál",
         "employeeManagementDescription": "Ügyfelei létrehozhatnak munkavállalói fiókokat szerepkörökkel és jogosultságokkal az egyes megrendelési folyamatok megvalósításához.",
         "employeeManagementName": "Alkalmazottak vezetése",
         "globalDefaults": {
@@ -3855,7 +4482,8 @@
             "description": "Válassza ki azokat a B2B összetevőket, amelyeket alapértelmezés szerint engedélyezni kell az újonnan létrehozott kereskedelmi ügyfelek számára. Az ügyfél létrehozása után végrehajtott változtatásokat a megfelelő vállalati beállításokban kell kezelni.",
             "emptyStateTitle": "Nincsenek B2B alkatrészek",
             "loadErrorTitle": "B2B Components betöltése sikertelen",
-            "saveSuccess": "Az alapértelmezett B2B összetevők sikeresen mentésre kerültek."
+            "saveSuccess": "Az alapértelmezett B2B összetevők sikeresen mentésre kerültek.",
+            "tabLabel": "Alapértelmezett B2B összetevők"
         },
         "individualPricingDescription": "Kezelje az egyedi árazási szabályokat a B2B ügyfelek számára.",
         "individualPricingName": "Egyéni árképzés",
@@ -3873,6 +4501,7 @@
             "activateHelpText": {
                 "features": {
                     "BUDGET_MANAGEMENT": "A költségvetés-kezelés",
+                    "DOCUMENT_PORTAL": "Dokumentumportál",
                     "EMPLOYEE_MANAGEMENT": "Alkalmazottak vezetése",
                     "ORDER_APPROVAL": "Megrendelés jóváhagyása",
                     "ORGANIZATION_UNITS": "Szervezeti egységek",
@@ -3968,50 +4597,183 @@
     "swag-return-management": {
         "changeStateModal": {
             "buttonUpdateStatus": "Frissítés",
+            "cancel": {
+                "button": "Visszaküldés törlése",
+                "description": "Biztos, hogy törölni szeretné a {returnNumber}visszatérítést? Az összes visszatérítési ár automatikusan {price}értékre lesz állítva. A visszatérítésben szereplő összes tétel „Törölve” értékre lesz állítva, és az eredeti rendeléselem állapota visszaáll korábbi állapotába.",
+                "descriptionWithoutRestore": "Biztos, hogy törölni szeretné a {returnNumber}visszatérítést? Az összes visszatérítési ár automatikusan {price}értékre lesz állítva. A visszatérítésben szereplő összes tétel „Törölve” értékre lesz beállítva.",
+                "title": "Visszaküldés törlése"
+            },
+            "decline": {
+                "button": "visszaesés",
+                "description": "Biztos, hogy el akarja utasítani a {returnNumber}hozamot? Az összes visszatérítési ár automatikusan {price}értékre lesz állítva. A visszatérítésben szereplő összes elem „Elutasított” értékre lesz állítva, és az eredeti rendeléselem állapota visszaáll az előző állapotba.",
+                "descriptionWithoutRestore": "Biztos, hogy el akarja utasítani a {returnNumber}hozamot? Az összes visszatérítési ár automatikusan {price}lesz beállítva. Ebben a visszatérítésben szereplő összes elem „Elutasított” értékre lesz beállítva.",
+                "title": "Megtérülés visszaszorítása"
+            },
             "description": "Biztosan meg szeretné változtatni a visszatérés állapotát {state}-re?",
+            "finalize": {
+                "button": "Véglegesíteni",
+                "description": "A tervezet véglegesítése a visszaküldést az ügyfél számára elérhetővé teszi az üzletben.",
+                "title": "Véglegesítse a vázlatot és küldje el az ügyfélnek"
+            },
+            "restoreHint": {
+                "action": "A megerősítés után nyissa meg a megrendelés általános lapját, és a „Elem állapota beállítása” paranccsal állítsa vissza az elemeket Megnyitott vagy Szállított értékre.",
+                "reason": "A visszatérítésben szereplő elemek korábbi állapotát nem mentették el, így nem állítható vissza automatikusan."
+            },
+            "restoreQuantities": "Visszaállított mennyiségek visszaállítása a jövőbeni",
             "title": "Állapot módosítása"
         },
+        "condition": {
+            "daysSinceStatus": {
+                "statePlaceholder": "Visszatérési állapot"
+            }
+        },
         "deleteLineItemModal": {
-            "description": "Ez az elem már hozzá van adva a visszatéréshez. Tényleg törölni szeretné a rendelésből és visszaküldeni? | Ezeket az elemeket már hozzáadták a visszaküldéshez. Tényleg törölni szeretné őket a rendelésből és visszaküldeni?"
+            "buttonDelete": "Elem törlése | Elemek törlése",
+            "description": "Ez az elem már hozzá van adva a visszatéréshez. Tényleg törölni szeretné a rendelésből és visszaküldeni? | Ezeket az elemeket már hozzáadták a visszaküldéshez. Tényleg törölni szeretné őket a rendelésből és visszaküldeni?",
+            "title": "Elem törlése | Elemek törlése"
         },
         "deleteReturnItemModal": {
-            "description": "Tényleg el akarja távolítani ezt az elemet a visszaküldésből? | Tényleg el akarja távolítani ezeket az elemeket a visszaküldésből?"
+            "description": "Tényleg el akarja távolítani ezt az elemet a visszaküldésből? | Tényleg el akarja távolítani ezeket az elemeket a visszaküldésből?",
+            "quantitiesRestored": "Az eredeti sorrendben szereplő tételállapotok visszaállításra kerülnek, és a visszaküldési mennyiségek felhasználhatók a jövőbeni visszaküldésre.",
+            "title": "Visszatérő elem eltávolítása | Visszaküldött elemek eltávolítása"
         },
         "deleteReturnModal": {
             "confirmation": "Tényleg törölni szeretné ezt a visszatérítést (#{returnNumber})?",
-            "warning": "Az elemek állapota nem frissül.<br>Ezt kézzel kell elvégezni."
+            "quantitiesRestored": "A visszaküldött mennyiségek automatikusan visszaállításra kerülnek, és felhasználhatók a későbbi visszaküldésekhez.",
+            "title": "A visszatérés törlése"
         },
         "detail": {
-            "buttonReturnItems": "Elemek visszaadása",
+            "buttonCreateReturn": "Hozzon létre visszatérést",
             "buttonSetStatus": "Állátus beállítása",
             "contextMenuSetStatus": "Állátus beállítása",
             "messageErrorCreateReturnModal": "A visszaküldéshez csak azokat a fizikai termékeket és egyéni tételeket lehet hozzáadni, amelyek nem tartoznak a Visszatérítésnek vagy nem a Lemondott, Visszaadott vagy Részben Visszaadott állapotnak.",
             "messageErrorSetStatusModal": "Csak a termék vagy az egyéni elem állíthatja be az állapotot",
-            "tooltipChangeItemStatusManually": "Ez a tétel nem létezik az aktuális megrendelés visszaküldésében, vagy már eltávolították a megrendelés-visszaküldésből, kérjük, frissítse állapotát (Megnyitott vagy szállított) manuálisan"
+            "tooltipChangeItemStatusManually": "Ez a tétel nem létezik az aktuális megrendelés visszaküldésében, vagy már eltávolították a megrendelés-visszaküldésből, kérjük, frissítse állapotát (Megnyitott vagy szállított) manuálisan",
+            "tooltipDeleteLineItemInReturn": "Ez az elem a visszatérés része, és nem törölhető. Először távolítsa el a visszatérésből.",
+            "tooltipDeleteSelectedItemsInReturn": "Néhány kiválasztott elem a visszatérés részét képezi, és nem törölhető. Először távolítsa el őket a visszatérésről.",
+            "tooltipReturnInProgress": "Ennek a megrendelésnek a visszatérítése már folyamatban van."
         },
         "documentConfig": {
             "helpTextPartialCancellation": "A részleges lemondási számla nem hozható létre számla nélkül."
         },
+        "filters": {
+            "amountTotalFilter": {
+                "label": "Teljes visszatérítés"
+            },
+            "customerNumberFilter": {
+                "label": "Ügyfél száma",
+                "placeholder": "Adja meg az ügyfél számát..."
+            },
+            "returnCreatedAtFilter": {
+                "label": "Létrehozva itt:"
+            },
+            "returnNumberFilter": {
+                "label": "Visszatérési szám",
+                "placeholder": "Adja meg a visszatérési számot..."
+            },
+            "salesChannelFilter": {
+                "label": "Értékesítési csatornák",
+                "placeholder": "Válassza ki az értékesítési csatornákat..."
+            },
+            "stateFilter": {
+                "label": "Visszatérési állapot",
+                "placeholder": "Válassza ki a visszatérési állapotot..."
+            }
+        },
+        "general": {
+            "mainMenuItemGeneral": "Visszatér",
+            "placeholderSearchBar": "Keresés az összes visszaküldést..."
+        },
+        "itemDetailModal": {
+            "discountScope": {
+                "cart": "Kedvezmény a bevásárlókosárra",
+                "delivery": "Kedvezmény a szállítási költségekre",
+                "set": "Kedvezmény egy készletre",
+                "setgroup": "Kedvezmény egy meghatározott csoportra"
+            },
+            "errorItemNotAvailable": "Ezt a terméket már nem lehet visszaküldeni. Távolítsa el a visszatérésből.",
+            "errorQuantityExceeded": "Csökkentse a visszatérési mennyiséget {quantity} vagy annál kevesebbre.",
+            "hintAvailableQuantity": "Visszatérhető: {quantity}",
+            "hintReasonDeleted": "Ezt az okot törölték, és már nem lehet kiválasztani.",
+            "hintRefundAmountExceeded": "A visszatérítés összege meghaladja a kiszámított visszatérítési összeget.",
+            "labelCalculatedRefundAmount": "Kiszámított visszatérítési összeg",
+            "labelDiscount": "Kedvezmény \"{name}\" {value}",
+            "labelDiscountWithoutValue": "Kedvezmény \"{name}”",
+            "labelDiscountsFromOrder": "Kedvezmények az eredeti rendelésből",
+            "labelReason": "Visszatérési ok",
+            "labelRefundAmount": "Visszatérítési összeg",
+            "placeholderReason": "Válassza ki a visszatérési okot",
+            "title": "Visszaküldési elem szerkesztése {name}"
+        },
+        "list": {
+            "columnCustomerCompany": "Vállalat",
+            "columnCustomerName": "Ügyfél neve",
+            "columnReturnAmountTotal": "Teljes visszatérítés",
+            "columnReturnCreatedAt": "Létrehozva itt:",
+            "columnReturnNumber": "Visszatérési szám",
+            "columnReturnOrder": "Rendelési szám",
+            "columnReturnStatus": "Visszatérési állapot",
+            "columnSalesChannel": "Értékesítési csatorna",
+            "messageEmpty": {
+                "description": "Az ügyfelek vagy adminok által létrehozott visszatérítések itt jelennek meg.",
+                "title": "Még nincs visszatérítés"
+            },
+            "textBulkDeleteConfirm": "Biztos, hogy törölni szeretné ezt a visszatérítést? A visszatérés törlése nem frissíti az elemállapotot az eredeti sorrendben. Lehet, hogy manuálisan kell módosítania őket. | Biztos, hogy törölni szeretné ezeket a {count} -visszatéréseket? Ezeknek a visszaküldéseknek a törlése nem frissíti az eredeti megrendelések elemállapotát. Előfordulhat, hogy manuálisan kell beállítania őket.",
+            "textDeleteConfirm": "Biztosan törölni szeretné a visszatérő {orderReturnNumber}fájlt? A visszatérés törlése nem frissíti az elemállapotot az eredeti sorrendben. Előfordulhat, hogy manuálisan kell beállítania őket.",
+            "textReturns": "Visszatér",
+            "titleSidebarItemRefresh": "Frissítés"
+        },
         "notification": {
+            "labelErrorItemStateChange": "Az elem mentésre került, de állapota nem változtatható meg: {message}",
+            "labelErrorItemStateChangeWithoutReason": "Az elemet mentették, de állapota nem változtatható meg.",
             "labelErrorNoAction": "Állapot változatlan.",
+            "labelErrorRestoreCheck": "Hiba történt annak ellenőrzésekor, hogy az elemállapotok visszaállíthatók-e: {message}",
+            "labelErrorRestoreCheckWithoutReason": "Hiba történt annak ellenőrzésekor, hogy az elemállapotok visszaállíthatók-e.",
             "labelErrorStateChange": "Hiba történt az állapot frissítése során: ",
+            "labelErrorStateChangeWithoutReason": "Hiba történt az állapot frissítése során.",
+            "labelErrorUpdateItem": "Az elem mentése sikertelen: {message}",
+            "labelErrorUpdateItemWithoutReason": "Az elemet nem sikerült menteni.",
             "labelErrorUpdateRefund": "Hiba történt a visszatérítési összeg frissítése során",
             "messageErrorLineItemQuantity": "A megrendelt termék mennyiségének nagyobbnak vagy egyenlőnek kell lennie a visszaküldött mennyiséggel: {returnQuantity}",
-            "requiredFields": "Kérjük, töltse ki az összes kötelező mezőt."
+            "messageErrorLoadReturnQuantities": "A visszaküldött mennyiségeket nem sikerült betölteni.",
+            "messageErrorLoadReturnReasons": "A visszaküldési okokat nem sikerült betölteni.",
+            "messageErrorLoadReturnStates": "A visszatérési állapotokat nem lehetett betölteni."
         },
         "openReturnDetails": {
             "fieldComment": "Megjegyzés",
-            "fieldTotalAmount": "Teljes összeg"
+            "fieldStatus": "Állapot"
+        },
+        "orderList": {
+            "columnLatestReturn": "Legutóbbi visszatérés",
+            "filterLatestReturn": "Visszatérési dátum"
         },
         "returnCard": {
+            "buttonFinalizeDraft": "A tervezet véglegesítése",
             "excludedTax": "ÁFA nélkül:",
             "generalTab": {
+                "headlineNotes": "Megjegyzések és ügyféladatok",
                 "headlineOrderState": "Visszatérési állapot",
-                "items": "(Nincs tétel) | ({total} tétel) | ({total} tétel)",
-                "labelComment": "Megjegyzés",
+                "headlineShipping": "Szállítás",
+                "hintCustomerComment": "Megjelenik az ügyfélnek az üzletfronton.",
+                "hintInternalComment": "Csak az adminisztrációban látható.",
+                "labelCreatedAt": "Létrehozva itt:",
+                "labelCreatedBy": "Készítette",
+                "labelCustomerComment": "További információk",
                 "labelGeneralInformation": "Általános információk",
-                "numberOfProducts": "Termékek száma",
-                "placeholderComment": "Írjon meg egy megjegyzést..."
+                "labelInternalComment": "Belső megjegyzés",
+                "labelLabelFormat": "Szállítási címke formátuma",
+                "labelReturnLabel": "Szállítási címke",
+                "labelTotalItems": "Visszaadott tételek összege",
+                "labelTotalRefund": "Teljes visszatérítés",
+                "labelTrackingCode": "Visszatérési nyomkövetési szám",
+                "optionLabelFormatFile": "Fájl",
+                "optionLabelFormatUrl": "URL",
+                "placeholderComment": "Írjon meg egy megjegyzést...",
+                "placeholderCustomerComment": "Adjon hozzá információt az ügyfél számára...",
+                "placeholderInternalComment": "Belső megjegyzés hozzáadása...",
+                "placeholderLabelUrl": "Adja meg az URL-t...",
+                "placeholderTrackingCode": "Adja meg a nyomkövetési számot...",
+                "tooltipStateSelectBlocked": "Egy másik visszatérés már nyitva van. Zárja be, mielőtt újra megnyitja ezt a visszatérítést."
             },
             "labelReturnCreated": "A {time} -on létrehozott visszatérítést {user}",
             "labelTitle": "Visszatérés #{returnNumber}",
@@ -4028,29 +4790,32 @@
             "summaryLabelAmount": "Összesen",
             "summaryLabelAmountTotal": "Teljes visszatérítés áfával",
             "summaryLabelAmountWithoutTaxes": "Teljes visszatérítés áfa nélkül",
-            "summaryLabelShippingCosts": "plusz szállítási költségek",
-            "summaryLabelTaxes": "plusz {taxRate}% ÁFA"
+            "summaryLabelItemsSubtotal": "Tételek részösszege",
+            "summaryLabelRefundShippingCosts": "Szállítási költségek visszatérítése",
+            "summaryLabelTaxes": "plusz {taxRate}% ÁFA",
+            "tooltipFinalizeBlocked": "Egy másik visszatérés már nyitva van. Ezt a tervezetet csak a másik bejelentés lezárásáig nem lehet véglegesíteni.",
+            "tooltipFinalizeQuantitiesUnavailable": "Egyes tételeket már nem lehet visszaküldeni. A tervezetet véglegesítése előtt módosítsa a visszaküldési mennyiséget."
         },
         "returnFilter": {
             "label": "Visszatérési állapot",
             "placeholder": "Válassza ki a visszatérési állapotot..."
         },
         "returnItemGrid": {
-            "buttonSetStatus": "Állátus beállítása",
-            "buttonUpdateRefund": "Visszatérítés frissítése",
+            "buttonAddItems": "Elemek hozzáadása",
+            "buttonRemoveFromReturn": "Távolítsa el a visszatérésből",
+            "columnDiscounted": "Kedvezményes",
             "columnPriceGross": "Ár (bruttó)",
             "columnPriceNet": "Ár (nettó)",
             "columnPriceTaxFree": "Ár (adómentes)",
             "columnProductName": "Terméknév",
             "columnQuantity": "Mennyiség",
+            "columnReason": "Ok",
             "columnRefund": "visszatérítés",
             "columnStatus": "státusz",
             "columnSubTotal": "Részösszeg",
             "columnTax": "ÁFA",
             "contextMenuDelete": "Távolítsa el a visszatérésből",
             "contextMenuOpenReturnDetails": "Az elem részleteinek megnyitása",
-            "contextMenuReturn": "Elem visszaküldése",
-            "contextMenuSetStatus": "Állátus beállítása",
             "contextMenuShowProduct": "A termék megjelenítése",
             "discountWarning": {
                 "textCheckRefundAmount": "Kérjük, ellenőrizze és frissítse a visszatérítés összegét",
@@ -4058,7 +4823,9 @@
                 "textOrderHasDiscount": "Ez a megrendelés promóciós vagy hitelelemekkel rendelkezik:"
             },
             "placeholderSearchBarItem": "Keresett elem...",
-            "textNoItemFound": "Nem található tétel",
+            "tooltipItemProcessed": "A visszaküldött vagy elutasított elemek nem távolíthatók el.",
+            "tooltipRemoveAllItems": "A visszaküldéshez legalább egy tétel szükséges. Helyette törölje a visszatérést.",
+            "tooltipReturnClosed": "A zárt visszatérítések már nem módosíthatók.",
             "tooltipSuggestedPrice": "A termék visszatérítési árát a promóciók befolyásolják.<br>Javasolt ár: {price}"
         },
         "returnModal": {
@@ -4070,15 +4837,33 @@
             "columnReturnQuantity": "Visszatérési mennyiség",
             "includesShippingCosts": "Beleértve a szállítási költségeket",
             "messageErrorNoItemHasQuantity": "Legalább 1 soros elemnek kell lennie, amelynek mennyisége meghaladja a 0-at a visszatérés létrehozásához",
+            "messageErrorReturnQuantity": "Válasszon ki egy teljes visszaküldési mennyiséget az 1 és a rendelkezésre álló mennyiség között minden kiválasztott tételhez.",
             "messagePreventAddItem": "Ez az elem már része a visszaküldésnek, vagy állapota törölve, visszaküldött vagy részben visszaküldött.",
             "placeholderComment": "Megjegyzés...",
-            "subtitle": "Visszatérés #{returnNumber} ({state}), létrehozva {time} , készítette {user}",
             "title": "Elemek visszaadása",
-            "titleEmptyState": "Nem adtak hozzá elfogadható tételeket"
+            "titleAddItems": "Elemek hozzáadása"
+        },
+        "selectReturnItemsModal": {
+            "columnAmount": "Összeg",
+            "columnAvailable": "Visszatérhető",
+            "columnProduct": "Termék",
+            "columnUnitPrice": "Egységár",
+            "labelReturnReason": "Visszatérési ok",
+            "labelSelectAll": "Válassza ki az összes jogosult elemet",
+            "placeholderReturnReason": "Válassza ki a visszatérési okot",
+            "title": "Válassza ki a rendelésből visszaküldeni kívánt tételeket {orderNumber}",
+            "tooltipAlreadyInReturn": "Ezt az elemet már hozzáadták. Szerkessze vagy távolítsa el a visszatérési áttekintésben szereplő visszatérítésből.",
+            "tooltipAlreadyReturned": "Nincs hátra visszatérendő mennyiség ehhez a tételhez.",
+            "tooltipCancelled": "Ezt a terméket törölték, és nem adható vissza."
+        },
+        "selfServiceAnnouncement": {
+            "buttonReviewSettings": "Beállítások áttekintése",
+            "text": "Tekintse át a visszaküldési okokat és a jogosultsági beállításokat, hogy megbizonyosodjon arról, hogy a visszaküldés az ügyfelek",
+            "title": "Új visszatérési beállítások állnak rendelkezésre"
         },
         "setStatusModal": {
+            "buttonUpdateStatus": "Frissítés állapota",
             "labelStatus": "státusz",
-            "positions": "{quantity} pozíciók",
             "title": "Állapot beállítása - Nincs elem kiválasztása | Állapot beállítása - {content} | Állátus beállítása - {content} pozíciók"
         },
         "tabReturns": "Visszatér"

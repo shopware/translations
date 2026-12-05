@@ -11,6 +11,9 @@
         }
     },
     "commercial": {
+        "b2b": {
+            "backToCustomerDetails": "Kundeinformasjon"
+        },
         "checkout-sweetener": {
             "activateAiCopilot": "Aktiver AI Copilot-genererte kassemeldinger",
             "availabilityRule": "Regel for tilgjengelighet",
@@ -61,7 +64,8 @@
                     "labelPlans": "Abonnementsplaner",
                     "placeholderPlans": "Velg abonnementsplaner...",
                     "title": "Abonnementer"
-                }
+                },
+                "deleteWarning": "Hvis du sletter, avsluttes abonnementet {count} når det neste forfaller, og kunden mottar kansellerings-e-posten. | Hvis du sletter, avsluttes {count} -abonnementene når de neste gang forfaller, og hver kunde mottar kansellerings-e-posten."
             },
             "settings": {
                 "activeLabel": "Aktiv",
@@ -302,7 +306,9 @@
         "businessEvents": {
             "budget_management_budget_notification": "Budsjettvarsling",
             "checkout_order_return_created": "Bestillingsretur opprettet",
+            "checkout_order_return_label_available": "Returfraktetikett tilgjengelig",
             "checkout_subscription_placed": "Abonnement opprettet",
+            "order_approval_pending_order_line_items_changed": "Ventende ordreelementer endret",
             "order_approval_pending_order_requested": "Ventende bestilling forespurt",
             "quote_admin_requested": "Tilbud admin forespurt",
             "quote_change_request": "Forespørsel om tilbudsendring",
@@ -312,9 +318,11 @@
             "state_enter_b2b_components_pending_order_state_declined": "Ventende ordre avslått",
             "state_enter_b2b_components_pending_order_state_ordered": "Venter på bestilling bestilt",
             "state_enter_order_return_state_cancelled": "Bestillingsretur gir status kansellert",
+            "state_enter_order_return_state_declined": "Retur går inn i status avslått",
             "state_enter_order_return_state_done": "Bestillingsretur angir status ferdig",
             "state_enter_order_return_state_in_progress": "Bestillingsretur angir status som pågår",
             "state_enter_order_return_state_open": "Ordreretur går inn i status åpen",
+            "state_enter_order_return_state_requested": "Retur angir ønsket status",
             "state_enter_quote_state_accepted": "Tilbudet angir status akseptert",
             "state_enter_quote_state_declined": "Tilbudet angir status avslått",
             "state_enter_quote_state_draft": "Tilbud går inn i statusutkast",
@@ -328,9 +336,11 @@
             "state_enter_subscription_state_flagged_cancelled": "Abonnement angir status flagget for kansellering",
             "state_enter_subscription_state_paused": "Abonnement går inn i status på pause",
             "state_leave_order_return_state_cancelled": "Bestillingsretur etterlater status kansellert",
+            "state_leave_order_return_state_declined": "Returavgangsstatus avslått",
             "state_leave_order_return_state_done": "Bestillingsretur etterlater status ferdig",
             "state_leave_order_return_state_in_progress": "Bestillingsretur etterlater status i gang",
             "state_leave_order_return_state_open": "Ordreretur etterlater status åpen",
+            "state_leave_order_return_state_requested": "Retur etterlater status forespurt",
             "state_leave_quote_state_accepted": "Tilbudet etterlater status akseptert",
             "state_leave_quote_state_declined": "Tilbudet etterlater status avslått",
             "state_leave_quote_state_draft": "Tilbudet etterlater statusutkast",
@@ -353,13 +363,15 @@
             "bundle": "Bundle | Pakker",
             "bundle_item": "Pakkevare | Pakkeelementer",
             "export_assistant": "Eksportassistent",
+            "order_return": "Retur | Retur",
             "quote": "Sitat | Sitater",
             "quote_line_item": "Tilbudslinjeelement | Tilbudslinjeelementer",
             "search_assistant": "AI Copilot",
             "spatial_scene": "Scener",
             "subscription": "Abonnement",
             "subscription_interval": "Abonnementsintervall",
-            "subscription_plan": "Abonnementsplan"
+            "subscription_plan": "Abonnementsplan",
+            "system_config": "Systemkonfigurasjon | Systemkonfigurasjon"
         },
         "error-codes": {
             "ADVANCED_SEARCH_ACTION_NAME_DUPLICATED": "Dette navnet har allerede blitt brukt i en annen handling",
@@ -374,8 +386,27 @@
             "BUDGET_REVIEWER_ROLE_REQUIRED": "Dette feltet er obligatorisk når ordregodkjenning er aktivert.",
             "BUDGET_TRIGGER_VALUE_INVALID": "Vennligst skriv inn en gyldig verdi for denne utløsertypen.",
             "BUDGET_TRIGGER_VALUE_REQUIRED": "Dette feltet er obligatorisk når varsler er aktivert.",
+            "CANNOT_AGGREGATION_ORDER_RETURN": "Kundeomsetningen kunne ikke beregnes.",
+            "INVALID_RETURN_ITEM_STATES": "Statusen til de valgte elementene kan ikke endres.",
+            "ORDER_RETURN_NOT_FOUND": "Returen ble ikke funnet.",
+            "ORDER_RETURN__CUSTOMER_NOT_FOUND": "Kunden ble ikke funnet.",
+            "ORDER_RETURN__LINE_ITEM_IN_RETURN": "Denne varen er en del av en retur og kan ikke endres.",
+            "ORDER_RETURN__LINE_ITEM_NOT_RETURNABLE": "En av varene kan ikke returneres.",
+            "ORDER_RETURN__ORDER_LINE_ITEM_NOT_FOUND": "En av bestillingsartiklene ble ikke funnet.",
+            "ORDER_RETURN__ORDER_NOT_FOUND": "Bestillingen ble ikke funnet.",
+            "ORDER_RETURN__RETURN_ALREADY_ACTIVE": "Denne bestillingen har allerede en åpen retur.",
+            "ORDER_RETURN__RETURN_ALREADY_PROCESSED": "Denne returen behandles allerede, og varene kan ikke lenger frigjøres.",
+            "ORDER_RETURN__RETURN_ITEMS_REQUIRED": "En retur krever minst ett element.",
+            "ORDER_RETURN__RETURN_ITEM_ALREADY_PROCESSED": "Behandlede varer kan ikke lenger fjernes fra returen.",
+            "ORDER_RETURN__RETURN_LINE_ITEM_NOT_FOUND": "En av returvarene ble ikke funnet.",
+            "ORDER_RETURN__RETURN_NOT_EDITABLE": "Lukkede returer kan ikke lenger redigeres.",
+            "ORDER_RETURN__RETURN_QUANTITY_EXCEEDED": "Returmengden overstiger mengden som er tilgjengelig for retur.",
+            "ORDER_RETURN__RETURN_REASON_NOT_FOUND": "Den valgte returårsaken eksisterer ikke lenger.",
+            "ORDER_RETURN__RETURN_SNAPSHOTS_MISSING": "Denne returen ble opprettet før varestatus ble lagret, så elementene kan ikke frigjøres automatisk.",
+            "ORDER_RETURN__RETURN_TERMINAL": "Denne returen er allerede stengt.",
             "ORGANIZATION_UNIT_FIELD_REQUIRED": "Dette feltet må ikke være tomt.",
             "ORGANIZATION_UNIT_INVALID_EMAIL": "Skriv inn en gyldig e-postadresse.",
+            "PARTIAL_CANCELLATION_NO_RETURNED_ITEMS": "Returen har ingen returnerte varer for delvis kansellering.",
             "SHOPPING_LIST_FIELD_REQUIRED": "Dette feltet må ikke være tomt."
         },
         "sw-condition": {
@@ -383,11 +414,14 @@
                 "cartHasSubscriptionLineItemRule": "Linjeelementet er et abonnement",
                 "lineItemIsBundleItemRule": "Varen er bunkevare",
                 "lineItemOfBundleRule": "Vare av valgt pakke",
+                "orderReturnDaysSinceStatusRule": "Tid siden returstatus",
+                "orderReturnStatusRule": "Returstatus",
                 "subscriptionCartRule": "Abonnementskurv",
                 "subscriptionIntervalRule": "Abonnementsintervall",
                 "subscriptionPlanRule": "Abonnementsplan"
             },
             "group": {
+                "return": "Retur",
                 "subscription": "Abonnement"
             }
         },
@@ -887,6 +921,107 @@
                 }
             }
         }
+    },
+    "sw-b2b-categories-management-card": {
+        "addPlaceholder": "Legg til en kategori...",
+        "assignmentDocumentType": "Dokumenttype: {type}",
+        "assignmentHelpText": "Systemkategorier tilordnes automatisk basert på dokumenttypen og gjelder for alle dokumentportaler. Lokale kategorier tilordnes manuelt.",
+        "assignmentManual": "Manuelt",
+        "assignmentsWarningDelete": "Denne kategorien er for øyeblikket tilordnet {count} -filen. Du kan tilordne den på nytt før du sletter kategorien. Ellers vil denne oppgaven bli fjernet. | Denne kategorien er for øyeblikket tilordnet {count} -filer. Du kan tilordne dem på nytt før du sletter kategorien. Ellers vil disse oppgavene bli fjernet.",
+        "assignmentsWarningDisable": "Denne kategorien er for øyeblikket tilordnet {count} -filen. Du kan tilordne den på nytt før du deaktiverer kategorien. Ellers vil denne oppgaven bli fjernet. | Denne kategorien er for øyeblikket tilordnet {count} -filer. Du kan tilordne dem på nytt før du deaktiverer kategorien. Ellers vil disse oppgavene bli fjernet.",
+        "autoRenamedTooltip": "Suffikset «(1)» ble lagt til automatisk etter at en global kategori med samme navn ble opprettet. Du kan gi nytt navn til den lokale kategorien manuelt.",
+        "cardSubtitle": "Tilgjengelig for alle kunder med Document Portal aktivert.",
+        "cardTitle": "Administrer globale kategorier",
+        "columnAssignment": "Oppgave",
+        "columnCategory": "Kategori",
+        "columnCreatedAt": "Opprettet kl",
+        "columnCreatedBy": "Opprettet av",
+        "columnFileAssignments": "Filtildelinger",
+        "columnSource": "Kilde",
+        "columnUpdatedAt": "Sist oppdatert",
+        "createSuccess": "Kategori opprettet",
+        "createdByCustomer": "Kunden",
+        "createdBySystem": "Systemet",
+        "createdByUnknown": "Ukjent",
+        "deleteError": "Kategorien kunne ikke slettes",
+        "deletePromptGlobal": "Er du sikker på at du vil slette den globale kategorien «{name}»? Denne kategorien er for øyeblikket tilgjengelig for alle kunder som har Document Portal aktivert. Hvis du sletter den, fjernes kategorien fra alle dokumentportaler, og alle filtildelinger vil også bli fjernet.",
+        "deletePromptLocal": "Er du sikker på at du vil slette kategorien «{name}»?",
+        "deleteSuccess": "Kategori slettet",
+        "deleteTitle": "Slett kategori",
+        "disable": "Deaktiver",
+        "disablePromptGlobal": "Er du sikker på at du vil deaktivere den globale kategorien «{name}»? Denne kategorien er for øyeblikket tilgjengelig for alle kunder som har Document Portal aktivert. Det vil bli skjult fra alle kundeportaler, og alle filoppgaver vil bli fjernet.",
+        "disablePromptLocal": "Er du sikker på at du vil deaktivere kategorien «{name}»? Det vil være skjult for denne kunden og kan ikke lenger tilordnes filer.",
+        "disableSuccess": "Kategori deaktivert",
+        "disableTitle": "Deaktiver kategori",
+        "documentTypes": {
+            "credit_note": "kredittnotater",
+            "delivery_note": "følgesedler",
+            "invoice": "faktura",
+            "partial_cancellation": "delvis kansellering",
+            "quotes": "sitat",
+            "storno": "avbestillingsfaktura"
+        },
+        "enableLabel": "Aktiver kategori",
+        "enableSuccess": "Kategori aktivert",
+        "globalDeleteTooltip": "Globale kategorier kan bare slettes i Globale innstillinger",
+        "hiddenTooltipGlobal": "Denne kategorien er skjult for alle kunder. Fjern det i hurtigmenyen for å gjøre det synlig igjen.",
+        "hiddenTooltipLocal": "Denne kategorien er skjult for denne kunden. Fjern det i hurtigmenyen for å gjøre det synlig igjen.",
+        "loadError": "Kategorier kunne ikke lastes inn",
+        "nameExistsError": "En kategori med dette navnet eksisterer allerede. Velg et annet navn.",
+        "nameLabel": "Kategorinavn",
+        "namePlaceholder": "Skriv inn et kategorinavn",
+        "reassignCategoryLabel": "Kategori",
+        "reassignCategoryPlaceholder": "Velg en kategori",
+        "reassignFiles": "Tilordne filer på nytt",
+        "rename": "Gi nytt navn",
+        "renameSuccess": "Kategori omdøpt",
+        "renameTitle": "Gi nytt navn til kategori \"{name}»",
+        "saveError": "Kategorien kunne ikke lagres",
+        "sourceGlobal": "Globalt",
+        "sourceLocal": "Lokalt",
+        "sourceSystem": "Systemet",
+        "systemDeleteTooltip": "Systemkategorier kan ikke slettes",
+        "systemDisableTooltip": "Systemkategorier kan ikke deaktiveres"
+    },
+    "sw-b2b-folders-management-card": {
+        "cardSubtitle": "Administrer mapper for alle dokumentportaler. Endringer gjelder automatisk for eksisterende og nye portaler.",
+        "cardTitle": "Administrer globale mapper",
+        "columnCreatedAt": "Opprettet kl",
+        "columnCreatedBy": "Opprettet av",
+        "columnName": "Mappenavn",
+        "columnUpdatedAt": "Sist oppdatert",
+        "create": "Opprette",
+        "createButton": "Opprett ny mappe",
+        "createDescription": "Denne mappen vil bli lagt til i alle eksisterende og nye dokumentportaler.",
+        "createSubfolder": "Opprett ny undermappe",
+        "createSubfolderDescription": "Denne undermappen vil bli lagt til i alle eksisterende og nye dokumentportaler.",
+        "createSubfolderTitle": "Opprett ny global undermappe",
+        "createSuccess": "Mappe opprettet",
+        "createTitle": "Opprett ny global mappe",
+        "deleteChildrenTooltip": "Slett alle undermapper før du sletter den overordnede mappen.",
+        "deleteError": "Mappen kunne ikke slettes",
+        "deletePrompt": "Er du sikker på at du vil slette denne globale mappen? Den vil bli fjernet fra alle eksisterende dokumentportaler. Mapper som inneholder lokale filer eller undermapper blir lokale mapper og blir ikke slettet.",
+        "deleteRestrictedError": "Denne mappen kan ikke slettes mens den inneholder undermapper",
+        "deleteSuccess": "Mappe slettet",
+        "deleteTitle": "Slett global mappe «{name}»?",
+        "emptyStateDescription": "Administrer dine globale mapper her.",
+        "emptyStateTitle": "Ingen globale mapper ennå",
+        "loadError": "Globale mapper kunne ikke lastes inn",
+        "nameLabel": "Mappenavn",
+        "namePlaceholder": "Skriv inn et mappenavn...",
+        "nameReservedError": "En mappe med navnet «{name}» kan ikke opprettes på det første hierarkinivået.",
+        "nameTakenByFoldersError": "En mappe med navnet «{name}» finnes allerede på dette nivået i eksisterende dokumentportaler.",
+        "nameTakenError": "En mappe med dette navnet eksisterer allerede på samme hierarkinivå.",
+        "noResultsDescription": "Prøv et annet søkeord.",
+        "noResultsTitle": "Ingen mapper funnet",
+        "rename": "Gi nytt navn",
+        "renameDescription": "Det oppdaterte mappenavnet vil bli brukt i alle eksisterende og nye dokumentportaler.",
+        "renameSuccess": "Mappe omdøpt",
+        "renameTitle": "Gi nytt navn til global mappe «{name}»",
+        "renameWarning": "Dette vil overskrive mappenavnet i alle eksisterende dokumentportaler.",
+        "saveError": "Mappen kunne ikke lagres",
+        "searchPlaceholder": "Søk i globale mapper",
+        "toggleFolder": "Utvid eller skjul mappen «{name}»"
     },
     "sw-budget": {
         "detail": {
@@ -1580,6 +1715,352 @@
             "columnOrganizationUnit": "Organisasjonsenheter",
             "columnOrganizationUnitEmpty": "Ingen enhet"
         },
+        "documentPortal": {
+            "activityList": {
+                "loadingLabel": "Laster inn aktiviteter…"
+            },
+            "archive": {
+                "cancel": "Avbryt nedlasting",
+                "cancelMessage": "Er du sikker på at du vil avbryte forberedelsen av denne ZIP-filen?",
+                "cancelTitle": "Avbryt ZIP-forberedelse?",
+                "download": "Last ned",
+                "preparing": "Klargjøring av ZIP-fil",
+                "ready": "ZIP-filen er klar"
+            },
+            "autoRenamedTooltip": "Suffiks «(1)» ble lagt til automatisk etter at en global mappe med samme navn ble opprettet. Du kan gi nytt navn til den lokale mappen manuelt.",
+            "breadcrumb": {
+                "ariaLabel": "Mappenavigering",
+                "rootLabel": "Oversikt"
+            },
+            "bulkDownloadError": "De valgte dokumentene kunne ikke lastes ned.",
+            "categoryColumn": "Kategori",
+            "categoryDeassignSuccess": "Kategoritildeling fjernet",
+            "categoryFilter": "Kategori",
+            "categoryFilterPlaceholder": "Kategori",
+            "categoryManagementSubtitle": "Endringer lagres automatisk og trer i kraft umiddelbart.",
+            "categoryManagementTitle": "Dokumentportal-kategorier",
+            "categoryReassignSuccess": "Filkategori oppdatert",
+            "contextMenu": {
+                "createSubfolder": "Opprett ny undermappe",
+                "download": "Last ned",
+                "jumpToSource": "Gå til kilde",
+                "manageCategory": "Administrer kategori",
+                "preview": "Forhåndsvisning",
+                "rename": "Gi nytt navn",
+                "showHistory": "Vis historikk"
+            },
+            "createFolder": "Opprett mappe",
+            "createFolderError": "Mappe kunne ikke opprettes",
+            "createFolderSuccess": "Mappe opprettet",
+            "createFolderTitle": "Opprett ny mappe",
+            "createNewFolder": "Opprett ny mappe",
+            "createSubfolder": "Opprette",
+            "createSubfolderSuccess": "Undermappe opprettet",
+            "createSubfolderTitle": "Opprett ny undermappe i «{name}»",
+            "createdAtColumn": "Opprettet kl",
+            "createdByColumn": "Opprettet av",
+            "dateFilter": {
+                "currentMonth": "Gjeldende måned",
+                "currentYear": "Gjeldende år",
+                "last12Months": "Siste 12 måneder",
+                "last3Months": "Siste 3 måneder",
+                "last6Months": "Siste 6 måneder",
+                "last7Days": "Siste 7 dager",
+                "lastYear": "I fjor",
+                "placeholder": "Velg et datointervall",
+                "previousMonth": "Forrige måned",
+                "today": "I dag",
+                "yesterday": "I går"
+            },
+            "deleteDocumentSuccess": "Fil slettet",
+            "deleteError": "«{name}» kunne ikke slettes",
+            "deleteFolderSuccess": "Mappe slettet",
+            "deleteModal": {
+                "fileDescription": "Er du sikker på at du vil slette «{name}»?",
+                "fileTitle": "Slett dokument",
+                "folderDescription": "Er du sikker på at du vil slette mappen «{name}»? Dette vil også slette alle undermapper og inneholdte dokumenter.",
+                "folderTitle": "Slett mappe"
+            },
+            "deselectItem": "Fjern merket for {name}",
+            "deselectingItems": "Avmerking av elementer",
+            "downloadError": "«{name}» kunne ikke lastes ned",
+            "downloadSelected": "Last ned valgt",
+            "duplicateError": "«{name}» kunne ikke dupliseres",
+            "duplicateSuccess": "Fil duplisert",
+            "editModal": {
+                "categoryLabel": "Kategori",
+                "categoryPlaceholder": "Velg en kategori...",
+                "fileFormatHelpText": "Filformatet oppdages basert på filtypen til den opplastede filen. Hvis det oppdagede formatet er feil, kan du fortsatt endre det manuelt.",
+                "fileFormatLabel": "Filformat",
+                "fileFormatPlaceholder": "Velg et filformat...",
+                "fileNameCheckError": "Filnavnet kunne ikke kontrolleres. Prøv igjen.",
+                "fileNameDuplicate": "En fil med dette navnet eksisterer allerede på samme hierarkinivå.",
+                "fileNameLabel": "Filnavn",
+                "fileSaveSuccess": "Filendringer lagret",
+                "fileTitle": "Rediger fil",
+                "folderNameLabel": "Mappenavn",
+                "folderSaveSuccess": "Mappeendringer lagret",
+                "folderTitle": "Rediger mappe",
+                "invalidCategoryReference": "Den valgte kategorien er ikke lenger tilgjengelig. Velg en annen kategori.",
+                "notifications": {
+                    "adminRecipientsLabel": "Administratorbrukermottakere",
+                    "customerRecipientsLabel": "Kundebrukermottakere",
+                    "enableHelpText": "Brukeren som laster opp dokumentet vil alltid motta et e-postvarsel.",
+                    "enableLabel": "Aktiver varsler",
+                    "recipientsLoadError": "Kundemottakere kunne ikke lastes inn. Prøv igjen senere.",
+                    "recipientsPlaceholder": "Velg brukere"
+                },
+                "relatedToLabel": "Relatert til",
+                "relatedToPlaceholder": "Velg en bestilling, tilbud eller retur…",
+                "saveError": "Endringer kunne ikke lagres"
+            },
+            "emptyState": {
+                "noResultsDescription": "Rediger filtrene eller søkeordene dine for å finne resultater.",
+                "noResultsHeadline": "Ingen gjenstander funnet",
+                "searchInAllFolders": "Søk i alle mapper"
+            },
+            "fileFormatColumn": "Filformat",
+            "fileFormatFilter": "Filformat",
+            "fileNameExistsError": "En fil med dette navnet eksisterer allerede på hierarkinivå",
+            "fileSizeColumn": "Filstørrelse",
+            "filterButtonLabel": "Flere filtre",
+            "filterCreatedAt": "Opprettet kl",
+            "filterCreatedBy": "Opprettet av",
+            "filterCreatedByPlaceholder": "Velg en skaper",
+            "filterCurrency": "Valuta",
+            "filterCurrencyPlaceholder": "Velg valuta",
+            "filterValue": "Verdi",
+            "filterValueEndClearLabel": "Fjern sluttverdi",
+            "filterValueEndPlaceholder": "Sluttverdi",
+            "filterValueStartClearLabel": "Fjern startverdi",
+            "filterValueStartPlaceholder": "Startverdi",
+            "filtersTitle": "Filtre",
+            "folderFileFormat": "Mappe",
+            "folderNameDuplicate": "En mappe med dette navnet eksisterer allerede på samme hierarkinivå.",
+            "folderNameExistsError": "En mappe med dette navnet eksisterer allerede på hierarkinivå",
+            "folderNameLabel": "Mappenavn",
+            "folderNameRequired": "Skriv inn et mappenavn.",
+            "globalFolderCannotMove": "Globale mapper kan ikke flyttes",
+            "globalFolderDeleteTooltip": "Globale mapper kan ikke slettes",
+            "globalFolderTooltip": "Globale mapper kan ikke omdøpes",
+            "invalidValueRange": "Startverdien må være mindre enn eller lik sluttverdien.",
+            "itemsSelected": "{count} element valgt | {count} elementer valgt",
+            "lastUpdatedColumn": "Sist oppdatert",
+            "leaveModal": {
+                "leave": "Forlat portalen",
+                "message": "Å forlate vil avbryte ZIP-filforberedelsen. Nedlastingen starter ikke.",
+                "stay": "Hold deg i portalen",
+                "title": "Forlat dokumentportalen?"
+            },
+            "loadError": "Dokumentportaldata kunne ikke lastes inn",
+            "loadMore": "Last inn mer",
+            "loadingMore": "Laster inn flere elementer…",
+            "manageCategoryError": "Kategorien «{name}» kunne ikke endres",
+            "manageCategoryModal": {
+                "assignOption": "Tilordne kategori til valgt element",
+                "assignSelectedItemsOption": "Tilordne kategori til valgte elementer",
+                "bulkTitle": "Administrer filkategori - {count} element | Administrer filkategori - {count} elementer",
+                "categoryLabel": "Kategori",
+                "categoryPlaceholder": "Velg en kategori",
+                "fileTitle": "Administrer kategori av fil «{name}»",
+                "noCategoryTooltip": "Denne filen har ingen kategori å fjerne.",
+                "removeOption": "Fjern kategori fra valgt element",
+                "removeSelectedItemsOption": "Fjern kategori fra valgte elementer"
+            },
+            "manageFileCategories": "Administrer filkategorier",
+            "moveError": "«{name}» kunne ikke flyttes",
+            "moveSuccess": "«{name}» ble flyttet til «{folder}»",
+            "nameColumn": "Navn",
+            "navigationHistory": {
+                "backHistoryLabel": "Klikk for å gå tilbake",
+                "forwardHistoryLabel": "Klikk for å gå videre"
+            },
+            "noAssignment": "Ingen oppgave",
+            "organizationUnitColumn": "Organisasjonsenhet",
+            "previewError": "«{name}» kunne ikke åpnes",
+            "relatedFolderHelpText": "Koble denne mappen til en eksisterende bestilling, tilbud, retur eller annen referanse for å gi ytterligere kontekst.",
+            "relatedFolderLabel": "Relatert til",
+            "relatedFolderPlaceholder": "Velg en eksisterende mappe",
+            "relatedToColumn": "Relatert til",
+            "relatedToFilter": "Relatert til",
+            "renameError": "«{name}» kunne ikke omdøpes",
+            "renameModal": {
+                "fileNameLabel": "Filnavn",
+                "fileNameTakenError": "En fil med dette navnet eksisterer allerede på samme hierarkinivå.",
+                "fileTitle": "Gi nytt navn til filen «{name}»",
+                "folderNameLabel": "Mappenavn",
+                "folderNameTakenError": "En mappe med dette navnet eksisterer allerede på samme hierarkinivå.",
+                "folderTitle": "Gi nytt navn til mappen «{name}»"
+            },
+            "renameSuccess": "«{name}» ble omdøpt til «{newName}»",
+            "resetAllFilters": "Tilbakestill alle filtre",
+            "searchPlaceholder": "Søke",
+            "selectItem": "Velg {name}",
+            "selectedFiles": "{count} valgt fil | {count} valgte filer",
+            "selectingItems": "Velge elementer",
+            "settingsButtonLabel": "Dokumentportalinnstillinger",
+            "sidebar": {
+                "closeLabel": "Lukk detaljer",
+                "history": {
+                    "actions": {
+                        "document_create": "Opprettet fil",
+                        "document_delete": "Slettet fil",
+                        "document_download": "Nedlastet fil",
+                        "document_duplicate": "Opprettet via duplikat",
+                        "document_update": "Oppdatert fil",
+                        "document_upload": "Lastet opp fil",
+                        "folder_create": "Opprettet mappe",
+                        "folder_delete": "Slettet mappe",
+                        "folder_update": "Oppdatert mappe"
+                    },
+                    "afterLabel": "Ny verdi:",
+                    "beforeLabel": "Forrige verdi:",
+                    "changesLabel": "Endringer",
+                    "emptyStateDescription": "Handlinger på dette elementet vises her.",
+                    "emptyStateHeadline": "Ingen historie ennå",
+                    "fields": {
+                        "categoryId": "Kategori:",
+                        "createdBy": "Opprettet av:",
+                        "documentFormat": "Filformat:",
+                        "fileExtension": "Filtype:",
+                        "fileName": "Filnavn:",
+                        "folderId": "Fil flyttet:",
+                        "name": "Mappenavn:",
+                        "parentId": "Mappe flyttet:",
+                        "relatedFolderId": "Relatert til:"
+                    },
+                    "reasonLabel": "Grunnen",
+                    "reasons": {
+                        "category_auto_assigned": "Tilordnet av global automatisering",
+                        "category_deactivated_global": "Kategori deaktivert i globale innstillinger",
+                        "category_deactivated_local": "Kategori deaktivert i lokale innstillinger",
+                        "category_deactivated_reassigned_global": "Kategori deaktivert og tildelt på nytt i globale innstillinger",
+                        "category_deactivated_reassigned_local": "Kategori deaktivert og tildelt på nytt i lokale innstillinger",
+                        "category_deleted_global": "Kategori slettet i globale innstillinger",
+                        "category_deleted_local": "Kategori slettet i lokale innstillinger",
+                        "category_deleted_reassigned_global": "Kategori slettet og tildelt på nytt i globale innstillinger",
+                        "category_deleted_reassigned_local": "Kategori slettet og tildelt på nytt i lokale innstillinger",
+                        "category_name_conflict": "Kategori omdøpt på grunn av global konflikt med navngivning av kategorier",
+                        "category_renamed_global": "Kategori omdøpt i globale innstillinger",
+                        "category_renamed_local": "Kategori omdøpt i lokale innstillinger",
+                        "file_name_conflict": "Fil omdøpt på grunn av konflikt med systemfilnavngivning",
+                        "folder_created_global": "Mappe opprettet i globale innstillinger",
+                        "folder_name_conflict": "Mappe omdøpt på grunn av global navngivningskonflikt",
+                        "folder_released_global": "Global mappe slettet i B2B-innstillinger. Beholdes i denne dokumentportalen fordi den inneholder egendefinerte filer eller undermapper.",
+                        "folder_renamed_global": "Mappe omdøpt i globale innstillinger"
+                    },
+                    "rootFolderLabel": "Oversikt",
+                    "unassignedLabel": "Ingen oppgave",
+                    "unknownActorLabel": "Ukjent",
+                    "unknownReferenceLabel": "Utilgjengelig referanse"
+                },
+                "messageComposer": {
+                    "deliveryNotice": "Meldinger vil bli sendt til kunden umiddelbart",
+                    "inputLabel": "Melding",
+                    "label": "Meldingskomponist",
+                    "placeholder": "Skriv en melding...",
+                    "sendError": "Meldingen din kunne ikke sendes. Prøv igjen.",
+                    "sendLabel": "Send melding"
+                },
+                "messages": {
+                    "emptyDescription": "Meldinger for dette elementet vises her.",
+                    "emptyHeadline": "Ingen meldinger ennå",
+                    "listLabel": "Meldinger",
+                    "seenError": "Meldinger kunne ikke merkes som lest. Åpne dem igjen for å prøve på nytt.",
+                    "unreadLabel": "Ulest melding"
+                },
+                "metadata": {
+                    "additionalInformation": "Tilleggsinformasjon",
+                    "adminUserRecipients": "Administratorbrukermottakere",
+                    "customerUserRecipients": "Kundebrukermottakere",
+                    "fileInformation": "Filinformasjon",
+                    "folderInformation": "Mappeinformasjon",
+                    "notificationRecipients": "Varslingsmottakere",
+                    "opensInNewTab": "Åpnes i en ny fane",
+                    "order": "Bestill",
+                    "permissionDenied": "Du har ikke tillatelse til å se denne informasjonen.",
+                    "quote": "Sitat",
+                    "referenceUnavailable": "Den koblede posten er ikke lenger tilgjengelig",
+                    "source": "Kilde"
+                },
+                "preview": {
+                    "openLabel": "Åpne {name} (åpnes i en ny fane eller laster ned filen)",
+                    "unavailableLabel": "Ingen forhåndsvisning av filer tilgjengelig"
+                },
+                "tabListLabel": "Varedetaljer",
+                "tabs": {
+                    "common": "Informasjon",
+                    "history": "Historie",
+                    "messages": "Meldinger"
+                }
+            },
+            "sync": {
+                "available": "Nye eller oppdaterte dokumenter er tilgjengelige.",
+                "backToOverview": "Tilbake til oversikten",
+                "checking": "Søker etter oppdateringer...",
+                "current": "Alle dokumenter er oppdatert.",
+                "error": "Oppdateringer kunne ikke kontrolleres. Vennligst prøv igjen.",
+                "folder-gone": "Denne mappen er slettet.",
+                "refresh": "Oppdater",
+                "refreshing": "Oppdaterer dokumenter...",
+                "retry": "Prøv igjen",
+                "success": "Dokumenter oppdatert med hell."
+            },
+            "systemDocumentCannotMove": "Systemfiler kan ikke flyttes",
+            "systemFileDeleteTooltip": "Systemfiler kan ikke slettes",
+            "systemFileDuplicateTooltip": "Systemfiler kan ikke dupliseres",
+            "systemFileRenameTooltip": "Systemfiler kan ikke omdøpes",
+            "systemFolderCannotMove": "Systemmapper kan ikke flyttes",
+            "systemFolderDeleteTooltip": "Systemmapper kan ikke slettes",
+            "systemFolderTooltip": "Systemmapper kan ikke omdøpes",
+            "tabLabel": "Dokumentportal",
+            "toggleItem": "Utvid eller skjul {name}",
+            "treeTable": {
+                "general": {
+                    "treeHeadline": "Dokumenter"
+                }
+            },
+            "uploadDocument": "Last opp fil",
+            "uploadModal": {
+                "categoryLabel": "Kategori",
+                "categoryPlaceholder": "Velg en kategori...",
+                "createError": "«{name}» ble lastet opp, men kunne ikke legges til i dokumentportalen",
+                "documentUploadLabel": "Dokumentopplasting",
+                "duplicateCheckError": "Filnavnet kunne ikke kontrolleres. Prøv igjen.",
+                "duplicateNameError": "En fil med navnet «{name}» eksisterer allerede. Gi nytt navn til filen og prøv på nytt.",
+                "fileExtensionPlaceholder": "jpg",
+                "fileFormatHelpText": "Filformatet oppdages basert på filtypen til den opplastede filen. Hvis det oppdagede formatet er feil, kan du fortsatt endre det manuelt.",
+                "fileFormatLabel": "Filformat",
+                "fileFormatPlaceholder": "Velg et filformat...",
+                "fileNameDuplicate": "En fil med navnet «{name}» finnes allerede i denne mappen.",
+                "fileNameLabel": "Filnavn",
+                "fileSizeError": "Filstørrelsen må ikke overstige {limit}.",
+                "fileTypeError": "Filformat som ikke støttes. Last opp en av følgende filtyper: {types}.",
+                "maxFileSizeHint": "Maks filstørrelse er {limit}.",
+                "notifications": {
+                    "adminRecipientsLabel": "Administratorbrukermottakere",
+                    "customerRecipientsLabel": "Kundebrukermottakere",
+                    "enableHelpText": "Brukeren som laster opp dokumentet vil alltid motta et e-postvarsel.",
+                    "enableLabel": "Aktiver varsler",
+                    "recipientsLoadError": "Kundemottakere kunne ikke lastes inn. Slå varsler av og på igjen for å prøve på nytt.",
+                    "recipientsPlaceholder": "Velg brukere"
+                },
+                "relatedToHelpText": "Kobler dokumentet til mappen for en bestilling eller et tilbud. Den forblir arkivert i mappen du ser for øyeblikket.",
+                "relatedToLabel": "Relatert til",
+                "relatedToPlaceholder": "Velg en bestilling, tilbud eller retur…",
+                "submit": "Last opp",
+                "title": "Filopplasting",
+                "uploadError": "Filopplasting kunne ikke startes",
+                "uploadFailedError": "«{name}» kunne ikke lastes opp",
+                "urlLabel": "URL"
+            },
+            "uploadOptionsLabel": "Vis opplastingsalternativer",
+            "uploadRefreshError": "Filen ble lastet opp, men detaljene eller oppføringen kunne ikke oppdateres. Oppdater siden for å prøve igjen.",
+            "uploadSuccess": "Fil lastet opp",
+            "valueColumn": "Verdi",
+            "zugferdEmbeddedPdf": "ZugFerd PDF",
+            "zugferdXml": "Feedback XML"
+        },
         "employee": {
             "assign": {
                 "clearSearch": "Fjern søk",
@@ -1648,6 +2129,7 @@
             "labelSalesChannelInvitation": "Salgskanal brukt til invitasjon",
             "labelStatus": "Status",
             "notification": {
+                "companyLoadFailed": "Selskapene kunne ikke lastes.",
                 "existingEmployeeEmail": "E-postadressen er allerede i bruk.",
                 "inviteFailedMessage": "Invitasjonen kunne ikke sendes.",
                 "inviteSuccessMessage": "Invitasjonen ble sendt.",
@@ -1749,9 +2231,13 @@
                     "title": "tillatelser",
                     "tooltipDependenciesTitle": "Tillatelsen avhenger av:",
                     "tree": {
+                        "groupHelpTexts": {
+                            "document_portal": "Brukere med denne rollen kan bare se informasjon om ansatte og deres organisasjonsenheter, bestillinger, returer og tilbud i dokumentportalen."
+                        },
                         "groups": {
                             "approval_rule": "Administrasjon av godkjenningsregler",
                             "budget": "Budsjettstyring",
+                            "document_portal": "Dokumentportal",
                             "employee": "Medarbeiderledelse",
                             "order": "Ordre",
                             "organization_unit": "Organisasjonsenheter",
@@ -1784,6 +2270,11 @@
                                 "read": {
                                     "all": "Vis alle budsjetter"
                                 }
+                            },
+                            "document_portal": {
+                                "create": "Last opp og opprett elementer",
+                                "delete": "Slett elementer",
+                                "update": "Rediger elementer"
                             },
                             "employee": {
                                 "create": "Kan skape ansatte",
@@ -1827,6 +2318,7 @@
                             "pending_order": {
                                 "approve_decline": "Kan godkjenne/avslå ventende ordrer",
                                 "approve_decline_all": "Kan godkjenne/avslå alle ventende ordrer",
+                                "edit_items": "Rediger elementer i ventende ordrer",
                                 "read_all": "Kan se alle ventende ordrer"
                             },
                             "quote": {
@@ -1841,6 +2333,9 @@
                                 "request": "Kan be om tilbud",
                                 "request_change": "Kan be om endring av tilbud",
                                 "request_line_item_price": "Be om endring av tilbudslinjevarepris"
+                            },
+                            "return": {
+                                "manage": "Administrer retur"
                             },
                             "role": {
                                 "create": "Kan opprette roller",
@@ -1949,11 +2444,13 @@
             "accepted": "Akseptert",
             "adminRequested": "Admin forespurt",
             "approved": "Godkjent",
+            "available": "Tilgjengelig",
             "budgetManagement": "Budsjettstyring",
             "budgetNotification": "Budsjettvarsling",
             "changeRequest": "Endre forespørsel",
             "created": "Opprettet",
             "declined": "Avvist",
+            "documentPortal": "Dokumentportal",
             "done": "Ferdig",
             "draft": "Utkast",
             "draftCreated": "Utkast opprettet",
@@ -1961,6 +2458,9 @@
             "expired": "Utløpt",
             "inReview": "I gjennomgang",
             "invite": "Invitere",
+            "label": "Fraktetikett",
+            "lineItemsChanged": "Varer endret",
+            "notification": "Melding",
             "open": "Åpen",
             "orderApproval": "Bestillingsgodkjenning",
             "orderReturn": "Bestill retur",
@@ -2048,6 +2548,7 @@
     },
     "sw-flow-custom-event": {
         "flow-list": {
+            "document_portal_notification": "Dokumentportal: varsling",
             "employee_invite": "Ny B2B-medarbeider invitert",
             "employee_recovery_request": "Ansatte ber om nytt passord",
             "employee_status_changed": "B2B ansattes status endret",
@@ -2267,6 +2768,7 @@
             "emptyStateTiersTitle": "Ingen volumprisnivåer konfigurert",
             "errorActionAmountRequired": "Handlingsbeløp-feltet er obligatorisk.",
             "errorCompanyAssignmentsRequired": "Minst én bedriftsoppgave kreves når «Bedriftskunder» er valgt.",
+            "errorCustomerGroupsRequired": "Minst én kundegruppe kreves når «Kundegrupper» er valgt.",
             "errorDiscountTypeRequired": "Feltet for rabatttype er obligatorisk.",
             "errorLoadingEntity": "Det oppstod en feil under lasting av den enkelte prisregelen.",
             "errorNameRequired": "Navnefeltet er obligatorisk.",
@@ -2277,6 +2779,7 @@
             "errorValidFromRequired": "Datoen «Gyldig fra» kreves når gyldighetsområdet er aktivert.",
             "errorValidUntilRequired": "Datoen «Gyldig til» kreves når gyldighetsområdet er aktivert.",
             "helpTextApplyToAllProducts": "Hvis aktivert, vil denne prisregelen bli brukt på alle produkter. Ellers vil konfigurerte produktfiltre bli brukt.",
+            "helpTextAssignedCustomerGroups": "Bare kunder i de valgte kundegruppene vil motta de justerte prisene.",
             "helpTextAssignedCustomers": "Bare brukere fra de valgte målene vil motta de justerte prisene.",
             "helpTextAssignedTags": "Bare brukere med de valgte taggene vil motta de justerte prisene.",
             "helpTextCanBeCombined": "Hvis aktivert, kan denne prisregelen brukes sammen med andre individuelle prisregler",
@@ -2292,6 +2795,7 @@
             "labelApplyToAllProducts": "Gjelder for alle produkter",
             "labelCanBeCombined": "Kan kombineres med alle andre individuelle prisregler",
             "labelCombinationMode": "Kombinasjonsmodus",
+            "labelCustomerGroups": "Kundegrupper",
             "labelCustomers": "Kunder",
             "labelDescription": "Beskrivelse",
             "labelDiscountType": "Rabatt type",
@@ -2308,10 +2812,12 @@
             "messageSaveSuccess": "Individuelle priser er lagret.",
             "messageValidationError": "Fyll ut alle obligatoriske felt riktig.",
             "optionBusinessCustomers": "Bedrifter og organisasjonsenheter",
+            "optionCustomerGroups": "Kundegrupper",
             "optionCustomerTags": "Merker",
             "placeholderActionAmount": "Skriv inn beløp...",
             "placeholderActionValue": "Angi handlingsverdi...",
             "placeholderCombinationMode": "Velg kombinasjonsmodus...",
+            "placeholderCustomerGroups": "Velg en kundegruppe...",
             "placeholderCustomers": "Velg kunder...",
             "placeholderDescription": "Skriv inn beskrivelse...",
             "placeholderDiscountType": "Velg rabatttype...",
@@ -2323,6 +2829,7 @@
             "placeholderValidUntil": "Velg dato...",
             "scopeAllOrgUnits": "Alle organisasjonsenheter valgt",
             "scopeWholeCompany": "Hele selskapet valgt",
+            "sectionTitleAssignedCustomerGroups": "Tildelte kundegrupper",
             "sectionTitleAssignedCustomers": "Tildelte selskaper og organisasjonsenheter",
             "sectionTitleAssignedTags": "Tildelte koder",
             "tabConditions": "Vilkår",
@@ -2338,6 +2845,10 @@
             "companyFilter": {
                 "label": "Målkundebedrift",
                 "placeholder": "Velg kundefirma..."
+            },
+            "customerGroupFilter": {
+                "label": "Målgruppe for kunder",
+                "placeholder": "Velg kundegrupper..."
             },
             "nameFilter": {
                 "label": "Navn",
@@ -2370,6 +2881,7 @@
             "gridHeaderName": "Navn",
             "gridHeaderPriority": "prioritert",
             "gridHeaderTargetCompany": "Målkundebedrift",
+            "gridHeaderTargetCustomerGroup": "Målgruppe for kunder",
             "gridHeaderTargetTag": "Mål-kunde-tag",
             "gridHeaderValidFrom": "Gyldig fra",
             "gridHeaderValidUntil": "Gyldig til",
@@ -2434,6 +2946,13 @@
                 "documentTypes": {
                     "partial_cancellation": "Delvis kansellering"
                 }
+            }
+        },
+        "documentModal": {
+            "partialCancellation": {
+                "helpTextReturn": "Den delvise kanselleringen inneholder bare varene og refundert frakt av denne returen. Med alle kanselleringer inneholder den hver fullført eller akseptert retur og varene som er kansellert i bestillingen.",
+                "labelReturn": "Retur",
+                "optionAllCancellations": "Alle kanselleringer av bestillingen"
             }
         }
     },
@@ -2633,6 +3152,9 @@
             "b2b_components_budget": {
                 "label": "Budsjettstyring"
             },
+            "b2b_components_document_portal": {
+                "label": "Dokumentportal"
+            },
             "b2b_components_organization": {
                 "label": "Organisasjonsenheter"
             },
@@ -2666,6 +3188,9 @@
             },
             "quote": {
                 "label": "Tilbudshåndtering"
+            },
+            "return_management_settings": {
+                "label": "Returnerer"
             },
             "spatial_scene": {
                 "label": "Scenedigerer"
@@ -2833,6 +3358,13 @@
                 "order": {
                     "returnNumber": "Returnummer"
                 },
+                "order_return": {
+                    "customerNumber": "Kundenummer",
+                    "email": "E-postadresse",
+                    "orderNumber": "Bestillingsnummer",
+                    "returnNumber": "Returnummer",
+                    "trackingCode": "Sporingsnummer"
+                },
                 "quote": {
                     "company": "Selskap",
                     "customerNumber": "Kundenummer",
@@ -2971,6 +3503,7 @@
             "messageEmptyDocument": "Ingen dokumenter lagt til ennå",
             "messageEmptyItem": "Ingen elementer lagt til ennå",
             "messageNoFoundItem": "Ingen gjenstander funnet",
+            "messageQuoteDeleted": "Dette sitatet ble slettet av en annen bruker. Endringer som ikke er lagret, kan ikke lagres.",
             "messageQuoteOutdated": "Dette tilbudet ble nettopp sendt av en annen bruker. Last inn siden på nytt for å se den nyeste versjonen.",
             "messageReopenSuccess": "Sitat #{quoteNumber} ble åpnet igjen",
             "messageResolved": "Meldingen løst",
@@ -3274,6 +3807,12 @@
             "errorSpatialSceneDuplicated": "Scenen \"{name}\" er allerede lagt til.",
             "spatialSceneLabel": "Scene"
         },
+        "serviceBanner": {
+            "askAdministrator": "Be en administrator om å gi tillatelsene i Shopware Services-innstillingene.",
+            "description": "Scene Editor er nå tilgjengelig som en Shopware-tjeneste. For å bytte til den nye versjonen, gi tjenestene de nødvendige tillatelsene. Scener, innstillinger og konfigurasjoner overføres automatisk.",
+            "linkLabel": "Gi tillatelser i Shopware Services",
+            "title": "Bytt til den nye Scene Editor"
+        },
         "sidebar": {
             "base": {
                 "position": {
@@ -3567,6 +4106,11 @@
             "aisearchTab": "AI Copilot"
         }
     },
+    "sw-settings-b2b-components": {
+        "documentPortal": {
+            "tabLabel": "Dokumentportal"
+        }
+    },
     "sw-settings-basic-information": {
         "captcha": {
             "label": {
@@ -3590,6 +4134,7 @@
         "registration": {
             "activateCheckbox": {
                 "budget_management_activate_feature": "Aktiver B2B-komponentbudsjettadministrasjon",
+                "document_portal_activate_feature": "Aktiver B2B Component Document Portal",
                 "employee_management_activate_feature": "Aktiver administrasjon av ansatte i B2B-komponenter",
                 "order_approval_activate_feature": "Aktiver godkjenning av B2B-komponentbestilling",
                 "organization_units_activate_feature": "Aktiver B2B-komponentorganisasjonsenheter",
@@ -3600,6 +4145,7 @@
             "activateHelptext": {
                 "features": {
                     "budget_management_activate_feature": "Budsjettstyring",
+                    "document_portal_activate_feature": "Dokumentportal",
                     "employee_management_activate_feature": "Medarbeiderledelse",
                     "order_approval_activate_feature": "Bestillingsgodkjenning",
                     "organization_units_activate_feature": "Organisasjonsenheter",
@@ -3632,6 +4178,85 @@
         "typeHelpText": "Ikke alle SSO-leverandører støtter alle tilgjengelige protokoller.\nKontroller på forhånd om den valgte protokollen er kompatibel med ønsket SSO-leverandør.",
         "typeLabel": "Protokoll",
         "typePlaceholder": "Velg protokoll..."
+    },
+    "sw-settings-return-management": {
+        "general": {
+            "title": "Returnerer"
+        },
+        "notification": {
+            "eligibilityRuleNotFound": "Den valgte returkvalifiseringsregelen eksisterer ikke lenger. Velg en regel for hver salgskanal med selvbetjent retur aktivert.",
+            "eligibilityRuleNotFoundForSalesChannel": "Returkvalifiseringsregelen som er valgt for salgskanalen \"{salesChannel}\" eksisterer ikke lenger. Velg en annen regel.",
+            "eligibilityRuleRequired": "Velg en returkvalifiseringsregel for hver salgskanal med selvbetjent retur aktivert.",
+            "eligibilityRuleRequiredForSalesChannel": "Selvbetjent retur er aktivert for salgskanalen \"{salesChannel}«, men ingen returkvalifiseringsregel er valgt.",
+            "saveSuccess": "Returinnstillingene er lagret."
+        },
+        "reasonsCard": {
+            "buttonAddReason": "Legg til returgrunn",
+            "buttonRestoreInheritance": "Gjenopprett arv",
+            "columnActive": "Aktiv",
+            "columnPosition": "Posisjon",
+            "columnReason": "Grunnen",
+            "deleteModalText": "Er du sikker på at du vil slette returårsaken «{reason}»? Det vil ikke lenger være tilgjengelig for nye returer. Eksisterende avkastning som allerede bruker denne grunnen påvirkes ikke.",
+            "deleteModalTitle": "Slett returgrunn",
+            "errorDuplicateReason": "En returgrunn med dette navnet eksisterer allerede.",
+            "helpTextActive": "Aktive returgrunner vises til kundene og kan velges for ny retur. Deaktivering av en årsak påvirker ikke eksisterende avkastning.",
+            "messageDeleteError": "Returårsaken kunne ikke slettes.",
+            "messageRestoreError": "De arvelige returårsakene kunne ikke gjenopprettes.",
+            "messageSaveError": "Returårsakene kunne ikke lagres.",
+            "placeholderReason": "Skriv inn en grunn...",
+            "restoreModalText": "Er du sikker på at du vil gjenopprette arv? Alle tilpassede endringer i returårsakene for denne salgskanalen blir forkastet og erstattet med de arvede innstillingene.",
+            "restoreModalTitle": "Gjenopprett arvelige returårsaker",
+            "subtitle": "Definer årsakene til at kundene kan velge for individuelle produkter når de ber om retur.",
+            "title": "Returgrunner",
+            "tooltipAddReasonSystemLanguage": "Nye returårsaker kan bare legges til på systemets standardspråk."
+        },
+        "returnableProductsCard": {
+            "addModalTitle": "Legg til returbegrensning",
+            "buttonAddRestriction": "Legg til begrensning",
+            "buttonRestoreInheritance": "Gjenopprett arv",
+            "columnPosition": "Posisjon",
+            "columnPriority": "Prioritet",
+            "columnProductStream": "Dynamisk produktgruppe",
+            "columnReason": "Begrensningsgrunn",
+            "deleteModalText": "Er du sikker på at du vil slette returbegrensningen for {productStream}? Hvis produkter i denne gruppen er inkludert i de returnerbare produktene ovenfor, vil de bli returnerbare igjen. Eksisterende avkastning påvirkes ikke.",
+            "deleteModalTitle": "Slett returbegrensning",
+            "editModalTitle": "Rediger begrensning for {productStream}",
+            "emptyStateRestrictions": "Ingen returbegrensninger ennå",
+            "helpTextMode": "Velg hvilke produkter kundene kan returnere gjennom selvbetjening. Administratorer kan fortsatt returnere ethvert produkt manuelt.",
+            "helpTextReason": "Hvis det ikke oppgis noen grunn, vil kundene se den generelle meldingen: «Denne varen er ikke kvalifisert for retur.»",
+            "helpTextRestrictions": "Begrensninger overstyrer det returnerbare produktvalget ovenfor. Hvis et produkt samsvarer med flere grupper, gir gruppen med høyere prioritet årsaken.",
+            "hintReason": "Vises til kunder når produktet ikke er kvalifisert for retur.",
+            "labelMode": "Hvilke produkter kan kundene returnere?",
+            "labelModeAll": "Alle produkter",
+            "labelModeProductStreams": "Bare produkter i utvalgte dynamiske produktgrupper",
+            "labelProductStreams": "Dynamiske produktgrupper",
+            "labelReason": "Begrensningsgrunn",
+            "labelRestrictionProductStream": "Dynamiske produktgrupper",
+            "messageDeleteError": "Returbegrensningen kunne ikke slettes.",
+            "messageRestoreError": "De arvede returproduktene kunne ikke gjenopprettes.",
+            "messageSaveAllSalesChannelsFirst": "Lagre endringene for alle salgskanaler før du fjerner arven.",
+            "messageSaveError": "De returnerbare produktene kunne ikke lagres.",
+            "placeholderProductStreams": "Velg dynamiske produktgrupper",
+            "placeholderReason": "f.eks. Hygieneprodukter kan ikke returneres av helsemessige årsaker",
+            "placeholderRestrictionProductStream": "Velg en dynamisk produktgruppe",
+            "restoreModalText": "Er du sikker på at du vil gjenopprette arv? Alle tilpassede endringer i de returnerbare produktene for denne salgskanalen blir forkastet og erstattet med de arvede innstillingene.",
+            "restoreModalTitle": "Gjenopprett arvede produkter som kan returneres",
+            "subtitleRestrictions": "Definer produktgrupper som ikke kan returneres, og oppgi en årsak som vises til kundene.",
+            "textNoReason": "Ingen grunn, den generiske meldingen vises",
+            "title": "Returnerbare produkter",
+            "titleRestrictions": "Returbegrensninger",
+            "tooltipAddRestrictionInherited": "Begrensninger arves fra alle salgskanaler. Fjern arven for å legge til begrensninger for denne salgskanalen.",
+            "tooltipAddRestrictionSystemLanguage": "Nye returbegrensninger kan bare legges til på systemets standardspråk.",
+            "tooltipAlreadyRestricted": "Allerede lagt til som begrensning"
+        },
+        "settingsCard": {
+            "helpTextEnabled": "Når aktivert, kan kunder be om retur i butikkfronten. Returer kan alltid opprettes manuelt i Administrasjonen.",
+            "hintEligibilityRule": "Den valgte regelen bestemmer når kunder kan be om retur i butikkfronten.",
+            "labelEligibilityRule": "Returkvalifiseringsregel",
+            "labelEnabled": "Tillat kunder å be om retur",
+            "placeholderEligibilityRule": "Velg en regel...",
+            "title": "Selvbetjent retur"
+        }
     },
     "sw-settings-search": {
         "notification": {
@@ -3848,6 +4473,8 @@
     "swag-b2b-features": {
         "budgetManagementDescription": "Kundene dine kan definere og administrere budsjettgrenser for bedre å kontrollere organisasjonsenhetenes utgifter.",
         "budgetManagementName": "Budsjetter",
+        "documentPortalDescription": "Kundene dine kan få tilgang til, laste opp, laste ned og samarbeide om bedriftsdokumenter i én selvbetjeningsportal.",
+        "documentPortalName": "Dokumentportal",
         "employeeManagementDescription": "Kundene dine kan opprette medarbeiderkontoer med roller og tillatelser for å realisere individuelle bestillingsprosesser.",
         "employeeManagementName": "Medarbeiderledelse",
         "globalDefaults": {
@@ -3855,7 +4482,8 @@
             "description": "Velg B2B-komponentene som skal aktiveres som standard for nyopprettede kommersielle kunder. Endringer som gjøres etter kundeopprettelse, må administreres i de respektive selskapsinnstillingene.",
             "emptyStateTitle": "Ingen B2B-komponenter tilgjengelig",
             "loadErrorTitle": "B2B-komponenter kunne ikke lastes inn",
-            "saveSuccess": "Standard B2B-komponenter er lagret med hell."
+            "saveSuccess": "Standard B2B-komponenter er lagret med hell.",
+            "tabLabel": "Standard B2B-komponenter"
         },
         "individualPricingDescription": "Administrer individuelle prisregler for B2B-kunder.",
         "individualPricingName": "Individuell prissetting",
@@ -3873,6 +4501,7 @@
             "activateHelpText": {
                 "features": {
                     "BUDGET_MANAGEMENT": "Budsjettstyring",
+                    "DOCUMENT_PORTAL": "Dokumentportal",
                     "EMPLOYEE_MANAGEMENT": "Medarbeiderledelse",
                     "ORDER_APPROVAL": "Bestillingsgodkjenning",
                     "ORGANIZATION_UNITS": "Organisasjonsenheter",
@@ -3968,50 +4597,183 @@
     "swag-return-management": {
         "changeStateModal": {
             "buttonUpdateStatus": "Oppdatere",
+            "cancel": {
+                "button": "Avbryt retur",
+                "description": "Er du sikker på at du vil avbryte retur {returnNumber}? Alle refusjonspriser blir automatisk satt til {price}. Alle varer i denne returen vil bli satt til «Kansellert», og statusen for den opprinnelige bestillingsvaren vil bli gjenopprettet til sin forrige tilstand.",
+                "descriptionWithoutRestore": "Er du sikker på at du vil avbryte retur {returnNumber}? Alle refusjonspriser blir automatisk satt til {price}. Alle elementer i denne returen vil bli satt til «Avbrutt».",
+                "title": "Avbryt retur"
+            },
+            "decline": {
+                "button": "Nedgang",
+                "description": "Er du sikker på at du vil avvise retur {returnNumber}? Alle refusjonspriser blir automatisk satt til {price}. Alle varer i denne returen vil bli satt til «Avvist», og statusen for den opprinnelige bestillingsvaren vil bli gjenopprettet til sin forrige tilstand.",
+                "descriptionWithoutRestore": "Er du sikker på at du vil avvise retur {returnNumber}? Alle refusjonspriser blir automatisk satt til {price}. Alle elementene i denne returen vil bli satt til «Avvist».",
+                "title": "Avvis avkastning"
+            },
             "description": "Er du sikker på at du vil endre statusen for denne returen til {state}?",
+            "finalize": {
+                "button": "Fullfør",
+                "description": "Fullføring av utkastet gjør returen tilgjengelig for kunden i butikkfronten.",
+                "title": "Fullfør utkast og send til kunden"
+            },
+            "restoreHint": {
+                "action": "Etter bekreftelse åpner du ordrenes generelle fane og bruker «Angi varestatus» for å sette varene tilbake til Åpne eller sendt.",
+                "reason": "Den forrige statusen til elementene i denne returen ble ikke lagret, så den kan ikke gjenopprettes automatisk."
+            },
+            "restoreQuantities": "Gjenopprett returnerte mengder for fremtidige returneringer",
             "title": "Endre status"
         },
+        "condition": {
+            "daysSinceStatus": {
+                "statePlaceholder": "Returstatus"
+            }
+        },
         "deleteLineItemModal": {
-            "description": "Denne varen er allerede lagt til for retur. Vil du virkelig slette den fra bestilling og retur? | Disse varene er allerede lagt til for retur. Vil du virkelig slette dem fra bestilling og retur?"
+            "buttonDelete": "Slett element | Slett elementer",
+            "description": "Denne varen er allerede lagt til for retur. Vil du virkelig slette den fra bestilling og retur? | Disse varene er allerede lagt til for retur. Vil du virkelig slette dem fra bestilling og retur?",
+            "title": "Slett element | Slett elementer"
         },
         "deleteReturnItemModal": {
-            "description": "Vil du virkelig fjerne dette elementet fra returen? | Vil du virkelig fjerne disse elementene fra returen?"
+            "description": "Vil du virkelig fjerne dette elementet fra returen? | Vil du virkelig fjerne disse elementene fra returen?",
+            "quantitiesRestored": "Varestatusene i den opprinnelige bestillingen vil bli gjenopprettet, og returmengdene kan brukes til fremtidige returer.",
+            "title": "Fjern returvare | Fjern returvarer"
         },
         "deleteReturnModal": {
             "confirmation": "Vil du virkelig slette denne returen (#{returnNumber})?",
-            "warning": "Statusen til elementene oppdateres ikke.<br>Dette må gjøres manuelt."
+            "quantitiesRestored": "Returmengdene vil automatisk bli gjenopprettet og kan brukes til fremtidig retur.",
+            "title": "Slett retur"
         },
         "detail": {
-            "buttonReturnItems": "Returner varer",
+            "buttonCreateReturn": "Opprett retur",
             "buttonSetStatus": "Angi status",
             "contextMenuSetStatus": "Angi status",
             "messageErrorCreateReturnModal": "Bare fysiske produkter og tilpassede varer som ikke er en del av returen eller statusen som ikke er kansellert, returnert eller returnert delvis, kan legges til i en retur.",
             "messageErrorSetStatusModal": "Bare produktelement eller egendefinert element kan angi status",
-            "tooltipChangeItemStatusManually": "Denne varen finnes ikke i gjeldende ordreretur eller er allerede fjernet fra bestillingsreturen. Oppdater statusen (Åpen eller sendt) manuelt"
+            "tooltipChangeItemStatusManually": "Denne varen finnes ikke i gjeldende ordreretur eller er allerede fjernet fra bestillingsreturen. Oppdater statusen (Åpen eller sendt) manuelt",
+            "tooltipDeleteLineItemInReturn": "Dette elementet er en del av en retur og kan ikke slettes. Fjern den fra returen først.",
+            "tooltipDeleteSelectedItemsInReturn": "Noen valgte elementer er en del av en retur og kan ikke slettes. Fjern dem fra returen først.",
+            "tooltipReturnInProgress": "En retur pågår allerede for denne bestillingen."
         },
         "documentConfig": {
             "helpTextPartialCancellation": "En delvis kanselleringsfaktura kan ikke opprettes uten faktura."
         },
+        "filters": {
+            "amountTotalFilter": {
+                "label": "Total refusjon"
+            },
+            "customerNumberFilter": {
+                "label": "Kundenummer",
+                "placeholder": "Skriv inn kundenummer..."
+            },
+            "returnCreatedAtFilter": {
+                "label": "Opprettet kl"
+            },
+            "returnNumberFilter": {
+                "label": "Returnummer",
+                "placeholder": "Skriv inn returnummer..."
+            },
+            "salesChannelFilter": {
+                "label": "Salgskanaler",
+                "placeholder": "Velg Salgskanaler..."
+            },
+            "stateFilter": {
+                "label": "Returstatus",
+                "placeholder": "Velg returstatus..."
+            }
+        },
+        "general": {
+            "mainMenuItemGeneral": "Returnerer",
+            "placeholderSearchBar": "Søk i alle returer..."
+        },
+        "itemDetailModal": {
+            "discountScope": {
+                "cart": "Rabatt på handlekurv",
+                "delivery": "Rabatt på fraktkostnader",
+                "set": "Rabatt på et sett",
+                "setgroup": "Rabatt på en bestemt gruppe"
+            },
+            "errorItemNotAvailable": "Denne varen er ikke lenger tilgjengelig for retur. Fjern den fra returen.",
+            "errorQuantityExceeded": "Reduser returmengden til {quantity} eller mindre.",
+            "hintAvailableQuantity": "Tilgjengelig for retur: {quantity}",
+            "hintReasonDeleted": "Denne grunnen er slettet og kan ikke lenger velges.",
+            "hintRefundAmountExceeded": "Refusjonsbeløpet overstiger det beregnede refusjonsbeløpet.",
+            "labelCalculatedRefundAmount": "Beregnet refusjonsbeløp",
+            "labelDiscount": "Rabatt \"{name}\" {value}",
+            "labelDiscountWithoutValue": "Rabatt \"{name}»",
+            "labelDiscountsFromOrder": "Rabatter fra opprinnelig bestilling",
+            "labelReason": "Returgrunn",
+            "labelRefundAmount": "Refusjonsbeløp",
+            "placeholderReason": "Velg en returårsak",
+            "title": "Rediger returvare {name}"
+        },
+        "list": {
+            "columnCustomerCompany": "Selskapet",
+            "columnCustomerName": "Kundenavn",
+            "columnReturnAmountTotal": "Total refusjon",
+            "columnReturnCreatedAt": "Opprettet kl",
+            "columnReturnNumber": "Returnummer",
+            "columnReturnOrder": "Bestillingsnummer",
+            "columnReturnStatus": "Returstatus",
+            "columnSalesChannel": "Salgskanal",
+            "messageEmpty": {
+                "description": "Returneringer opprettet av kunder eller administratorer vises her.",
+                "title": "Ingen retur ennå"
+            },
+            "textBulkDeleteConfirm": "Er du sikker på at du vil slette denne returen? Hvis du sletter denne returen, oppdateres ikke varestatusene i den opprinnelige rekkefølgen. Du må kanskje justere dem manuelt. | Er du sikker på at du vil slette disse {count} -returene? Hvis du sletter disse returene, oppdateres ikke varestatusene i de opprinnelige bestillingene. Du må kanskje justere dem manuelt.",
+            "textDeleteConfirm": "Er du sikker på at du vil slette retur {orderReturnNumber}? Hvis du sletter denne returen, oppdateres ikke varestatusene i den opprinnelige rekkefølgen. Du må kanskje justere dem manuelt.",
+            "textReturns": "Returnerer",
+            "titleSidebarItemRefresh": "Oppdater"
+        },
         "notification": {
+            "labelErrorItemStateChange": "Elementet ble lagret, men statusen kunne ikke endres: {message}",
+            "labelErrorItemStateChangeWithoutReason": "Elementet ble lagret, men statusen kunne ikke endres.",
             "labelErrorNoAction": "Status uendret.",
+            "labelErrorRestoreCheck": "Det oppstod en feil under kontroll av om elementstatusene kan gjenopprettes: {message}",
+            "labelErrorRestoreCheckWithoutReason": "Det oppstod en feil under kontroll av om elementstatusene kan gjenopprettes.",
             "labelErrorStateChange": "Det oppstod en feil under oppdatering av statusen: ",
+            "labelErrorStateChangeWithoutReason": "Det oppstod en feil under oppdateringen av statusen.",
+            "labelErrorUpdateItem": "Elementet kunne ikke lagres: {message}",
+            "labelErrorUpdateItemWithoutReason": "Elementet kunne ikke lagres.",
             "labelErrorUpdateRefund": "Det oppstod en feil under oppdatering av refusjonsbeløpet",
             "messageErrorLineItemQuantity": "Mengden av den bestilte varen må være større enn eller lik returmengden: {returnQuantity}",
-            "requiredFields": "Fyll ut alle obligatoriske felt."
+            "messageErrorLoadReturnQuantities": "Returmengdene kunne ikke lastes inn.",
+            "messageErrorLoadReturnReasons": "Returårsakene kunne ikke lastes inn.",
+            "messageErrorLoadReturnStates": "Returstatene kunne ikke lastes inn."
         },
         "openReturnDetails": {
             "fieldComment": "kommentar",
-            "fieldTotalAmount": "Totalt beløp"
+            "fieldStatus": "Status"
+        },
+        "orderList": {
+            "columnLatestReturn": "Siste retur",
+            "filterLatestReturn": "Returdato"
         },
         "returnCard": {
+            "buttonFinalizeDraft": "Fullfør utkastet",
             "excludedTax": "Ekskl. mva:",
             "generalTab": {
+                "headlineNotes": "Merknader og kundeinformasjon",
                 "headlineOrderState": "Returstatus",
-                "items": "(Ingen elementer) | ({total} element) | ({total} elementer)",
-                "labelComment": "kommentar",
+                "headlineShipping": "Frakt",
+                "hintCustomerComment": "Vist til kunden i butikkfronten.",
+                "hintInternalComment": "Bare synlig i administrasjonen.",
+                "labelCreatedAt": "Opprettet kl",
+                "labelCreatedBy": "Opprettet av",
+                "labelCustomerComment": "Tilleggsinformasjon",
                 "labelGeneralInformation": "Generell informasjon",
-                "numberOfProducts": "Antall produkter",
-                "placeholderComment": "Skriv inn en kommentar..."
+                "labelInternalComment": "Intern kommentar",
+                "labelLabelFormat": "Forsendelsesetikettformat",
+                "labelReturnLabel": "Fraktetikett",
+                "labelTotalItems": "Totalt antall returnerte varer",
+                "labelTotalRefund": "Total refusjon",
+                "labelTrackingCode": "Retursporingsnummer",
+                "optionLabelFormatFile": "Fil",
+                "optionLabelFormatUrl": "URL",
+                "placeholderComment": "Skriv inn en kommentar...",
+                "placeholderCustomerComment": "Legg til informasjon for kunden...",
+                "placeholderInternalComment": "Legg til en intern kommentar...",
+                "placeholderLabelUrl": "Skriv inn URL...",
+                "placeholderTrackingCode": "Skriv inn sporingsnummer...",
+                "tooltipStateSelectBlocked": "En annen retur er allerede åpen. Lukk den før du åpner denne returen igjen."
             },
             "labelReturnCreated": "Retur opprettet {time} av {user}",
             "labelTitle": "Retur #{returnNumber}",
@@ -4028,29 +4790,32 @@
             "summaryLabelAmount": "Totalt",
             "summaryLabelAmountTotal": "Total refusjon inkludert mva",
             "summaryLabelAmountWithoutTaxes": "Total refusjon ekskl. mva",
-            "summaryLabelShippingCosts": "pluss fraktkostnader",
-            "summaryLabelTaxes": "pluss {taxRate}% mva."
+            "summaryLabelItemsSubtotal": "Elementer delsum",
+            "summaryLabelRefundShippingCosts": "Refusjon fraktkostnader",
+            "summaryLabelTaxes": "pluss {taxRate}% mva.",
+            "tooltipFinalizeBlocked": "En annen retur er allerede åpen. Dette utkastet kan ikke avsluttes før den andre returen er avsluttet.",
+            "tooltipFinalizeQuantitiesUnavailable": "Noen varer er ikke lenger tilgjengelige for retur. Juster returmengden før du fullfører utkastet."
         },
         "returnFilter": {
             "label": "Returstatus",
             "placeholder": "Velg returstatus..."
         },
         "returnItemGrid": {
-            "buttonSetStatus": "Angi status",
-            "buttonUpdateRefund": "Oppdater refusjon",
+            "buttonAddItems": "Legg til elementer",
+            "buttonRemoveFromReturn": "Fjern fra retur",
+            "columnDiscounted": "Rabattert",
             "columnPriceGross": "Pris (brutto)",
             "columnPriceNet": "Pris (netto)",
             "columnPriceTaxFree": "Pris (skattefritt)",
             "columnProductName": "Produktnavn",
             "columnQuantity": "Mengde",
+            "columnReason": "Grunnen",
             "columnRefund": "Refusjon",
             "columnStatus": "Status",
             "columnSubTotal": "delsum",
             "columnTax": "MVA",
             "contextMenuDelete": "Fjern fra retur",
             "contextMenuOpenReturnDetails": "Åpne varedetaljer",
-            "contextMenuReturn": "Returner vare",
-            "contextMenuSetStatus": "Angi status",
             "contextMenuShowProduct": "Vis produkt",
             "discountWarning": {
                 "textCheckRefundAmount": "Vennligst sjekk og oppdater refusjonsbeløpet",
@@ -4058,7 +4823,9 @@
                 "textOrderHasDiscount": "Denne bestillingen har kampanje- eller kredittartikler:"
             },
             "placeholderSearchBarItem": "Søk etter element...",
-            "textNoItemFound": "Ingen gjenstander funnet",
+            "tooltipItemProcessed": "Returnerte eller avviste varer kan ikke fjernes.",
+            "tooltipRemoveAllItems": "En retur krever minst ett element. Slett returen i stedet.",
+            "tooltipReturnClosed": "Lukkede avkastninger kan ikke lenger endres.",
             "tooltipSuggestedPrice": "Produktets refusjonspris påvirkes av kampanjer.<br>Foreslått pris: {price}"
         },
         "returnModal": {
@@ -4070,15 +4837,33 @@
             "columnReturnQuantity": "Returantall",
             "includesShippingCosts": "Inkludert fraktkostnader",
             "messageErrorNoItemHasQuantity": "Bør ha minst 1 linjeelement har et antall mer enn 0 for å opprette en retur",
+            "messageErrorReturnQuantity": "Velg et helt returantall mellom 1 og tilgjengelig antall for hver valgt vare.",
             "messagePreventAddItem": "Denne varen er allerede en del av returen, eller statusen er Kansellert, Returnert eller Returnert delvis.",
             "placeholderComment": "Skriv inn kommentar...",
-            "subtitle": "Retur #{returnNumber} ({state}) opprettet på {time} av {user}",
             "title": "Returner varer",
-            "titleEmptyState": "Ingen akseptable elementer lagt til"
+            "titleAddItems": "Legg til elementer"
+        },
+        "selectReturnItemsModal": {
+            "columnAmount": "Beløp",
+            "columnAvailable": "Tilgjengelig for retur",
+            "columnProduct": "Produkt",
+            "columnUnitPrice": "Enhetspris",
+            "labelReturnReason": "Returgrunn",
+            "labelSelectAll": "Velg alle kvalifiserte varer",
+            "placeholderReturnReason": "Velg en returårsak",
+            "title": "Velg varer som skal returneres fra bestilling {orderNumber}",
+            "tooltipAlreadyInReturn": "Dette elementet er allerede lagt til. Rediger eller fjern den fra returen i returoversikten.",
+            "tooltipAlreadyReturned": "Det er ingen mengde igjen å returnere for denne varen.",
+            "tooltipCancelled": "Denne varen ble kansellert og kan ikke returneres."
+        },
+        "selfServiceAnnouncement": {
+            "buttonReviewSettings": "Gjennomgå innstillinger",
+            "text": "Gå gjennom returårsaker og kvalifiseringsinnstillinger for å sikre at returer fungerer som forventet for kundene dine.",
+            "title": "Nye returinnstillinger tilgjengelig"
         },
         "setStatusModal": {
+            "buttonUpdateStatus": "Oppdater status",
             "labelStatus": "Status",
-            "positions": "{quantity} stillinger",
             "title": "Angi status - Ingen elementer valgt | Angi status - {content} | Angi status - {content} posisjoner"
         },
         "tabReturns": "Returnerer"

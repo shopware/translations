@@ -11,6 +11,9 @@
         }
     },
     "commercial": {
+        "b2b": {
+            "backToCustomerDetails": "Asiakkaan tiedot"
+        },
         "checkout-sweetener": {
             "activateAiCopilot": "Aktivoi AI Copilotin luomat kassaviestit",
             "availabilityRule": "Saatavuussääntö",
@@ -61,7 +64,8 @@
                     "labelPlans": "Tilaussuunnitelmat",
                     "placeholderPlans": "Valitse tilaussuunnitelmat...",
                     "title": "Tilaukset"
-                }
+                },
+                "deleteWarning": "Poistaminen peruuttaa {count} -tilauksen, kun se on seuraavana eräänä, ja asiakas saa peruutussähköpostin. | Poistaminen peruuttaa {count} -tilaukset, kun ne ovat seuraavan kerran erääntyneet, ja jokainen asiakas saa peruutussähköpostin."
             },
             "settings": {
                 "activeLabel": "Aktiivinen",
@@ -302,7 +306,9 @@
         "businessEvents": {
             "budget_management_budget_notification": "Budjetti-ilmoitus",
             "checkout_order_return_created": "Tilauksen palautus luotu",
+            "checkout_order_return_label_available": "Palautuslähetystarra saatavilla",
             "checkout_subscription_placed": "Tilaus luotu",
+            "order_approval_pending_order_line_items_changed": "Odottavat tilauskohteet muutettu",
             "order_approval_pending_order_requested": "Pyydetty odottava tilaus",
             "quote_admin_requested": "Lainaus järjestelmänvalvoja pyysi",
             "quote_change_request": "Tarjouksen muutospyyntö",
@@ -312,9 +318,11 @@
             "state_enter_b2b_components_pending_order_state_declined": "Odottava tilaus hylätty",
             "state_enter_b2b_components_pending_order_state_ordered": "Odottava tilaus tilattu",
             "state_enter_order_return_state_cancelled": "Tilauksen palautus siirtyy tilaan peruutettu",
+            "state_enter_order_return_state_declined": "Palautus siirtyy tilaan hylätty",
             "state_enter_order_return_state_done": "Tilauksen palautus siirtyy tilaan valmis",
             "state_enter_order_return_state_in_progress": "Tilauksen palautus siirtyy tilaan käynnissä",
             "state_enter_order_return_state_open": "Tilauksen palautus siirtyy tilaan auki",
+            "state_enter_order_return_state_requested": "Palautus syöttää pyydetyn tilan",
             "state_enter_quote_state_accepted": "Tarjous siirtyy tilaan hyväksytty",
             "state_enter_quote_state_declined": "Tarjous siirtyy tilaan hylätty",
             "state_enter_quote_state_draft": "Tarjous siirtyy tilaluonnokseen",
@@ -328,9 +336,11 @@
             "state_enter_subscription_state_flagged_cancelled": "Tilaus siirtyy tilaan, joka on merkitty peruutettavaksi",
             "state_enter_subscription_state_paused": "Tilaus siirtyy tilaan keskeytetty",
             "state_leave_order_return_state_cancelled": "Tilauksen palautus jättää tilan peruutettuna",
+            "state_leave_order_return_state_declined": "Palautuslähteiden tila hylätty",
             "state_leave_order_return_state_done": "Tilauksen palautus jättää tilan valmiiksi",
             "state_leave_order_return_state_in_progress": "Tilauksen palautus jättää tilan käynnissä",
             "state_leave_order_return_state_open": "Tilauksen palautus jättää tilan auki",
+            "state_leave_order_return_state_requested": "Palautus jättää tilan pyydetyn",
             "state_leave_quote_state_accepted": "Tarjous jättää tilan hyväksytyksi",
             "state_leave_quote_state_declined": "Tarjous jättää tilan hylätyksi",
             "state_leave_quote_state_draft": "Tarjous jättää tilaluonnoksen",
@@ -353,13 +363,15 @@
             "bundle": "Paketti | Paketit",
             "bundle_item": "Pakettikohde | Pakettituotteet",
             "export_assistant": "Vientiavustaja",
+            "order_return": "Palautus | Palautukset",
             "quote": "Lainaus | Lainaukset",
             "quote_line_item": "Tarjousrivikohde | Lainausrivikohteet",
             "search_assistant": "AI Copilot",
             "spatial_scene": "Kohtaukset",
             "subscription": "Tilaus",
             "subscription_interval": "Tilausväli",
-            "subscription_plan": "Tilaussuunnitelma"
+            "subscription_plan": "Tilaussuunnitelma",
+            "system_config": "Järjestelmän kokoonpano | Järjestelmän kokoonpano"
         },
         "error-codes": {
             "ADVANCED_SEARCH_ACTION_NAME_DUPLICATED": "Tätä nimeä on jo käytetty toisessa toiminnossa",
@@ -374,8 +386,27 @@
             "BUDGET_REVIEWER_ROLE_REQUIRED": "Tämä kenttä on pakollinen, kun tilauksen hyväksyminen on käytössä.",
             "BUDGET_TRIGGER_VALUE_INVALID": "Anna kelvollinen arvo tälle laukaisutyypille.",
             "BUDGET_TRIGGER_VALUE_REQUIRED": "Tämä kenttä on pakollinen, kun ilmoitukset on otettu käyttöön.",
+            "CANNOT_AGGREGATION_ORDER_RETURN": "Asiakasvaihtuvuutta ei voitu laskea.",
+            "INVALID_RETURN_ITEM_STATES": "Valittujen kohteiden tilaa ei voi muuttaa.",
+            "ORDER_RETURN_NOT_FOUND": "Palautusta ei löytynyt.",
+            "ORDER_RETURN__CUSTOMER_NOT_FOUND": "Asiakasta ei löytynyt.",
+            "ORDER_RETURN__LINE_ITEM_IN_RETURN": "Tämä tuote on osa palautusta, eikä sitä voi muuttaa.",
+            "ORDER_RETURN__LINE_ITEM_NOT_RETURNABLE": "Yhtä tuotetta ei voi palauttaa.",
+            "ORDER_RETURN__ORDER_LINE_ITEM_NOT_FOUND": "Yhtä tilauksen kohteista ei löytynyt.",
+            "ORDER_RETURN__ORDER_NOT_FOUND": "Tilausta ei löytynyt.",
+            "ORDER_RETURN__RETURN_ALREADY_ACTIVE": "Tällä tilauksella on jo avoin palautus.",
+            "ORDER_RETURN__RETURN_ALREADY_PROCESSED": "Tätä palautusta käsitellään jo, eikä sen tuotteita voida enää vapauttaa.",
+            "ORDER_RETURN__RETURN_ITEMS_REQUIRED": "Palautus vaatii vähintään yhden tuotteen.",
+            "ORDER_RETURN__RETURN_ITEM_ALREADY_PROCESSED": "Käsiteltyjä tuotteita ei voi enää poistaa palautuksesta.",
+            "ORDER_RETURN__RETURN_LINE_ITEM_NOT_FOUND": "Yhtä palautuskohdetta ei löytynyt.",
+            "ORDER_RETURN__RETURN_NOT_EDITABLE": "Suljettuja palautuksia ei voi enää muokata.",
+            "ORDER_RETURN__RETURN_QUANTITY_EXCEEDED": "Palautusmäärä ylittää palautettavaksi käytettävissä olevan määrän.",
+            "ORDER_RETURN__RETURN_REASON_NOT_FOUND": "Valittu palautussyy ei ole enää olemassa.",
+            "ORDER_RETURN__RETURN_SNAPSHOTS_MISSING": "Tämä palautus luotiin ennen nimikkeen tilojen tallentamista, joten sen kohteita ei voida vapauttaa automaattisesti.",
+            "ORDER_RETURN__RETURN_TERMINAL": "Tämä paluu on jo suljettu.",
             "ORGANIZATION_UNIT_FIELD_REQUIRED": "Tämä kenttä ei saa olla tyhjä.",
             "ORGANIZATION_UNIT_INVALID_EMAIL": "Anna kelvollinen sähköpostiosoite.",
+            "PARTIAL_CANCELLATION_NO_RETURNED_ITEMS": "Palautuksessa ei ole palautettuja tuotteita osittaista peruutusta varten.",
             "SHOPPING_LIST_FIELD_REQUIRED": "Tämä kenttä ei saa olla tyhjä."
         },
         "sw-condition": {
@@ -383,11 +414,14 @@
                 "cartHasSubscriptionLineItemRule": "Rivikohde on tilaus",
                 "lineItemIsBundleItemRule": "Tuote on pakettikohde",
                 "lineItemOfBundleRule": "Valitun paketin kohde",
+                "orderReturnDaysSinceStatusRule": "Palautustilasta kulunut aika",
+                "orderReturnStatusRule": "Palautuksen tila",
                 "subscriptionCartRule": "Tilausostoskori",
                 "subscriptionIntervalRule": "Tilausväli",
                 "subscriptionPlanRule": "Tilaussuunnitelma"
             },
             "group": {
+                "return": "Paluu",
                 "subscription": "Tilaus"
             }
         },
@@ -887,6 +921,107 @@
                 }
             }
         }
+    },
+    "sw-b2b-categories-management-card": {
+        "addPlaceholder": "Lisää luokka...",
+        "assignmentDocumentType": "Asiakirjan tyyppi: {type}",
+        "assignmentHelpText": "Järjestelmäluokat määritetään automaattisesti asiakirjatyypin perusteella, ja ne koskevat kaikkia asiakirjaportaaleja. Paikalliset luokat määritetään manuaalisesti.",
+        "assignmentManual": "Manuaalisesti",
+        "assignmentsWarningDelete": "Tämä luokka on tällä hetkellä määritetty {count} -tiedostolle. Voit määrittää sen uudelleen ennen luokan poistamista. Muussa tapauksessa tämä tehtävä poistetaan. | Tämä luokka on tällä hetkellä määritetty {count} -tiedostoille. Voit määrittää ne uudelleen ennen luokan poistamista. Muussa tapauksessa nämä tehtävät poistetaan.",
+        "assignmentsWarningDisable": "Tämä luokka on tällä hetkellä määritetty {count} -tiedostolle. Voit määrittää sen uudelleen ennen luokan poistamista käytöstä. Muussa tapauksessa tämä tehtävä poistetaan. | Tämä luokka on tällä hetkellä määritetty {count} -tiedostoille. Voit määrittää ne uudelleen ennen luokan poistamista käytöstä. Muussa tapauksessa nämä tehtävät poistetaan.",
+        "autoRenamedTooltip": "Jälkiliite ”(1)” lisättiin automaattisesti, kun saman niminen yleinen luokka luotiin. Voit nimetä paikallisen luokan uudelleen manuaalisesti.",
+        "cardSubtitle": "Käytettävissä kaikille asiakkaille, joiden Asiakirjaportaali on käytössä.",
+        "cardTitle": "Hallitse globaaleja luokkia",
+        "columnAssignment": "Tehtävä",
+        "columnCategory": "Luokka",
+        "columnCreatedAt": "Luotu klo",
+        "columnCreatedBy": "Luonut",
+        "columnFileAssignments": "Tiedostojen määritykset",
+        "columnSource": "Lähde",
+        "columnUpdatedAt": "Viimeksi päivitetty",
+        "createSuccess": "Luokka luotu",
+        "createdByCustomer": "Asiakas",
+        "createdBySystem": "Järjestelmä",
+        "createdByUnknown": "Tuntematon",
+        "deleteError": "Luokkaa ei voitu poistaa",
+        "deletePromptGlobal": "Haluatko varmasti poistaa yleisen luokan ”{name}”? Tämä luokka on tällä hetkellä kaikkien asiakkaiden käytettävissä, joiden Asiakirjaportaali on käytössä. Sen poistaminen poistaa luokan kaikista asiakirjaportaaleista ja kaikki tiedostomääritykset poistetaan myös.",
+        "deletePromptLocal": "Haluatko varmasti poistaa luokan ”{name}”?",
+        "deleteSuccess": "Luokka poistettu",
+        "deleteTitle": "Poista luokka",
+        "disable": "Poista käytöstä",
+        "disablePromptGlobal": "Haluatko varmasti poistaa globaalin luokan ”{name}” käytöstä? Tämä luokka on tällä hetkellä kaikkien asiakkaiden käytettävissä, joiden Asiakirjaportaali on käytössä. Se piilotetaan kaikista asiakasportaaleista ja kaikki tiedostomääritykset poistetaan.",
+        "disablePromptLocal": "Haluatko varmasti poistaa luokan ”{name}” käytöstä? Se piilotetaan tälle asiakkaalle, eikä sitä voida enää määrittää tiedostoihin.",
+        "disableSuccess": "Luokka on poistettu käytöstä",
+        "disableTitle": "Poista luokka käytöstä",
+        "documentTypes": {
+            "credit_note": "hyvityslaskut",
+            "delivery_note": "lähetysasiakirjat",
+            "invoice": "lasku",
+            "partial_cancellation": "osittainen peruutus",
+            "quotes": "lainata",
+            "storno": "peruutuslasku"
+        },
+        "enableLabel": "Ota luokka käyttöön",
+        "enableSuccess": "Luokka käytössä",
+        "globalDeleteTooltip": "Yleiset luokat voidaan poistaa vain Yleisasetuksissa",
+        "hiddenTooltipGlobal": "Tämä luokka on piilotettu kaikille asiakkaille. Avaa se pikavalikossa, jotta se näkyy uudelleen.",
+        "hiddenTooltipLocal": "Tämä luokka on piilotettu tälle asiakkaalle. Avaa se pikavalikossa, jotta se näkyy uudelleen.",
+        "loadError": "Luokkia ei voitu ladata",
+        "nameExistsError": "Luokka, jolla on tämä nimi, on jo olemassa. Ole hyvä ja valitse toinen nimi.",
+        "nameLabel": "Luokan nimi",
+        "namePlaceholder": "Anna luokan nimi",
+        "reassignCategoryLabel": "Luokka",
+        "reassignCategoryPlaceholder": "Valitse luokka",
+        "reassignFiles": "Määritä tiedostot uudelleen",
+        "rename": "Nimeä uudelleen",
+        "renameSuccess": "Luokka nimettiin uudelleen",
+        "renameTitle": "Nimeä kategoria uudelleen \"{name}”",
+        "saveError": "Luokkaa ei voitu tallentaa",
+        "sourceGlobal": "Maailmanlaajuinen",
+        "sourceLocal": "Paikallinen",
+        "sourceSystem": "Järjestelmä",
+        "systemDeleteTooltip": "Järjestelmäluokkia ei voi poistaa",
+        "systemDisableTooltip": "Järjestelmäluokkia ei voi poistaa käytöstä"
+    },
+    "sw-b2b-folders-management-card": {
+        "cardSubtitle": "Hallitse kaikkien asiakirjaportaalien kansioita. Muutokset koskevat automaattisesti olemassa olevia ja uusia portaaleja.",
+        "cardTitle": "Hallitse yleisiä kansioita",
+        "columnCreatedAt": "Luotu klo",
+        "columnCreatedBy": "Luonut",
+        "columnName": "Kansion nimi",
+        "columnUpdatedAt": "Viimeksi päivitetty",
+        "create": "Luo",
+        "createButton": "Luo uusi kansio",
+        "createDescription": "Tämä kansio lisätään kaikkiin olemassa oleviin ja uusiin asiakirjaportaaleihin.",
+        "createSubfolder": "Luo uusi alikansio",
+        "createSubfolderDescription": "Tämä alikansio lisätään kaikkiin olemassa oleviin ja uusiin asiakirjaportaaleihin.",
+        "createSubfolderTitle": "Luo uusi yleinen alikansio",
+        "createSuccess": "Kansio luotu",
+        "createTitle": "Luo uusi yleinen kansio",
+        "deleteChildrenTooltip": "Poista kaikki alikansiot ennen pääkansion poistamista.",
+        "deleteError": "Kansiota ei voitu poistaa",
+        "deletePrompt": "Haluatko varmasti poistaa tämän yleisen kansion? Se poistetaan kaikista olemassa olevista asiakirjaportaaleista. Paikallisia tiedostoja tai alikansioita sisältävistä kansioista tulee paikallisia kansioita, eikä niitä poisteta.",
+        "deleteRestrictedError": "Tätä kansiota ei voi poistaa, kun se sisältää alikansioita",
+        "deleteSuccess": "Kansio poistettu",
+        "deleteTitle": "Poista yleinen kansio ”{name}”?",
+        "emptyStateDescription": "Hallitse yleisiä kansioita täällä.",
+        "emptyStateTitle": "Ei vielä globaaleja kansioita",
+        "loadError": "Yleisiä kansioita ei voitu ladata",
+        "nameLabel": "Kansion nimi",
+        "namePlaceholder": "Anna kansion nimi...",
+        "nameReservedError": "Kansiota nimeltä{name}ei voi luoda ensimmäisellä hierarkiatasolla.",
+        "nameTakenByFoldersError": "Kansio nimeltä ”{name}” on jo olemassa olevissa asiakirjaportaaleissa tällä tasolla.",
+        "nameTakenError": "Kansio, jolla on tämä nimi, on jo olemassa samalla hierarkiatasolla.",
+        "noResultsDescription": "Kokeile toista hakutermiä.",
+        "noResultsTitle": "Kansioita ei löytynyt",
+        "rename": "Nimeä uudelleen",
+        "renameDescription": "Päivitettyä kansion nimeä käytetään kaikissa olemassa olevissa ja uusissa asiakirjaportaaleissa.",
+        "renameSuccess": "Kansio nimettiin uudelleen",
+        "renameTitle": "Nimeä yleinen kansio uudelleen ”{name}”",
+        "renameWarning": "Tämä korvaa kansion nimen kaikissa olemassa olevissa asiakirjaportaaleissa.",
+        "saveError": "Kansiota ei voitu tallentaa",
+        "searchPlaceholder": "Hae globaaleista kansioista",
+        "toggleFolder": "Laajenna tai pienennä kansio ”{name}”"
     },
     "sw-budget": {
         "detail": {
@@ -1580,6 +1715,352 @@
             "columnOrganizationUnit": "Organisaatioyksiköt",
             "columnOrganizationUnitEmpty": "Ei yksikköä"
         },
+        "documentPortal": {
+            "activityList": {
+                "loadingLabel": "Ladataan aktiviteetteja…"
+            },
+            "archive": {
+                "cancel": "Peruuta lataus",
+                "cancelMessage": "Haluatko varmasti peruuttaa tämän ZIP-tiedoston valmistelun?",
+                "cancelTitle": "Peruuta ZIP-valmistelu?",
+                "download": "Lataa",
+                "preparing": "ZIP-tiedoston valmistelu",
+                "ready": "ZIP-tiedosto on valmis"
+            },
+            "autoRenamedTooltip": "Jälkiliite ”(1)” lisättiin automaattisesti saman nimisen yleisen kansion luomisen jälkeen. Voit nimetä paikallisen kansion uudelleen manuaalisesti.",
+            "breadcrumb": {
+                "ariaLabel": "Kansioiden navigointi",
+                "rootLabel": "Yleiskatsaus"
+            },
+            "bulkDownloadError": "Valittuja asiakirjoja ei voitu ladata.",
+            "categoryColumn": "Luokka",
+            "categoryDeassignSuccess": "Luokkaehitys poistettu",
+            "categoryFilter": "Luokka",
+            "categoryFilterPlaceholder": "Luokka",
+            "categoryManagementSubtitle": "Muutokset tallennetaan automaattisesti ja tulevat voimaan välittömästi.",
+            "categoryManagementTitle": "Asiakirjaportaalin luokat",
+            "categoryReassignSuccess": "Tiedostoluokka päivitetty",
+            "contextMenu": {
+                "createSubfolder": "Luo uusi alikansio",
+                "download": "Lataa",
+                "jumpToSource": "Siirry lähteeseen",
+                "manageCategory": "Hallitse luokkaa",
+                "preview": "esikatselu",
+                "rename": "Nimeä uudelleen",
+                "showHistory": "Näytä historia"
+            },
+            "createFolder": "Luo kansio",
+            "createFolderError": "Kansiota ei voitu luoda",
+            "createFolderSuccess": "Kansio luotu",
+            "createFolderTitle": "Luo uusi kansio",
+            "createNewFolder": "Luo uusi kansio",
+            "createSubfolder": "Luo",
+            "createSubfolderSuccess": "Alikansio luotu",
+            "createSubfolderTitle": "Luo uusi alikansio kohtaan ”{name}”",
+            "createdAtColumn": "Luotu klo",
+            "createdByColumn": "Luonut",
+            "dateFilter": {
+                "currentMonth": "Kuluva kuukausi",
+                "currentYear": "Kuluva vuosi",
+                "last12Months": "Viimeiset 12 kuukautta",
+                "last3Months": "Viimeiset 3 kuukautta",
+                "last6Months": "Viimeiset 6 kuukautta",
+                "last7Days": "Viimeiset 7 päivää",
+                "lastYear": "Viime vuonna",
+                "placeholder": "Valitse ajanjakso",
+                "previousMonth": "Edellinen kuukausi",
+                "today": "Tänään",
+                "yesterday": "Eilen"
+            },
+            "deleteDocumentSuccess": "Tiedosto poistettu",
+            "deleteError": "”{name}” ei voitu poistaa",
+            "deleteFolderSuccess": "Kansio poistettu",
+            "deleteModal": {
+                "fileDescription": "Haluatko varmasti poistaa ”{name}”?",
+                "fileTitle": "Poista asiakirja",
+                "folderDescription": "Haluatko varmasti poistaa kansion ”{name}”? Tämä poistaa myös kaikki alikansiot ja sisältämät asiakirjat.",
+                "folderTitle": "Poista kansio"
+            },
+            "deselectItem": "Poista valinta {name}",
+            "deselectingItems": "Kohteiden valinnan poistaminen",
+            "downloadError": "”{name}” ei voitu ladata",
+            "downloadSelected": "Lataa valittu",
+            "duplicateError": "”{name}” ei voitu kopioida",
+            "duplicateSuccess": "Tiedosto kopioitu",
+            "editModal": {
+                "categoryLabel": "Luokka",
+                "categoryPlaceholder": "Valitse luokka...",
+                "fileFormatHelpText": "Tiedostomuoto tunnistetaan ladatun tiedoston laajennuksen perusteella. Jos havaittu muoto on virheellinen, voit silti muuttaa sitä manuaalisesti.",
+                "fileFormatLabel": "Tiedostomuoto",
+                "fileFormatPlaceholder": "Valitse tiedostomuoto...",
+                "fileNameCheckError": "Tiedoston nimeä ei voitu tarkistaa. Yritä uudelleen.",
+                "fileNameDuplicate": "Tiedosto, jolla on tämä nimi, on jo olemassa samalla hierarkiatasolla.",
+                "fileNameLabel": "Tiedoston nimi",
+                "fileSaveSuccess": "Tiedoston muutokset tallennettu",
+                "fileTitle": "Muokkaa tiedostoa",
+                "folderNameLabel": "Kansion nimi",
+                "folderSaveSuccess": "Kansion muutokset tallennettu",
+                "folderTitle": "Muokkaa kansiota",
+                "invalidCategoryReference": "Valittu luokka ei ole enää käytettävissä. Valitse toinen luokka.",
+                "notifications": {
+                    "adminRecipientsLabel": "Järjestelmänvalvojan käyttäjän vastaanottajat",
+                    "customerRecipientsLabel": "Asiakaskäyttäjän vastaanottajat",
+                    "enableHelpText": "Asiakirjan lataava käyttäjä saa aina sähköposti-ilmoituksen.",
+                    "enableLabel": "Ota ilmoitukset käyttöön",
+                    "recipientsLoadError": "Asiakkaan vastaanottajia ei voitu ladata. Yritä myöhemmin uudelleen.",
+                    "recipientsPlaceholder": "Valitse käyttäjät"
+                },
+                "relatedToLabel": "Liittyy",
+                "relatedToPlaceholder": "Valitse tilaus, tarjous tai palautus…",
+                "saveError": "Muutoksia ei voitu tallentaa"
+            },
+            "emptyState": {
+                "noResultsDescription": "Muokkaa suodattimia tai hakutermejäsi löytääksesi tuloksia.",
+                "noResultsHeadline": "Tuotteita ei löytynyt",
+                "searchInAllFolders": "Hae kaikista kansioista"
+            },
+            "fileFormatColumn": "Tiedostomuoto",
+            "fileFormatFilter": "Tiedostomuoto",
+            "fileNameExistsError": "Tiedosto, jolla on tämä nimi, on jo olemassa hierarkiatasolla",
+            "fileSizeColumn": "Tiedoston koko",
+            "filterButtonLabel": "Lisää suodattimia",
+            "filterCreatedAt": "Luotu klo",
+            "filterCreatedBy": "Luonut",
+            "filterCreatedByPlaceholder": "Valitse sisällöntuottaja",
+            "filterCurrency": "Valuutta",
+            "filterCurrencyPlaceholder": "Valitse valuutta",
+            "filterValue": "Arvo",
+            "filterValueEndClearLabel": "Tyhjennä loppuarvo",
+            "filterValueEndPlaceholder": "Loppuarvo",
+            "filterValueStartClearLabel": "Tyhjennä aloitusarvo",
+            "filterValueStartPlaceholder": "Aloitusarvo",
+            "filtersTitle": "Suodattimet",
+            "folderFileFormat": "Kansio",
+            "folderNameDuplicate": "Kansio, jolla on tämä nimi, on jo olemassa samalla hierarkiatasolla.",
+            "folderNameExistsError": "Tämän nimen omaava kansio on jo olemassa hierarkiatasolla",
+            "folderNameLabel": "Kansion nimi",
+            "folderNameRequired": "Anna kansion nimi.",
+            "globalFolderCannotMove": "Yleisiä kansioita ei voi siirtää",
+            "globalFolderDeleteTooltip": "Yleisiä kansioita ei voi poistaa",
+            "globalFolderTooltip": "Yleisiä kansioita ei voi nimetä uudelleen",
+            "invalidValueRange": "Aloitusarvon on oltava pienempi tai yhtä suuri kuin loppuarvo.",
+            "itemsSelected": "{count} kohde valittu | {count} kohteita valittu",
+            "lastUpdatedColumn": "Viimeksi päivitetty",
+            "leaveModal": {
+                "leave": "Poistu portaalista",
+                "message": "Poistuminen peruuttaa ZIP-tiedoston valmistelun. Lataus ei käynnisty.",
+                "stay": "Pysy portaalissa",
+                "title": "Poistu asiakirjaportaalista?"
+            },
+            "loadError": "Asiakirjaportaalin tietoja ei voitu ladata",
+            "loadMore": "Lataa lisää",
+            "loadingMore": "Ladataan lisää kohteita…",
+            "manageCategoryError": "Luokkaa ”{name}” ei voitu muuttaa",
+            "manageCategoryModal": {
+                "assignOption": "Määritä luokka valitulle kohteelle",
+                "assignSelectedItemsOption": "Määritä luokka valituille kohteille",
+                "bulkTitle": "Hallitse tiedostoluokkaa - {count} kohde | Hallitse tiedostoluokkaa - {count} kohteita",
+                "categoryLabel": "Luokka",
+                "categoryPlaceholder": "Valitse luokka",
+                "fileTitle": "Hallitse tiedoston luokkaa ”{name}”",
+                "noCategoryTooltip": "Tällä tiedostolla ei ole luokkaa poistettavaksi.",
+                "removeOption": "Poista luokka valitusta kohteesta",
+                "removeSelectedItemsOption": "Poista luokka valituista kohteista"
+            },
+            "manageFileCategories": "Hallitse tiedostoluokkia",
+            "moveError": "”{name}” ei voitu siirtää",
+            "moveSuccess": "”{name}” siirrettiin kohtaan ”{folder}”",
+            "nameColumn": "Nimi",
+            "navigationHistory": {
+                "backHistoryLabel": "Napsauta palataksesi takaisin",
+                "forwardHistoryLabel": "Napsauta siirtyäksesi eteenpäin"
+            },
+            "noAssignment": "Ei tehtävää",
+            "organizationUnitColumn": "Organisaatioyksikkö",
+            "previewError": "”{name}” ei voitu avata",
+            "relatedFolderHelpText": "Linkitä tämä kansio olemassa olevaan tilaukseen, tarjoukseen, palautukseen tai muuhun viittaukseen lisäkontekstin luomiseksi.",
+            "relatedFolderLabel": "Liittyy",
+            "relatedFolderPlaceholder": "Valitse olemassa oleva kansio",
+            "relatedToColumn": "Liittyy",
+            "relatedToFilter": "Liittyy",
+            "renameError": "”{name}” ei voitu nimetä uudelleen",
+            "renameModal": {
+                "fileNameLabel": "Tiedoston nimi",
+                "fileNameTakenError": "Tiedosto, jolla on tämä nimi, on jo olemassa samalla hierarkiatasolla.",
+                "fileTitle": "Nimeä tiedosto uudelleen ”{name}”",
+                "folderNameLabel": "Kansion nimi",
+                "folderNameTakenError": "Kansio, jolla on tämä nimi, on jo olemassa samalla hierarkiatasolla.",
+                "folderTitle": "Nimeä kansio uudelleen ”{name}”"
+            },
+            "renameSuccess": "”{name}” nimettiin uudelleen muotoon ”{newName}”",
+            "resetAllFilters": "Nollaa kaikki suodattimet",
+            "searchPlaceholder": "Haku",
+            "selectItem": "Valitse {name}",
+            "selectedFiles": "{count} valittu tiedosto | {count} valitut tiedostot",
+            "selectingItems": "Kohteiden valitseminen",
+            "settingsButtonLabel": "Asiakirjaportaalin asetukset",
+            "sidebar": {
+                "closeLabel": "Sulje tiedot",
+                "history": {
+                    "actions": {
+                        "document_create": "Luotu tiedosto",
+                        "document_delete": "Poistettu tiedosto",
+                        "document_download": "Ladattu tiedosto",
+                        "document_duplicate": "Luotu kaksoiskappaleella",
+                        "document_update": "Päivitetty tiedosto",
+                        "document_upload": "Ladattu tiedosto",
+                        "folder_create": "Luotu kansio",
+                        "folder_delete": "Poistettu kansio",
+                        "folder_update": "Päivitetty kansio"
+                    },
+                    "afterLabel": "Uusi arvo:",
+                    "beforeLabel": "Edellinen arvo:",
+                    "changesLabel": "Muutokset",
+                    "emptyStateDescription": "Tämän kohteen toiminnot näkyvät täällä.",
+                    "emptyStateHeadline": "Ei vielä historiaa",
+                    "fields": {
+                        "categoryId": "Luokka:",
+                        "createdBy": "Luonut:",
+                        "documentFormat": "Tiedostomuoto:",
+                        "fileExtension": "Tiedostopääte:",
+                        "fileName": "Tiedoston nimi:",
+                        "folderId": "Tiedosto siirretty:",
+                        "name": "Kansion nimi:",
+                        "parentId": "Kansio siirretty:",
+                        "relatedFolderId": "Liittyy:"
+                    },
+                    "reasonLabel": "Syy",
+                    "reasons": {
+                        "category_auto_assigned": "Määritetty globaalilla automaatiolla",
+                        "category_deactivated_global": "Luokka deaktivoitu yleisissä asetuksissa",
+                        "category_deactivated_local": "Luokka deaktivoitu paikallisissa asetuksissa",
+                        "category_deactivated_reassigned_global": "Luokka on poistettu käytöstä ja määritetty uudelleen yleisissä asetuksissa",
+                        "category_deactivated_reassigned_local": "Luokka on poistettu käytöstä ja määritetty uudelleen paikallisissa asetuksissa",
+                        "category_deleted_global": "Luokka poistettu yleisistä asetuksista",
+                        "category_deleted_local": "Luokka poistettu paikallisista asetuksista",
+                        "category_deleted_reassigned_global": "Luokka poistettu ja määritetty uudelleen yleisissä asetuksissa",
+                        "category_deleted_reassigned_local": "Luokka poistettu ja määritetty uudelleen paikallisissa asetuksissa",
+                        "category_name_conflict": "Luokka on nimetty uudelleen globaalin luokan nimeämisristiriidan vuoksi",
+                        "category_renamed_global": "Luokka nimettiin uudelleen yleisissä asetuksissa",
+                        "category_renamed_local": "Luokka nimettiin uudelleen paikallisissa asetuksissa",
+                        "file_name_conflict": "Tiedosto nimettiin uudelleen järjestelmätiedostojen nimeämisristiriidan vuoksi",
+                        "folder_created_global": "Kansio luotu yleisissä asetuksissa",
+                        "folder_name_conflict": "Kansio nimettiin uudelleen globaalin kansion nimeämisristiriidan vuoksi",
+                        "folder_released_global": "Yleinen kansio poistettu B2B-asetuksista. Säilytetään tässä asiakirjaportaalissa, koska se sisältää mukautettuja tiedostoja tai alikansioita.",
+                        "folder_renamed_global": "Kansio nimettiin uudelleen yleisissä asetuksissa"
+                    },
+                    "rootFolderLabel": "Yleiskatsaus",
+                    "unassignedLabel": "Ei tehtävää",
+                    "unknownActorLabel": "Tuntematon",
+                    "unknownReferenceLabel": "Viite ei ole käytettävissä"
+                },
+                "messageComposer": {
+                    "deliveryNotice": "Viestit lähetetään asiakkaalle välittömästi",
+                    "inputLabel": "Viesti",
+                    "label": "Viestin säveltäjä",
+                    "placeholder": "Kirjoita viesti...",
+                    "sendError": "Viestiäsi ei voitu lähettää. Yritä uudelleen.",
+                    "sendLabel": "Lähetä viesti"
+                },
+                "messages": {
+                    "emptyDescription": "Tämän kohteen viestit näkyvät täällä.",
+                    "emptyHeadline": "Ei vielä viestejä",
+                    "listLabel": "Viestit",
+                    "seenError": "Viestejä ei voitu merkitä luetuiksi. Avaa ne uudelleen yrittääksesi uudelleen.",
+                    "unreadLabel": "Lukematon viesti"
+                },
+                "metadata": {
+                    "additionalInformation": "Lisätiedot",
+                    "adminUserRecipients": "Järjestelmänvalvojan käyttäjän vastaanottajat",
+                    "customerUserRecipients": "Asiakaskäyttäjän vastaanottajat",
+                    "fileInformation": "Tiedoston tiedot",
+                    "folderInformation": "Kansion tiedot",
+                    "notificationRecipients": "Ilmoituksen vastaanottajat",
+                    "opensInNewTab": "Avautuu uudessa välilehdessä",
+                    "order": "Järjestys",
+                    "permissionDenied": "Sinulla ei ole lupaa tarkastella näitä tietoja.",
+                    "quote": "Lainaus",
+                    "referenceUnavailable": "Linkitetty tietue ei ole enää käytettävissä",
+                    "source": "Lähde"
+                },
+                "preview": {
+                    "openLabel": "Avaa {name} (avautuu uudessa välilehdessä tai lataa tiedoston)",
+                    "unavailableLabel": "Tiedoston esikatselua ei ole saatavilla"
+                },
+                "tabListLabel": "Kohteen tiedot",
+                "tabs": {
+                    "common": "Tietoa",
+                    "history": "Historia",
+                    "messages": "Viestit"
+                }
+            },
+            "sync": {
+                "available": "Uusia tai päivitettyjä asiakirjoja on saatavilla.",
+                "backToOverview": "Takaisin yleiskatsaukseen",
+                "checking": "Tarkistetaan päivityksiä...",
+                "current": "Kaikki asiakirjat ovat ajan tasalla.",
+                "error": "Päivityksiä ei voitu tarkistaa. Yritä uudelleen.",
+                "folder-gone": "Tämä kansio on poistettu.",
+                "refresh": "Päivitä",
+                "refreshing": "Asiakirjojen päivitys...",
+                "retry": "Yritä uudelleen",
+                "success": "Asiakirjat päivitettiin onnistuneesti."
+            },
+            "systemDocumentCannotMove": "Järjestelmätiedostoja ei voi siirtää",
+            "systemFileDeleteTooltip": "Järjestelmätiedostoja ei voi poistaa",
+            "systemFileDuplicateTooltip": "Järjestelmätiedostoja ei voi kopioida",
+            "systemFileRenameTooltip": "Järjestelmätiedostoja ei voi nimetä uudelleen",
+            "systemFolderCannotMove": "Järjestelmäkansioita ei voi siirtää",
+            "systemFolderDeleteTooltip": "Järjestelmäkansioita ei voi poistaa",
+            "systemFolderTooltip": "Järjestelmäkansioita ei voi nimetä uudelleen",
+            "tabLabel": "Asiakirjaportaali",
+            "toggleItem": "Laajenna tai pienennä {name}",
+            "treeTable": {
+                "general": {
+                    "treeHeadline": "Asiakirjat"
+                }
+            },
+            "uploadDocument": "Lataa tiedosto",
+            "uploadModal": {
+                "categoryLabel": "Luokka",
+                "categoryPlaceholder": "Valitse luokka...",
+                "createError": "”{name}” ladattiin, mutta sitä ei voitu lisätä asiakirjaportaaliin",
+                "documentUploadLabel": "Asiakirjan lataaminen",
+                "duplicateCheckError": "Tiedoston nimeä ei voitu tarkistaa. Yritä uudelleen.",
+                "duplicateNameError": "Tiedosto nimeltä ”{name}” on jo olemassa. Nimeä tiedosto uudelleen ja yritä uudelleen.",
+                "fileExtensionPlaceholder": "jpg",
+                "fileFormatHelpText": "Tiedostomuoto tunnistetaan ladatun tiedoston laajennuksen perusteella. Jos havaittu muoto on virheellinen, voit silti muuttaa sitä manuaalisesti.",
+                "fileFormatLabel": "Tiedostomuoto",
+                "fileFormatPlaceholder": "Valitse tiedostomuoto...",
+                "fileNameDuplicate": "Tässä kansiossa on jo tiedosto nimeltä ”{name}”.",
+                "fileNameLabel": "Tiedoston nimi",
+                "fileSizeError": "Tiedoston koko ei saa ylittää {limit}.",
+                "fileTypeError": "Tiedostomuotoa ei tueta. Lataa jokin seuraavista tiedostotyypeistä: {types}.",
+                "maxFileSizeHint": "Tiedoston enimmäiskoko on {limit}.",
+                "notifications": {
+                    "adminRecipientsLabel": "Järjestelmänvalvojan käyttäjän vastaanottajat",
+                    "customerRecipientsLabel": "Asiakaskäyttäjän vastaanottajat",
+                    "enableHelpText": "Asiakirjan lataava käyttäjä saa aina sähköposti-ilmoituksen.",
+                    "enableLabel": "Ota ilmoitukset käyttöön",
+                    "recipientsLoadError": "Asiakkaan vastaanottajia ei voitu ladata. Yritä uudelleen kytkeä ilmoitukset pois päältä ja käynnistä se uudelleen.",
+                    "recipientsPlaceholder": "Valitse käyttäjät"
+                },
+                "relatedToHelpText": "Linkittää asiakirjan tilauksen tai tarjouksen kansioon. Se pysyy arkistoidussa kansiossa, jota tarkastelet parhaillaan.",
+                "relatedToLabel": "Liittyy",
+                "relatedToPlaceholder": "Valitse tilaus, tarjous tai palautus…",
+                "submit": "Lataa",
+                "title": "Tiedoston lataus",
+                "uploadError": "Tiedoston lataamista ei voitu käynnistää",
+                "uploadFailedError": "”{name}” ei voitu ladata",
+                "urlLabel": "VERKKO-OSOITE"
+            },
+            "uploadOptionsLabel": "Näytä latausvaihtoehdot",
+            "uploadRefreshError": "Tiedosto ladattiin, mutta sen tietoja tai luetteloa ei voitu päivittää. Päivitä sivu yrittääksesi uudelleen.",
+            "uploadSuccess": "Tiedosto ladattu",
+            "valueColumn": "Arvo",
+            "zugferdEmbeddedPdf": "ZugFerd PDF",
+            "zugferdXml": "Extreme XML"
+        },
         "employee": {
             "assign": {
                 "clearSearch": "Tyhjennä haku",
@@ -1648,6 +2129,7 @@
             "labelSalesChannelInvitation": "Kutsuihin käytetty myyntikanava",
             "labelStatus": "Tila",
             "notification": {
+                "companyLoadFailed": "Yrityksiä ei voitu ladata.",
                 "existingEmployeeEmail": "Sähköpostiosoite on jo käytössä.",
                 "inviteFailedMessage": "Kutsua ei voitu lähettää.",
                 "inviteSuccessMessage": "Kutsu lähetettiin.",
@@ -1749,9 +2231,13 @@
                     "title": "Käyttöoikeudet",
                     "tooltipDependenciesTitle": "Lupa riippuu:",
                     "tree": {
+                        "groupHelpTexts": {
+                            "document_portal": "Käyttäjät, joilla on tämä rooli, voivat nähdä tietoja työntekijöistä ja heidän organisaatioyksiköistään, tilauksista, palautuksista ja tarjouksista vain Asiakirjaportaalissa."
+                        },
                         "groups": {
                             "approval_rule": "Hyväksyntäsääntöjen hallinta",
                             "budget": "Budjetin hallinta",
+                            "document_portal": "Asiakirjaportaali",
                             "employee": "Työntekijöiden johtaminen",
                             "order": "Tilaukset",
                             "organization_unit": "Organisaatioyksiköt",
@@ -1784,6 +2270,11 @@
                                 "read": {
                                     "all": "Näytä kaikki budjetit"
                                 }
+                            },
+                            "document_portal": {
+                                "create": "Lataa ja luo kohteita",
+                                "delete": "Poista kohteet",
+                                "update": "Muokkaa kohteita"
                             },
                             "employee": {
                                 "create": "Voi luoda työntekijöitä",
@@ -1827,6 +2318,7 @@
                             "pending_order": {
                                 "approve_decline": "Voi hyväksyä/hylätä odottavat tilaukset",
                                 "approve_decline_all": "Voi hyväksyä/hylätä kaikki odottavat tilaukset",
+                                "edit_items": "Vireillä olevien tilausten kohteiden muokkaaminen",
                                 "read_all": "Näyttää kaikki odottavat tilaukset"
                             },
                             "quote": {
@@ -1841,6 +2333,9 @@
                                 "request": "Voi pyytää tarjousta",
                                 "request_change": "Voi pyytää tarjouksen muuttamista",
                                 "request_line_item_price": "Pyydä tarjousrivin nimikkeen hinnan muutosta"
+                            },
+                            "return": {
+                                "manage": "Hallitse palautuksia"
                             },
                             "role": {
                                 "create": "Voi luoda rooleja",
@@ -1949,11 +2444,13 @@
             "accepted": "Hyväksytty",
             "adminRequested": "Järjestelmänvalvoja pyysi",
             "approved": "Hyväksytty",
+            "available": "Saatavilla",
             "budgetManagement": "Budjetin hallinta",
             "budgetNotification": "Budjetti-ilmoitus",
             "changeRequest": "Muutospyyntö",
             "created": "Luonut",
             "declined": "hylätty",
+            "documentPortal": "Asiakirjaportaali",
             "done": "Tehty",
             "draft": "Luonnos",
             "draftCreated": "Luonnos luotu",
@@ -1961,6 +2458,9 @@
             "expired": "Vanhentunut",
             "inReview": "Katsauksessa",
             "invite": "Kutsu",
+            "label": "Lähetystarra",
+            "lineItemsChanged": "Muutetut kohteet",
+            "notification": "Ilmoitus",
             "open": "Avaa",
             "orderApproval": "Tilauksen hyväksyminen",
             "orderReturn": "Tilauksen palautus",
@@ -2048,6 +2548,7 @@
     },
     "sw-flow-custom-event": {
         "flow-list": {
+            "document_portal_notification": "Asiakirjaportaali: ilmoitus",
             "employee_invite": "Uusi B2B-työntekijä kutsuttiin",
             "employee_recovery_request": "Työntekijä pyytää uutta salasanaa",
             "employee_status_changed": "B2B-työntekijän asema muuttunut",
@@ -2267,6 +2768,7 @@
             "emptyStateTiersTitle": "Volyymihinnoittelutasoja ei ole määritetty",
             "errorActionAmountRequired": "Toiminnon määrä -kenttä on pakollinen.",
             "errorCompanyAssignmentsRequired": "Vähintään yksi yritystoimeksianto vaaditaan, kun ”Yritysasiakkaat” on valittu.",
+            "errorCustomerGroupsRequired": "Vähintään yksi asiakasryhmä vaaditaan, kun ”Asiakasryhmät” on valittu.",
             "errorDiscountTypeRequired": "Alennustyyppi-kenttä on pakollinen.",
             "errorLoadingEntity": "Yksittäistä hinnoittelusääntöä ladattaessa tapahtui virhe.",
             "errorNameRequired": "Nimikenttä on pakollinen.",
@@ -2277,6 +2779,7 @@
             "errorValidFromRequired": "”Voimassa alkaen” -päivämäärä vaaditaan, kun voimassaoloalue on käytössä.",
             "errorValidUntilRequired": "”Voimassa vuoteen” -päivämäärä vaaditaan, kun voimassaoloalue on käytössä.",
             "helpTextApplyToAllProducts": "Jos se on käytössä, tätä hinnoittelusääntöä sovelletaan kaikkiin tuotteisiin. Muussa tapauksessa määritettyjä tuotesuodattimia käytetään.",
+            "helpTextAssignedCustomerGroups": "Vain valittujen asiakasryhmien asiakkaat saavat oikaistut hinnat.",
             "helpTextAssignedCustomers": "Vain valittujen kohteiden käyttäjät saavat oikaistut hinnat.",
             "helpTextAssignedTags": "Vain käyttäjät, joilla on valitut tunnisteet, saavat oikaistut hinnat.",
             "helpTextCanBeCombined": "Jos tämä on käytössä, tätä hinnoittelusääntöä voidaan soveltaa yhdessä muiden yksittäisten hinnoittelusääntöjen kanssa",
@@ -2292,6 +2795,7 @@
             "labelApplyToAllProducts": "Sovelletaan kaikkiin tuotteisiin",
             "labelCanBeCombined": "Voidaan yhdistää kaikkiin muihin yksittäisiin hinnoittelusääntöihin",
             "labelCombinationMode": "Yhdistelmätila",
+            "labelCustomerGroups": "Asiakasryhmät",
             "labelCustomers": "Asiakkaat",
             "labelDescription": "Kuvaus",
             "labelDiscountType": "Alennuksen tyyppi",
@@ -2308,10 +2812,12 @@
             "messageSaveSuccess": "Yksilöllinen hinnoittelu on säästynyt.",
             "messageValidationError": "Täytä kaikki vaaditut kentät oikein.",
             "optionBusinessCustomers": "Yritykset ja organisaatioyksiköt",
+            "optionCustomerGroups": "Asiakasryhmät",
             "optionCustomerTags": "Tunnisteet",
             "placeholderActionAmount": "Syötä summa...",
             "placeholderActionValue": "Anna toiminnon arvo...",
             "placeholderCombinationMode": "Valitse yhdistelmätila...",
+            "placeholderCustomerGroups": "Valitse asiakasryhmä...",
             "placeholderCustomers": "Valitse asiakkaat...",
             "placeholderDescription": "Kirjoita kuvaus...",
             "placeholderDiscountType": "Valitse alennustyyppi...",
@@ -2323,6 +2829,7 @@
             "placeholderValidUntil": "Valitse päivämäärä...",
             "scopeAllOrgUnits": "Kaikki valitut organisaatioyksiköt",
             "scopeWholeCompany": "Koko yritys valittu",
+            "sectionTitleAssignedCustomerGroups": "Määritetyt asiakasryhmät",
             "sectionTitleAssignedCustomers": "Määritetyt yritykset ja organisaatioyksiköt",
             "sectionTitleAssignedTags": "Määritetyt tunnisteet",
             "tabConditions": "Ehdot",
@@ -2338,6 +2845,10 @@
             "companyFilter": {
                 "label": "Kohdeasiakasyritys",
                 "placeholder": "Valitse asiakasyritys..."
+            },
+            "customerGroupFilter": {
+                "label": "Kohderyhmät",
+                "placeholder": "Valitse asiakasryhmät..."
             },
             "nameFilter": {
                 "label": "Nimi",
@@ -2370,6 +2881,7 @@
             "gridHeaderName": "Nimi",
             "gridHeaderPriority": "Etusija",
             "gridHeaderTargetCompany": "Kohdeasiakasyritys",
+            "gridHeaderTargetCustomerGroup": "Kohdeasiakasryhmä",
             "gridHeaderTargetTag": "Kohdeasiakastunniste",
             "gridHeaderValidFrom": "Voimassa",
             "gridHeaderValidUntil": "Voimassa kunnes",
@@ -2434,6 +2946,13 @@
                 "documentTypes": {
                     "partial_cancellation": "Osittainen peruutus"
                 }
+            }
+        },
+        "documentModal": {
+            "partialCancellation": {
+                "helpTextReturn": "Osittainen peruutus sisältää vain tuotteet ja tämän palautuksen hyvitetyn toimituksen. Kaikkien peruutusten yhteydessä se sisältää jokaisen täytetyn tai hyväksytyn palautuksen ja tilauksessa peruutetut tuotteet.",
+                "labelReturn": "Paluu",
+                "optionAllCancellations": "Kaikki tilauksen peruutukset"
             }
         }
     },
@@ -2633,6 +3152,9 @@
             "b2b_components_budget": {
                 "label": "Budjetin hallinta"
             },
+            "b2b_components_document_portal": {
+                "label": "Asiakirjaportaali"
+            },
             "b2b_components_organization": {
                 "label": "Organisaatioyksiköt"
             },
@@ -2666,6 +3188,9 @@
             },
             "quote": {
                 "label": "Tarjousten hallinta"
+            },
+            "return_management_settings": {
+                "label": "Palautukset"
             },
             "spatial_scene": {
                 "label": "Kohtauseditori"
@@ -2833,6 +3358,13 @@
                 "order": {
                     "returnNumber": "Palautusnumero"
                 },
+                "order_return": {
+                    "customerNumber": "Asiakasnumero",
+                    "email": "Sähköpostiosoite",
+                    "orderNumber": "Tilausnumero",
+                    "returnNumber": "Palautusnumero",
+                    "trackingCode": "Seurantanumero"
+                },
                 "quote": {
                     "company": "Yritys",
                     "customerNumber": "Asiakkaan numero",
@@ -2971,6 +3503,7 @@
             "messageEmptyDocument": "Asiakirjoja ei ole vielä lisätty",
             "messageEmptyItem": "Ei vielä lisättyjä tuotteita",
             "messageNoFoundItem": "Tuotteita ei löytynyt",
+            "messageQuoteDeleted": "Toinen käyttäjä poisti tämän lainauksen. Tallentamattomia muutoksia ei voi tallentaa.",
             "messageQuoteOutdated": "Tämän tarjouksen lähetti juuri toinen käyttäjä. Lataa sivu uudelleen nähdäksesi uusimman version.",
             "messageReopenSuccess": "Lainaus #{quoteNumber} avattiin onnistuneesti uudelleen",
             "messageResolved": "Viesti ratkaistu",
@@ -3274,6 +3807,12 @@
             "errorSpatialSceneDuplicated": "Kohtaus \"{name}\" on jo lisätty.",
             "spatialSceneLabel": "kohtaus"
         },
+        "serviceBanner": {
+            "askAdministrator": "Pyydä järjestelmänvalvojaa myöntämään käyttöoikeudet Shopware-palveluiden asetuksissa.",
+            "description": "Scene Editor on nyt saatavana Shopware-palveluna. Jos haluat siirtyä uuteen versioon, anna Palveluille vaaditut käyttöoikeudet. Kohtaukset, asetukset ja kokoonpanot siirretään automaattisesti.",
+            "linkLabel": "Myönnä käyttöoikeudet Shopware-palveluissa",
+            "title": "Vaihda uuteen kohtauseditoriin"
+        },
         "sidebar": {
             "base": {
                 "position": {
@@ -3567,6 +4106,11 @@
             "aisearchTab": "AI Copilot"
         }
     },
+    "sw-settings-b2b-components": {
+        "documentPortal": {
+            "tabLabel": "Asiakirjaportaali"
+        }
+    },
     "sw-settings-basic-information": {
         "captcha": {
             "label": {
@@ -3590,6 +4134,7 @@
         "registration": {
             "activateCheckbox": {
                 "budget_management_activate_feature": "Ota B2B-komponenttien budjettihallinta käyttöön",
+                "document_portal_activate_feature": "Ota käyttöön B2B-komponenttiasiakirjaportaali",
                 "employee_management_activate_feature": "Ota B2B-komponenttien työntekijöiden hallinta käyttöön",
                 "order_approval_activate_feature": "Ota B2B-komponenttitilauksen hyväksyntä käyttöön",
                 "organization_units_activate_feature": "Ota käyttöön B2B-komponenttiorganisaatioyksiköt",
@@ -3600,6 +4145,7 @@
             "activateHelptext": {
                 "features": {
                     "budget_management_activate_feature": "Budjetin hallinta",
+                    "document_portal_activate_feature": "Asiakirjaportaali",
                     "employee_management_activate_feature": "Työntekijöiden johtaminen",
                     "order_approval_activate_feature": "Tilauksen hyväksyminen",
                     "organization_units_activate_feature": "Organisaatioyksiköt",
@@ -3632,6 +4178,85 @@
         "typeHelpText": "Kaikki SSO-palveluntarjoajat eivät tue kaikkia käytettävissä olevia protokollia.\nTarkista etukäteen, onko valittu protokolla yhteensopiva haluamasi SSO-palveluntarjoajan kanssa.",
         "typeLabel": "protokolla",
         "typePlaceholder": "Valitse protokolla..."
+    },
+    "sw-settings-return-management": {
+        "general": {
+            "title": "Palautukset"
+        },
+        "notification": {
+            "eligibilityRuleNotFound": "Valittua palautuskelpoisuussääntöä ei enää ole. Valitse sääntö jokaiselle myyntikanavalle, jossa itsepalvelupalautukset on käytössä.",
+            "eligibilityRuleNotFoundForSalesChannel": "Myyntikanavalle \"{salesChannel}\" valittua palautuskelpoisuussääntöä ei enää ole. Valitse toinen sääntö.",
+            "eligibilityRuleRequired": "Valitse palautuskelpoisuussääntö jokaiselle myyntikanavalle, jossa itsepalvelupalautukset on käytössä.",
+            "eligibilityRuleRequiredForSalesChannel": "Itsepalvelupalautukset ovat käytössä myyntikanavassa \"{salesChannel}”, mutta palautuskelpoisuussääntöä ei ole valittu.",
+            "saveSuccess": "Palautusasetukset on tallennettu."
+        },
+        "reasonsCard": {
+            "buttonAddReason": "Lisää palautussyy",
+            "buttonRestoreInheritance": "Palauta perintö",
+            "columnActive": "Aktiivinen",
+            "columnPosition": "Asema",
+            "columnReason": "Syy",
+            "deleteModalText": "Haluatko varmasti poistaa palautussyyn ”{reason}”? Se ei ole enää käytettävissä uusille palautuksille. Tämä ei vaikuta olemassa oleviin tuottoihin, jotka jo käyttävät tätä syytä.",
+            "deleteModalTitle": "Poista palautussyy",
+            "errorDuplicateReason": "Palautussyy tällä nimellä on jo olemassa.",
+            "helpTextActive": "Aktiiviset palautussyyt näytetään asiakkaille ja ne voidaan valita uusille palautuksille. Syyn poistaminen käytöstä ei vaikuta olemassa oleviin palautuksiin.",
+            "messageDeleteError": "Palautussyytä ei voitu poistaa.",
+            "messageRestoreError": "Perinnöllisiä palautussyitä ei voitu palauttaa.",
+            "messageSaveError": "Palautussyitä ei voitu pelastaa.",
+            "placeholderReason": "Anna syy...",
+            "restoreModalText": "Haluatko varmasti palauttaa perinnön? Kaikki tämän myyntikanavan palautussyihin tehdyt mukautetut muutokset hylätään ja korvataan perityillä asetuksilla.",
+            "restoreModalTitle": "Palauta perinnölliset palautussyyt",
+            "subtitle": "Määritä syyt, miksi asiakkaat voivat valita yksittäisille tuotteille palautusta pyytäessään.",
+            "title": "Palautussyyt",
+            "tooltipAddReasonSystemLanguage": "Uusia palautussyitä voidaan lisätä vain järjestelmän oletuskielellä."
+        },
+        "returnableProductsCard": {
+            "addModalTitle": "Lisää palautusrajoitus",
+            "buttonAddRestriction": "Lisää rajoitus",
+            "buttonRestoreInheritance": "Palauta perintö",
+            "columnPosition": "Asema",
+            "columnPriority": "Prioriteetti",
+            "columnProductStream": "Dynaaminen tuoteryhmä",
+            "columnReason": "Rajoituksen syy",
+            "deleteModalText": "Haluatko varmasti poistaa {productStream}: n palautusrajoituksen? Jos tämän ryhmän tuotteet sisältyvät edellä mainittuihin palautettaviin tuotteisiin, niistä tulee jälleen palautuskelpoisia. Tämä ei vaikuta olemassa oleviin tuottoihin.",
+            "deleteModalTitle": "Poista palautusrajoitus",
+            "editModalTitle": "Muokkaa rajoitusta kohteelle {productStream}",
+            "emptyStateRestrictions": "Ei palautusrajoituksia vielä",
+            "helpTextMode": "Valitse, mitkä tuotteet asiakkaat voivat palauttaa itsepalvelun kautta. Järjestelmänvalvojat voivat silti palauttaa minkä tahansa tuotteen manuaalisesti.",
+            "helpTextReason": "Jos syytä ei ole ilmoitettu, asiakkaat näkevät yleisen viestin: ”Tämä tuote ei ole palautuskelpoinen.”",
+            "helpTextRestrictions": "Rajoitukset ohittavat yllä olevan palautettavan tuotevalikoiman. Jos tuote vastaa useita ryhmiä, korkeamman prioriteetin ryhmä ilmoittaa syyn.",
+            "hintReason": "Näytetään asiakkaille, kun tuote ei ole palautuskelpoinen.",
+            "labelMode": "Mitä tuotteita asiakkaat voivat palauttaa?",
+            "labelModeAll": "Kaikki tuotteet",
+            "labelModeProductStreams": "Vain valittujen dynaamisten tuoteryhmien tuotteet",
+            "labelProductStreams": "Dynaamiset tuoteryhmät",
+            "labelReason": "Rajoituksen syy",
+            "labelRestrictionProductStream": "Dynaamiset tuoteryhmät",
+            "messageDeleteError": "Palautusrajoitusta ei voitu poistaa.",
+            "messageRestoreError": "Perittyjä palautettavia tuotteita ei voitu palauttaa.",
+            "messageSaveAllSalesChannelsFirst": "Tallenna muutokset kaikille myyntikanaville ennen perinnön poistamista.",
+            "messageSaveError": "Palautettavia tuotteita ei voitu tallentaa.",
+            "placeholderProductStreams": "Valitse dynaamiset tuoteryhmät",
+            "placeholderReason": "esim. hygieniatuotteita ei voida palauttaa terveydellisistä syistä",
+            "placeholderRestrictionProductStream": "Valitse dynaaminen tuoteryhmä",
+            "restoreModalText": "Haluatko varmasti palauttaa perinnön? Kaikki tämän myyntikanavan palautettaviin tuotteisiin tehdyt mukautetut muutokset hylätään ja korvataan perityillä asetuksilla.",
+            "restoreModalTitle": "Palauta perityt palautettavat tuotteet",
+            "subtitleRestrictions": "Määritä tuoteryhmät, joita ei voi palauttaa, ja anna asiakkaille osoitettu syy.",
+            "textNoReason": "Ei syytä, yleinen viesti näytetään",
+            "title": "Palautettavat tuotteet",
+            "titleRestrictions": "Palautusrajoitukset",
+            "tooltipAddRestrictionInherited": "Rajoitukset periytyvät kaikista myyntikanavista. Poista perintö lisätäksesi rajoituksia tälle myyntikanavalle.",
+            "tooltipAddRestrictionSystemLanguage": "Uusia palautusrajoituksia voidaan lisätä vain järjestelmän oletuskielellä.",
+            "tooltipAlreadyRestricted": "Lisätty jo rajoitukseksi"
+        },
+        "settingsCard": {
+            "helpTextEnabled": "Kun tämä asetus on käytössä, asiakkaat voivat pyytää palautuksia myymälässä. Palautukset voidaan aina luoda manuaalisesti Hallinnossa.",
+            "hintEligibilityRule": "Valittu sääntö määrittää, milloin asiakkaat voivat pyytää palautusta myymälässä.",
+            "labelEligibilityRule": "Palautuskelpoisuussääntö",
+            "labelEnabled": "Salli asiakkaiden pyytää palautuksia",
+            "placeholderEligibilityRule": "Valitse sääntö...",
+            "title": "Itsepalvelupalautukset"
+        }
     },
     "sw-settings-search": {
         "notification": {
@@ -3848,6 +4473,8 @@
     "swag-b2b-features": {
         "budgetManagementDescription": "Asiakkaasi voivat määrittää ja hallita budjettirajoja hallitakseen paremmin organisaatioyksiköiden menoja.",
         "budgetManagementName": "Budjetit",
+        "documentPortalDescription": "Asiakkaasi voivat käyttää, ladata, ladata ja tehdä yhteistyötä yrityksen asiakirjojen kanssa yhdessä itsepalveluportaalissa.",
+        "documentPortalName": "Asiakirjaportaali",
         "employeeManagementDescription": "Asiakkaasi voivat luoda työntekijätilejä, joilla on rooleja ja käyttöoikeuksia yksittäisten tilausprosessien toteuttamiseksi.",
         "employeeManagementName": "Työntekijöiden johtaminen",
         "globalDefaults": {
@@ -3855,7 +4482,8 @@
             "description": "Valitse B2B-komponentit, jotka pitäisi oletusarvoisesti ottaa käyttöön vasta luoduille kaupallisille asiakkaille. Asiakkaan luomisen jälkeen tehtyjä muutoksia on hallittava vastaavissa yrityksen asetuksissa.",
             "emptyStateTitle": "B2B-komponentteja ei ole saatavilla",
             "loadErrorTitle": "B2B-komponentteja ei voitu ladata",
-            "saveSuccess": "Oletusarvoiset B2B-komponentit on tallennettu onnistuneesti."
+            "saveSuccess": "Oletusarvoiset B2B-komponentit on tallennettu onnistuneesti.",
+            "tabLabel": "Oletusarvoiset B2B-komponentit"
         },
         "individualPricingDescription": "Hallitse B2B-asiakkaiden yksittäisiä hinnoittelusääntöjä.",
         "individualPricingName": "Yksilöllinen hinnoittelu",
@@ -3873,6 +4501,7 @@
             "activateHelpText": {
                 "features": {
                     "BUDGET_MANAGEMENT": "Budjetin hallinta",
+                    "DOCUMENT_PORTAL": "Asiakirjaportaali",
                     "EMPLOYEE_MANAGEMENT": "Työntekijöiden johtaminen",
                     "ORDER_APPROVAL": "Tilauksen hyväksyminen",
                     "ORGANIZATION_UNITS": "Organisaatioyksiköt",
@@ -3968,50 +4597,183 @@
     "swag-return-management": {
         "changeStateModal": {
             "buttonUpdateStatus": "Päivitä",
+            "cancel": {
+                "button": "Peruuta palautus",
+                "description": "Haluatko varmasti peruuttaa palautuksen {returnNumber}? Kaikki hyvityshinnat asetetaan automaattisesti arvoon {price}. Kaikki tämän palautuksen kohteet asetetaan asetukseksi ”Peruutettu” ja alkuperäiset tilauskohteen tilat palautetaan edelliseen tilaansa.",
+                "descriptionWithoutRestore": "Haluatko varmasti peruuttaa palautuksen {returnNumber}? Kaikki hyvityshinnat asetetaan automaattisesti arvoon {price}. Kaikki tämän palautuksen kohteet asetetaan asetukseksi ”Peruutettu”.",
+                "title": "Peruuta palautus"
+            },
+            "decline": {
+                "button": "Vähennä",
+                "description": "Haluatko varmasti hylätä palautuksen {returnNumber}? Kaikki hyvityshinnat asetetaan automaattisesti arvoon {price}. Kaikki tämän palautuksen kohteet asetetaan ”Hylätty” ja alkuperäiset tilauskohteen tilat palautetaan edelliseen tilaansa.",
+                "descriptionWithoutRestore": "Haluatko varmasti hylätä palautuksen {returnNumber}? Kaikki hyvityshinnat asetetaan automaattisesti arvoon {price}. Kaikki tämän palautuksen kohteet asetetaan ”Hylätty”.",
+                "title": "Hylkää tuotto"
+            },
             "description": "Haluatko varmasti muuttaa tämän palautuksen tilan muotoon {state}?",
+            "finalize": {
+                "button": "Viimeistellä",
+                "description": "Luonnoksen viimeisteleminen tuo palautuksen asiakkaan saataville myymälässä.",
+                "title": "Viimeistele luonnos ja lähetä asiakkaalle"
+            },
+            "restoreHint": {
+                "action": "Kun olet vahvistanut tilauksen, avaa tilauksen yleinen välilehti ja aseta tuotteet takaisin Avoinna tai Lähetetty valitsemalla ”Aseta tuotteen tila”.",
+                "reason": "Palautuksen kohteiden aiempaa tilaa ei tallennettu, joten sitä ei voi palauttaa automaattisesti."
+            },
+            "restoreQuantities": "Palauta palautetut määrät tulevia palautuksia varten",
             "title": "Muuta tilaa"
         },
+        "condition": {
+            "daysSinceStatus": {
+                "statePlaceholder": "Palautuksen tila"
+            }
+        },
         "deleteLineItemModal": {
-            "description": "Tämä tuote on jo lisätty palautettavaksi. Haluatko todella poistaa sen tilauksesta ja palauttaa? | Nämä tuotteet on jo lisätty palautettavaksi. Haluatko todella poistaa ne tilauksesta ja palauttaa ne?"
+            "buttonDelete": "Poista kohde | Poista kohteet",
+            "description": "Tämä tuote on jo lisätty palautettavaksi. Haluatko todella poistaa sen tilauksesta ja palauttaa? | Nämä tuotteet on jo lisätty palautettavaksi. Haluatko todella poistaa ne tilauksesta ja palauttaa ne?",
+            "title": "Poista kohde | Poista kohteet"
         },
         "deleteReturnItemModal": {
-            "description": "Haluatko todella poistaa tämän tuotteen palautuksesta? | Haluatko todella poistaa nämä tuotteet palautuksesta?"
+            "description": "Haluatko todella poistaa tämän tuotteen palautuksesta? | Haluatko todella poistaa nämä tuotteet palautuksesta?",
+            "quantitiesRestored": "Alkuperäisen tilauksen nimikkeiden tilat palautetaan ja palautusmäärät voidaan käyttää tulevissa palautuksissa.",
+            "title": "Poista palautuskohde | Poista palautuskohteet"
         },
         "deleteReturnModal": {
             "confirmation": "Haluatko todella poistaa tämän palautuksen (#{returnNumber})?",
-            "warning": "Kohteiden tilaa ei päivitetä.<br>Tämä on tehtävä manuaalisesti."
+            "quantitiesRestored": "Palautusmäärät palautetaan automaattisesti ja niitä voidaan käyttää tulevissa palautuksissa.",
+            "title": "Poista palautus"
         },
         "detail": {
-            "buttonReturnItems": "Palauta tuotteet",
+            "buttonCreateReturn": "Luo palautus",
             "buttonSetStatus": "Aseta tila",
             "contextMenuSetStatus": "Aseta tila",
             "messageErrorCreateReturnModal": "Palautukseen voidaan lisätä vain fyysiset tuotteet ja mukautetut tuotteet, jotka eivät ole osa palautusta tai tilaa ei ole Peruutettu, Palautettu tai Palautettu osittain.",
             "messageErrorSetStatusModal": "Vain tuotekohde tai mukautettu tuote voi asettaa tilan",
-            "tooltipChangeItemStatusManually": "Tätä tuotetta ei ole nykyisessä tilauspalautuksessa tai se on jo poistettu tilauspalautuksesta. Päivitä sen tila (Avoinna tai Lähetetty) manuaalisesti"
+            "tooltipChangeItemStatusManually": "Tätä tuotetta ei ole nykyisessä tilauspalautuksessa tai se on jo poistettu tilauspalautuksesta. Päivitä sen tila (Avoinna tai Lähetetty) manuaalisesti",
+            "tooltipDeleteLineItemInReturn": "Tämä tuote on osa palautusta, eikä sitä voi poistaa. Poista se ensin palautuksesta.",
+            "tooltipDeleteSelectedItemsInReturn": "Jotkin valitut kohteet ovat osa palautusta, eikä niitä voi poistaa. Poista ne ensin palautuksesta.",
+            "tooltipReturnInProgress": "Tämän tilauksen palautus on jo käynnissä."
         },
         "documentConfig": {
             "helpTextPartialCancellation": "Osittaista peruutuslaskua ei voi luoda ilman laskua."
         },
+        "filters": {
+            "amountTotalFilter": {
+                "label": "Kokonaispalautus"
+            },
+            "customerNumberFilter": {
+                "label": "Asiakasnumero",
+                "placeholder": "Anna asiakasnumero..."
+            },
+            "returnCreatedAtFilter": {
+                "label": "Luotu klo"
+            },
+            "returnNumberFilter": {
+                "label": "Palautusnumero",
+                "placeholder": "Anna palautusnumero..."
+            },
+            "salesChannelFilter": {
+                "label": "Myyntikanavat",
+                "placeholder": "Valitse myyntikanavat..."
+            },
+            "stateFilter": {
+                "label": "Palautuksen tila",
+                "placeholder": "Valitse palautuksen tila..."
+            }
+        },
+        "general": {
+            "mainMenuItemGeneral": "Palautukset",
+            "placeholderSearchBar": "Hae kaikki palautukset..."
+        },
+        "itemDetailModal": {
+            "discountScope": {
+                "cart": "Alennus ostoskorista",
+                "delivery": "Alennus toimituskuluista",
+                "set": "Alennus sarjasta",
+                "setgroup": "Alennus määrätylle ryhmälle"
+            },
+            "errorItemNotAvailable": "Tämä tuote ei ole enää palautettavissa. Poista se palautuksesta.",
+            "errorQuantityExceeded": "Pienennä palautusmäärää arvoon {quantity} tai vähemmän.",
+            "hintAvailableQuantity": "Palautettavissa: {quantity}",
+            "hintReasonDeleted": "Tämä syy on poistettu, eikä sitä voi enää valita.",
+            "hintRefundAmountExceeded": "Palautussumma ylittää lasketun hyvityksen määrän.",
+            "labelCalculatedRefundAmount": "Laskennallinen palautusmäärä",
+            "labelDiscount": "Alennus \"{name}\" {value}",
+            "labelDiscountWithoutValue": "Alennus \"{name}”",
+            "labelDiscountsFromOrder": "Alennukset alkuperäisestä tilauksesta",
+            "labelReason": "Palautuksen syy",
+            "labelRefundAmount": "Palautuksen määrä",
+            "placeholderReason": "Valitse palautussyy",
+            "title": "Muokkaa palautuskohdetta {name}"
+        },
+        "list": {
+            "columnCustomerCompany": "Yritys",
+            "columnCustomerName": "Asiakkaan nimi",
+            "columnReturnAmountTotal": "Kokonaispalautus",
+            "columnReturnCreatedAt": "Luotu klo",
+            "columnReturnNumber": "Palautusnumero",
+            "columnReturnOrder": "Tilausnumero",
+            "columnReturnStatus": "Palautuksen tila",
+            "columnSalesChannel": "Myyntikanava",
+            "messageEmpty": {
+                "description": "Asiakkaiden tai ylläpitäjien luomat palautukset näkyvät täällä.",
+                "title": "Ei palautuksia vielä"
+            },
+            "textBulkDeleteConfirm": "Haluatko varmasti poistaa tämän palautuksen? Tämän palautuksen poistaminen ei päivitä tuotteen tilaa alkuperäisessä järjestyksessä. Saatat joutua säätämään niitä manuaalisesti. | Haluatko varmasti poistaa nämä {count} -palautukset? Näiden palautusten poistaminen ei päivitä alkuperäisten tilausten nimikkeiden tilaa. Saatat joutua säätämään niitä manuaalisesti.",
+            "textDeleteConfirm": "Haluatko varmasti poistaa palautuksen {orderReturnNumber}? Tämän palautuksen poistaminen ei päivitä tuotteen tilaa alkuperäisessä järjestyksessä. Saatat joutua säätämään niitä manuaalisesti.",
+            "textReturns": "Palautukset",
+            "titleSidebarItemRefresh": "Päivitä"
+        },
         "notification": {
+            "labelErrorItemStateChange": "Kohde tallennettiin, mutta sen tilaa ei voitu muuttaa: {message}",
+            "labelErrorItemStateChangeWithoutReason": "Kohde tallennettiin, mutta sen tilaa ei voitu muuttaa.",
             "labelErrorNoAction": "Tila ennallaan.",
+            "labelErrorRestoreCheck": "Tapahtui virhe tarkistettaessa, voidaanko kohteen tilat palauttaa: {message}",
+            "labelErrorRestoreCheckWithoutReason": "Tapahtui virhe tarkistettaessa, voidaanko kohteen tilat palauttaa.",
             "labelErrorStateChange": "Tilaa päivitettäessä tapahtui virhe: ",
+            "labelErrorStateChangeWithoutReason": "Tilaa päivitettäessä tapahtui virhe.",
+            "labelErrorUpdateItem": "Tuotetta ei voitu tallentaa: {message}",
+            "labelErrorUpdateItemWithoutReason": "Kohdetta ei voitu tallentaa.",
             "labelErrorUpdateRefund": "Hyvityssummaa päivitettäessä tapahtui virhe",
             "messageErrorLineItemQuantity": "Tilatun tuotteen määrän on oltava suurempi tai yhtä suuri kuin sen palautusmäärä: {returnQuantity}",
-            "requiredFields": "Täytä kaikki vaaditut kentät."
+            "messageErrorLoadReturnQuantities": "Palautusmääriä ei voitu ladata.",
+            "messageErrorLoadReturnReasons": "Palautussyitä ei voitu ladata.",
+            "messageErrorLoadReturnStates": "Palautustiloja ei voitu ladata."
         },
         "openReturnDetails": {
             "fieldComment": "kommentti",
-            "fieldTotalAmount": "Kokonaismäärä"
+            "fieldStatus": "Tila"
+        },
+        "orderList": {
+            "columnLatestReturn": "Viimeisin palautus",
+            "filterLatestReturn": "Palautuspäivä"
         },
         "returnCard": {
+            "buttonFinalizeDraft": "Viimeistele luonnos",
             "excludedTax": "Ilman arvonlisäveroa:",
             "generalTab": {
+                "headlineNotes": "Huomautuksia ja asiakastietoja",
                 "headlineOrderState": "Palautuksen tila",
-                "items": "(Ei esineitä) | ({total} tuote) | ({total} tuotteet)",
-                "labelComment": "kommentti",
+                "headlineShipping": "Toimitus",
+                "hintCustomerComment": "Näytetään asiakkaalle myymälässä.",
+                "hintInternalComment": "Näkyy vain hallinnossa.",
+                "labelCreatedAt": "Luotu klo",
+                "labelCreatedBy": "Luonut",
+                "labelCustomerComment": "Lisätiedot",
                 "labelGeneralInformation": "Yleistä tietoa",
-                "numberOfProducts": "Tuotteiden lukumäärä",
-                "placeholderComment": "Kirjoita kommentti..."
+                "labelInternalComment": "Sisäinen kommentti",
+                "labelLabelFormat": "Lähetystarran muoto",
+                "labelReturnLabel": "Lähetystarra",
+                "labelTotalItems": "Palautetut tuotteet yhteensä",
+                "labelTotalRefund": "Kokonaispalautus",
+                "labelTrackingCode": "Palautuksen seurantanumero",
+                "optionLabelFormatFile": "Tiedostot",
+                "optionLabelFormatUrl": "VERKKO-OSOITE",
+                "placeholderComment": "Kirjoita kommentti...",
+                "placeholderCustomerComment": "Lisää tietoja asiakkaalle...",
+                "placeholderInternalComment": "Lisää sisäinen kommentti...",
+                "placeholderLabelUrl": "Anna URL-osoite...",
+                "placeholderTrackingCode": "Anna seurantanumero...",
+                "tooltipStateSelectBlocked": "Toinen paluu on jo auki. Sulje se ennen palautuksen avaamista uudelleen."
             },
             "labelReturnCreated": "Palautuksen luonut {time} käyttäjältä {user}",
             "labelTitle": "Paluu #{returnNumber}",
@@ -4028,29 +4790,32 @@
             "summaryLabelAmount": "Yhteensä",
             "summaryLabelAmountTotal": "Kokonaispalautus sis. ALV",
             "summaryLabelAmountWithoutTaxes": "Palautus kokonaisuudessaan ilman arvonlisäveroa",
-            "summaryLabelShippingCosts": "plus toimituskulut",
-            "summaryLabelTaxes": "plus {taxRate}prosenttia alv"
+            "summaryLabelItemsSubtotal": "Kohteiden välisumma",
+            "summaryLabelRefundShippingCosts": "Hyvitä toimituskulut",
+            "summaryLabelTaxes": "plus {taxRate}prosenttia alv",
+            "tooltipFinalizeBlocked": "Toinen paluu on jo auki. Tätä luonnosta ei voida viimeistellä ennen kuin toinen palautus on saatu päätökseen.",
+            "tooltipFinalizeQuantitiesUnavailable": "Jotkut tuotteet eivät ole enää palautettavissa. Säädä palautusmäärät ennen luonnoksen viimeistelyä."
         },
         "returnFilter": {
             "label": "Palautuksen tila",
             "placeholder": "Valitse palautuksen tila..."
         },
         "returnItemGrid": {
-            "buttonSetStatus": "Aseta tila",
-            "buttonUpdateRefund": "Päivitä hyvitys",
+            "buttonAddItems": "Lisää kohteita",
+            "buttonRemoveFromReturn": "Poista palautuksesta",
+            "columnDiscounted": "Alennettu",
             "columnPriceGross": "Hinta (brutto)",
             "columnPriceNet": "Hinta (netto)",
             "columnPriceTaxFree": "Hinta (verovapaa)",
             "columnProductName": "Tuotteen nimi",
             "columnQuantity": "Määrä",
+            "columnReason": "Syy",
             "columnRefund": "Palautus",
             "columnStatus": "Tila",
             "columnSubTotal": "Välikumma",
             "columnTax": "ALV",
             "contextMenuDelete": "Poista palautuksesta",
             "contextMenuOpenReturnDetails": "Avaa kohteen tiedot",
-            "contextMenuReturn": "Palauta tuote",
-            "contextMenuSetStatus": "Aseta tila",
             "contextMenuShowProduct": "Näytä tuote",
             "discountWarning": {
                 "textCheckRefundAmount": "Tarkista ja päivitä hyvityksen määrä",
@@ -4058,7 +4823,9 @@
                 "textOrderHasDiscount": "Tässä tilauksessa on kampanja- tai hyvitystuotteita:"
             },
             "placeholderSearchBarItem": "Etsi kohde...",
-            "textNoItemFound": "Tuotteita ei löytynyt",
+            "tooltipItemProcessed": "Palautettuja tai hylättyjä tuotteita ei voi poistaa.",
+            "tooltipRemoveAllItems": "Palautus vaatii vähintään yhden tuotteen. Poista sen sijaan palautus.",
+            "tooltipReturnClosed": "Suljettuja palautuksia ei voi enää muuttaa.",
             "tooltipSuggestedPrice": "Tuotteen hyvityshintaan vaikuttavat tarjoukset.<br>Ehdotettu hinta: {price}"
         },
         "returnModal": {
@@ -4070,15 +4837,33 @@
             "columnReturnQuantity": "Palautusmäärä",
             "includesShippingCosts": "Sisältää toimituskulut",
             "messageErrorNoItemHasQuantity": "Palautuksen luomiseksi pitäisi olla vähintään 1 rivi, jonka määrä on suurempi kuin 0",
+            "messageErrorReturnQuantity": "Valitse koko palautusmäärä väliltä 1 ja käytettävissä oleva määrä kullekin valitulle tuotteelle.",
             "messagePreventAddItem": "Tämä tuote on jo osa palautusta tai sen tila on Peruutettu, Palautettu tai Palautettu osittain.",
             "placeholderComment": "Kirjoita kommentti...",
-            "subtitle": "Palauta #{returnNumber} ({state}), jonka {user}on luonut {time}",
             "title": "Palauta tuotteet",
-            "titleEmptyState": "Ei hyväksyttäviä kohteita lisätty"
+            "titleAddItems": "Lisää kohteita"
+        },
+        "selectReturnItemsModal": {
+            "columnAmount": "Määrä",
+            "columnAvailable": "Saatavilla palautettavaksi",
+            "columnProduct": "Tuote",
+            "columnUnitPrice": "Yksikköhinta",
+            "labelReturnReason": "Palautuksen syy",
+            "labelSelectAll": "Valitse kaikki kelvolliset kohteet",
+            "placeholderReturnReason": "Valitse palautussyy",
+            "title": "Valitse palautettavat tuotteet tilauksesta {orderNumber}",
+            "tooltipAlreadyInReturn": "Tämä kohta on jo lisätty. Muokkaa tai poista se palautuksen yleiskatsauksessa olevasta palautuksesta.",
+            "tooltipAlreadyReturned": "Tälle tuotteelle ei ole jäljellä palautettavaa määrää.",
+            "tooltipCancelled": "Tämä tuote on peruutettu eikä sitä voida palauttaa."
+        },
+        "selfServiceAnnouncement": {
+            "buttonReviewSettings": "Tarkista asetukset",
+            "text": "Tarkista palautussyyt ja kelpoisuusasetukset varmistaaksesi, että palautukset toimivat odotetulla tavalla asiakkaillesi.",
+            "title": "Uudet palautusasetukset käytettävissä"
         },
         "setStatusModal": {
+            "buttonUpdateStatus": "Päivitä tila",
             "labelStatus": "Tila",
-            "positions": "{quantity} -asemat",
             "title": "Aseta tila - Ei valittuja kohteita | Aseta tila - {content} | Aseta tila - {content} -paikat"
         },
         "tabReturns": "Palautukset"
