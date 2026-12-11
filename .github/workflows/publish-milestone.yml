@@ -62,7 +62,6 @@ jobs:
 
           if [ -z "${versions}" ]; then
             echo "No Shopware release to publish a milestone for."
-            exit 0
           fi
 
           for version in ${versions}; do
@@ -129,5 +128,47 @@ jobs:
               --target "${commit}" \
               --title "${tag} Translations" \
               --notes "All translations as of ${commit}, the last state before trunk moved on from Shopware ${version}." \
+              --latest=false
+          done
+
+          # The alias of a release line, for example v6.7, follows the newest milestone of that line and is replaced once a newer one exists
+          milestones=$(gh api "repos/${GITHUB_REPOSITORY}/releases" --paginate --jq '.[].tag_name' | grep -E '^v[0-9]+(\.[0-9]+){3}$' || true)
+
+          for line in $(printf '%s\n' ${milestones} | cut -d. -f1,2 | sort -u); do
+            newest=$(printf '%s\n' ${milestones} | grep -E "^${line//./\\.}\." | sort -V | tail -n1)
+            followed=$(gh release download "${line}" --repo "${GITHUB_REPOSITORY}" --pattern manifest.json --output - 2> /dev/null | jq -r '.shopwareVersion // empty' || true)
+
+            if [ "v${followed}" = "${newest}" ]; then
+              echo "Alias ${line} already follows ${newest}."
+              continue
+            fi
+
+            if [ "${DRY_RUN}" = "true" ]; then
+              echo "Dry run, alias ${line} would follow ${newest}."
+              continue
+            fi
+
+            alias_dir=$(mktemp -d)
+            gh release download "${newest}" --repo "${GITHUB_REPOSITORY}" --dir "${alias_dir}"
+            commit=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${newest}" --jq .sha)
+
+            notes="Newest translations of the Shopware ${line#v} line, currently those of ${newest}. This release is updated with every newer Shopware ${line#v} release."
+
+            # An existing alias is updated in place, because `translation:download --major` reads its manifest and must never find it missing
+            if gh release view "${line}" --repo "${GITHUB_REPOSITORY}" > /dev/null 2>&1; then
+              GH_TOKEN="${RELEASE_TOKEN}" gh api --method PATCH "repos/${GITHUB_REPOSITORY}/git/refs/tags/${line}" -f sha="${commit}" -F force=true > /dev/null
+              GH_TOKEN="${RELEASE_TOKEN}" gh release upload "${line}" "${alias_dir}/translations.zip" --repo "${GITHUB_REPOSITORY}" --clobber
+              GH_TOKEN="${RELEASE_TOKEN}" gh release upload "${line}" "${alias_dir}/manifest.json" --repo "${GITHUB_REPOSITORY}" --clobber
+              GH_TOKEN="${RELEASE_TOKEN}" gh release edit "${line}" --repo "${GITHUB_REPOSITORY}" --notes "${notes}"
+              continue
+            fi
+
+            GH_TOKEN="${RELEASE_TOKEN}" gh release create "${line}" \
+              "${alias_dir}/translations.zip" \
+              "${alias_dir}/manifest.json" \
+              --repo "${GITHUB_REPOSITORY}" \
+              --target "${commit}" \
+              --title "${line} Translations" \
+              --notes "${notes}" \
               --latest=false
           done
