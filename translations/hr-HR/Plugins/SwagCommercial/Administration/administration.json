@@ -11,6 +11,9 @@
         }
     },
     "commercial": {
+        "b2b": {
+            "backToCustomerDetails": "Podaci o kupcu"
+        },
         "checkout-sweetener": {
             "activateAiCopilot": "Aktivirajte AI Copilot generirane poruke za plaćanje",
             "availabilityRule": "Pravilo dostupnosti",
@@ -61,7 +64,8 @@
                     "labelPlans": "Pretplatnički planovi",
                     "placeholderPlans": "Odaberite pretplatničke planove...",
                     "title": "Pretplate"
-                }
+                },
+                "deleteWarning": "Brisanje otkazuje pretplatu {count} kada je sljedeći rok, a kupac prima e-poštu za otkazivanje. | Brisanjem se otkazuju pretplate {count} kada dospiju sljedeći rok, a svaki kupac prima e-poštu o otkazivanju."
             },
             "settings": {
                 "activeLabel": "Aktivan",
@@ -302,7 +306,9 @@
         "businessEvents": {
             "budget_management_budget_notification": "Obavijest o proračunu",
             "checkout_order_return_created": "Stvoren povrat narudžbe",
+            "checkout_order_return_label_available": "Dostupna naljepnica za povratnu dostavu",
             "checkout_subscription_placed": "Pretplata je stvorena",
+            "order_approval_pending_order_line_items_changed": "Izmijenjene stavke narudžbe na čekanju",
             "order_approval_pending_order_requested": "Zatražena narudžba na čekanju",
             "quote_admin_requested": "Zatražen je citat od administratora",
             "quote_change_request": "Zahtjev za promjenu ponude",
@@ -312,9 +318,11 @@
             "state_enter_b2b_components_pending_order_state_declined": "Narudžba na čekanju odbijena",
             "state_enter_b2b_components_pending_order_state_ordered": "Naručena narudžba na čekanju",
             "state_enter_order_return_state_cancelled": "Povrat narudžbe unosi status otkazan",
+            "state_enter_order_return_state_declined": "Povratak unosi status odbijen",
             "state_enter_order_return_state_done": "Povrat narudžbe unosi status završen",
             "state_enter_order_return_state_in_progress": "Povrat narudžbe ulazi u status u tijeku",
             "state_enter_order_return_state_open": "Povratak narudžbe ulazi u status otvoren",
+            "state_enter_order_return_state_requested": "Povratak unosi traženi status",
             "state_enter_quote_state_accepted": "Ponuda unosi status prihvaćen",
             "state_enter_quote_state_declined": "Ponuda unosi status odbijen",
             "state_enter_quote_state_draft": "Ponuda ulazi u nacrt statusa",
@@ -328,9 +336,11 @@
             "state_enter_subscription_state_flagged_cancelled": "Pretplata ulazi u status označen za otkazivanje",
             "state_enter_subscription_state_paused": "Pretplata ulazi u status pauzirano",
             "state_leave_order_return_state_cancelled": "Povratak narudžbe ostavlja status otkazanim",
+            "state_leave_order_return_state_declined": "Status povratnog ostavlja odbijen",
             "state_leave_order_return_state_done": "Povratak narudžbe ostavlja status gotov",
             "state_leave_order_return_state_in_progress": "Povrat narudžbe ostavlja status u tijeku",
             "state_leave_order_return_state_open": "Povratak narudžbe ostavlja status otvoren",
+            "state_leave_order_return_state_requested": "Zatražen status povratnog ostavlja",
             "state_leave_quote_state_accepted": "Ponuda ostavlja status prihvaćen",
             "state_leave_quote_state_declined": "Citat ostavlja status odbijen",
             "state_leave_quote_state_draft": "Citat ostavlja nacrt statusa",
@@ -353,13 +363,15 @@
             "bundle": "Paket | Paketi",
             "bundle_item": "Artikal u paketu | Predmeti paketa",
             "export_assistant": "Pomoćnik za izvoz",
+            "order_return": "Povratak | Povratak",
             "quote": "Citat | Citati",
             "quote_line_item": "Stavka linije ponude | Stavke linije ponude",
             "search_assistant": "AI kopilot",
             "spatial_scene": "Scene",
             "subscription": "Pretplata",
             "subscription_interval": "Interval pretplate",
-            "subscription_plan": "Plan pretplate"
+            "subscription_plan": "Plan pretplate",
+            "system_config": "Konfiguracija sustava | Konfiguracija sustava"
         },
         "error-codes": {
             "ADVANCED_SEARCH_ACTION_NAME_DUPLICATED": "Ovo ime je već korišteno u drugoj akciji",
@@ -374,8 +386,27 @@
             "BUDGET_REVIEWER_ROLE_REQUIRED": "Ovo polje je potrebno kada je omogućeno odobrenje narudžbe.",
             "BUDGET_TRIGGER_VALUE_INVALID": "Molimo unesite valjanu vrijednost za ovu vrstu okidača.",
             "BUDGET_TRIGGER_VALUE_REQUIRED": "Ovo polje je obavezno kada su obavijesti omogućene.",
+            "CANNOT_AGGREGATION_ORDER_RETURN": "Promet kupaca nije se mogao izračunati.",
+            "INVALID_RETURN_ITEM_STATES": "Status odabranih stavki ne može se mijenjati.",
+            "ORDER_RETURN_NOT_FOUND": "Povratak se nije mogao naći.",
+            "ORDER_RETURN__CUSTOMER_NOT_FOUND": "Kupac nije mogao biti pronađen.",
+            "ORDER_RETURN__LINE_ITEM_IN_RETURN": "Ova stavka je dio povratka i ne može se mijenjati.",
+            "ORDER_RETURN__LINE_ITEM_NOT_RETURNABLE": "Jedan od predmeta ne može se vratiti.",
+            "ORDER_RETURN__ORDER_LINE_ITEM_NOT_FOUND": "Jedna od artikala narudžbe nije pronađena.",
+            "ORDER_RETURN__ORDER_NOT_FOUND": "Naredba nije pronađena.",
+            "ORDER_RETURN__RETURN_ALREADY_ACTIVE": "Ova narudžba već ima otvoreni povratak.",
+            "ORDER_RETURN__RETURN_ALREADY_PROCESSED": "Ovaj povrat se već obrađuje i njegove stavke više se ne mogu objaviti.",
+            "ORDER_RETURN__RETURN_ITEMS_REQUIRED": "Za povrat je potreban barem jedan predmet.",
+            "ORDER_RETURN__RETURN_ITEM_ALREADY_PROCESSED": "Obrađene stavke više se ne mogu ukloniti iz povrata.",
+            "ORDER_RETURN__RETURN_LINE_ITEM_NOT_FOUND": "Jedan od vraćenih predmeta nije pronađen.",
+            "ORDER_RETURN__RETURN_NOT_EDITABLE": "Zatvoreni povrati više se ne mogu uređivati.",
+            "ORDER_RETURN__RETURN_QUANTITY_EXCEEDED": "Povratna količina premašuje količinu dostupnu za povrat.",
+            "ORDER_RETURN__RETURN_REASON_NOT_FOUND": "Odabrani razlog povratka više ne postoji.",
+            "ORDER_RETURN__RETURN_SNAPSHOTS_MISSING": "Ovaj povrat je stvoren prije spremanja statusa stavki, tako da se njegove stavke ne mogu automatski objaviti.",
+            "ORDER_RETURN__RETURN_TERMINAL": "Ovaj povratak je već zatvoren.",
             "ORGANIZATION_UNIT_FIELD_REQUIRED": "Ovo polje ne smije biti prazno.",
             "ORGANIZATION_UNIT_INVALID_EMAIL": "Unesite važeću adresu e-pošte.",
+            "PARTIAL_CANCELLATION_NO_RETURNED_ITEMS": "Povrat nema vraćenih artikala zbog djelomičnog otkazivanja.",
             "SHOPPING_LIST_FIELD_REQUIRED": "Ovo polje ne smije biti prazno."
         },
         "sw-condition": {
@@ -383,11 +414,14 @@
                 "cartHasSubscriptionLineItemRule": "Linijska stavka je pretplata",
                 "lineItemIsBundleItemRule": "Stavka je stavka u paketu",
                 "lineItemOfBundleRule": "Predmet odabranog paketa",
+                "orderReturnDaysSinceStatusRule": "Vrijeme od statusa povratka",
+                "orderReturnStatusRule": "Status povratka",
                 "subscriptionCartRule": "Košara za pretplatu",
                 "subscriptionIntervalRule": "Interval pretplate",
                 "subscriptionPlanRule": "Plan pretplate"
             },
             "group": {
+                "return": "Povratak",
                 "subscription": "Pretplata"
             }
         },
@@ -888,6 +922,107 @@
             }
         }
     },
+    "sw-b2b-categories-management-card": {
+        "addPlaceholder": "Dodaj kategoriju...",
+        "assignmentDocumentType": "Vrsta dokumenta: {type}",
+        "assignmentHelpText": "Kategorije sustava dodjeljuju se automatski na temelju vrste dokumenta i primjenjuju se na sve portale dokumenata. Lokalne kategorije dodjeljuju se ručno.",
+        "assignmentManual": "Ručno",
+        "assignmentsWarningDelete": "Ova kategorija je trenutno dodijeljena datoteci {count} . Možete ga ponovno dodijeliti prije brisanja kategorije. U suprotnom, taj će zadatak biti uklonjen. | Ova kategorija trenutno je dodijeljena datotekama {count} . Možete ih ponovno dodijeliti prije brisanja kategorije. U suprotnom, ti će zadaci biti uklonjeni.",
+        "assignmentsWarningDisable": "Ova kategorija je trenutno dodijeljena datoteci {count} . Možete ga ponovno dodijeliti prije onemogućavanja kategorije. U suprotnom, taj će zadatak biti uklonjen. | Ova kategorija trenutno je dodijeljena datotekama {count} . Možete ih ponovno dodijeliti prije onemogućavanja kategorije. U suprotnom, ti će zadaci biti uklonjeni.",
+        "autoRenamedTooltip": "Sufiks \"(1)\" dodan je automatski nakon stvaranja globalne kategorije s istim imenom. Lokalnu kategoriju možete preimenovati ručno.",
+        "cardSubtitle": "Dostupan svim korisnicima s omogućenim Portalom dokumenata.",
+        "cardTitle": "Upravljanje globalnim kategorijama",
+        "columnAssignment": "Zadatak",
+        "columnCategory": "Kategorija",
+        "columnCreatedAt": "Stvoreno na",
+        "columnCreatedBy": "Izradio",
+        "columnFileAssignments": "Dodjela datoteka",
+        "columnSource": "Izvor",
+        "columnUpdatedAt": "Posljednje ažuriranje",
+        "createSuccess": "Kategorija stvorena",
+        "createdByCustomer": "Kupac",
+        "createdBySystem": "Sustav",
+        "createdByUnknown": "Nepoznato",
+        "deleteError": "Kategorija nije mogla biti izbrisana",
+        "deletePromptGlobal": "Jeste li sigurni da želite izbrisati globalnu kategoriju \"{name}\"? Ova kategorija trenutno je dostupna svim korisnicima koji imaju omogućen Portal dokumenata. Brisanjem će se ukloniti kategorija sa svih portala dokumenata, a svi dodjeli datoteka također će biti uklonjeni.",
+        "deletePromptLocal": "Jeste li sigurni da želite izbrisati kategoriju \"{name}\"?",
+        "deleteSuccess": "Kategorija izbrisana",
+        "deleteTitle": "Izbriši kategoriju",
+        "disable": "Onemogućiti",
+        "disablePromptGlobal": "Jeste li sigurni da želite onemogućiti globalnu kategoriju \"{name}\"? Ova kategorija trenutno je dostupna svim korisnicima koji imaju omogućen Portal dokumenata. Bit će skriven od svih portala kupaca i svi dodjeli datoteka bit će uklonjeni.",
+        "disablePromptLocal": "Jeste li sigurni da želite onemogućiti kategoriju \"{name}\"? Bit će skriven za ovog kupca i više se ne može dodijeliti datotekama.",
+        "disableSuccess": "Kategorija onemogućena",
+        "disableTitle": "Onemogućite kategoriju",
+        "documentTypes": {
+            "credit_note": "kreditne bilješke",
+            "delivery_note": "dostavne bilješke",
+            "invoice": "faktura",
+            "partial_cancellation": "djelomično otkazivanje",
+            "quotes": "citat",
+            "storno": "račun za otkazivanje"
+        },
+        "enableLabel": "Omogući kategoriju",
+        "enableSuccess": "Kategorija je omogućena",
+        "globalDeleteTooltip": "Globalne kategorije mogu se izbrisati samo u Globalnim postavkama",
+        "hiddenTooltipGlobal": "Ova kategorija je skrivena za sve kupce. Otkrijte ga u kontekstnom izborniku kako biste ga ponovo učinili vidljivim.",
+        "hiddenTooltipLocal": "Ova kategorija je skrivena za ovog kupca. Otkrijte ga u kontekstnom izborniku kako biste ga ponovo učinili vidljivim.",
+        "loadError": "Kategorije nisu mogle biti učitane",
+        "nameExistsError": "Kategorija s ovim imenom već postoji. Molimo odaberite drugo ime.",
+        "nameLabel": "Naziv kategorije",
+        "namePlaceholder": "Unesite naziv kategorije",
+        "reassignCategoryLabel": "Kategorija",
+        "reassignCategoryPlaceholder": "Odaberite kategoriju",
+        "reassignFiles": "Ponovno dodjeljivanje datoteka",
+        "rename": "Preimenuj",
+        "renameSuccess": "Kategorija preimenovana",
+        "renameTitle": "Preimenuj kategoriju \"{name}\"",
+        "saveError": "Kategorija nije mogla biti sačuvana",
+        "sourceGlobal": "Globalno",
+        "sourceLocal": "Lokalni",
+        "sourceSystem": "Sustav",
+        "systemDeleteTooltip": "Kategorije sustava ne mogu se izbrisati",
+        "systemDisableTooltip": "Kategorije sustava ne mogu se onemogućiti"
+    },
+    "sw-b2b-folders-management-card": {
+        "cardSubtitle": "Upravljajte mapama za sve portale dokumenata. Promjene se automatski primjenjuju na postojeće i nove portale.",
+        "cardTitle": "Upravljanje globalnim mapama",
+        "columnCreatedAt": "Stvoreno na",
+        "columnCreatedBy": "Izradio",
+        "columnName": "Naziv mape",
+        "columnUpdatedAt": "Posljednje ažuriranje",
+        "create": "Stvorite",
+        "createButton": "Stvorite novu mapu",
+        "createDescription": "Ova mapa bit će dodana svim postojećim i novim portalima dokumenata.",
+        "createSubfolder": "Stvorite novu podmapu",
+        "createSubfolderDescription": "Ova podmapa bit će dodana svim postojećim i novim portalima dokumenata.",
+        "createSubfolderTitle": "Stvorite novu globalnu podmapu",
+        "createSuccess": "Mapa stvorena",
+        "createTitle": "Stvorite novu globalnu mapu",
+        "deleteChildrenTooltip": "Izbrišite sve podmape prije brisanja roditeljske mape.",
+        "deleteError": "Mapa nije mogla biti izbrisana",
+        "deletePrompt": "Jeste li sigurni da želite izbrisati ovu globalnu mapu? Uklonit će se sa svih postojećih portala dokumenata. Mape koje sadrže lokalne datoteke ili podmape postat će lokalne mape i neće se izbrisati.",
+        "deleteRestrictedError": "Ova se mapa ne može izbrisati dok sadrži podmape",
+        "deleteSuccess": "Mapa izbrisana",
+        "deleteTitle": "Izbrisati globalnu mapu \"{name}\"?",
+        "emptyStateDescription": "Ovdje upravljajte svojim globalnim mapama.",
+        "emptyStateTitle": "Još nema globalnih mapa",
+        "loadError": "Globalne mape nisu mogle biti učitane",
+        "nameLabel": "Naziv mape",
+        "namePlaceholder": "Unesite naziv mape...",
+        "nameReservedError": "Mapa pod nazivom \"{name}\" ne može se stvoriti na prvoj razini hijerarhije.",
+        "nameTakenByFoldersError": "Mapa pod nazivom \"{name}\" već postoji na ovoj razini u postojećim portalima dokumenata.",
+        "nameTakenError": "Folder s ovim imenom već postoji na istoj razini hijerarhije.",
+        "noResultsDescription": "Pokušajte s drugim pojmom za pretraživanje.",
+        "noResultsTitle": "Nisu pronađene mape",
+        "rename": "Preimenuj",
+        "renameDescription": "Ažurirani naziv mape koristit će se na svim postojećim i novim portalima dokumenata.",
+        "renameSuccess": "Mapa preimenovana",
+        "renameTitle": "Preimenujte globalnu mapu \"{name}\"",
+        "renameWarning": "Ovo će prepisati naziv mape na svim postojećim portalima dokumenata.",
+        "saveError": "Mapa nije mogla biti spremna",
+        "searchPlaceholder": "Pretraživanje globalnih mapa",
+        "toggleFolder": "Proširite ili sakrišite mapu \"{name}\""
+    },
     "sw-budget": {
         "detail": {
             "generalInformation": {
@@ -1175,10 +1310,15 @@
             },
             "toPlaceholder": "Unesite krajnju vrijednost..."
         },
-        "bundlePriceModal": {
+        "currencyDependentPricingModal": {
+            "columnDiscountedPrice": "Snižene cijene (bruto/ neto)",
+            "columnPrice": "Cijene (bruto/ neto)",
+            "title": "Cijene ovisne o valuti"
+        },
+        "currencyDependentValuesModal": {
             "currency": "Valuta",
-            "price": "Vrijednost",
-            "title": "Napredne cijene"
+            "title": "Napredne cijene",
+            "value": "Vrijednost"
         },
         "detail": {
             "bundleItems": {
@@ -1224,7 +1364,7 @@
                 "absoluteDiscountHint": "Apsolutni popusti ograničeni su na vrijednost paketa tako da cijene artikala ne mogu ići ispod {currency}0.",
                 "addDiscount": "Dodaj popust",
                 "conditionsTitle": "Uvjeti",
-                "currencyDependingPrices": "Valuta ovisno o cijenama",
+                "currencyDependentPricing": "Valuta ovisno o cijenama",
                 "discount": "Popust",
                 "discountHigherThanBundleValue": "Konfigurirani popust veći je od trenutne vrijednosti paketa. Može se primijeniti samo {value}.",
                 "discountRules": "Pravila popusta",
@@ -1484,6 +1624,7 @@
                 "error": {
                     "download": "Došlo je do pogreške prilikom stvaranja datoteke za preuzimanje.",
                     "fetch-data": "Došlo je do pogreške prilikom preuzimanja podataka entiteta.",
+                    "missing-privileges": "Nedostaju dozvole: {privileges}",
                     "read-data": "Došlo je do pogreške prilikom čitanja podataka entiteta: {error}",
                     "upload": "Došlo je do pogreške prilikom prijenosa datoteke: {error}"
                 },
@@ -1580,6 +1721,352 @@
             "columnOrganizationUnit": "Organizacijske jedinice",
             "columnOrganizationUnitEmpty": "Nema jedinice"
         },
+        "documentPortal": {
+            "activityList": {
+                "loadingLabel": "Aktivnosti učitavanja…"
+            },
+            "archive": {
+                "cancel": "Otkaži preuzimanje",
+                "cancelMessage": "Jeste li sigurni da želite otkazati pripremu ove ZIP datoteke?",
+                "cancelTitle": "Otkazati pripremu ZIP-a?",
+                "download": "Preuzmi",
+                "preparing": "Priprema ZIP datoteke",
+                "ready": "ZIP datoteka je spremna"
+            },
+            "autoRenamedTooltip": "Sufiks \"(1)\" dodan je automatski nakon stvaranja globalne mape s istim imenom. Lokalnu mapu možete preimenovati ručno.",
+            "breadcrumb": {
+                "ariaLabel": "Navigacija mapama",
+                "rootLabel": "Pregled"
+            },
+            "bulkDownloadError": "Odabrani dokumenti nisu mogli biti preuzete.",
+            "categoryColumn": "Kategorija",
+            "categoryDeassignSuccess": "Dodjela kategorija uklonjena",
+            "categoryFilter": "Kategorija",
+            "categoryFilterPlaceholder": "Kategorija",
+            "categoryManagementSubtitle": "Promjene se automatski spremaju i stupaju na snagu odmah.",
+            "categoryManagementTitle": "Kategorije portala dokumenata",
+            "categoryReassignSuccess": "Ažurirana kategorija datoteka",
+            "contextMenu": {
+                "createSubfolder": "Stvorite novu podmapu",
+                "download": "Preuzmi",
+                "jumpToSource": "Skoči na izvor",
+                "manageCategory": "Upravljanje kategorijom",
+                "preview": "pregled",
+                "rename": "Preimenuj",
+                "showHistory": "Prikaži povijest"
+            },
+            "createFolder": "Stvorite mapu",
+            "createFolderError": "Mapa nije mogla biti stvorena",
+            "createFolderSuccess": "Mapa stvorena",
+            "createFolderTitle": "Stvorite novu mapu",
+            "createNewFolder": "Stvorite novu mapu",
+            "createSubfolder": "Stvorite",
+            "createSubfolderSuccess": "Stvorena podmapa",
+            "createSubfolderTitle": "Stvorite novu podmapu u \"{name}\"",
+            "createdAtColumn": "Stvoreno na",
+            "createdByColumn": "Izradio",
+            "dateFilter": {
+                "currentMonth": "Tekući mjesec",
+                "currentYear": "Tekuća godina",
+                "last12Months": "Zadnjih 12 mjeseci",
+                "last3Months": "Posljednja 3 mjeseca",
+                "last6Months": "Posljednjih 6 mjeseci",
+                "last7Days": "Posljednjih 7 dana",
+                "lastYear": "Prošle godine",
+                "placeholder": "Odaberite raspon datuma",
+                "previousMonth": "Prethodni mjesec",
+                "today": "Danas",
+                "yesterday": "Jučer"
+            },
+            "deleteDocumentSuccess": "Datoteka izbrisana",
+            "deleteError": "\"{name}\" nije moguće izbrisati",
+            "deleteFolderSuccess": "Mapa izbrisana",
+            "deleteModal": {
+                "fileDescription": "Jeste li sigurni da želite izbrisati \"{name}\"?",
+                "fileTitle": "Izbriši dokument",
+                "folderDescription": "Jeste li sigurni da želite izbrisati mapu \"{name}\"? To će također izbrisati sve podmape i sadržane dokumente.",
+                "folderTitle": "Izbriši mapu"
+            },
+            "deselectItem": "Poništite odabir {name}",
+            "deselectingItems": "Poništavanje odabira stavki",
+            "downloadError": "\"{name}\" nije moguće preuzeti",
+            "downloadSelected": "Preuzmi odabrano",
+            "duplicateError": "\"{name}\" nije moguće duplicirati",
+            "duplicateSuccess": "Datoteka duplicirana",
+            "editModal": {
+                "categoryLabel": "Kategorija",
+                "categoryPlaceholder": "Odaberite kategoriju...",
+                "fileFormatHelpText": "Format datoteke otkriva se na temelju proširenja prenesene datoteke. Ako je otkriveni format netočan, još uvijek ga možete ručno promijeniti.",
+                "fileFormatLabel": "Format datoteke",
+                "fileFormatPlaceholder": "Odaberite format datoteke...",
+                "fileNameCheckError": "Naziv datoteke nije moguće provjeriti. Pokušaj ponovo.",
+                "fileNameDuplicate": "Datoteka s ovim imenom već postoji na istoj razini hijerarhije.",
+                "fileNameLabel": "Naziv datoteke",
+                "fileSaveSuccess": "Promjene datoteke spremljene",
+                "fileTitle": "Uredi datoteku",
+                "folderNameLabel": "Naziv mape",
+                "folderSaveSuccess": "Spremljene promjene mape",
+                "folderTitle": "Uredi mapu",
+                "invalidCategoryReference": "Odabrana kategorija više nije dostupna. Odaberite drugu kategoriju.",
+                "notifications": {
+                    "adminRecipientsLabel": "Administratorski korisnički primatelji",
+                    "customerRecipientsLabel": "Korisnički primatelji",
+                    "enableHelpText": "Korisnik koji učita dokument uvijek će primiti obavijest e-poštom.",
+                    "enableLabel": "Omogući obavijesti",
+                    "recipientsLoadError": "Primatelji kupaca nisu mogli biti učitani. Pokušajte ponovo kasnije.",
+                    "recipientsPlaceholder": "Odaberite korisnike"
+                },
+                "relatedToLabel": "Povezano za",
+                "relatedToPlaceholder": "Odaberite narudžbu, ponudu ili povrat…",
+                "saveError": "Promjene se nisu mogle spremiti"
+            },
+            "emptyState": {
+                "noResultsDescription": "Uredite filtre ili pojmove za pretraživanje kako biste pronašli rezultate.",
+                "noResultsHeadline": "Nema pronađenih artikala",
+                "searchInAllFolders": "Pretraživanje u svim mapama"
+            },
+            "fileFormatColumn": "Format datoteke",
+            "fileFormatFilter": "Format datoteke",
+            "fileNameExistsError": "Datoteka s ovim imenom već postoji na razini hijerarhije",
+            "fileSizeColumn": "Veličina datoteke",
+            "filterButtonLabel": "Više filtera",
+            "filterCreatedAt": "Stvoreno na",
+            "filterCreatedBy": "Izradio",
+            "filterCreatedByPlaceholder": "Odaberite kreatora",
+            "filterCurrency": "Valuta",
+            "filterCurrencyPlaceholder": "Odaberite valutu",
+            "filterValue": "Vrijednost",
+            "filterValueEndClearLabel": "Očisti krajnju vrijednost",
+            "filterValueEndPlaceholder": "Krajnja vrijednost",
+            "filterValueStartClearLabel": "Očisti početnu vrijednost",
+            "filterValueStartPlaceholder": "Početna vrijednost",
+            "filtersTitle": "Filtri",
+            "folderFileFormat": "Folder",
+            "folderNameDuplicate": "Folder s ovim imenom već postoji na istoj razini hijerarhije.",
+            "folderNameExistsError": "Folder s ovim imenom već postoji na razini hijerarhije",
+            "folderNameLabel": "Naziv mape",
+            "folderNameRequired": "Unesite naziv mape.",
+            "globalFolderCannotMove": "Globalne mape se ne mogu premjestiti",
+            "globalFolderDeleteTooltip": "Globalne mape se ne mogu izbrisati",
+            "globalFolderTooltip": "Globalne mape se ne mogu preimenovati",
+            "invalidValueRange": "Početna vrijednost mora biti manja ili jednaka krajnjoj vrijednosti.",
+            "itemsSelected": "{count} stavka odabrana | {count} stavke odabrane",
+            "lastUpdatedColumn": "Posljednje ažuriranje",
+            "leaveModal": {
+                "leave": "Napustite portal",
+                "message": "Odlazak će otkazati pripremu ZIP datoteke. Vaše preuzimanje neće započeti.",
+                "stay": "Ostanite na portalu",
+                "title": "Napustiti portal dokumenata?"
+            },
+            "loadError": "Podaci portala dokumenata nisu mogli biti učitani",
+            "loadMore": "Učitaj više",
+            "loadingMore": "Učitavanje više stavki…",
+            "manageCategoryError": "Kategorija \"{name}\" nije mogla biti promijenjena",
+            "manageCategoryModal": {
+                "assignOption": "Dodijelite kategoriju odabranoj stavci",
+                "assignSelectedItemsOption": "Dodijelite kategoriju odabranim stavkama",
+                "bulkTitle": "Upravljanje kategorijom datoteka - {count} stavka | Upravljanje kategorijom datoteka - {count} stavke",
+                "categoryLabel": "Kategorija",
+                "categoryPlaceholder": "Odaberite kategoriju",
+                "fileTitle": "Upravljanje kategorijom datoteke \"{name}\"",
+                "noCategoryTooltip": "Ova datoteka nema kategoriju za uklanjanje.",
+                "removeOption": "Ukloni kategoriju iz odabrane stavke",
+                "removeSelectedItemsOption": "Ukloni kategoriju iz odabranih stavki"
+            },
+            "manageFileCategories": "Upravljanje kategorijama datoteka",
+            "moveError": "\"{name}\" nije moguće premjestiti",
+            "moveSuccess": "\"{name}\" je premješten u \"{folder}\"",
+            "nameColumn": "Naziv",
+            "navigationHistory": {
+                "backHistoryLabel": "Kliknite za povratak",
+                "forwardHistoryLabel": "Kliknite da biste krenuli naprijed"
+            },
+            "noAssignment": "Nema zadatka",
+            "organizationUnitColumn": "Organizacijska jedinica",
+            "previewError": "\"{name}\" nije moguće otvoriti",
+            "relatedFolderHelpText": "Povežite ovu mapu s postojećom narudžbom, ponudom, povratkom ili drugom referencom kako biste pružili dodatni kontekst.",
+            "relatedFolderLabel": "Povezano za",
+            "relatedFolderPlaceholder": "Odaberite postojeću mapu",
+            "relatedToColumn": "Povezano za",
+            "relatedToFilter": "Povezano za",
+            "renameError": "\"{name}\" nije moguće preimenovati",
+            "renameModal": {
+                "fileNameLabel": "Naziv datoteke",
+                "fileNameTakenError": "Datoteka s ovim imenom već postoji na istoj razini hijerarhije.",
+                "fileTitle": "Preimenuj datoteku \"{name}\"",
+                "folderNameLabel": "Naziv mape",
+                "folderNameTakenError": "Folder s ovim imenom već postoji na istoj razini hijerarhije.",
+                "folderTitle": "Preimenujte mapu \"{name}\""
+            },
+            "renameSuccess": "\"{name}\" je preimenovan u \"{newName}\"",
+            "resetAllFilters": "Poništi sve filtere",
+            "searchPlaceholder": "Pretraživanje",
+            "selectItem": "Odaberite {name}",
+            "selectedFiles": "{count} odabrana datoteka | {count} odabrane datoteke",
+            "selectingItems": "Odabir stavki",
+            "settingsButtonLabel": "Postavke portala dokumenata",
+            "sidebar": {
+                "closeLabel": "Zatvori detalje",
+                "history": {
+                    "actions": {
+                        "document_create": "Stvorena datoteka",
+                        "document_delete": "Izbrisana datoteka",
+                        "document_download": "Preuzeta datoteka",
+                        "document_duplicate": "Stvoreno putem duplikata",
+                        "document_update": "Ažurirana datoteka",
+                        "document_upload": "Učitana datoteka",
+                        "folder_create": "Stvorena mapa",
+                        "folder_delete": "Izbrisana mapa",
+                        "folder_update": "Ažurirana mapa"
+                    },
+                    "afterLabel": "Nova vrijednost:",
+                    "beforeLabel": "Prethodna vrijednost:",
+                    "changesLabel": "Promjene",
+                    "emptyStateDescription": "Radnje na ovoj stavci prikazat će se ovdje.",
+                    "emptyStateHeadline": "Još nema povijesti",
+                    "fields": {
+                        "categoryId": "Kategorija:",
+                        "createdBy": "Izradio:",
+                        "documentFormat": "Format datoteke:",
+                        "fileExtension": "Proširenje datoteke:",
+                        "fileName": "Naziv datoteke:",
+                        "folderId": "Datoteka premještena:",
+                        "name": "Naziv mape:",
+                        "parentId": "Mapa je premještena:",
+                        "relatedFolderId": "Povezano za:"
+                    },
+                    "reasonLabel": "Razlog",
+                    "reasons": {
+                        "category_auto_assigned": "Dodjeljuje globalna automatizacija",
+                        "category_deactivated_global": "Kategorija deaktivirana u globalnim postavkama",
+                        "category_deactivated_local": "Kategorija deaktivirana u lokalnim postavkama",
+                        "category_deactivated_reassigned_global": "Kategorija deaktivirana i preraspoređena u globalnim postavkama",
+                        "category_deactivated_reassigned_local": "Kategorija deaktivirana i preraspoređena u lokalnim postavkama",
+                        "category_deleted_global": "Kategorija izbrisana u globalnim postavkama",
+                        "category_deleted_local": "Kategorija izbrisana u lokalnim postavkama",
+                        "category_deleted_reassigned_global": "Kategorija izbrisana i preraspoređena u globalnim postavkama",
+                        "category_deleted_reassigned_local": "Kategorija je izbrisana i preraspoređena u lokalnim postavkama",
+                        "category_name_conflict": "Kategorija je preimenovana zbog globalnog sukoba imenovanja kategorija",
+                        "category_renamed_global": "Kategorija preimenovana u globalnim postavkama",
+                        "category_renamed_local": "Kategorija preimenovana u lokalnim postavkama",
+                        "file_name_conflict": "Datoteka je preimenovana zbog sukoba imenovanja datoteka sustava",
+                        "folder_created_global": "Mapa stvorena u globalnim postavkama",
+                        "folder_name_conflict": "Mapa je preimenovana zbog globalnog sukoba imenovanja mapa",
+                        "folder_released_global": "Globalna mapa izbrisana u B2B postavkama. Zadržava se na ovom portalu dokumenata jer sadrži prilagođene datoteke ili podmape.",
+                        "folder_renamed_global": "Mapa preimenovana u globalnim postavkama"
+                    },
+                    "rootFolderLabel": "Pregled",
+                    "unassignedLabel": "Nema zadatka",
+                    "unknownActorLabel": "Nepoznato",
+                    "unknownReferenceLabel": "Nedostupna referenca"
+                },
+                "messageComposer": {
+                    "deliveryNotice": "Poruke će se odmah poslati kupcu",
+                    "inputLabel": "Poruka",
+                    "label": "Kompozitor poruka",
+                    "placeholder": "Napišite poruku...",
+                    "sendError": "Vaša poruka nije mogla biti poslana. Pokušaj ponovo.",
+                    "sendLabel": "Pošalji poruku"
+                },
+                "messages": {
+                    "emptyDescription": "Poruke za ovu stavku pojavit će se ovdje.",
+                    "emptyHeadline": "Još nema poruka",
+                    "listLabel": "Poruke",
+                    "seenError": "Poruke se ne mogu označiti kao pročitane. Otvorite ih ponovo da biste pokušali ponovo.",
+                    "unreadLabel": "Nepročitana poruka"
+                },
+                "metadata": {
+                    "additionalInformation": "Dodatne informacije",
+                    "adminUserRecipients": "Administratorski korisnički primatelji",
+                    "customerUserRecipients": "Korisnički primatelji",
+                    "fileInformation": "Podaci o datoteci",
+                    "folderInformation": "Informacije o mapi",
+                    "notificationRecipients": "Primatelji obavijesti",
+                    "opensInNewTab": "Otvara se na novoj kartici",
+                    "order": "Naručite",
+                    "permissionDenied": "Nemate dopuštenje za pregled ovih podataka.",
+                    "quote": "Citat",
+                    "referenceUnavailable": "Povezani zapis više nije dostupan",
+                    "source": "Izvor"
+                },
+                "preview": {
+                    "openLabel": "Otvorite {name} (otvara se na novoj kartici ili preuzima datoteku)",
+                    "unavailableLabel": "Nema dostupnog pregleda datoteke"
+                },
+                "tabListLabel": "Detalji stavke",
+                "tabs": {
+                    "common": "Informacije",
+                    "history": "Povijest",
+                    "messages": "Poruke"
+                }
+            },
+            "sync": {
+                "available": "Dostupni su novi ili ažurirani dokumenti.",
+                "backToOverview": "Povratak na pregled",
+                "checking": "Provjera ažuriranja...",
+                "current": "Svi dokumenti su ažurirani.",
+                "error": "Ažuriranja se nisu mogla provjeriti. Molim pokušajte ponovo.",
+                "folder-gone": "Ova mapa je izbrisana.",
+                "refresh": "Osvježi",
+                "refreshing": "Ažuriranje dokumenata...",
+                "retry": "Pokušajte ponovo",
+                "success": "Dokumenti su uspješno ažurirani."
+            },
+            "systemDocumentCannotMove": "Datoteke sustava ne mogu se premjestiti",
+            "systemFileDeleteTooltip": "Datoteke sustava ne mogu se izbrisati",
+            "systemFileDuplicateTooltip": "Datoteke sustava ne mogu se duplicirati",
+            "systemFileRenameTooltip": "Datoteke sustava ne mogu se preimenovati",
+            "systemFolderCannotMove": "Mape sustava ne mogu se premjestiti",
+            "systemFolderDeleteTooltip": "Mape sustava ne mogu se izbrisati",
+            "systemFolderTooltip": "Mape sustava ne mogu se preimenovati",
+            "tabLabel": "Portal dokumenata",
+            "toggleItem": "Proširi ili srušite {name}",
+            "treeTable": {
+                "general": {
+                    "treeHeadline": "Dokumenti"
+                }
+            },
+            "uploadDocument": "Otpremite datoteku",
+            "uploadModal": {
+                "categoryLabel": "Kategorija",
+                "categoryPlaceholder": "Odaberite kategoriju...",
+                "createError": "\"{name}\" je učitana, ali nije mogla biti dodana na Portal dokumenata",
+                "documentUploadLabel": "Prijenos dokumenta",
+                "duplicateCheckError": "Naziv datoteke nije moguće provjeriti. Pokušaj ponovo.",
+                "duplicateNameError": "Datoteka pod nazivom \"{name}\" već postoji. Preimenujte datoteku i pokušajte ponovo.",
+                "fileExtensionPlaceholder": "jpg",
+                "fileFormatHelpText": "Format datoteke otkriva se na temelju proširenja prenesene datoteke. Ako je otkriveni format netočan, još uvijek ga možete ručno promijeniti.",
+                "fileFormatLabel": "Format datoteke",
+                "fileFormatPlaceholder": "Odaberite format datoteke...",
+                "fileNameDuplicate": "Datoteka pod nazivom \"{name}\" već postoji u ovoj mapi.",
+                "fileNameLabel": "Naziv datoteke",
+                "fileSizeError": "Veličina datoteke ne smije biti veća od {limit}.",
+                "fileTypeError": "Nepodržani format datoteke. Molimo prenesite jednu od sljedećih vrsta datoteka: {types}.",
+                "maxFileSizeHint": "Maksimalna veličina datoteke je {limit}.",
+                "notifications": {
+                    "adminRecipientsLabel": "Administratorski korisnički primatelji",
+                    "customerRecipientsLabel": "Korisnički primatelji",
+                    "enableHelpText": "Korisnik koji učita dokument uvijek će primiti obavijest e-poštom.",
+                    "enableLabel": "Omogući obavijesti",
+                    "recipientsLoadError": "Primatelji kupaca nisu mogli biti učitani. Isključite i ponovno uključite obavijesti da biste ih ponovo pokušali.",
+                    "recipientsPlaceholder": "Odaberite korisnike"
+                },
+                "relatedToHelpText": "Povezuje dokument s mapom narudžbe ili ponude. Ostaje arhiviran u mapi koju trenutno pregledavate.",
+                "relatedToLabel": "Povezano za",
+                "relatedToPlaceholder": "Odaberite narudžbu, ponudu ili povrat…",
+                "submit": "Otpremite",
+                "title": "Učitavanje datoteke",
+                "uploadError": "Učitavanje datoteka nije bilo moguće pokrenuti",
+                "uploadFailedError": "\"{name}\" nije moguće učitati",
+                "urlLabel": "URL"
+            },
+            "uploadOptionsLabel": "Prikaži opcije prijenosa",
+            "uploadRefreshError": "Datoteka je učitana, ali njezini detalji ili popis nisu mogli biti osvježeni. Osvježite stranicu da biste pokušali ponovo.",
+            "uploadSuccess": "Datoteka učitana",
+            "valueColumn": "Vrijednost",
+            "zugferdEmbeddedPdf": "Zugferd PDF",
+            "zugferdXml": "Zugferd XML"
+        },
         "employee": {
             "assign": {
                 "clearSearch": "Obriši pretraživanje",
@@ -1648,6 +2135,7 @@
             "labelSalesChannelInvitation": "Prodajni kanal koji se koristi za pozivnicu",
             "labelStatus": "Status",
             "notification": {
+                "companyLoadFailed": "Tvrtke se nisu mogle natovarati.",
                 "existingEmployeeEmail": "Adresa e-pošte je već u upotrebi.",
                 "inviteFailedMessage": "Poziv nije mogao biti poslan.",
                 "inviteSuccessMessage": "Poziv je poslan.",
@@ -1749,9 +2237,13 @@
                     "title": "Dozvole",
                     "tooltipDependenciesTitle": "Dopuštenje ovisi o:",
                     "tree": {
+                        "groupHelpTexts": {
+                            "document_portal": "Korisnici s tom ulogom mogu vidjeti informacije o zaposlenicima i njihovim organizacijskim jedinicama, narudžbama, povratima i ponudama samo na portalu dokumenata."
+                        },
                         "groups": {
                             "approval_rule": "Upravljanje pravilima odobrenja",
                             "budget": "Upravljanje budžetom",
+                            "document_portal": "Portal dokumenata",
                             "employee": "Upravljanje zaposlenicima",
                             "order": "Narudžbe",
                             "organization_unit": "Organizacijske jedinice",
@@ -1784,6 +2276,11 @@
                                 "read": {
                                     "all": "Pogledaj sve proračune"
                                 }
+                            },
+                            "document_portal": {
+                                "create": "Prenesite i stvorite stavke",
+                                "delete": "Brisanje stavki",
+                                "update": "Uređivanje stavki"
                             },
                             "employee": {
                                 "create": "Može stvoriti zaposlenike",
@@ -1827,6 +2324,7 @@
                             "pending_order": {
                                 "approve_decline": "Može odobriti/odbiti narudžbe na čekanju",
                                 "approve_decline_all": "Može odobriti/odbiti sve narudžbe na čekanju",
+                                "edit_items": "Uredite stavke narudžbi na čekanju",
                                 "read_all": "Može vidjeti sve narudžbe na čekanju"
                             },
                             "quote": {
@@ -1841,6 +2339,9 @@
                                 "request": "Može zatražiti ponudu",
                                 "request_change": "Može zatražiti promjenu ponude",
                                 "request_line_item_price": "Zatražite promjenu cijene artikla linije ponude"
+                            },
+                            "return": {
+                                "manage": "Upravljanje povratima"
                             },
                             "role": {
                                 "create": "Može stvoriti uloge",
@@ -1949,11 +2450,13 @@
             "accepted": "Prihvaćeno",
             "adminRequested": "Administrator je zatražio",
             "approved": "Odobreno",
+            "available": "Dostupan",
             "budgetManagement": "Upravljanje budžetom",
             "budgetNotification": "Obavijest o proračunu",
             "changeRequest": "Zahtjev za promjenu",
             "created": "Stvoreno",
             "declined": "Odbio",
+            "documentPortal": "Portal dokumenata",
             "done": "Izvršeno",
             "draft": "Skica",
             "draftCreated": "Nacrt je kreiran",
@@ -1961,6 +2464,9 @@
             "expired": "Isteklo",
             "inReview": "U pregledu",
             "invite": "Pozvati",
+            "label": "Oznaka za otpremu",
+            "lineItemsChanged": "Izmijenjene stavke",
+            "notification": "Obavijest",
             "open": "Otvori",
             "orderApproval": "Odobrenje narudžbe",
             "orderReturn": "Povrat narudžbe",
@@ -2048,6 +2554,7 @@
     },
     "sw-flow-custom-event": {
         "flow-list": {
+            "document_portal_notification": "Portal dokumenata: obavijest",
             "employee_invite": "Pozvan je novi B2B zaposlenik",
             "employee_recovery_request": "Zaposlenik traži novu lozinku",
             "employee_status_changed": "Promijenjen status zaposlenika B2B",
@@ -2267,6 +2774,7 @@
             "emptyStateTiersTitle": "Nisu konfigurirani nivoi određivanja volumena",
             "errorActionAmountRequired": "Obavezno je polje za iznos radnje.",
             "errorCompanyAssignmentsRequired": "Barem jedan zadatak tvrtke potreban je kada se odabere \"Poslovni kupci\".",
+            "errorCustomerGroupsRequired": "Kada se odabere \"Grupe kupaca\" potrebna je najmanje jedna grupa kupaca.",
             "errorDiscountTypeRequired": "Obavezno je polje za vrstu popusta.",
             "errorLoadingEntity": "Došlo je do pogreške prilikom učitavanja pojedinačnog pravila određivanja cijena.",
             "errorNameRequired": "Polje ime je obavezno.",
@@ -2277,6 +2785,7 @@
             "errorValidFromRequired": "Datum \"Vrijedi od\" potreban je kada je omogućen raspon valjanosti.",
             "errorValidUntilRequired": "Datum \"Vrijedi do\" potreban je kada je omogućen raspon valjanosti.",
             "helpTextApplyToAllProducts": "Ako je omogućeno, ovo pravilo određivanja cijena primjenjivat će se na sve proizvode. U suprotnom će se primijeniti konfigurirani filtri proizvoda.",
+            "helpTextAssignedCustomerGroups": "Prilagođene cijene dobit će samo kupci u odabranim grupama kupaca.",
             "helpTextAssignedCustomers": "Samo korisnici iz odabranih ciljeva dobit će prilagođene cijene.",
             "helpTextAssignedTags": "Samo korisnici s odabranim oznakama dobit će prilagođene cijene.",
             "helpTextCanBeCombined": "Ako je omogućeno, ovo pravilo određivanja cijena može se primijeniti zajedno s ostalim pojedinačnim pravilima određivanja cijena",
@@ -2292,6 +2801,7 @@
             "labelApplyToAllProducts": "Primijenite na sve proizvode",
             "labelCanBeCombined": "Može se kombinirati sa svim ostalim pojedinačnim pravilima određivanja cijena",
             "labelCombinationMode": "Kombinirani način",
+            "labelCustomerGroups": "Grupe kupaca",
             "labelCustomers": "Kupci",
             "labelDescription": "Opis",
             "labelDiscountType": "Vrsta popusta",
@@ -2308,10 +2818,12 @@
             "messageSaveSuccess": "Pojedinačne cijene su sačuvane.",
             "messageValidationError": "Molimo ispravno ispunite sva obavezna polja.",
             "optionBusinessCustomers": "Tvrtke i organizacijske jedinice",
+            "optionCustomerGroups": "Grupe kupaca",
             "optionCustomerTags": "Oznake",
             "placeholderActionAmount": "Unesite iznos...",
             "placeholderActionValue": "Unesite vrijednost akcije...",
             "placeholderCombinationMode": "Odaberite kombinirani način rada...",
+            "placeholderCustomerGroups": "Odaberite grupu kupaca...",
             "placeholderCustomers": "Odaberite kupce...",
             "placeholderDescription": "Unesite opis...",
             "placeholderDiscountType": "Odaberite vrstu popusta...",
@@ -2323,6 +2835,7 @@
             "placeholderValidUntil": "Odaberite datum...",
             "scopeAllOrgUnits": "Odabrane sve organizacijske jedinice",
             "scopeWholeCompany": "Odabrana cijela tvrtka",
+            "sectionTitleAssignedCustomerGroups": "Dodijeljene grupe kupaca",
             "sectionTitleAssignedCustomers": "Dodijeljene tvrtke i organizacijske jedinice",
             "sectionTitleAssignedTags": "Dodijeljene oznake",
             "tabConditions": "Uvjeti",
@@ -2338,6 +2851,10 @@
             "companyFilter": {
                 "label": "Ciljna tvrtka kupca",
                 "placeholder": "Odaberite tvrtku kupca..."
+            },
+            "customerGroupFilter": {
+                "label": "Ciljne grupe kupaca",
+                "placeholder": "Odaberite grupe kupaca..."
             },
             "nameFilter": {
                 "label": "Ime",
@@ -2370,6 +2887,7 @@
             "gridHeaderName": "Ime",
             "gridHeaderPriority": "Prioritet",
             "gridHeaderTargetCompany": "Ciljna tvrtka kupca",
+            "gridHeaderTargetCustomerGroup": "Ciljna grupa kupaca",
             "gridHeaderTargetTag": "Oznaka ciljanog kupca",
             "gridHeaderValidFrom": "Vrijedi od",
             "gridHeaderValidUntil": "Vrijedi do",
@@ -2434,6 +2952,13 @@
                 "documentTypes": {
                     "partial_cancellation": "Djelomično otkazivanje"
                 }
+            }
+        },
+        "documentModal": {
+            "partialCancellation": {
+                "helpTextReturn": "Djelomično otkazivanje sadrži samo artikle i vraćenu dostavu ovog povrata. Uz sva otkazivanja, sadrži svaki ispunjeni ili prihvaćeni povrat i artikle otkazane u narudžbi.",
+                "labelReturn": "Povratak",
+                "optionAllCancellations": "Sva otkazivanja narudžbe"
             }
         }
     },
@@ -2633,6 +3158,9 @@
             "b2b_components_budget": {
                 "label": "Upravljanje budžetom"
             },
+            "b2b_components_document_portal": {
+                "label": "Portal dokumenata"
+            },
             "b2b_components_organization": {
                 "label": "Organizacijske jedinice"
             },
@@ -2666,6 +3194,9 @@
             },
             "quote": {
                 "label": "Upravljanje ponudom"
+            },
+            "return_management_settings": {
+                "label": "Povratak"
             },
             "spatial_scene": {
                 "label": "Uređivač scena"
@@ -2833,6 +3364,13 @@
                 "order": {
                     "returnNumber": "Povratni broj"
                 },
+                "order_return": {
+                    "customerNumber": "Broj kupca",
+                    "email": "Adresa e-pošte",
+                    "orderNumber": "Broj narudžbe",
+                    "returnNumber": "Povratni broj",
+                    "trackingCode": "Broj za praćenje"
+                },
                 "quote": {
                     "company": "Tvrtka",
                     "customerNumber": "Broj kupaca",
@@ -2971,6 +3509,7 @@
             "messageEmptyDocument": "Dokumenti još nisu dodani",
             "messageEmptyItem": "Još uvijek nema dodanih stavki",
             "messageNoFoundItem": "Nema pronađenih artikala",
+            "messageQuoteDeleted": "Ovaj citat je izbrisao drugi korisnik. Vaše nespremljene promjene ne mogu se spremiti.",
             "messageQuoteOutdated": "Ovaj citat je upravo poslao drugi korisnik. Ponovno učitajte stranicu da biste vidjeli najnoviju verziju.",
             "messageReopenSuccess": "Ponovno otvoren citat #{quoteNumber}",
             "messageResolved": "Poruka riješena",
@@ -3274,6 +3813,12 @@
             "errorSpatialSceneDuplicated": "Scena \"{name}\" je već dodana.",
             "spatialSceneLabel": "scena"
         },
+        "serviceBanner": {
+            "askAdministrator": "Zatražite od administratora da odobri dopuštenja u postavkama Shopware Services.",
+            "description": "Uređivač scena sada je dostupan kao Shopware usluga. Da biste se prebacili na novu verziju, dodijelite uslugama potrebna dopuštenja. Vaše scene, postavke i konfiguracije automatski se prenose.",
+            "linkLabel": "Dodjeljivanje dozvola u Shopware Services",
+            "title": "Prebacite se na novi uređivač scena"
+        },
         "sidebar": {
             "base": {
                 "position": {
@@ -3567,6 +4112,11 @@
             "aisearchTab": "AI kopilot"
         }
     },
+    "sw-settings-b2b-components": {
+        "documentPortal": {
+            "tabLabel": "Portal dokumenata"
+        }
+    },
     "sw-settings-basic-information": {
         "captcha": {
             "label": {
@@ -3590,6 +4140,7 @@
         "registration": {
             "activateCheckbox": {
                 "budget_management_activate_feature": "Omogućite upravljanje proračunom B2B komponenti",
+                "document_portal_activate_feature": "Omogući B2B Komponentni portal dokumenata",
                 "employee_management_activate_feature": "Omogućite upravljanje zaposlenicima B2B komponente",
                 "order_approval_activate_feature": "Omogućite odobrenje narudžbe B2B komponenti",
                 "organization_units_activate_feature": "Omogućite jedinice organizacije B2B komponenti",
@@ -3600,6 +4151,7 @@
             "activateHelptext": {
                 "features": {
                     "budget_management_activate_feature": "Upravljanje proračunom",
+                    "document_portal_activate_feature": "Portal dokumenata",
                     "employee_management_activate_feature": "Upravljanje zaposlenicima",
                     "order_approval_activate_feature": "Odobrenje narudžbe",
                     "organization_units_activate_feature": "Organizacijske jedinice",
@@ -3632,6 +4184,85 @@
         "typeHelpText": "Ne podržava svaki SSO pružatelj usluga sve dostupne protokole.\nPrethodno provjerite je li odabrani protokol kompatibilan s željenim SSO pružateljem usluga.",
         "typeLabel": "Protokol",
         "typePlaceholder": "Odaberite protokol..."
+    },
+    "sw-settings-return-management": {
+        "general": {
+            "title": "Povratak"
+        },
+        "notification": {
+            "eligibilityRuleNotFound": "Odabrano pravilo prihvatljivosti za povratak više ne postoji. Odaberite pravilo za svaki prodajni kanal s omogućenim samoposlužnim povratima.",
+            "eligibilityRuleNotFoundForSalesChannel": "Pravilo prihvatljivosti za povratak odabrano za prodajni kanal \"{salesChannel}\" više ne postoji. Odaberite drugo pravilo.",
+            "eligibilityRuleRequired": "Odaberite pravilo prihvatljivosti povrata za svaki prodajni kanal s omogućenim samoposlužnim povratima.",
+            "eligibilityRuleRequiredForSalesChannel": "Samoposlužni povrati omogućeni su za prodajni kanal \"{salesChannel}\", ali nije odabrano pravilo prihvatljivosti za povratak.",
+            "saveSuccess": "Postavke povratka su spremljene."
+        },
+        "reasonsCard": {
+            "buttonAddReason": "Dodajte razlog povratka",
+            "buttonRestoreInheritance": "Vratite nasljedstvo",
+            "columnActive": "Aktivan",
+            "columnPosition": "Položaj",
+            "columnReason": "Razlog",
+            "deleteModalText": "Jeste li sigurni da želite izbrisati razlog povratka \"{reason}\"? Više neće biti dostupan za nove povrate. Ne utječe na postojeće povrate koji već koriste ovaj razlog.",
+            "deleteModalTitle": "Izbriši razlog povratka",
+            "errorDuplicateReason": "Razlog povratka s ovim imenom već postoji.",
+            "helpTextActive": "Aktivni razlozi povratka prikazuju se kupcima i mogu se odabrati za nove povrate. Onemogućavanje razloga ne utječe na postojeće povrate.",
+            "messageDeleteError": "Razlog povratka nije mogao biti izbrisan.",
+            "messageRestoreError": "Naslijeđeni razlozi povratka nisu se mogli vratiti.",
+            "messageSaveError": "Razlozi povratka nisu se mogli spasiti.",
+            "placeholderReason": "Unesite razlog...",
+            "restoreModalText": "Jeste li sigurni da želite vratiti nasljedstvo? Sve prilagođene promjene razloga povratka ovog prodajnog kanala bit će odbačene i zamijenjene naslijeđenim postavkama.",
+            "restoreModalTitle": "Vratite naslijeđene razloge povratka",
+            "subtitle": "Odredite razloge koje kupci mogu odabrati za pojedine proizvode prilikom traženja povrata.",
+            "title": "Razlozi povratka",
+            "tooltipAddReasonSystemLanguage": "Novi razlozi povratka mogu se dodati samo na zadanom jeziku sustava."
+        },
+        "returnableProductsCard": {
+            "addModalTitle": "Dodajte ograničenje povratka",
+            "buttonAddRestriction": "Dodajte ograničenje",
+            "buttonRestoreInheritance": "Vratite nasljedstvo",
+            "columnPosition": "Položaj",
+            "columnPriority": "Prioritet",
+            "columnProductStream": "Dinamična grupa proizvoda",
+            "columnReason": "Razlog ograničenja",
+            "deleteModalText": "Jeste li sigurni da želite izbrisati ograničenje povratka za {productStream}? Ako su proizvodi iz ove skupine uključeni u gore navedene proizvode koji se mogu vratiti, ponovno će se vratiti. Ne utječe na postojeće povrate.",
+            "deleteModalTitle": "Izbrišite ograničenje povratka",
+            "editModalTitle": "Uredi ograničenje za {productStream}",
+            "emptyStateRestrictions": "Još nema ograničenja povratka",
+            "helpTextMode": "Odaberite koje proizvode kupci mogu vratiti putem samoposluživanja. Administratori i dalje mogu ručno vratiti bilo koji proizvod.",
+            "helpTextReason": "Ako nije naveden razlog, kupci će vidjeti generičku poruku: \"Ovaj artikal ne ispunjava uvjete za povrat.\"",
+            "helpTextRestrictions": "Ograničenja nadjačavaju gornji izbor proizvoda koji se mogu vratiti. Ako se proizvod podudara s više grupa, razlog navodi skupina s većim prioritetom.",
+            "hintReason": "Prikazuje se kupcima kada proizvod ne ispunjava uvjete za povrat.",
+            "labelMode": "Koje proizvode kupci mogu vratiti?",
+            "labelModeAll": "Svi proizvodi",
+            "labelModeProductStreams": "Samo proizvodi u odabranim dinamičkim grupama proizvoda",
+            "labelProductStreams": "Dinamične grupe proizvoda",
+            "labelReason": "Razlog ograničenja",
+            "labelRestrictionProductStream": "Dinamične grupe proizvoda",
+            "messageDeleteError": "Ograničenje povratka nije bilo moguće izbrisati.",
+            "messageRestoreError": "Naslijeđeni povratni proizvodi nisu se mogli obnoviti.",
+            "messageSaveAllSalesChannelsFirst": "Spremite promjene za sve prodajne kanale prije uklanjanja nasljedstva.",
+            "messageSaveError": "Proizvodi koji se mogu vratiti nisu mogli sačuvati.",
+            "placeholderProductStreams": "Odaberite dinamičke grupe proizvoda",
+            "placeholderReason": "npr. higijenski proizvodi se ne mogu vratiti iz zdravstvenih razloga",
+            "placeholderRestrictionProductStream": "Odaberite dinamičnu grupu proizvoda",
+            "restoreModalText": "Jeste li sigurni da želite vratiti nasljedstvo? Sve prilagođene promjene proizvoda koji se mogu vratiti za ovaj prodajni kanal bit će odbačene i zamijenjene naslijeđenim postavkama.",
+            "restoreModalTitle": "Vratite naslijeđene povratne proizvode",
+            "subtitleRestrictions": "Definirajte grupe proizvoda koje se ne mogu vratiti i navedite razlog koji je prikazan kupcima.",
+            "textNoReason": "Nema razloga, prikazana je generička poruka",
+            "title": "Povratni proizvodi",
+            "titleRestrictions": "Ograničenja povratka",
+            "tooltipAddRestrictionInherited": "Ograničenja se nasljeđuju iz svih prodajnih kanala. Uklonite nasljedstvo da biste dodali ograničenja za ovaj prodajni kanal.",
+            "tooltipAddRestrictionSystemLanguage": "Nova ograničenja povratka mogu se dodati samo na zadanom jeziku sustava.",
+            "tooltipAlreadyRestricted": "Već dodano kao ograničenje"
+        },
+        "settingsCard": {
+            "helpTextEnabled": "Kada je omogućeno, kupci mogu zatražiti povrat u Storefront. Povrati se uvijek mogu ručno kreirati u administraciji.",
+            "hintEligibilityRule": "Odabrano pravilo određuje kada kupci mogu zatražiti povrat u Storefront.",
+            "labelEligibilityRule": "Pravilo prihvatljivosti za povratak",
+            "labelEnabled": "Dopustite kupcima da zatraže povrat",
+            "placeholderEligibilityRule": "Odaberite pravilo...",
+            "title": "Samoposlužni povratak"
+        }
     },
     "sw-settings-search": {
         "notification": {
@@ -3848,6 +4479,8 @@
     "swag-b2b-features": {
         "budgetManagementDescription": "Vaši klijenti mogu definirati i upravljati ograničenjima proračuna kako bi bolje kontrolirali potrošnju svojih organizacijskih jedinica.",
         "budgetManagementName": "Budžeti",
+        "documentPortalDescription": "Vaši korisnici mogu pristupiti, učitati, preuzeti i surađivati na dokumentima tvrtke na jednom samoposlužnom portalu.",
+        "documentPortalName": "Portal dokumenata",
         "employeeManagementDescription": "Vaši kupci mogu stvoriti račune zaposlenika s ulogama i dozvolama za realizaciju pojedinačnih procesa narudžbi.",
         "employeeManagementName": "Upravljanje zaposlenicima",
         "globalDefaults": {
@@ -3855,7 +4488,8 @@
             "description": "Odaberite B2B komponente koje bi trebale biti omogućene prema zadanim postavkama za novostvorene komercijalne kupce. Promjenama izvršenim nakon stvaranja kupca mora se upravljati u odgovarajućim postavkama tvrtke.",
             "emptyStateTitle": "Nema dostupnih B2B komponenti",
             "loadErrorTitle": "B2B komponente se ne mogu učitati",
-            "saveSuccess": "Zadane B2B komponente uspješno su spremljene."
+            "saveSuccess": "Zadane B2B komponente uspješno su spremljene.",
+            "tabLabel": "Zadane B2B komponente"
         },
         "individualPricingDescription": "Upravljajte pojedinačnim pravilima cijena za B2B kupce.",
         "individualPricingName": "Individualne cijene",
@@ -3873,6 +4507,7 @@
             "activateHelpText": {
                 "features": {
                     "BUDGET_MANAGEMENT": "Upravljanje budžetom",
+                    "DOCUMENT_PORTAL": "Portal dokumenata",
                     "EMPLOYEE_MANAGEMENT": "Upravljanje zaposlenicima",
                     "ORDER_APPROVAL": "Odobrenje narudžbe",
                     "ORGANIZATION_UNITS": "Organizacijske jedinice",
@@ -3968,50 +4603,183 @@
     "swag-return-management": {
         "changeStateModal": {
             "buttonUpdateStatus": "Ažuriranje",
+            "cancel": {
+                "button": "Otkaži povratak",
+                "description": "Jeste li sigurni da želite otkazati povratak {returnNumber}? Sve cijene povrata automatski će biti postavljene na {price}. Sve stavke u ovom povratku bit će postavljene na \"Otkazano\", a izvorni statusi stavki narudžbe bit će vraćeni u prethodno stanje.",
+                "descriptionWithoutRestore": "Jeste li sigurni da želite otkazati povratak {returnNumber}? Sve cijene povrata automatski će biti postavljene na {price}. Sve stavke u ovom povratku bit će postavljene na \"Otkazano\".",
+                "title": "Otkaži povratak"
+            },
+            "decline": {
+                "button": "Opadanje",
+                "description": "Jeste li sigurni da želite odbiti povrat {returnNumber}? Sve cijene povrata automatski će biti postavljene na {price}. Sve stavke u ovom povratku bit će postavljene na \"Odbijeno\", a izvorni statusi stavki narudžbe bit će vraćeni u prethodno stanje.",
+                "descriptionWithoutRestore": "Jeste li sigurni da želite odbiti povrat {returnNumber}? Sve cijene povrata automatski će biti postavljene na {price}. Sve stavke u ovom povratku bit će postavljene na \"Odbijeno\".",
+                "title": "Odbiti povrat"
+            },
             "description": "Jeste li sigurni da želite promijeniti status ovog povratka na {state}?",
+            "finalize": {
+                "button": "Finalizirati",
+                "description": "Dovršavanjem nacrta vraćanje je dostupno kupcu u Store-u.",
+                "title": "Završite nacrt i pošaljite kupcu"
+            },
+            "restoreHint": {
+                "action": "Nakon potvrde otvorite karticu opće narudžbe i upotrijebite \"Postavi status stavke\" da biste postavili stavke natrag na Otvori ili Isporučeni.",
+                "reason": "Prethodni status stavki u ovom povratku nije spremljen, pa se ne može automatski vratiti."
+            },
+            "restoreQuantities": "Vratite vraćene količine za buduće povrate",
             "title": "Promjena statusa"
         },
+        "condition": {
+            "daysSinceStatus": {
+                "statePlaceholder": "Status povratka"
+            }
+        },
         "deleteLineItemModal": {
-            "description": "Ova stavka je već dodana za povratak. Želite li ga stvarno izbrisati iz narudžbe i vratiti? | Ove stavke su već dodane za povratak. Želite li ih stvarno izbrisati iz narudžbe i vratiti?"
+            "buttonDelete": "Izbriši stavku | Izbriši stavke",
+            "description": "Ova stavka je već dodana za povratak. Želite li ga stvarno izbrisati iz narudžbe i vratiti? | Ove stavke su već dodane za povratak. Želite li ih stvarno izbrisati iz narudžbe i vratiti?",
+            "title": "Izbriši stavku | Izbriši stavke"
         },
         "deleteReturnItemModal": {
-            "description": "Želite li stvarno ukloniti ovu stavku iz povrata? | Želite li stvarno ukloniti ove stavke iz povrata?"
+            "description": "Želite li stvarno ukloniti ovu stavku iz povrata? | Želite li stvarno ukloniti ove stavke iz povrata?",
+            "quantitiesRestored": "Statusi artikala u izvornom redoslijedu bit će vraćeni, a vraćene količine mogu se koristiti za buduće povrate.",
+            "title": "Ukloni povratnu stavku | Ukloni vraćene stavke"
         },
         "deleteReturnModal": {
             "confirmation": "Želite li stvarno izbrisati ovaj povratak (#{returnNumber})?",
-            "warning": "Status stavki neće se ažurirati.<br>To treba učiniti ručno."
+            "quantitiesRestored": "Povratne količine automatski će se vratiti i mogu se koristiti za buduće povrate.",
+            "title": "Izbriši povratak"
         },
         "detail": {
-            "buttonReturnItems": "Vratite stavke",
+            "buttonCreateReturn": "Stvori povratak",
             "buttonSetStatus": "Postavi status",
             "contextMenuSetStatus": "Postavi status",
             "messageErrorCreateReturnModal": "Povratku se mogu dodati samo fizički proizvodi i prilagođeni artikli koji nisu dio povrata ili statusa koji nisu djelomično otkazani, vraćeni ili vraćeni djelomično.",
             "messageErrorSetStatusModal": "Samo stavka proizvoda ili prilagođena stavka mogu postaviti status",
-            "tooltipChangeItemStatusManually": "Ovaj artikal ne postoji u trenutnom povratu narudžbe ili je već uklonjen iz povrata narudžbe, molimo ažurirajte njegov status (Otvoreno ili isporučeno) ručno"
+            "tooltipChangeItemStatusManually": "Ovaj artikal ne postoji u trenutnom povratu narudžbe ili je već uklonjen iz povrata narudžbe, molimo ažurirajte njegov status (Otvoreno ili isporučeno) ručno",
+            "tooltipDeleteLineItemInReturn": "Ova stavka je dio povratka i ne može se izbrisati. Prvo ga uklonite iz povratka.",
+            "tooltipDeleteSelectedItemsInReturn": "Neke odabrane stavke dio su povratka i ne mogu se izbrisati. Prvo ih uklonite iz povratka.",
+            "tooltipReturnInProgress": "Povratak je već u tijeku za ovaj nalog."
         },
         "documentConfig": {
             "helpTextPartialCancellation": "Račun za djelomično otkazivanje ne može se stvoriti bez fakture."
         },
+        "filters": {
+            "amountTotalFilter": {
+                "label": "Ukupni povrat"
+            },
+            "customerNumberFilter": {
+                "label": "Broj kupca",
+                "placeholder": "Unesite broj kupca..."
+            },
+            "returnCreatedAtFilter": {
+                "label": "Stvoreno na"
+            },
+            "returnNumberFilter": {
+                "label": "Povratni broj",
+                "placeholder": "Unesite povratni broj..."
+            },
+            "salesChannelFilter": {
+                "label": "Kanali prodaje",
+                "placeholder": "Odaberite prodajne kanale..."
+            },
+            "stateFilter": {
+                "label": "Status povratka",
+                "placeholder": "Odaberite status povratka..."
+            }
+        },
+        "general": {
+            "mainMenuItemGeneral": "Povratak",
+            "placeholderSearchBar": "Pretraži sve povrate..."
+        },
+        "itemDetailModal": {
+            "discountScope": {
+                "cart": "Popust na košaricu",
+                "delivery": "Popust na troškove dostave",
+                "set": "Popust na set",
+                "setgroup": "Popust na skupinu"
+            },
+            "errorItemNotAvailable": "Ovaj artikal više nije dostupan za povratak. Uklonite ga iz povratka.",
+            "errorQuantityExceeded": "Smanjite povratnu količinu na {quantity} ili manje.",
+            "hintAvailableQuantity": "Dostupno za povratak: {quantity}",
+            "hintReasonDeleted": "Ovaj razlog je izbrisan i više se ne može odabrati.",
+            "hintRefundAmountExceeded": "Iznos povrata premašuje izračunati iznos povrata.",
+            "labelCalculatedRefundAmount": "Izračunati iznos povrata",
+            "labelDiscount": "Popust \"{name}\" {value}",
+            "labelDiscountWithoutValue": "Popust \"{name}\"",
+            "labelDiscountsFromOrder": "Popusti od originalne narudžbe",
+            "labelReason": "Razlog povratka",
+            "labelRefundAmount": "Iznos povrata",
+            "placeholderReason": "Odaberite razlog povratka",
+            "title": "Uredi povratnu stavku {name}"
+        },
+        "list": {
+            "columnCustomerCompany": "Tvrtka",
+            "columnCustomerName": "Ime kupca",
+            "columnReturnAmountTotal": "Ukupni povrat",
+            "columnReturnCreatedAt": "Stvoreno na",
+            "columnReturnNumber": "Povratni broj",
+            "columnReturnOrder": "Broj narudžbe",
+            "columnReturnStatus": "Status povratka",
+            "columnSalesChannel": "Prodajni kanal",
+            "messageEmpty": {
+                "description": "Ovdje će se pojaviti povrati kreirani od strane kupaca ili administratora.",
+                "title": "Još nema povratka"
+            },
+            "textBulkDeleteConfirm": "Jeste li sigurni da želite izbrisati ovaj povratak? Brisanjem ovog povratka neće se ažurirati statusi stavki izvornim redoslijedom. Možda ćete ih morati ručno prilagoditi. | Jeste li sigurni da želite izbrisati ove {count} povratke? Brisanjem ovih povrata neće se ažurirati statusi stavki u izvornim narudžbama. Možda ćete ih morati ručno prilagoditi.",
+            "textDeleteConfirm": "Jeste li sigurni da želite izbrisati povratni {orderReturnNumber}? Brisanjem ovog povratka neće se ažurirati statusi stavki izvornim redoslijedom. Možda ćete ih morati ručno prilagoditi.",
+            "textReturns": "Povratak",
+            "titleSidebarItemRefresh": "Osvježi"
+        },
         "notification": {
+            "labelErrorItemStateChange": "Stavka je spremljena, ali njezin status nije mogao biti promijenjen: {message}",
+            "labelErrorItemStateChangeWithoutReason": "Stavka je spremljena, ali se njegov status nije mogao promijeniti.",
             "labelErrorNoAction": "Status nepromijenjen.",
+            "labelErrorRestoreCheck": "Došlo je do pogreške prilikom provjere mogu li se vratiti statusi stavki: {message}",
+            "labelErrorRestoreCheckWithoutReason": "Došlo je do pogreške prilikom provjere mogu li se vratiti statusi stavki.",
             "labelErrorStateChange": "Došlo je do pogreške prilikom ažuriranja statusa: ",
+            "labelErrorStateChangeWithoutReason": "Došlo je do pogreške prilikom ažuriranja statusa.",
+            "labelErrorUpdateItem": "Stavka nije uspjela biti spremna: {message}",
+            "labelErrorUpdateItemWithoutReason": "Stavka se nije mogla spremiti.",
             "labelErrorUpdateRefund": "Došlo je do pogreške prilikom ažuriranja iznosa povrata novca",
             "messageErrorLineItemQuantity": "Količina naručenog artikla mora biti veća ili jednaka njezinoj povratnoj količini: {returnQuantity}",
-            "requiredFields": "Molimo vas da ispunite sva obavezna polja."
+            "messageErrorLoadReturnQuantities": "Povratne količine nisu mogle biti napunjene.",
+            "messageErrorLoadReturnReasons": "Razlozi povratka nisu mogli biti učitani.",
+            "messageErrorLoadReturnStates": "Povratna stanja nisu se mogla učitati."
         },
         "openReturnDetails": {
             "fieldComment": "Komentar",
-            "fieldTotalAmount": "Ukupni iznos"
+            "fieldStatus": "Status"
+        },
+        "orderList": {
+            "columnLatestReturn": "Najnoviji povratak",
+            "filterLatestReturn": "Datum povratka"
         },
         "returnCard": {
+            "buttonFinalizeDraft": "Završiti nacrt",
             "excludedTax": "Bez PDV-a:",
             "generalTab": {
+                "headlineNotes": "Bilješke i informacije o kupcima",
                 "headlineOrderState": "Status povratka",
-                "items": "(Nema stavki) | ({total} stavka) | ({total} stavke)",
-                "labelComment": "Komentar",
+                "headlineShipping": "Dostava",
+                "hintCustomerComment": "Prikazano kupcu u Storeu.",
+                "hintInternalComment": "Vidljivo je samo u administraciji.",
+                "labelCreatedAt": "Stvoreno na",
+                "labelCreatedBy": "Izradio",
+                "labelCustomerComment": "Dodatne informacije",
                 "labelGeneralInformation": "Opći podaci",
-                "numberOfProducts": "Broj proizvoda",
-                "placeholderComment": "Unesite komentar..."
+                "labelInternalComment": "Interni komentar",
+                "labelLabelFormat": "Format naljepnice za otpremu",
+                "labelReturnLabel": "Oznaka za otpremu",
+                "labelTotalItems": "Ukupno vraćenih artikala",
+                "labelTotalRefund": "Ukupni povrat",
+                "labelTrackingCode": "Broj za praćenje povratka",
+                "optionLabelFormatFile": "Datoteka",
+                "optionLabelFormatUrl": "URL",
+                "placeholderComment": "Unesite komentar...",
+                "placeholderCustomerComment": "Dodajte informacije za kupca...",
+                "placeholderInternalComment": "Dodajte interni komentar...",
+                "placeholderLabelUrl": "Unesite URL...",
+                "placeholderTrackingCode": "Unesite broj za praćenje...",
+                "tooltipStateSelectBlocked": "Još jedan povratak je već otvoren. Zatvorite ga prije ponovnog otvaranja ovog povratka."
             },
             "labelReturnCreated": "Povrat kreiran na {time} od strane {user}",
             "labelTitle": "Povratak #{returnNumber}",
@@ -4028,29 +4796,32 @@
             "summaryLabelAmount": "Ukupno",
             "summaryLabelAmountTotal": "Ukupni povrat s PDV-om",
             "summaryLabelAmountWithoutTaxes": "Ukupni povrat bez PDV-a",
-            "summaryLabelShippingCosts": "plus troškovi slanja",
-            "summaryLabelTaxes": "plus {taxRate}% PDV"
+            "summaryLabelItemsSubtotal": "Međuzbroj stavki",
+            "summaryLabelRefundShippingCosts": "Povrat troškova dostave",
+            "summaryLabelTaxes": "plus {taxRate}% PDV",
+            "tooltipFinalizeBlocked": "Još jedan povratak je već otvoren. Ovaj nacrt se ne može dovršiti dok se druga deklaracija ne završi.",
+            "tooltipFinalizeQuantitiesUnavailable": "Neke stavke više nisu dostupne za povratak. Prilagodite povratne količine prije dovršetka nacrta."
         },
         "returnFilter": {
             "label": "Status povratka",
             "placeholder": "Odaberite status povratka..."
         },
         "returnItemGrid": {
-            "buttonSetStatus": "Postavi status",
-            "buttonUpdateRefund": "Ažurirajte povrat",
+            "buttonAddItems": "Dodavanje stavki",
+            "buttonRemoveFromReturn": "Ukloni iz povratka",
+            "columnDiscounted": "Sniženo",
             "columnPriceGross": "Cijena (bruto)",
             "columnPriceNet": "Cijena (neto)",
             "columnPriceTaxFree": "Cijena (bez poreza)",
             "columnProductName": "Ime proizvoda",
             "columnQuantity": "Količina",
+            "columnReason": "Razlog",
             "columnRefund": "Povrat novca",
             "columnStatus": "Status",
             "columnSubTotal": "Suma stavki",
             "columnTax": "PDV",
             "contextMenuDelete": "Ukloni iz povratka",
             "contextMenuOpenReturnDetails": "Otvorite detalje stavke",
-            "contextMenuReturn": "Povratak artikla",
-            "contextMenuSetStatus": "Postavi status",
             "contextMenuShowProduct": "Prikaži proizvod",
             "discountWarning": {
                 "textCheckRefundAmount": "Molimo provjerite i ažurirajte iznos povrata",
@@ -4058,7 +4829,9 @@
                 "textOrderHasDiscount": "Ova narudžba ima promotivne ili kreditne stavke:"
             },
             "placeholderSearchBarItem": "Pretraži stavku...",
-            "textNoItemFound": "Nema pronađenih artikala",
+            "tooltipItemProcessed": "Vraćene ili odbijene stavke ne mogu se ukloniti.",
+            "tooltipRemoveAllItems": "Za povrat je potreban barem jedan predmet. Umjesto toga izbrišite povratak.",
+            "tooltipReturnClosed": "Zatvoreni povrati više se ne mogu mijenjati.",
             "tooltipSuggestedPrice": "Na cijenu povrata proizvoda utječu promocije.<br>Preporučena cijena: {price}"
         },
         "returnModal": {
@@ -4070,15 +4843,33 @@
             "columnReturnQuantity": "Povratna količina",
             "includesShippingCosts": "Uključujući troškove dostave",
             "messageErrorNoItemHasQuantity": "Trebao bi imati najmanje 1 redak stavke ima količinu veću od 0 za stvaranje povrata",
+            "messageErrorReturnQuantity": "Odaberite cijelu povratnu količinu između 1 i dostupne količine za svaku odabranu stavku.",
             "messagePreventAddItem": "Ova stavka je već dio povrata ili je njegov status poništen, vraćen ili djelomično vraćen.",
             "placeholderComment": "Unesite komentar...",
-            "subtitle": "Povratak #{returnNumber} ({state}) napravio {time} {user}",
             "title": "Vratite stavke",
-            "titleEmptyState": "Nema dodanih prihvatljivih stavki"
+            "titleAddItems": "Dodavanje stavki"
+        },
+        "selectReturnItemsModal": {
+            "columnAmount": "Iznos",
+            "columnAvailable": "Dostupan za povratak",
+            "columnProduct": "Proizvod",
+            "columnUnitPrice": "Jedinična cijena",
+            "labelReturnReason": "Razlog povratka",
+            "labelSelectAll": "Odaberite sve stavke koje ispunjavaju uvjete",
+            "placeholderReturnReason": "Odaberite razlog povratka",
+            "title": "Odaberite stavke za povratak iz narudžbe {orderNumber}",
+            "tooltipAlreadyInReturn": "Ova stavka je već dodana. Uredite ili uklonite ga iz povrata u pregledu povratka.",
+            "tooltipAlreadyReturned": "Za ovaj artikl nije preostala količina za povratak.",
+            "tooltipCancelled": "Ovaj artikal je otkazan i ne može se vratiti."
+        },
+        "selfServiceAnnouncement": {
+            "buttonReviewSettings": "Pregledajte postavke",
+            "text": "Pregledajte razloge povratka i postavke prihvatljivosti kako biste bili sigurni da povrat funkcionira onako kako se očekuje za vaše kupce.",
+            "title": "Dostupne su nove postavke povratka"
         },
         "setStatusModal": {
+            "buttonUpdateStatus": "Ažuriraj status",
             "labelStatus": "Status",
-            "positions": "{quantity} pozicije",
             "title": "Postavi status - Nema odabranih stavki | Postavi status - {content} | Postavi status - {content} pozicije"
         },
         "tabReturns": "Povratak"

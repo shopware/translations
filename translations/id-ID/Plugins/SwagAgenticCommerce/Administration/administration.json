@@ -7,6 +7,13 @@
             "mainMenuItemGeneral": "Pelacakan Saluran Ekspor"
         }
     },
+    "sw-privileges": {
+        "permissions": {
+            "ucp": {
+                "label": "UCP (Protokol Perdagangan Universal)"
+            }
+        }
+    },
     "sw-sales-channel": {
         "agenticCommerceTracking": {
             "affiliateCodeLabel": "Kode afiliasi",
@@ -32,6 +39,14 @@
                             },
                             "stepByStep": "<li>Buat akun Merchant Center di <a href=\"https://merchants.google.com\" target=\"_blank\" rel=\"noopener noreferrer\">merchants.google.com</a> dan verifikasi URL toko online Anda</li><li>Di Merchant Center, buka <em>Pengaturan &rsaquo; Sumber data</em> dan klik <em>Tambahkan sumber produk</em></li><li>Pilih <em>File</em>, lalu <em>Tambahkan pengambilan terjadwal dari URL</em>, dan tempel URL ekspor (di bawah) sebagai file URL</li><li>Pastikan URL ekspor dapat dijangkau publik (tidak diperlukan otentikasi)</li><li>Tinjau <a href=\"https://support.google.com/merchants/answer/7052112\" target=\"_blank\" rel=\"noopener noreferrer\">Google spesifikasi data produk</a> dan sesuaikan atribut jika diperlukan</li>"
                         },
+                        "meta": {
+                            "cardTitle": "Koneksi katalog meta",
+                            "introduction": {
+                                "description": "Saluran Penjualan ini menghasilkan umpan katalog XML untuk Meta Commerce Manager. Tambahkan URL ekspor di bawah ini ke katalog Meta Anda sebagai umpan data terjadwal. Produk yang terjual habis tetap dalam umpan karena kehabisan stok, dan produk yang meninggalkan umpan dihapus dari katalog.",
+                                "title": "Cara: Pengaturan dan koneksi"
+                            },
+                            "stepByStep": "<li>Buka <a href=\"https://business.facebook.com/commerce\" target=\"_blank\" rel=\"noopener noreferrer\">Meta Commerce Manager</a> dan buat atau pilih katalog</li><li>Tambahkan sumber data dari jenis <em>Umpan data</em> dan pilih umpan terjadwal dari URL</li><li>Tempel URL ekspor (di bawah) sebagai URL umpan; gunakan satu ekspor Meta per katalog</li><li>Pastikan URL ekspor dapat dijangkau secara publik (tidak diperlukan otentikasi)</li><li>Tinjau spesifikasi bidang katalog Meta <a href=\"https://developers.facebook.com/docs/commerce-platform/catalog/fields\" target=\"_blank\" rel=\"noopener noreferrer\"></a> dan periksa diagnostik katalog setelah impor pertama</li>"
+                        },
                         "open-ai": {
                             "cardTitle": "Koneksi OpenAI",
                             "introduction": {
@@ -43,6 +58,9 @@
                     },
                     "stepByStepTitle": "Langkah demi langkah"
                 },
+                "messageRequiredSettingsMissing": "Pengaturan umpan yang diperlukan tidak ada. Isi bidang yang ditandai, lalu simpan lagi.",
+                "messageRequiredSettingsMissingOnGeneralTab": "Pengaturan umpan yang diperlukan tidak ada. Isi bidang yang ditandai pada tab Umum, lalu simpan lagi.",
+                "metaSettingsTitle": "Pengaturan meta",
                 "openAiSettingsTitle": "Pengaturan OpenAI",
                 "resetTemplateSuccess": "Template telah diatur ulang ke default. Harap simpan untuk menyimpan perubahan.",
                 "tabAgenticCommerce": "Agen Perdagangan",
@@ -50,6 +68,7 @@
                 "templates": {
                     "template-label": {
                         "google": "Google Belanja (XML)",
+                        "meta": "Meta katalog (XML)",
                         "open-ai": "OpenAI (JSONL)"
                     }
                 },
@@ -70,9 +89,21 @@
                     "docsLinkLabel": "Pelajari lebih lanjut tentang pengaturan UCP dalam dokumentasi",
                     "docsUrl": "https://docs.shopware.com/en/shopware-6-en/extensions/agentic-commerce#ucp-universal-commerce-protocol",
                     "exposeLabel": "Ekspos melalui UCP",
+                    "platformAllowlistHelpText": "Masukkan host URL profil platform. Subdomain juga dihitung: platform.example juga mencakup api.platform.example.",
+                    "platformAllowlistHintAll": "Setiap platform dengan profil yang valid dapat menggunakan saluran penjualan ini. Platform yang tercantum di sini dibebaskan dari batas seberapa sering toko mencari platform yang tidak dikenal. Jika pengembang Anda menetapkan daftar izin agen untuk saluran ini, itu tetap berlaku.",
+                    "platformAllowlistHintListed": "Hanya platform yang terdaftar yang dapat menggunakan saluran penjualan ini. Tanpa entri, hanya agen yang profilnya di-host di domain toko ini sendiri yang diterima. Jika pengembang Anda menetapkan daftar izin lain untuk saluran ini, daftar tersebut akan diutamakan.",
+                    "platformAllowlistInvalid": "Masukkan nama host seperti platform.example, atau tempel URL profil platform.",
+                    "platformAllowlistLabel": "Platform agen yang diizinkan",
+                    "platformAllowlistLabelAll": "Platform agen yang telah disetujui sebelumnya",
+                    "platformAllowlistPlaceholder": "misalnya platform.example",
+                    "platformPolicyAll": "Semua platform",
+                    "platformPolicyHelpText": "Agen mengidentifikasi diri mereka dengan URL profil. “Semua platform” menerima setiap platform dengan profil yang valid, seperti yang dijelaskan oleh spesifikasi UCP. “Hanya platform terdaftar” hanya menerima platform yang Anda masukkan di bawah ini.",
+                    "platformPolicyLabel": "Siapa yang dapat membeli melalui UCP",
+                    "platformPolicyListed": "Hanya platform terdaftar",
                     "previewLabel": "Pratinjau profil",
                     "profileDomainLabel": "Domain profil",
                     "profileDomainSingle": "Domain tunggal saluran digunakan secara otomatis.",
+                    "readOnlyMessage": "Anda dapat melihat konfigurasi ini, tetapi hanya pengguna dengan izin edit UCP yang dapat mengubah dan menyimpannya.",
                     "subTabExposure": "Eksposur",
                     "subTabPreview": "Pratinjau",
                     "transportA2aDescription": "A2A — protokol agen-ke-agen.",
@@ -81,9 +112,11 @@
                     "transportRestDescription": "REST - API HTTP standar.",
                     "transportsLabel": "Transportasi",
                     "unsavedMessage": "Anda memiliki perubahan yang belum disimpan. Periksa tab Pratinjau, lalu simpan saluran penjualan untuk menerapkannya.",
-                    "unsavedTitle": "Perubahan yang belum disimpan"
+                    "unsavedTitle": "Perubahan yang belum disimpan",
+                    "webhookHostNotListed": "Pembaruan pesanan untuk saluran penjualan ini dikirim ke {host}. Pengembang Anda telah menetapkan URL webhook ini. Tambahkan {host} ke daftar juga, atau minta pengembang Anda untuk menghapus URL webhook."
                 }
             },
+            "contentDenied": "Anda tidak memiliki izin untuk melihat konten ini.",
             "productExport": {
                 "insights": {
                     "customerCardHeadline": "Pelanggan yang dirujuk",

@@ -7,6 +7,13 @@
             "mainMenuItemGeneral": "Monitoramento de canais de exportação"
         }
     },
+    "sw-privileges": {
+        "permissions": {
+            "ucp": {
+                "label": "UCP (Protocolo de Comércio Universal)"
+            }
+        }
+    },
     "sw-sales-channel": {
         "agenticCommerceTracking": {
             "affiliateCodeLabel": "Código de afiliado",
@@ -32,6 +39,14 @@
                             },
                             "stepByStep": "<li>Crie uma conta do Merchant Center em <a href=\"https://merchants.google.com\" target=\"_blank\" rel=\"noopener noreferrer\">merchants.google.com</a> e verifique o URL da sua loja virtual</li><li>No Merchant Center, abra <em>Configurações &rsaquo; Fontes de dados</em> e clique em <em>Adicionar fonte do produto</em></li><li>Escolha <em>File</em>, depois <em>Adicione uma busca agendada a partir de uma URL</em>e cole a URL de exportação (abaixo) como URL do arquivo</li><li>Verifique se a URL de exportação está acessível publicamente (sem necessidade de autenticação)</li><li>Revise o <a href=\"https://support.google.com/merchants/answer/7052112\" target=\"_blank\" rel=\"noopener noreferrer\">Especificação de dados do produto do Google</a> e ajuste os atributos, se necessário</li>"
                         },
+                        "meta": {
+                            "cardTitle": "Conexão de metadatálogos",
+                            "introduction": {
+                                "description": "Esse canal de vendas gera um feed de catálogo XML para o Meta Commerce Manager. Adicione o URL de exportação abaixo ao seu catálogo Meta como um feed de dados agendado. Os produtos esgotados permanecem no feed como se esgotassem, e os produtos que saem do feed são removidos do catálogo.",
+                                "title": "Como: Configuração e conexão"
+                            },
+                            "stepByStep": "<li>Abra <a href=\"https://business.facebook.com/commerce\" target=\"_blank\" rel=\"noopener noreferrer\">Meta Commerce Manager</a> e crie ou selecione um catálogo</li><li>Adicione uma fonte de dados do tipo <em>Data feed</em> e escolha um feed agendado de uma URL</li><li>Cole a URL de exportação (abaixo) como URL do feed; use uma Meta exportação por catálogo</li><li>Verifique se o URL de exportação pode ser acessado publicamente (sem necessidade de autenticação)</li><li>Revise a especificação do campo <a href=\"https://developers.facebook.com/docs/commerce-platform/catalog/fields\" target=\"_blank\" rel=\"noopener noreferrer\">Meta Catalog</a> e verifique o diagnóstico do catálogo após a primeira importação</li>"
+                        },
                         "open-ai": {
                             "cardTitle": "Conexão OpenAI",
                             "introduction": {
@@ -43,6 +58,9 @@
                     },
                     "stepByStepTitle": "Passo a passo"
                 },
+                "messageRequiredSettingsMissing": "Falta uma configuração de feed necessária. Preencha o campo marcado e salve novamente.",
+                "messageRequiredSettingsMissingOnGeneralTab": "Falta uma configuração de feed necessária. Preencha o campo marcado na guia Geral e salve novamente.",
+                "metaSettingsTitle": "Meta configurações",
                 "openAiSettingsTitle": "Configurações do OpenAI",
                 "resetTemplateSuccess": "O modelo foi redefinido para o padrão. Salve para manter as alterações.",
                 "tabAgenticCommerce": "Comércio Agencial",
@@ -50,6 +68,7 @@
                 "templates": {
                     "template-label": {
                         "google": "Compras do Google (XML)",
+                        "meta": "Metatatalogo (XML)",
                         "open-ai": "OpenAI (JSONL)"
                     }
                 },
@@ -70,9 +89,21 @@
                     "docsLinkLabel": "Saiba mais sobre as configurações do UCP na documentação",
                     "docsUrl": "https://docs.shopware.com/en/shopware-6-en/extensions/agentic-commerce#ucp-universal-commerce-protocol",
                     "exposeLabel": "Expor via UCP",
+                    "platformAllowlistHelpText": "Insira o host do URL do perfil da plataforma. Os subdomínios também contam: platform.example também abrange api.platform.example.",
+                    "platformAllowlistHintAll": "Todas as plataformas com um perfil válido podem usar esse canal de vendas. As plataformas listadas aqui estão isentas do limite de frequência com que a loja procura plataformas desconhecidas. Se seu desenvolvedor definiu uma lista de permissões de agentes para esse canal, ela ainda se aplica.",
+                    "platformAllowlistHintListed": "Somente as plataformas listadas podem usar esse canal de vendas. Sem inscrições, somente agentes cujo perfil está hospedado no próprio domínio desta loja são aceitos. Se seu desenvolvedor definir outras listas de permissões para esse canal, elas prevalecerão.",
+                    "platformAllowlistInvalid": "Insira um nome de host, como platform.example, ou cole o URL do perfil da plataforma.",
+                    "platformAllowlistLabel": "Plataformas de agentes permitidas",
+                    "platformAllowlistLabelAll": "Plataformas de agentes pré-aprovadas",
+                    "platformAllowlistPlaceholder": "por exemplo, platform.example",
+                    "platformPolicyAll": "Todas as plataformas",
+                    "platformPolicyHelpText": "Os agentes se identificam com um URL de perfil. “Todas as plataformas” aceita todas as plataformas com um perfil válido, conforme descrito na especificação UCP. “Somente plataformas listadas” aceita somente as plataformas inseridas abaixo.",
+                    "platformPolicyLabel": "Quem pode comprar através da UCP",
+                    "platformPolicyListed": "Somente plataformas listadas",
                     "previewLabel": "Previsão do perfil",
                     "profileDomainLabel": "Domínio de perfil",
                     "profileDomainSingle": "O domínio único do canal é usado automaticamente.",
+                    "readOnlyMessage": "Você pode visualizar essa configuração, mas somente usuários com permissão de edição do UCP podem alterá-la e salvá-la.",
                     "subTabExposure": "Exposição",
                     "subTabPreview": "prévia",
                     "transportA2aDescription": "A2A — protocolo agente a agente.",
@@ -81,9 +112,11 @@
                     "transportRestDescription": "REST — API HTTP padrão.",
                     "transportsLabel": "Transportes",
                     "unsavedMessage": "Você tem alterações não salvas. Verifique a guia Pré-visualização e salve o canal de vendas para aplicá-las.",
-                    "unsavedTitle": "Alterações não salvas"
+                    "unsavedTitle": "Alterações não salvas",
+                    "webhookHostNotListed": "As atualizações de pedidos desse canal de vendas são enviadas para {host}. Seu desenvolvedor definiu esse URL do webhook. Adicione {host} também à lista ou peça ao desenvolvedor que remova o URL do webhook."
                 }
             },
+            "contentDenied": "Você não tem permissão para visualizar esse conteúdo.",
             "productExport": {
                 "insights": {
                     "customerCardHeadline": "Clientes indicados",

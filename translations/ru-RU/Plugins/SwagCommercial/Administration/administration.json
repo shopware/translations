@@ -11,6 +11,9 @@
         }
     },
     "commercial": {
+        "b2b": {
+            "backToCustomerDetails": "Сведения о клиенте"
+        },
         "checkout-sweetener": {
             "activateAiCopilot": "Активируйте сообщения о оформлении заказа, созданные AI Copilot",
             "availabilityRule": "Правило доступности",
@@ -61,7 +64,8 @@
                     "labelPlans": "Планы подписки",
                     "placeholderPlans": "Выберите планы подписки...",
                     "title": "Подписки"
-                }
+                },
+                "deleteWarning": "При удалении подписки {count} отменяется в следующий срок, и клиент получает электронное письмо об отмене подписки. | При удалении подписки {count} отменяются в следующий срок, и каждый клиент получает электронное письмо об отмене подписки."
             },
             "settings": {
                 "activeLabel": "Активный",
@@ -302,7 +306,9 @@
         "businessEvents": {
             "budget_management_budget_notification": "Уведомление о бюджете",
             "checkout_order_return_created": "Возврат заказа создан",
+            "checkout_order_return_label_available": "Доступна этикетка для обратной доставки",
             "checkout_subscription_placed": "Подписка создана",
+            "order_approval_pending_order_line_items_changed": "Изменены позиции отложенных заказов",
             "order_approval_pending_order_requested": "Запрошен отложенный заказ",
             "quote_admin_requested": "Запросил предложение администратора",
             "quote_change_request": "Запрос на изменение ценового предложения",
@@ -312,9 +318,11 @@
             "state_enter_b2b_components_pending_order_state_declined": "Отложенный ордер отклонен",
             "state_enter_b2b_components_pending_order_state_ordered": "Отложенный ордер заказан",
             "state_enter_order_return_state_cancelled": "Возврат заказа переходит в статус отменен",
+            "state_enter_order_return_state_declined": "Возврат отправлен в статус отклонен",
             "state_enter_order_return_state_done": "Возврат заказа переходит в статус «Выполнен»",
             "state_enter_order_return_state_in_progress": "Возврат заказа переходит в статус «Выполняется»",
             "state_enter_order_return_state_open": "Возврат заказа переходит в статус «открыт»",
+            "state_enter_order_return_state_requested": "Возврат вводит запрошенный статус",
             "state_enter_quote_state_accepted": "Предложение переходит в статус «принято»",
             "state_enter_quote_state_declined": "Предложение перешло в статус отклонено",
             "state_enter_quote_state_draft": "Предложение входит в черновик статуса",
@@ -328,9 +336,11 @@
             "state_enter_subscription_state_flagged_cancelled": "Подписка перешла в статус, отмеченный как отмененный",
             "state_enter_subscription_state_paused": "Статус подписки приостановлен",
             "state_leave_order_return_state_cancelled": "Возврат заказа оставляет статус отмененным",
+            "state_leave_order_return_state_declined": "Статус возвратных отпусков отклонен",
             "state_leave_order_return_state_done": "Возврат заказа оставляет статус завершен",
             "state_leave_order_return_state_in_progress": "Возврат заказа оставляет статус незавершенным",
             "state_leave_order_return_state_open": "Возврат заказа оставляет статус открытым",
+            "state_leave_order_return_state_requested": "Запрошен статус возвратных отпусков",
             "state_leave_quote_state_accepted": "Ценовое предложение оставляет статус принятым",
             "state_leave_quote_state_declined": "Цитата оставляет статус отклоненным",
             "state_leave_quote_state_draft": "Предложение покидает черновик статуса",
@@ -353,13 +363,15 @@
             "bundle": "Комплект | Пакеты",
             "bundle_item": "Предмет в комплекте | Предметы в комплекте",
             "export_assistant": "Ассистент экспорта",
+            "order_return": "Возврат | Возврат",
             "quote": "Цитата | Цитаты",
             "quote_line_item": "Элемент строки предложения | Элементы строки предложения",
             "search_assistant": "Второй пилот ИИ",
             "spatial_scene": "Сцены",
             "subscription": "подписка",
             "subscription_interval": "Интервал подписки",
-            "subscription_plan": "План подписки"
+            "subscription_plan": "План подписки",
+            "system_config": "Конфигурация системы | Конфигурация системы"
         },
         "error-codes": {
             "ADVANCED_SEARCH_ACTION_NAME_DUPLICATED": "Это имя уже использовалось в другом действии",
@@ -374,8 +386,27 @@
             "BUDGET_REVIEWER_ROLE_REQUIRED": "Это поле обязательно, если включено утверждение заказа.",
             "BUDGET_TRIGGER_VALUE_INVALID": "Введите действительное значение для этого типа триггера.",
             "BUDGET_TRIGGER_VALUE_REQUIRED": "Это поле обязательно, если уведомления включены.",
+            "CANNOT_AGGREGATION_ORDER_RETURN": "Не удалось рассчитать оборот клиентов.",
+            "INVALID_RETURN_ITEM_STATES": "Статус выбранных товаров изменить нельзя.",
+            "ORDER_RETURN_NOT_FOUND": "Возврат найти не удалось.",
+            "ORDER_RETURN__CUSTOMER_NOT_FOUND": "Не удалось найти клиента.",
+            "ORDER_RETURN__LINE_ITEM_IN_RETURN": "Этот товар входит в комплект возврата и не может быть изменен.",
+            "ORDER_RETURN__LINE_ITEM_NOT_RETURNABLE": "Один из предметов не подлежит возврату.",
+            "ORDER_RETURN__ORDER_LINE_ITEM_NOT_FOUND": "Не удалось найти один из товаров заказа.",
+            "ORDER_RETURN__ORDER_NOT_FOUND": "Заказ не найден.",
+            "ORDER_RETURN__RETURN_ALREADY_ACTIVE": "Этот заказ уже открыт для возврата.",
+            "ORDER_RETURN__RETURN_ALREADY_PROCESSED": "Эта налоговая декларация уже обрабатывается, и ее товары больше не могут быть выданы.",
+            "ORDER_RETURN__RETURN_ITEMS_REQUIRED": "Для возврата требуется как минимум один товар.",
+            "ORDER_RETURN__RETURN_ITEM_ALREADY_PROCESSED": "Обработанные товары больше не могут быть изъяты из возврата.",
+            "ORDER_RETURN__RETURN_LINE_ITEM_NOT_FOUND": "Не удалось найти один из возвращенных предметов.",
+            "ORDER_RETURN__RETURN_NOT_EDITABLE": "Закрытые декларации больше нельзя редактировать.",
+            "ORDER_RETURN__RETURN_QUANTITY_EXCEEDED": "Количество возвращаемых товаров превышает количество, доступное для возврата.",
+            "ORDER_RETURN__RETURN_REASON_NOT_FOUND": "Выбранная причина возврата больше не существует.",
+            "ORDER_RETURN__RETURN_SNAPSHOTS_MISSING": "Эта налоговая декларация была создана до сохранения статусов товаров, поэтому товары, содержащиеся в ней, не могут быть выпущены автоматически.",
+            "ORDER_RETURN__RETURN_TERMINAL": "Эта налоговая декларация уже закрыта.",
             "ORGANIZATION_UNIT_FIELD_REQUIRED": "Это поле не должно быть пустым.",
             "ORGANIZATION_UNIT_INVALID_EMAIL": "Введите действительный адрес электронной почты.",
+            "PARTIAL_CANCELLATION_NO_RETURNED_ITEMS": "В возврате нет возвращенных товаров, подлежащих частичной отмене.",
             "SHOPPING_LIST_FIELD_REQUIRED": "Это поле не должно быть пустым."
         },
         "sw-condition": {
@@ -383,11 +414,14 @@
                 "cartHasSubscriptionLineItemRule": "Линейка — подписка",
                 "lineItemIsBundleItemRule": "Предмет — это предмет в комплекте",
                 "lineItemOfBundleRule": "Предмет выбранного комплекта",
+                "orderReturnDaysSinceStatusRule": "Время с момента получения статуса возврата",
+                "orderReturnStatusRule": "Статус возврата",
                 "subscriptionCartRule": "Корзина подписки",
                 "subscriptionIntervalRule": "Интервал подписки",
                 "subscriptionPlanRule": "План подписки"
             },
             "group": {
+                "return": "Возврат",
                 "subscription": "подписка"
             }
         },
@@ -888,6 +922,107 @@
             }
         }
     },
+    "sw-b2b-categories-management-card": {
+        "addPlaceholder": "Добавить категорию...",
+        "assignmentDocumentType": "Тип документа: {type}",
+        "assignmentHelpText": "Системные категории присваиваются автоматически в зависимости от типа документа и применяются ко всем порталам документов. Локальные категории присваиваются вручную.",
+        "assignmentManual": "Вручную",
+        "assignmentsWarningDelete": "В настоящее время эта категория присвоена файлу {count} . Перед удалением категории ее можно переназначить. В противном случае это задание будет удалено. | В настоящее время эта категория присвоена файлам {count} . Перед удалением категории их можно переназначить. В противном случае эти назначения будут удалены.",
+        "assignmentsWarningDisable": "В настоящее время эта категория присвоена файлу {count} . Вы можете переназначить ее, прежде чем отключать категорию. В противном случае это задание будет удалено. | В настоящее время эта категория присвоена файлам {count} . Их можно переназначить, прежде чем отключать категорию. В противном случае эти назначения будут удалены.",
+        "autoRenamedTooltip": "Суффикс «(1)» был добавлен автоматически после создания глобальной категории с тем же именем. Локальную категорию можно переименовать вручную.",
+        "cardSubtitle": "Доступно для всех клиентов с включенным порталом документов.",
+        "cardTitle": "Управление глобальными категориями",
+        "columnAssignment": "Задание",
+        "columnCategory": "Категория",
+        "columnCreatedAt": "Создано в",
+        "columnCreatedBy": "Создано",
+        "columnFileAssignments": "Назначения файлов",
+        "columnSource": "Источник",
+        "columnUpdatedAt": "Последнее обновление",
+        "createSuccess": "Категория создана",
+        "createdByCustomer": "Клиент",
+        "createdBySystem": "система",
+        "createdByUnknown": "Неизвестно",
+        "deleteError": "Не удалось удалить категорию",
+        "deletePromptGlobal": "Вы действительно хотите удалить глобальную категорию «{name}»? В настоящее время эта категория доступна всем клиентам, у которых включен портал документов. При ее удалении категория будет удалена со всех порталов документов, а также будут удалены все назначения файлов.",
+        "deletePromptLocal": "Вы действительно хотите удалить категорию «{name}»?",
+        "deleteSuccess": "Категория удалена",
+        "deleteTitle": "Удалить категорию",
+        "disable": "Отключить",
+        "disablePromptGlobal": "Вы действительно хотите отключить глобальную категорию «{name}»? В настоящее время эта категория доступна всем клиентам, у которых включен портал документов. Она будет скрыта от всех клиентских порталов, а все назначения файлов будут удалены.",
+        "disablePromptLocal": "Вы действительно хотите отключить категорию «{name}»? Для этого клиента она будет скрыта и больше не сможет быть отнесена к файлам.",
+        "disableSuccess": "Категория отключена",
+        "disableTitle": "Отключить категорию",
+        "documentTypes": {
+            "credit_note": "кредитные ноты",
+            "delivery_note": "накладные",
+            "invoice": "счет-фактура",
+            "partial_cancellation": "частичная отмена",
+            "quotes": "процитировать",
+            "storno": "счет на отмену"
+        },
+        "enableLabel": "Включить категорию",
+        "enableSuccess": "Категория включена",
+        "globalDeleteTooltip": "Глобальные категории можно удалить только в глобальных настройках",
+        "hiddenTooltipGlobal": "Эта категория скрыта для всех клиентов. Скройте ее в контекстном меню, чтобы снова сделать ее видимой.",
+        "hiddenTooltipLocal": "Эта категория скрыта для этого клиента. Скройте ее в контекстном меню, чтобы снова сделать ее видимой.",
+        "loadError": "Не удалось загрузить категории",
+        "nameExistsError": "Категория с таким именем уже существует. Пожалуйста, выберите другое имя.",
+        "nameLabel": "Название категории",
+        "namePlaceholder": "Введите название категории",
+        "reassignCategoryLabel": "Категория",
+        "reassignCategoryPlaceholder": "Выберите категорию",
+        "reassignFiles": "Переназначить файлы",
+        "rename": "Переименовать",
+        "renameSuccess": "Категория переименована",
+        "renameTitle": "Переименовать категорию \"{name}»",
+        "saveError": "Не удалось сохранить категорию",
+        "sourceGlobal": "Глобальный",
+        "sourceLocal": "Местный",
+        "sourceSystem": "система",
+        "systemDeleteTooltip": "Системные категории не могут быть удалены",
+        "systemDisableTooltip": "Системные категории нельзя отключить"
+    },
+    "sw-b2b-folders-management-card": {
+        "cardSubtitle": "Управляйте папками для всех порталов документов. Изменения автоматически применяются к существующим и новым порталам.",
+        "cardTitle": "Управление глобальными папками",
+        "columnCreatedAt": "Создано в",
+        "columnCreatedBy": "Создано",
+        "columnName": "Имя папки",
+        "columnUpdatedAt": "Последнее обновление",
+        "create": "Создайте",
+        "createButton": "Создать новую папку",
+        "createDescription": "Эта папка будет добавлена во все существующие и новые порталы документов.",
+        "createSubfolder": "Создать новую подпапку",
+        "createSubfolderDescription": "Эта подпапка будет добавлена во все существующие и новые порталы документов.",
+        "createSubfolderTitle": "Создать новую глобальную подпапку",
+        "createSuccess": "Папка создана",
+        "createTitle": "Создать новую глобальную папку",
+        "deleteChildrenTooltip": "Удалите все вложенные папки перед удалением родительской папки.",
+        "deleteError": "Не удалось удалить папку",
+        "deletePrompt": "Вы действительно хотите удалить эту глобальную папку? Она будет удалена со всех существующих порталов документов. Папки, содержащие локальные файлы или подпапки, станут локальными папками и не будут удалены.",
+        "deleteRestrictedError": "Эту папку нельзя удалить, если она содержит подпапки",
+        "deleteSuccess": "Папка удалена",
+        "deleteTitle": "Удалить глобальную папку «{name}»?",
+        "emptyStateDescription": "Управляйте глобальными папками здесь.",
+        "emptyStateTitle": "Глобальных папок пока нет",
+        "loadError": "Не удалось загрузить глобальные папки",
+        "nameLabel": "Имя папки",
+        "namePlaceholder": "Введите имя папки...",
+        "nameReservedError": "Невозможно создать папку с именем «{name}» на первом уровне иерархии.",
+        "nameTakenByFoldersError": "Папка с именем «{name}» уже существует на этом уровне на существующих порталах документов.",
+        "nameTakenError": "Папка с таким именем уже существует на том же уровне иерархии.",
+        "noResultsDescription": "Попробуйте ввести другой поисковый запрос.",
+        "noResultsTitle": "Папок не найдено",
+        "rename": "Переименовать",
+        "renameDescription": "Обновленное имя папки будет использоваться на всех существующих и новых порталах документов.",
+        "renameSuccess": "Папка переименована",
+        "renameTitle": "Переименуйте глобальную папку «{name}»",
+        "renameWarning": "Это перезапишет имя папки на всех существующих порталах документов.",
+        "saveError": "Не удалось сохранить папку",
+        "searchPlaceholder": "Поиск в глобальных папках",
+        "toggleFolder": "Развернуть или свернуть папку «{name}»"
+    },
     "sw-budget": {
         "detail": {
             "generalInformation": {
@@ -1175,10 +1310,15 @@
             },
             "toPlaceholder": "Введите конечное значение..."
         },
-        "bundlePriceModal": {
+        "currencyDependentPricingModal": {
+            "columnDiscountedPrice": "Цены со скидкой (брутто/нетто)",
+            "columnPrice": "Цены (брутто/нетто)",
+            "title": "Ценообразование в зависимости от валюты"
+        },
+        "currencyDependentValuesModal": {
             "currency": "валюта",
-            "price": "Ценность",
-            "title": "Расширенные цены"
+            "title": "Расширенные цены",
+            "value": "Ценность"
         },
         "detail": {
             "bundleItems": {
@@ -1224,7 +1364,7 @@
                 "absoluteDiscountHint": "Абсолютные скидки ограничены стоимостью пакета, поэтому цены на товары не могут быть ниже {currency}0.",
                 "addDiscount": "Добавить скидку",
                 "conditionsTitle": "условия",
-                "currencyDependingPrices": "Валюта в зависимости от цен",
+                "currencyDependentPricing": "Валюта в зависимости от цен",
                 "discount": "Скидка",
                 "discountHigherThanBundleValue": "Настроенная скидка превышает текущую стоимость пакета. Можно применить только {value}.",
                 "discountRules": "Правила скидок",
@@ -1484,6 +1624,7 @@
                 "error": {
                     "download": "Произошла ошибка при создании файла загрузки.",
                     "fetch-data": "Произошла ошибка при получении данных объекта.",
+                    "missing-privileges": "Недостающие разрешения: {privileges}",
                     "read-data": "Произошла ошибка при чтении данных объекта: {error}",
                     "upload": "Во время загрузки файла произошла ошибка: {error}"
                 },
@@ -1580,6 +1721,352 @@
             "columnOrganizationUnit": "Организационные подразделения",
             "columnOrganizationUnitEmpty": "Нет подразделения"
         },
+        "documentPortal": {
+            "activityList": {
+                "loadingLabel": "Загрузочные операции…"
+            },
+            "archive": {
+                "cancel": "Отменить загрузку",
+                "cancelMessage": "Вы действительно хотите отменить подготовку этого ZIP-файла?",
+                "cancelTitle": "Отменить подготовку ZIP?",
+                "download": "Загрузить",
+                "preparing": "Подготовка ZIP-файла",
+                "ready": "ZIP-файл готов"
+            },
+            "autoRenamedTooltip": "Суффикс «(1)» добавлялся автоматически после создания глобальной папки с тем же именем. Локальную папку можно переименовать вручную.",
+            "breadcrumb": {
+                "ariaLabel": "Перемещение по папкам",
+                "rootLabel": "Обзор"
+            },
+            "bulkDownloadError": "Не удалось загрузить выбранные документы.",
+            "categoryColumn": "Категория",
+            "categoryDeassignSuccess": "Присвоение категории удалено",
+            "categoryFilter": "Категория",
+            "categoryFilterPlaceholder": "Категория",
+            "categoryManagementSubtitle": "Изменения сохраняются автоматически и вступают в силу немедленно.",
+            "categoryManagementTitle": "Категории портала документов",
+            "categoryReassignSuccess": "Категория файла обновлена",
+            "contextMenu": {
+                "createSubfolder": "Создать новую подпапку",
+                "download": "Загрузить",
+                "jumpToSource": "Перейти к исходному коду",
+                "manageCategory": "Управление категорией",
+                "preview": "Предварительный просмотр",
+                "rename": "Переименовать",
+                "showHistory": "Показать историю"
+            },
+            "createFolder": "Создать папку",
+            "createFolderError": "Не удалось создать папку",
+            "createFolderSuccess": "Папка создана",
+            "createFolderTitle": "Создать новую папку",
+            "createNewFolder": "Создать новую папку",
+            "createSubfolder": "Создайте",
+            "createSubfolderSuccess": "Создана подпапка",
+            "createSubfolderTitle": "Создайте новую подпапку в «{name}»",
+            "createdAtColumn": "Создано в",
+            "createdByColumn": "Создано",
+            "dateFilter": {
+                "currentMonth": "Текущий месяц",
+                "currentYear": "Текущий год",
+                "last12Months": "Последние 12 месяцев",
+                "last3Months": "Последние 3 месяца",
+                "last6Months": "Последние 6 месяцев",
+                "last7Days": "Последние 7 дней",
+                "lastYear": "В прошлом году",
+                "placeholder": "Выберите диапазон дат",
+                "previousMonth": "Предыдущий месяц",
+                "today": "Сегодня",
+                "yesterday": "Вчера"
+            },
+            "deleteDocumentSuccess": "Файл удален",
+            "deleteError": "«{name}» не удалось удалить",
+            "deleteFolderSuccess": "Папка удалена",
+            "deleteModal": {
+                "fileDescription": "Вы действительно хотите удалить «{name}»?",
+                "fileTitle": "Удалить документ",
+                "folderDescription": "Вы действительно хотите удалить папку «{name}»? Это также приведет к удалению всех подпапок и содержащихся в них документов.",
+                "folderTitle": "Удалить папку"
+            },
+            "deselectItem": "Отмените выбор {name}",
+            "deselectingItems": "Отмена выбора элементов",
+            "downloadError": "Не удалось загрузить «{name}»",
+            "downloadSelected": "Загрузить выбранное",
+            "duplicateError": "«{name}» не удалось продублировать",
+            "duplicateSuccess": "Файл дублирован",
+            "editModal": {
+                "categoryLabel": "Категория",
+                "categoryPlaceholder": "Выберите категорию...",
+                "fileFormatHelpText": "Формат файла определяется на основе расширения загруженного файла. Если обнаруженный формат неверен, его все равно можно изменить вручную.",
+                "fileFormatLabel": "Формат файла",
+                "fileFormatPlaceholder": "Выберите формат файла...",
+                "fileNameCheckError": "Не удалось проверить имя файла. Попробуйте еще раз.",
+                "fileNameDuplicate": "Файл с таким именем уже существует на том же уровне иерархии.",
+                "fileNameLabel": "Имя файла",
+                "fileSaveSuccess": "Изменения в файле сохранены",
+                "fileTitle": "Редактирование файла",
+                "folderNameLabel": "Имя папки",
+                "folderSaveSuccess": "Изменения в папке сохранены",
+                "folderTitle": "Изменить папку",
+                "invalidCategoryReference": "Выбранная категория больше не доступна. Выберите другую категорию.",
+                "notifications": {
+                    "adminRecipientsLabel": "Получатели пользователя-администратора",
+                    "customerRecipientsLabel": "Пользователи-получатели клиентов",
+                    "enableHelpText": "Пользователь, загрузивший документ, всегда получит уведомление по электронной почте.",
+                    "enableLabel": "Включить уведомления",
+                    "recipientsLoadError": "Не удалось загрузить получателей клиентов. Повторите попытку позже.",
+                    "recipientsPlaceholder": "Выберите пользователей"
+                },
+                "relatedToLabel": "Связано с",
+                "relatedToPlaceholder": "Выберите заказ, предложение или возврат…",
+                "saveError": "Не удалось сохранить изменения"
+            },
+            "emptyState": {
+                "noResultsDescription": "Отредактируйте фильтры или условия поиска, чтобы найти результаты.",
+                "noResultsHeadline": "Предметы не найдены",
+                "searchInAllFolders": "Поиск во всех папках"
+            },
+            "fileFormatColumn": "Формат файла",
+            "fileFormatFilter": "Формат файла",
+            "fileNameExistsError": "Файл с таким именем уже существует на уровне иерархии",
+            "fileSizeColumn": "Размер файла",
+            "filterButtonLabel": "Больше фильтров",
+            "filterCreatedAt": "Создано в",
+            "filterCreatedBy": "Создано",
+            "filterCreatedByPlaceholder": "Выберите создателя",
+            "filterCurrency": "валюта",
+            "filterCurrencyPlaceholder": "Выберите валюту",
+            "filterValue": "Ценность",
+            "filterValueEndClearLabel": "Очистить конечную стоимость",
+            "filterValueEndPlaceholder": "Конечная стоимость",
+            "filterValueStartClearLabel": "Четкое начальное значение",
+            "filterValueStartPlaceholder": "Начальное значение",
+            "filtersTitle": "Фильтры",
+            "folderFileFormat": "Папка",
+            "folderNameDuplicate": "Папка с таким именем уже существует на том же уровне иерархии.",
+            "folderNameExistsError": "Папка с таким именем уже существует на уровне иерархии",
+            "folderNameLabel": "Имя папки",
+            "folderNameRequired": "Введите имя папки.",
+            "globalFolderCannotMove": "Глобальные папки нельзя перемещать",
+            "globalFolderDeleteTooltip": "Глобальные папки нельзя удалить",
+            "globalFolderTooltip": "Глобальные папки нельзя переименовать",
+            "invalidValueRange": "Начальное значение должно быть меньше или равно конечному значению.",
+            "itemsSelected": "Выбран товар {count} | {count} товаров выбран",
+            "lastUpdatedColumn": "Последнее обновление",
+            "leaveModal": {
+                "leave": "Покинуть портал",
+                "message": "При выходе из системы подготовка ZIP-файла будет отменена. Загрузка не начнется.",
+                "stay": "Оставайтесь на портале",
+                "title": "Покинуть портал документов?"
+            },
+            "loadError": "Не удалось загрузить данные портала документов",
+            "loadMore": "Загрузить больше",
+            "loadingMore": "Загрузка большего количества товаров…",
+            "manageCategoryError": "Не удалось изменить категорию «{name}»",
+            "manageCategoryModal": {
+                "assignOption": "Присвоить категорию выбранному товару",
+                "assignSelectedItemsOption": "Присвоить категорию выбранным товарам",
+                "bulkTitle": "Управление категорией файлов - элемент {count} | Управление категорией файлов - элементы {count}",
+                "categoryLabel": "Категория",
+                "categoryPlaceholder": "Выберите категорию",
+                "fileTitle": "Управление категорией файла «{name}»",
+                "noCategoryTooltip": "В этом файле нет категории для удаления.",
+                "removeOption": "Удалить категорию из выбранного товара",
+                "removeSelectedItemsOption": "Удалить категорию из выбранных товаров"
+            },
+            "manageFileCategories": "Управление категориями файлов",
+            "moveError": "«{name}» не удалось переместить",
+            "moveSuccess": "«{name}» было перенесено в «{folder}»",
+            "nameColumn": "Имя",
+            "navigationHistory": {
+                "backHistoryLabel": "Нажмите, чтобы вернуться",
+                "forwardHistoryLabel": "Нажмите, чтобы перейти вперед"
+            },
+            "noAssignment": "Задания нет",
+            "organizationUnitColumn": "Организационное подразделение",
+            "previewError": "Не удалось открыть «{name}»",
+            "relatedFolderHelpText": "Свяжите эту папку с существующим заказом, предложением, возвратом или другой ссылкой, чтобы предоставить дополнительный контекст.",
+            "relatedFolderLabel": "Связано с",
+            "relatedFolderPlaceholder": "Выберите существующую папку",
+            "relatedToColumn": "Связано с",
+            "relatedToFilter": "Связано с",
+            "renameError": "«{name}» не удалось переименовать",
+            "renameModal": {
+                "fileNameLabel": "Имя файла",
+                "fileNameTakenError": "Файл с таким именем уже существует на том же уровне иерархии.",
+                "fileTitle": "Переименуйте файл «{name}»",
+                "folderNameLabel": "Имя папки",
+                "folderNameTakenError": "Папка с таким именем уже существует на том же уровне иерархии.",
+                "folderTitle": "Переименовать папку «{name}»"
+            },
+            "renameSuccess": "«{name}» переименован в «{newName}»",
+            "resetAllFilters": "Сбросить все фильтры",
+            "searchPlaceholder": "Поиск",
+            "selectItem": "Выберите {name}",
+            "selectedFiles": "{count} выбранный файл | {count} выбранные файлы",
+            "selectingItems": "Выбор товаров",
+            "settingsButtonLabel": "Настройки портала документов",
+            "sidebar": {
+                "closeLabel": "Закрыть детали",
+                "history": {
+                    "actions": {
+                        "document_create": "Созданный файл",
+                        "document_delete": "Удаленный файл",
+                        "document_download": "Скачанный файл",
+                        "document_duplicate": "Создано с помощью дубликата",
+                        "document_update": "Обновленный файл",
+                        "document_upload": "Загруженный файл",
+                        "folder_create": "Созданная папка",
+                        "folder_delete": "Удаленная папка",
+                        "folder_update": "Обновленная папка"
+                    },
+                    "afterLabel": "Новое значение:",
+                    "beforeLabel": "Предыдущее значение:",
+                    "changesLabel": "Изменения",
+                    "emptyStateDescription": "Действия по этому элементу будут отображены здесь.",
+                    "emptyStateHeadline": "Пока нет истории",
+                    "fields": {
+                        "categoryId": "Рубрика:",
+                        "createdBy": "Создано:",
+                        "documentFormat": "Формат файла:",
+                        "fileExtension": "Расширение файла:",
+                        "fileName": "Имя файла:",
+                        "folderId": "Файл перемещен:",
+                        "name": "Имя папки:",
+                        "parentId": "Папка перемещена:",
+                        "relatedFolderId": "Связано с:"
+                    },
+                    "reasonLabel": "Причина",
+                    "reasons": {
+                        "category_auto_assigned": "Назначено глобальной автоматизацией",
+                        "category_deactivated_global": "Категория деактивирована в глобальных настройках",
+                        "category_deactivated_local": "Категория деактивирована в локальных настройках",
+                        "category_deactivated_reassigned_global": "Категория деактивирована и переназначена в глобальных настройках",
+                        "category_deactivated_reassigned_local": "Категория деактивирована и переназначена в локальных настройках",
+                        "category_deleted_global": "Категория удалена в глобальных настройках",
+                        "category_deleted_local": "Категория удалена в локальных настройках",
+                        "category_deleted_reassigned_global": "Категория удалена и переназначена в глобальных настройках",
+                        "category_deleted_reassigned_local": "Категория удалена и переназначена в локальных настройках",
+                        "category_name_conflict": "Категория переименована из-за глобального конфликта названий категорий",
+                        "category_renamed_global": "Категория переименована в глобальных настройках",
+                        "category_renamed_local": "Категория переименована в локальных настройках",
+                        "file_name_conflict": "Файл переименован из-за конфликта имен системных файлов",
+                        "folder_created_global": "Папка, созданная в глобальных настройках",
+                        "folder_name_conflict": "Папка переименована из-за глобального конфликта имен папок",
+                        "folder_released_global": "Глобальная папка удалена в настройках B2B. Сохранена на этом портале документов, поскольку содержит специальные файлы или подпапки.",
+                        "folder_renamed_global": "Папка переименована в глобальных настройках"
+                    },
+                    "rootFolderLabel": "Обзор",
+                    "unassignedLabel": "Задания нет",
+                    "unknownActorLabel": "Неизвестно",
+                    "unknownReferenceLabel": "Ссылка недоступна"
+                },
+                "messageComposer": {
+                    "deliveryNotice": "Сообщения будут немедленно отправлены клиенту",
+                    "inputLabel": "Послание",
+                    "label": "Композитор сообщений",
+                    "placeholder": "Напишите сообщение...",
+                    "sendError": "Не удалось отправить ваше сообщение. Попробуйте еще раз.",
+                    "sendLabel": "Отправить сообщение"
+                },
+                "messages": {
+                    "emptyDescription": "Здесь появятся сообщения по этому товару.",
+                    "emptyHeadline": "Пока нет сообщений",
+                    "listLabel": "Сообщения",
+                    "seenError": "Не удалось пометить сообщения как прочитанные. Откройте их снова, чтобы повторить попытку.",
+                    "unreadLabel": "Непрочитанное сообщение"
+                },
+                "metadata": {
+                    "additionalInformation": "Дополнительная информация",
+                    "adminUserRecipients": "Получатели пользователя-администратора",
+                    "customerUserRecipients": "Пользователи-получатели клиентов",
+                    "fileInformation": "Информация о файле",
+                    "folderInformation": "Информация о папке",
+                    "notificationRecipients": "Получатели уведомлений",
+                    "opensInNewTab": "Открывается в новой вкладке",
+                    "order": "Заказ",
+                    "permissionDenied": "У вас нет разрешения на просмотр этой информации.",
+                    "quote": "Цитата",
+                    "referenceUnavailable": "Связанная запись больше недоступна",
+                    "source": "Источник"
+                },
+                "preview": {
+                    "openLabel": "Откройте {name} (откроется в новой вкладке или загрузит файл)",
+                    "unavailableLabel": "Предварительный просмотр файла недоступен"
+                },
+                "tabListLabel": "Сведения о товаре",
+                "tabs": {
+                    "common": "Информация",
+                    "history": "История",
+                    "messages": "Сообщения"
+                }
+            },
+            "sync": {
+                "available": "Доступны новые или обновленные документы.",
+                "backToOverview": "Назад к обзору",
+                "checking": "Проверка обновлений...",
+                "current": "Все документы обновлены.",
+                "error": "Не удалось проверить обновления. Пожалуйста, попробуйте еще раз.",
+                "folder-gone": "Эта папка удалена.",
+                "refresh": "Обновить",
+                "refreshing": "Обновление документов...",
+                "retry": "Попробуй еще раз",
+                "success": "Документы успешно обновлены."
+            },
+            "systemDocumentCannotMove": "Системные файлы не могут быть перемещены",
+            "systemFileDeleteTooltip": "Системные файлы не могут быть удалены",
+            "systemFileDuplicateTooltip": "Системные файлы нельзя дублировать",
+            "systemFileRenameTooltip": "Системные файлы нельзя переименовать",
+            "systemFolderCannotMove": "Системные папки нельзя перемещать",
+            "systemFolderDeleteTooltip": "Системные папки не могут быть удалены",
+            "systemFolderTooltip": "Системные папки нельзя переименовать",
+            "tabLabel": "Портал документов",
+            "toggleItem": "Развернуть или свернуть {name}",
+            "treeTable": {
+                "general": {
+                    "treeHeadline": "Документы"
+                }
+            },
+            "uploadDocument": "Загрузить файл",
+            "uploadModal": {
+                "categoryLabel": "Категория",
+                "categoryPlaceholder": "Выберите категорию...",
+                "createError": "«{name}» был загружен, но его не удалось добавить на портал документов",
+                "documentUploadLabel": "Загрузка документов",
+                "duplicateCheckError": "Не удалось проверить имя файла. Попробуйте еще раз.",
+                "duplicateNameError": "Файл с именем «{name}» уже существует. Переименуйте файл и повторите попытку.",
+                "fileExtensionPlaceholder": "jpg",
+                "fileFormatHelpText": "Формат файла определяется на основе расширения загруженного файла. Если обнаруженный формат неверен, его все равно можно изменить вручную.",
+                "fileFormatLabel": "Формат файла",
+                "fileFormatPlaceholder": "Выберите формат файла...",
+                "fileNameDuplicate": "Файл с именем «{name}» уже существует в этой папке.",
+                "fileNameLabel": "Имя файла",
+                "fileSizeError": "Размер файла не должен превышать {limit}.",
+                "fileTypeError": "Неподдерживаемый формат файла. Загрузите один из следующих типов файлов: {types}.",
+                "maxFileSizeHint": "Максимальный размер файла — {limit}.",
+                "notifications": {
+                    "adminRecipientsLabel": "Получатели пользователя-администратора",
+                    "customerRecipientsLabel": "Пользователи-получатели клиентов",
+                    "enableHelpText": "Пользователь, загрузивший документ, всегда получит уведомление по электронной почте.",
+                    "enableLabel": "Включить уведомления",
+                    "recipientsLoadError": "Не удалось загрузить получателей клиентов. Выключите и снова включите уведомления, чтобы повторить попытку.",
+                    "recipientsPlaceholder": "Выберите пользователей"
+                },
+                "relatedToHelpText": "Связывает документ с папкой заказа или предложения. Файл остается в папке, которую вы просматриваете в данный момент.",
+                "relatedToLabel": "Связано с",
+                "relatedToPlaceholder": "Выберите заказ, предложение или возврат…",
+                "submit": "Загрузить",
+                "title": "Загрузка файла",
+                "uploadError": "Не удалось начать загрузку файла",
+                "uploadFailedError": "Не удалось загрузить «{name}»",
+                "urlLabel": "URL"
+            },
+            "uploadOptionsLabel": "Показать варианты загрузки",
+            "uploadRefreshError": "Файл был загружен, но его сведения или список не удалось обновить. Обновите страницу, чтобы повторить попытку.",
+            "uploadSuccess": "Файл загружен",
+            "valueColumn": "Ценность",
+            "zugferdEmbeddedPdf": "Цуг Ферд PDF",
+            "zugferdXml": "ZugFerd XML"
+        },
         "employee": {
             "assign": {
                 "clearSearch": "Очистить поиск",
@@ -1648,6 +2135,7 @@
             "labelSalesChannelInvitation": "Канал продаж, используемый для приглашения",
             "labelStatus": "Статус",
             "notification": {
+                "companyLoadFailed": "Компании не удалось загрузить.",
                 "existingEmployeeEmail": "Адрес электронной почты уже используется.",
                 "inviteFailedMessage": "Не удалось отправить приглашение.",
                 "inviteSuccessMessage": "Приглашение было отправлено.",
@@ -1749,9 +2237,13 @@
                     "title": "Права доступа",
                     "tooltipDependenciesTitle": "Разрешение зависит от:",
                     "tree": {
+                        "groupHelpTexts": {
+                            "document_portal": "Пользователи с этой ролью могут просматривать информацию о сотрудниках и их организационных подразделениях, заказах, возвратах и ценовых предложениях только на портале документов."
+                        },
                         "groups": {
                             "approval_rule": "Управление правилами утверждения",
                             "budget": "Управление бюджетом",
+                            "document_portal": "Портал документов",
                             "employee": "Управление сотрудниками",
                             "order": "Заказы",
                             "organization_unit": "Организационные подразделения",
@@ -1784,6 +2276,11 @@
                                 "read": {
                                     "all": "Смотреть все бюджеты"
                                 }
+                            },
+                            "document_portal": {
+                                "create": "Загружайте и создавайте предметы",
+                                "delete": "Удалить элементы",
+                                "update": "Редактирование элементов"
                             },
                             "employee": {
                                 "create": "Может создавать сотрудников",
@@ -1827,6 +2324,7 @@
                             "pending_order": {
                                 "approve_decline": "Может одобрять/отклонять отложенные ордера",
                                 "approve_decline_all": "Может одобрять/отклонять все отложенные ордера",
+                                "edit_items": "Редактирование элементов отложенных ордеров",
                                 "read_all": "Может просматривать все отложенные ордера"
                             },
                             "quote": {
@@ -1841,6 +2339,9 @@
                                 "request": "Могу запросить ценовое предложение",
                                 "request_change": "Могу запросить изменение предложения",
                                 "request_line_item_price": "Запросить изменение цены статьи предложения"
+                            },
+                            "return": {
+                                "manage": "Управление возвратами"
                             },
                             "role": {
                                 "create": "Может создавать роли",
@@ -1949,11 +2450,13 @@
             "accepted": "Принято",
             "adminRequested": "Запрошен администратор",
             "approved": "Утверждено",
+            "available": "Доступно",
             "budgetManagement": "Управление бюджетом",
             "budgetNotification": "Уведомление о бюджете",
             "changeRequest": "Запрос на изменение",
             "created": "Создано",
             "declined": "Отклонено",
+            "documentPortal": "Портал документов",
             "done": "Готово",
             "draft": "Черновик",
             "draftCreated": "Черновик создан",
@@ -1961,6 +2464,9 @@
             "expired": "Истек",
             "inReview": "В обзоре",
             "invite": "Пригласить",
+            "label": "Транспортная этикетка",
+            "lineItemsChanged": "Пункты изменены",
+            "notification": "Уведомление",
             "open": "Открыть",
             "orderApproval": "Утверждение заказа",
             "orderReturn": "Возврат заказа",
@@ -2048,6 +2554,7 @@
     },
     "sw-flow-custom-event": {
         "flow-list": {
+            "document_portal_notification": "Портал документов: уведомление",
             "employee_invite": "Приглашен новый сотрудник B2B",
             "employee_recovery_request": "Сотрудник запрашивает новый пароль",
             "employee_status_changed": "Изменен статус сотрудника B2B",
@@ -2267,6 +2774,7 @@
             "emptyStateTiersTitle": "Уровни оптовых цен не настроены",
             "errorActionAmountRequired": "Поле суммы действия обязательно.",
             "errorCompanyAssignmentsRequired": "При выборе «Корпоративные клиенты» требуется хотя бы одно корпоративное задание.",
+            "errorCustomerGroupsRequired": "При выборе «Группы клиентов» требуется как минимум одна группа клиентов.",
             "errorDiscountTypeRequired": "Поле типа скидки обязательно.",
             "errorLoadingEntity": "Произошла ошибка при загрузке индивидуального правила ценообразования.",
             "errorNameRequired": "Поле имени обязательно.",
@@ -2277,6 +2785,7 @@
             "errorValidFromRequired": "Если включен диапазон действия, необходимо указать дату «Дата действительна с».",
             "errorValidUntilRequired": "Если включен диапазон действия, необходимо указать дату «Действует до».",
             "helpTextApplyToAllProducts": "Если включено, это ценовое правило будет применяться ко всем продуктам. В противном случае будут применены настроенные фильтры продуктов.",
+            "helpTextAssignedCustomerGroups": "Только клиенты из выбранных групп клиентов получат скорректированные цены.",
             "helpTextAssignedCustomers": "Только пользователи из выбранных целевых объектов получат скорректированные цены.",
             "helpTextAssignedTags": "Только пользователи с выбранными тегами получат скорректированные цены.",
             "helpTextCanBeCombined": "Если включено, это ценовое правило можно применять вместе с другими индивидуальными правилами ценообразования",
@@ -2292,6 +2801,7 @@
             "labelApplyToAllProducts": "Применить ко всем продуктам",
             "labelCanBeCombined": "Может сочетаться со всеми другими индивидуальными правилами ценообразования",
             "labelCombinationMode": "Комбинированный режим",
+            "labelCustomerGroups": "Группы клиентов",
             "labelCustomers": "Клиенты",
             "labelDescription": "Описание",
             "labelDiscountType": "Тип скидки",
@@ -2308,10 +2818,12 @@
             "messageSaveSuccess": "Индивидуальные цены сохранены.",
             "messageValidationError": "Пожалуйста, заполните все обязательные поля правильно.",
             "optionBusinessCustomers": "Компании и организационные подразделения",
+            "optionCustomerGroups": "Группы клиентов",
             "optionCustomerTags": "Теги",
             "placeholderActionAmount": "Введите сумму...",
             "placeholderActionValue": "Введите значение действия...",
             "placeholderCombinationMode": "Выберите комбинированный режим...",
+            "placeholderCustomerGroups": "Выберите группу клиентов...",
             "placeholderCustomers": "Выберите клиентов...",
             "placeholderDescription": "Введите описание...",
             "placeholderDiscountType": "Выберите тип скидки...",
@@ -2323,6 +2835,7 @@
             "placeholderValidUntil": "Выберите дату...",
             "scopeAllOrgUnits": "Выбраны все организационные подразделения",
             "scopeWholeCompany": "Выбрана вся компания",
+            "sectionTitleAssignedCustomerGroups": "Назначенные группы клиентов",
             "sectionTitleAssignedCustomers": "Назначенные компании и организационные подразделения",
             "sectionTitleAssignedTags": "Назначенные теги",
             "tabConditions": "Условия",
@@ -2338,6 +2851,10 @@
             "companyFilter": {
                 "label": "Компания-целевой клиент",
                 "placeholder": "Выберите компанию-заказчик..."
+            },
+            "customerGroupFilter": {
+                "label": "Целевые группы клиентов",
+                "placeholder": "Выберите группы клиентов..."
             },
             "nameFilter": {
                 "label": "Название",
@@ -2370,6 +2887,7 @@
             "gridHeaderName": "Название",
             "gridHeaderPriority": "Приоритет",
             "gridHeaderTargetCompany": "Компания-целевой клиент",
+            "gridHeaderTargetCustomerGroup": "Целевая группа клиентов",
             "gridHeaderTargetTag": "Тег целевого клиента",
             "gridHeaderValidFrom": "Действует с",
             "gridHeaderValidUntil": "Действует до",
@@ -2434,6 +2952,13 @@
                 "documentTypes": {
                     "partial_cancellation": "Частичная отмена"
                 }
+            }
+        },
+        "documentModal": {
+            "partialCancellation": {
+                "helpTextReturn": "Частичное аннулирование распространяется только на товары и возмещаемую доставку этого возврата. При всех отменах заказа в него включаются все заполненные или принятые возвраты, а также товары, аннулированные в заказе.",
+                "labelReturn": "Возврат",
+                "optionAllCancellations": "Все отмены заказа"
             }
         }
     },
@@ -2633,6 +3158,9 @@
             "b2b_components_budget": {
                 "label": "Управление бюджетом"
             },
+            "b2b_components_document_portal": {
+                "label": "Портал документов"
+            },
             "b2b_components_organization": {
                 "label": "Организационные подразделения"
             },
@@ -2666,6 +3194,9 @@
             },
             "quote": {
                 "label": "Управление ценовыми предложениями"
+            },
+            "return_management_settings": {
+                "label": "Возвращает"
             },
             "spatial_scene": {
                 "label": "Редактор сцен"
@@ -2833,6 +3364,13 @@
                 "order": {
                     "returnNumber": "Номер возврата"
                 },
+                "order_return": {
+                    "customerNumber": "Номер клиента",
+                    "email": "Адрес электронной почты",
+                    "orderNumber": "Номер заказа",
+                    "returnNumber": "Номер возврата",
+                    "trackingCode": "Номер для отслеживания"
+                },
                 "quote": {
                     "company": "Компания",
                     "customerNumber": "Номер клиента",
@@ -2971,6 +3509,7 @@
             "messageEmptyDocument": "Пока не добавлено ни одного документа",
             "messageEmptyItem": "Пока ничего не добавлено",
             "messageNoFoundItem": "Предметы не найдены",
+            "messageQuoteDeleted": "Эта цитата была удалена другим пользователем. Ваши несохраненные изменения сохранить невозможно.",
             "messageQuoteOutdated": "Эта цитата была только что отправлена другим пользователем. Пожалуйста, перезагрузите страницу, чтобы увидеть последнюю версию.",
             "messageReopenSuccess": "Цитата #{quoteNumber} успешно возобновлена",
             "messageResolved": "Сообщение решено",
@@ -3274,6 +3813,12 @@
             "errorSpatialSceneDuplicated": "Сцена \"{name}\" уже добавлена.",
             "spatialSceneLabel": "Сцена"
         },
+        "serviceBanner": {
+            "askAdministrator": "Попросите администратора предоставить разрешения в настройках Shopware Services.",
+            "description": "Редактор сцен теперь доступен в виде сервиса Shopware. Чтобы перейти на новую версию, предоставьте Сервисам необходимые разрешения. Ваши сцены, настройки и конфигурации переносятся автоматически.",
+            "linkLabel": "Предоставляйте разрешения в сервисах Shopware",
+            "title": "Переключитесь на новый редактор сцен"
+        },
         "sidebar": {
             "base": {
                 "position": {
@@ -3567,6 +4112,11 @@
             "aisearchTab": "Второй пилот ИИ"
         }
     },
+    "sw-settings-b2b-components": {
+        "documentPortal": {
+            "tabLabel": "Портал документов"
+        }
+    },
     "sw-settings-basic-information": {
         "captcha": {
             "label": {
@@ -3590,6 +4140,7 @@
         "registration": {
             "activateCheckbox": {
                 "budget_management_activate_feature": "Включите управление бюджетом компонентов B2B",
+                "document_portal_activate_feature": "Включить портал компонентных документов B2B",
                 "employee_management_activate_feature": "Включите компонент B2B: управление сотрудниками",
                 "order_approval_activate_feature": "Включить утверждение заказа компонентов B2B",
                 "organization_units_activate_feature": "Включите подразделения по организации компонентов B2B",
@@ -3600,6 +4151,7 @@
             "activateHelptext": {
                 "features": {
                     "budget_management_activate_feature": "Управление бюджетом",
+                    "document_portal_activate_feature": "Портал документов",
                     "employee_management_activate_feature": "Управление сотрудниками",
                     "order_approval_activate_feature": "Утверждение заказа",
                     "organization_units_activate_feature": "Организационные подразделения",
@@ -3632,6 +4184,85 @@
         "typeHelpText": "Не каждый поставщик SSO поддерживает все доступные протоколы.\nЗаранее проверьте, совместим ли выбранный протокол с нужным поставщиком SSO.",
         "typeLabel": "протокол",
         "typePlaceholder": "Выберите протокол..."
+    },
+    "sw-settings-return-management": {
+        "general": {
+            "title": "Возвращает"
+        },
+        "notification": {
+            "eligibilityRuleNotFound": "Выбранное правило приемлемости налоговых деклараций больше не существует. Выберите правило для каждого канала продаж, в котором включен режим самообслуживания по возврату товара.",
+            "eligibilityRuleNotFoundForSalesChannel": "Правило возврата, выбранное для канала продаж \"{salesChannel}\", больше не существует. Выберите другое правило.",
+            "eligibilityRuleRequired": "Выберите правило приемлемости возврата для каждого канала продаж с включенной функцией самообслуживания по возврату товара.",
+            "eligibilityRuleRequiredForSalesChannel": "Для канала продаж \"{salesChannel}«включен режим самообслуживания, но правило приемлемости возврата товара не выбрано.",
+            "saveSuccess": "Настройки возврата сохранены."
+        },
+        "reasonsCard": {
+            "buttonAddReason": "Добавить причину возврата",
+            "buttonRestoreInheritance": "Восстановить наследство",
+            "columnActive": "Активный",
+            "columnPosition": "Должность",
+            "columnReason": "Причина",
+            "deleteModalText": "Вы действительно хотите удалить причину возврата «{reason}»? Она больше не будет доступна для новых возвратов. Существующие возвраты, в которых уже используется эта причина, не затрагиваются.",
+            "deleteModalTitle": "Удалить причину возврата",
+            "errorDuplicateReason": "Причина возврата с таким именем уже существует.",
+            "helpTextActive": "Активные причины возврата показаны покупателям и могут быть выбраны для новых возвратов. Отключение причины не влияет на существующие возвраты.",
+            "messageDeleteError": "Не удалось удалить причину возврата.",
+            "messageRestoreError": "Унаследованные причины возвращения восстановить не удалось.",
+            "messageSaveError": "Причины возврата сохранить не удалось.",
+            "placeholderReason": "Укажите причину...",
+            "restoreModalText": "Вы уверены, что хотите восстановить наследство? Все пользовательские изменения причин возврата товаров в этом канале продаж будут отменены и заменены унаследованными настройками.",
+            "restoreModalTitle": "Восстановить наследственные причины возврата",
+            "subtitle": "Определите причины, по которым покупатели могут выбирать отдельные продукты при запросе возврата.",
+            "title": "Причины возврата",
+            "tooltipAddReasonSystemLanguage": "Новые причины возврата можно добавить только на языке системы по умолчанию."
+        },
+        "returnableProductsCard": {
+            "addModalTitle": "Добавить ограничение на возврат",
+            "buttonAddRestriction": "Добавить ограничение",
+            "buttonRestoreInheritance": "Восстановить наследство",
+            "columnPosition": "Должность",
+            "columnPriority": "Приоритет",
+            "columnProductStream": "Динамическая группа продуктов",
+            "columnReason": "Причина ограничения",
+            "deleteModalText": "Вы действительно хотите снять ограничение на возврат товара {productStream}? Если товары из этой группы включены в указанные выше товары, подлежащие возврату, они снова станут подлежащими возврату. Существующие возвраты не затрагиваются.",
+            "deleteModalTitle": "Удалить ограничение на возврат",
+            "editModalTitle": "Ограничение на редактирование для {productStream}",
+            "emptyStateRestrictions": "Ограничений на возврат пока нет",
+            "helpTextMode": "Выберите, какие продукты клиенты могут возвращать через самообслуживание. Администраторы по-прежнему могут вернуть любой продукт вручную.",
+            "helpTextReason": "Если причина не указана, покупатели увидят общее сообщение: «Этот товар не подлежит возврату».",
+            "helpTextRestrictions": "Ограничения отменяют выбор возвращаемых продуктов, указанных выше. Если продукт соответствует нескольким группам, причина кроется в группе с более высоким приоритетом.",
+            "hintReason": "Показывается покупателям, когда товар не подлежит возврату.",
+            "labelMode": "Какие товары покупатели могут вернуть?",
+            "labelModeAll": "Все продукты",
+            "labelModeProductStreams": "Только продукты из выбранных динамических групп продуктов",
+            "labelProductStreams": "Динамические группы продуктов",
+            "labelReason": "Причина ограничения",
+            "labelRestrictionProductStream": "Динамические группы продуктов",
+            "messageDeleteError": "Ограничение на возврат не удалось снять.",
+            "messageRestoreError": "Унаследованные товары, подлежащие возврату, восстановить не удалось.",
+            "messageSaveAllSalesChannelsFirst": "Сохраните изменения для всех каналов продаж, прежде чем удалять наследство.",
+            "messageSaveError": "Возвращаемые товары сохранить не удалось.",
+            "placeholderProductStreams": "Выберите динамические группы продуктов",
+            "placeholderReason": "например, средства гигиены не подлежат возврату по состоянию здоровья",
+            "placeholderRestrictionProductStream": "Выберите динамическую группу продуктов",
+            "restoreModalText": "Вы уверены, что хотите восстановить наследство? Все изменения, внесенные в товары, подлежащие возврату в рамках данного канала продаж, будут отменены и заменены унаследованными настройками.",
+            "restoreModalTitle": "Восстановить унаследованные товары, подлежащие возврату",
+            "subtitleRestrictions": "Определите группы продуктов, которые нельзя вернуть, и укажите причину, по которой покупателям.",
+            "textNoReason": "Без причины, отображается общее сообщение",
+            "title": "Товары, подлежащие возврату",
+            "titleRestrictions": "Ограничения на возврат",
+            "tooltipAddRestrictionInherited": "Ограничения унаследованы от всех каналов продаж. Удалите наследование, чтобы добавить ограничения для этого канала продаж.",
+            "tooltipAddRestrictionSystemLanguage": "Новые ограничения на возврат можно добавить только на языке системы по умолчанию.",
+            "tooltipAlreadyRestricted": "Уже добавлено в качестве ограничения"
+        },
+        "settingsCard": {
+            "helpTextEnabled": "Если этот параметр включен, покупатели могут запросить возврат товара на витрине магазина. Возвраты всегда можно создать вручную в Администрации.",
+            "hintEligibilityRule": "Выбранное правило определяет, когда покупатели могут запросить возврат товара на витрине.",
+            "labelEligibilityRule": "Правило приемлемости возврата",
+            "labelEnabled": "Разрешить клиентам запрашивать возврат",
+            "placeholderEligibilityRule": "Выберите правило...",
+            "title": "Возвраты по системе самообслуживания"
+        }
     },
     "sw-settings-search": {
         "notification": {
@@ -3848,6 +4479,8 @@
     "swag-b2b-features": {
         "budgetManagementDescription": "Ваши клиенты могут устанавливать бюджетные ограничения и управлять ими, чтобы лучше контролировать расходы своих организационных подразделений.",
         "budgetManagementName": "Бюджеты",
+        "documentPortalDescription": "Ваши клиенты могут получать доступ к документам компании, загружать их, скачивать и совместно работать над ними на одном портале самообслуживания.",
+        "documentPortalName": "Портал документов",
         "employeeManagementDescription": "Ваши клиенты могут создавать учетные записи сотрудников с ролями и разрешениями для реализации индивидуальных процессов заказа.",
         "employeeManagementName": "Управление сотрудниками",
         "globalDefaults": {
@@ -3855,7 +4488,8 @@
             "description": "Выберите компоненты B2B, которые должны быть включены по умолчанию для вновь созданных коммерческих клиентов. Изменения, внесенные после создания клиента, должны управляться в настройках соответствующей компании.",
             "emptyStateTitle": "Компоненты B2B недоступны",
             "loadErrorTitle": "Не удалось загрузить компоненты B2B",
-            "saveSuccess": "Стандартные компоненты B2B успешно сохранены."
+            "saveSuccess": "Стандартные компоненты B2B успешно сохранены.",
+            "tabLabel": "Стандартные компоненты B2B"
         },
         "individualPricingDescription": "Управляйте индивидуальными правилами ценообразования для клиентов B2B.",
         "individualPricingName": "Индивидуальное ценообразование",
@@ -3873,6 +4507,7 @@
             "activateHelpText": {
                 "features": {
                     "BUDGET_MANAGEMENT": "Управление бюджетом",
+                    "DOCUMENT_PORTAL": "Портал документов",
                     "EMPLOYEE_MANAGEMENT": "Управление сотрудниками",
                     "ORDER_APPROVAL": "Утверждение заказа",
                     "ORGANIZATION_UNITS": "Организационные подразделения",
@@ -3968,50 +4603,183 @@
     "swag-return-management": {
         "changeStateModal": {
             "buttonUpdateStatus": "Обновить",
+            "cancel": {
+                "button": "Отменить возврат",
+                "description": "Вы действительно хотите отменить возврат {returnNumber}? Все цены на возврат средств будут автоматически установлены на {price}. Для всех товаров, указанных в этом возврате, будет установлено значение «Отменено», а исходный статус товаров по заказу будет восстановлен в прежнем состоянии.",
+                "descriptionWithoutRestore": "Вы действительно хотите отменить возврат {returnNumber}? Все цены на возврат средств будут автоматически установлены на {price}. Для всех товаров, указанных в этом возврате, будет установлено значение «Отменено».",
+                "title": "Отменить возврат"
+            },
+            "decline": {
+                "button": "Снижение",
+                "description": "Вы действительно хотите отказаться от возврата {returnNumber}? Все цены на возврат средств будут автоматически установлены на {price}. Для всех товаров, указанных в этом возврате, будет установлено значение «Отклонено», а исходный статус товаров по заказу будет восстановлен в прежнем состоянии.",
+                "descriptionWithoutRestore": "Вы действительно хотите отказаться от возврата {returnNumber}? Все цены на возврат средств будут автоматически установлены на {price}. Для всех товаров, указанных в этом возврате, будет указано значение «Отклонено».",
+                "title": "Отклонить доходность"
+            },
             "description": "Вы действительно хотите изменить статус этого возврата на {state}?",
+            "finalize": {
+                "button": "Завершить",
+                "description": "После доработки проекта возврат будет доступен покупателю на витрине магазина.",
+                "title": "Доработайте черновик и отправьте заказчику"
+            },
+            "restoreHint": {
+                "action": "После подтверждения откройте вкладку «Общие сведения» заказа и используйте «Установить статус товара», чтобы вернуть товар в положение «Открыт» или «Отправлено».",
+                "reason": "Предыдущий статус товаров в этой налоговой декларации не был сохранен, поэтому его нельзя восстановить автоматически."
+            },
+            "restoreQuantities": "Восстановите возвращенные количества для будущих возвратов",
             "title": "Изменить статус"
         },
+        "condition": {
+            "daysSinceStatus": {
+                "statePlaceholder": "Статус возврата"
+            }
+        },
         "deleteLineItemModal": {
-            "description": "Этот товар уже добавлен к возврату. Вы действительно хотите удалить его из заказа и вернуть? | Эти товары уже добавлены к возврату. Вы действительно хотите удалить их из заказа и вернуть?"
+            "buttonDelete": "Удалить элемент | Удалить элементы",
+            "description": "Этот товар уже добавлен к возврату. Вы действительно хотите удалить его из заказа и вернуть? | Эти товары уже добавлены к возврату. Вы действительно хотите удалить их из заказа и вернуть?",
+            "title": "Удалить элемент | Удалить элементы"
         },
         "deleteReturnItemModal": {
-            "description": "Вы действительно хотите удалить этот товар из возврата? | Вы действительно хотите удалить эти товары из возврата?"
+            "description": "Вы действительно хотите удалить этот товар из возврата? | Вы действительно хотите удалить эти товары из возврата?",
+            "quantitiesRestored": "Статусы товаров в первоначальном заказе будут восстановлены, а возвращенные количества можно будет использовать для будущих возвратов.",
+            "title": "Удалить возвращаемый товар | Удалить возвращенные товары"
         },
         "deleteReturnModal": {
             "confirmation": "Вы действительно хотите удалить этот возврат (#{returnNumber})?",
-            "warning": "Статус товаров не будет обновлен.<br>Это нужно сделать вручную."
+            "quantitiesRestored": "Возвращенные количества будут автоматически восстановлены и могут быть использованы для будущих возвратов.",
+            "title": "Удалить возврат"
         },
         "detail": {
-            "buttonReturnItems": "Возврат товаров",
+            "buttonCreateReturn": "Создать возврат",
             "buttonSetStatus": "Установить статус",
             "contextMenuSetStatus": "Установить статус",
             "messageErrorCreateReturnModal": "К возврату могут быть добавлены только физические продукты и товары, изготовленные на заказ, которые не являются частью возврата или не имеют статуса «Отменено», «Возвращено» или «Возвращено частично».",
             "messageErrorSetStatusModal": "Только товар продукта или пользовательский товар могут устанавливать статус",
-            "tooltipChangeItemStatusManually": "Этот товар отсутствует в текущем возврате заказа или уже удален из возврата заказа. Пожалуйста, обновите его статус (открыт или отправлен) вручную"
+            "tooltipChangeItemStatusManually": "Этот товар отсутствует в текущем возврате заказа или уже удален из возврата заказа. Пожалуйста, обновите его статус (открыт или отправлен) вручную",
+            "tooltipDeleteLineItemInReturn": "Этот товар входит в комплект возврата и не может быть удален. Сначала удалите его из возврата.",
+            "tooltipDeleteSelectedItemsInReturn": "Некоторые выбранные товары являются частью возврата и не могут быть удалены. Сначала удалите их из возврата.",
+            "tooltipReturnInProgress": "Возврат этого заказа уже осуществляется."
         },
         "documentConfig": {
             "helpTextPartialCancellation": "Счет на частичную отмену не может быть создан без счета-фактуры."
         },
+        "filters": {
+            "amountTotalFilter": {
+                "label": "Общий возврат"
+            },
+            "customerNumberFilter": {
+                "label": "Номер клиента",
+                "placeholder": "Введите номер клиента..."
+            },
+            "returnCreatedAtFilter": {
+                "label": "Создано в"
+            },
+            "returnNumberFilter": {
+                "label": "Номер возврата",
+                "placeholder": "Введите номер возврата..."
+            },
+            "salesChannelFilter": {
+                "label": "Каналы продаж",
+                "placeholder": "Выберите каналы продаж..."
+            },
+            "stateFilter": {
+                "label": "Статус возврата",
+                "placeholder": "Выберите статус возврата..."
+            }
+        },
+        "general": {
+            "mainMenuItemGeneral": "Возвращает",
+            "placeholderSearchBar": "Искать все возвраты..."
+        },
+        "itemDetailModal": {
+            "discountScope": {
+                "cart": "Скидка на корзину",
+                "delivery": "Скидка на стоимость доставки",
+                "set": "Скидка на набор",
+                "setgroup": "Скидка на комплектную группу"
+            },
+            "errorItemNotAvailable": "Этот товар больше не подлежит возврату. Извлеките его из возврата.",
+            "errorQuantityExceeded": "Уменьшите количество возвращаемых товаров до {quantity} или меньше.",
+            "hintAvailableQuantity": "Доступно для возврата: {quantity}",
+            "hintReasonDeleted": "Эта причина удалена и больше не может быть выбрана.",
+            "hintRefundAmountExceeded": "Сумма возврата превышает рассчитанную сумму возврата.",
+            "labelCalculatedRefundAmount": "Расчетная сумма возврата",
+            "labelDiscount": "Скидка \"{name}\" {value}",
+            "labelDiscountWithoutValue": "Скидка \"{name}»",
+            "labelDiscountsFromOrder": "Скидки от оригинального заказа",
+            "labelReason": "Причина возврата",
+            "labelRefundAmount": "Сумма возврата",
+            "placeholderReason": "Выберите причину возврата",
+            "title": "Изменить возвращаемый товар {name}"
+        },
+        "list": {
+            "columnCustomerCompany": "Компания",
+            "columnCustomerName": "Имя клиента",
+            "columnReturnAmountTotal": "Общий возврат",
+            "columnReturnCreatedAt": "Создано в",
+            "columnReturnNumber": "Номер возврата",
+            "columnReturnOrder": "Номер заказа",
+            "columnReturnStatus": "Статус возврата",
+            "columnSalesChannel": "Канал продаж",
+            "messageEmpty": {
+                "description": "Здесь появятся возвраты, созданные клиентами или администраторами.",
+                "title": "Возвратов пока нет"
+            },
+            "textBulkDeleteConfirm": "Вы действительно хотите удалить эту налоговую декларацию? Удаление этого возврата не приведет к обновлению статусов товара в исходном заказе. Возможно, вам придется изменить их вручную. | Вы действительно хотите удалить возвраты {count} ? Удаление этих возвратов не приведет к обновлению статусов товаров в первоначальных заказах. Возможно, вам придется скорректировать их вручную.",
+            "textDeleteConfirm": "Вы действительно хотите удалить return {orderReturnNumber}? Удаление этого возврата не приведет к обновлению статусов товара в исходном заказе. Возможно, вам придется скорректировать их вручную.",
+            "textReturns": "Возвращает",
+            "titleSidebarItemRefresh": "Обновить"
+        },
         "notification": {
+            "labelErrorItemStateChange": "Товар был сохранен, но его статус изменить не удалось: {message}",
+            "labelErrorItemStateChangeWithoutReason": "Элемент был сохранен, но его статус изменить не удалось.",
             "labelErrorNoAction": "Статус без изменений.",
+            "labelErrorRestoreCheck": "Произошла ошибка при проверке возможности восстановления статусов товара: {message}",
+            "labelErrorRestoreCheckWithoutReason": "Произошла ошибка при проверке возможности восстановления статусов товаров.",
             "labelErrorStateChange": "При обновлении статуса произошла ошибка: ",
+            "labelErrorStateChangeWithoutReason": "При обновлении статуса произошла ошибка.",
+            "labelErrorUpdateItem": "Не удалось сохранить товар: {message}",
+            "labelErrorUpdateItemWithoutReason": "Не удалось сохранить товар.",
             "labelErrorUpdateRefund": "Произошла ошибка при обновлении суммы возврата",
             "messageErrorLineItemQuantity": "Количество заказанного товара должно быть больше или равно количеству возвращаемого товара: {returnQuantity}",
-            "requiredFields": "Пожалуйста заполните все обязательные поля."
+            "messageErrorLoadReturnQuantities": "Не удалось загрузить возвращенные количества.",
+            "messageErrorLoadReturnReasons": "Не удалось загрузить причины возврата.",
+            "messageErrorLoadReturnStates": "Не удалось загрузить состояния возврата."
         },
         "openReturnDetails": {
             "fieldComment": "Комментарий",
-            "fieldTotalAmount": "Общая сумма"
+            "fieldStatus": "Статус"
+        },
+        "orderList": {
+            "columnLatestReturn": "Последняя налоговая декларация",
+            "filterLatestReturn": "Дата возврата"
         },
         "returnCard": {
+            "buttonFinalizeDraft": "Доработать черновик",
             "excludedTax": "Без учета НДС:",
             "generalTab": {
+                "headlineNotes": "Примечания и информация для клиентов",
                 "headlineOrderState": "Статус возврата",
-                "items": "(Нет товаров) | ({total} товара) | ({total} товаров)",
-                "labelComment": "Комментарий",
+                "headlineShipping": "Перевозка",
+                "hintCustomerComment": "Показывается покупателю на витрине магазина.",
+                "hintInternalComment": "Видно только в администрации.",
+                "labelCreatedAt": "Создано в",
+                "labelCreatedBy": "Создано",
+                "labelCustomerComment": "Дополнительная информация",
                 "labelGeneralInformation": "Общая информация",
-                "numberOfProducts": "Количество продуктов",
-                "placeholderComment": "Введите комментарий..."
+                "labelInternalComment": "Внутренний комментарий",
+                "labelLabelFormat": "Формат транспортной этикетки",
+                "labelReturnLabel": "Транспортная этикетка",
+                "labelTotalItems": "Всего возвращенных товаров",
+                "labelTotalRefund": "Общий возврат",
+                "labelTrackingCode": "Обратный номер для отслеживания",
+                "optionLabelFormatFile": "Файл",
+                "optionLabelFormatUrl": "URL",
+                "placeholderComment": "Введите комментарий...",
+                "placeholderCustomerComment": "Добавьте информацию для клиента...",
+                "placeholderInternalComment": "Добавьте внутренний комментарий...",
+                "placeholderLabelUrl": "Введите URL-адрес...",
+                "placeholderTrackingCode": "Введите номер для отслеживания...",
+                "tooltipStateSelectBlocked": "Еще один возврат уже открыт. Закройте ее, прежде чем снова открыть эту налоговую декларацию."
             },
             "labelReturnCreated": "Возврат, созданный на {time} пользователем {user}",
             "labelTitle": "Возвращение #{returnNumber}",
@@ -4028,29 +4796,32 @@
             "summaryLabelAmount": "Итого",
             "summaryLabelAmountTotal": "Общая сумма возмещения, включая НДС",
             "summaryLabelAmountWithoutTaxes": "Общая сумма возмещения без НДС",
-            "summaryLabelShippingCosts": "плюс стоимость доставки",
-            "summaryLabelTaxes": "плюс {taxRate}% НДС"
+            "summaryLabelItemsSubtotal": "Итого по статьям",
+            "summaryLabelRefundShippingCosts": "Возмещение стоимости доставки",
+            "summaryLabelTaxes": "плюс {taxRate}% НДС",
+            "tooltipFinalizeBlocked": "Еще один возврат уже открыт. Этот черновик не может быть доработан до тех пор, пока не будет закрыта другая налоговая декларация.",
+            "tooltipFinalizeQuantitiesUnavailable": "Некоторые товары больше не подлежат возврату. Отрегулируйте количество возвращаемых товаров, прежде чем доработать черновик."
         },
         "returnFilter": {
             "label": "Статус возврата",
             "placeholder": "Выберите статус возврата..."
         },
         "returnItemGrid": {
-            "buttonSetStatus": "Установить статус",
-            "buttonUpdateRefund": "Обновить возмещение",
+            "buttonAddItems": "Добавить товары",
+            "buttonRemoveFromReturn": "Удалить из возврата",
+            "columnDiscounted": "Со скидкой",
             "columnPriceGross": "Цена (брутто)",
             "columnPriceNet": "Цена (нетто)",
             "columnPriceTaxFree": "Цена (не облагается налогом)",
             "columnProductName": "Название товара",
             "columnQuantity": "Количество",
+            "columnReason": "Причина",
             "columnRefund": "Возврат",
             "columnStatus": "Статус",
             "columnSubTotal": "Итого",
             "columnTax": "НДС",
             "contextMenuDelete": "Удалить из возврата",
             "contextMenuOpenReturnDetails": "Открыть описание товара",
-            "contextMenuReturn": "Возвращаемый товар",
-            "contextMenuSetStatus": "Установить статус",
             "contextMenuShowProduct": "Показать товар",
             "discountWarning": {
                 "textCheckRefundAmount": "Пожалуйста, проверьте и обновите сумму возврата",
@@ -4058,7 +4829,9 @@
                 "textOrderHasDiscount": "В этом заказе есть рекламные или кредитные товары:"
             },
             "placeholderSearchBarItem": "Искать элемент...",
-            "textNoItemFound": "Предметы не найдены",
+            "tooltipItemProcessed": "Возвращенные или отклоненные товары нельзя удалить.",
+            "tooltipRemoveAllItems": "Для возврата требуется как минимум один товар. Вместо этого удалите возврат.",
+            "tooltipReturnClosed": "Закрытые декларации больше не могут быть изменены.",
             "tooltipSuggestedPrice": "На цену возврата товара влияют рекламные акции.<br>Рекомендованная цена: {price}"
         },
         "returnModal": {
@@ -4070,15 +4843,33 @@
             "columnReturnQuantity": "Количество возврата",
             "includesShippingCosts": "Включая стоимость доставки",
             "messageErrorNoItemHasQuantity": "Для создания возврата необходимо наличие хотя бы одной строки товара в количестве, превышающем 0",
+            "messageErrorReturnQuantity": "Выберите полный объем возврата от 1 до доступного количества для каждого выбранного товара.",
             "messagePreventAddItem": "Этот товар уже является частью возврата или имеет статус «Отменен», «Возвращен» или «Возвращен частично».",
             "placeholderComment": "Введите комментарий...",
-            "subtitle": "Возврат #{returnNumber} ({state}), созданный на {time} пользователем {user}",
             "title": "Возврат товаров",
-            "titleEmptyState": "Не добавлено приемлемых товаров"
+            "titleAddItems": "Добавить товары"
+        },
+        "selectReturnItemsModal": {
+            "columnAmount": "Сумма",
+            "columnAvailable": "Доступно для возврата",
+            "columnProduct": "Изделие",
+            "columnUnitPrice": "Цена за единицу",
+            "labelReturnReason": "Причина возврата",
+            "labelSelectAll": "Выберите все подходящие товары",
+            "placeholderReturnReason": "Выберите причину возврата",
+            "title": "Выберите товары для возврата из заказа {orderNumber}",
+            "tooltipAlreadyInReturn": "Этот товар уже добавлен. Отредактируйте или удалите его из налоговой декларации в обзоре возврата.",
+            "tooltipAlreadyReturned": "Товар не подлежит возврату в количестве.",
+            "tooltipCancelled": "Этот товар отменен и не подлежит возврату."
+        },
+        "selfServiceAnnouncement": {
+            "buttonReviewSettings": "Настройки рецензирования",
+            "text": "Изучите причины возврата и настройки приемлемости, чтобы убедиться, что возврат товара соответствует ожиданиям ваших клиентов.",
+            "title": "Доступны новые настройки возврата"
         },
         "setStatusModal": {
+            "buttonUpdateStatus": "Обновить статус",
             "labelStatus": "Статус",
-            "positions": "{quantity} позиций",
             "title": "Задать статус — Элементы не выбраны | Задать статус — {content} | Задать статус — {content} позиций"
         },
         "tabReturns": "Возвращает"

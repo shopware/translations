@@ -11,6 +11,9 @@
         }
     },
     "commercial": {
+        "b2b": {
+            "backToCustomerDetails": "お客様詳細"
+        },
         "checkout-sweetener": {
             "activateAiCopilot": "AI Copilot が生成したチェックアウトメッセージを有効にする",
             "availabilityRule": "可用性ルール",
@@ -61,7 +64,8 @@
                     "labelPlans": "サブスクリプションプラン",
                     "placeholderPlans": "購読プランを選択...",
                     "title": "サブスクリプション"
-                }
+                },
+                "deleteWarning": "削除すると、次の期日に {count} サブスクリプションがキャンセルされ、顧客にはキャンセルメールが届きます。| 削除すると、 {count} サブスクリプションが次の期日になったときにキャンセルされ、各カスタマーにキャンセルメールが届きます。"
             },
             "settings": {
                 "activeLabel": "有効",
@@ -302,7 +306,9 @@
         "businessEvents": {
             "budget_management_budget_notification": "予算の通知",
             "checkout_order_return_created": "注文返品が作成されました",
+            "checkout_order_return_label_available": "返品配送ラベルをご利用いただけます",
             "checkout_subscription_placed": "購読が作成されました",
+            "order_approval_pending_order_line_items_changed": "保留中の注文商品が修正されました",
             "order_approval_pending_order_requested": "保留中の注文がリクエストされました",
             "quote_admin_requested": "見積もり管理者がリクエストしました",
             "quote_change_request": "見積もり変更リクエスト",
@@ -312,9 +318,11 @@
             "state_enter_b2b_components_pending_order_state_declined": "保留中の注文が拒否されました",
             "state_enter_b2b_components_pending_order_state_ordered": "保留中の注文が注文されました",
             "state_enter_order_return_state_cancelled": "注文の返品がキャンセル済み状態になる",
+            "state_enter_order_return_state_declined": "返品が「拒否」ステータスになる",
             "state_enter_order_return_state_done": "注文の返品が完了した状態になる",
             "state_enter_order_return_state_in_progress": "注文の返品が進行中の状態になる",
             "state_enter_order_return_state_open": "注文の返品がオープン状態になる",
+            "state_enter_order_return_state_requested": "返品がリクエストされたステータスになる",
             "state_enter_quote_state_accepted": "見積書は承認済みステータスになります",
             "state_enter_quote_state_declined": "見積もりのステータスが「拒否」になりました",
             "state_enter_quote_state_draft": "見積書がステータスドラフトに入る",
@@ -328,9 +336,11 @@
             "state_enter_subscription_state_flagged_cancelled": "サブスクリプションがキャンセルフラグ付きのステータスになる",
             "state_enter_subscription_state_paused": "サブスクリプションのステータスが「一時停止」になる",
             "state_leave_order_return_state_cancelled": "注文の返品ステータスがキャンセルされたままになる",
+            "state_leave_order_return_state_declined": "返品休暇ステータスは拒否されました",
             "state_leave_order_return_state_done": "注文の返品ステータスは完了のままです",
             "state_leave_order_return_state_in_progress": "注文の返品ステータスが進行中のままになる",
             "state_leave_order_return_state_open": "注文の返品ステータスは未解決のままです",
+            "state_leave_order_return_state_requested": "返品休暇ステータスがリクエストされました",
             "state_leave_quote_state_accepted": "見積もりではステータスが承認されました",
             "state_leave_quote_state_declined": "見積もりではステータスが拒否されました",
             "state_leave_quote_state_draft": "見積書はステータスドラフトを残す",
@@ -353,13 +363,15 @@
             "bundle": "バンドル | バンドル",
             "bundle_item": "バンドルアイテム | バンドルアイテム",
             "export_assistant": "輸出アシスタント",
+            "order_return": "返品 | 返品",
             "quote": "引用 | 引用",
             "quote_line_item": "見積品目 | 見積品目",
             "search_assistant": "AI コパイロット",
             "spatial_scene": "シーン",
             "subscription": "サブスクリプション",
             "subscription_interval": "購読間隔",
-            "subscription_plan": "サブスクリプションプラン"
+            "subscription_plan": "サブスクリプションプラン",
+            "system_config": "システム構成 | システム構成"
         },
         "error-codes": {
             "ADVANCED_SEARCH_ACTION_NAME_DUPLICATED": "この名前は別のアクションですでに使用されています",
@@ -374,8 +386,27 @@
             "BUDGET_REVIEWER_ROLE_REQUIRED": "このフィールドは、注文承認が有効になっている場合に必須です。",
             "BUDGET_TRIGGER_VALUE_INVALID": "このトリガータイプに有効な値を入力してください。",
             "BUDGET_TRIGGER_VALUE_REQUIRED": "通知が有効な場合、このフィールドは必須です。",
+            "CANNOT_AGGREGATION_ORDER_RETURN": "顧客の売上高を計算できませんでした。",
+            "INVALID_RETURN_ITEM_STATES": "選択した項目の状態は変更できません。",
+            "ORDER_RETURN_NOT_FOUND": "返品が見つかりませんでした。",
+            "ORDER_RETURN__CUSTOMER_NOT_FOUND": "お客様が見つかりませんでした。",
+            "ORDER_RETURN__LINE_ITEM_IN_RETURN": "この商品は返品商品の一部であり、変更することはできません。",
+            "ORDER_RETURN__LINE_ITEM_NOT_RETURNABLE": "商品の1つは返品できません。",
+            "ORDER_RETURN__ORDER_LINE_ITEM_NOT_FOUND": "注文商品の1つが見つかりませんでした。",
+            "ORDER_RETURN__ORDER_NOT_FOUND": "注文が見つかりませんでした。",
+            "ORDER_RETURN__RETURN_ALREADY_ACTIVE": "この注文はすでに返品待ちです。",
+            "ORDER_RETURN__RETURN_ALREADY_PROCESSED": "この返品はすでに処理中であり、その商品はもうリリースできません。",
+            "ORDER_RETURN__RETURN_ITEMS_REQUIRED": "返品には少なくとも1つの商品が必要です。",
+            "ORDER_RETURN__RETURN_ITEM_ALREADY_PROCESSED": "処理済みの商品を返品から削除することはできなくなります。",
+            "ORDER_RETURN__RETURN_LINE_ITEM_NOT_FOUND": "返品商品の1つが見つかりませんでした。",
+            "ORDER_RETURN__RETURN_NOT_EDITABLE": "クローズド返品は編集できなくなりました。",
+            "ORDER_RETURN__RETURN_QUANTITY_EXCEEDED": "返品数量が返品可能な数量を超えています。",
+            "ORDER_RETURN__RETURN_REASON_NOT_FOUND": "選択した返品理由はもう存在しません。",
+            "ORDER_RETURN__RETURN_SNAPSHOTS_MISSING": "この返品は商品のステータスが保存される前に作成されたため、商品を自動的にリリースすることはできません。",
+            "ORDER_RETURN__RETURN_TERMINAL": "この返品はすでに締め切られています。",
             "ORGANIZATION_UNIT_FIELD_REQUIRED": "このフィールドは空にできません。",
             "ORGANIZATION_UNIT_INVALID_EMAIL": "有効なメールアドレスを入力してください。",
+            "PARTIAL_CANCELLATION_NO_RETURNED_ITEMS": "一部キャンセルのため、返品には返品商品はありません。",
             "SHOPPING_LIST_FIELD_REQUIRED": "このフィールドは空にできません。"
         },
         "sw-condition": {
@@ -383,11 +414,14 @@
                 "cartHasSubscriptionLineItemRule": "ラインアイテムはサブスクリプションです",
                 "lineItemIsBundleItemRule": "アイテムはバンドルアイテムです",
                 "lineItemOfBundleRule": "選択したバンドルの商品",
+                "orderReturnDaysSinceStatusRule": "返品ステータスからの経過時間",
+                "orderReturnStatusRule": "返品状況",
                 "subscriptionCartRule": "サブスクリプションカート",
                 "subscriptionIntervalRule": "購読間隔",
                 "subscriptionPlanRule": "サブスクリプションプラン"
             },
             "group": {
+                "return": "戻る",
                 "subscription": "サブスクリプション"
             }
         },
@@ -888,6 +922,107 @@
             }
         }
     },
+    "sw-b2b-categories-management-card": {
+        "addPlaceholder": "カテゴリを追加...",
+        "assignmentDocumentType": "ドキュメントタイプ: {type}",
+        "assignmentHelpText": "システムカテゴリはドキュメントタイプに基づいて自動的に割り当てられ、すべてのドキュメントポータルに適用されます。ローカルカテゴリは手動で割り当てられます。",
+        "assignmentManual": "手動で",
+        "assignmentsWarningDelete": "このカテゴリは現在 {count} ファイルに割り当てられています。カテゴリを削除する前に再割り当てできます。そうしないと、この割り当ては削除されます。| このカテゴリは現在 {count} ファイルに割り当てられています。カテゴリを削除する前に再割り当てできます。そうしないと、それらの割り当ては削除されます。",
+        "assignmentsWarningDisable": "このカテゴリは現在 {count} ファイルに割り当てられています。カテゴリを無効にする前に再割り当てできます。そうしないと、この割り当ては削除されます。| このカテゴリは現在 {count} ファイルに割り当てられています。カテゴリを無効にする前に再割り当てできます。そうしないと、それらの割り当ては削除されます。",
+        "autoRenamedTooltip": "サフィックス「(1)」は、同じ名前のグローバルカテゴリが作成された後に自動的に追加されました。ローカルカテゴリの名前は手動で変更できます。",
+        "cardSubtitle": "ドキュメントポータルを有効にしているすべてのお客様が利用できます。",
+        "cardTitle": "グローバルカテゴリーを管理",
+        "columnAssignment": "アサイメント",
+        "columnCategory": "カテゴリー",
+        "columnCreatedAt": "作成日",
+        "columnCreatedBy": "作成者",
+        "columnFileAssignments": "ファイル割り当て",
+        "columnSource": "[ソース]",
+        "columnUpdatedAt": "最終更新日",
+        "createSuccess": "カテゴリが作成されました",
+        "createdByCustomer": "顧客",
+        "createdBySystem": "システム",
+        "createdByUnknown": "不明",
+        "deleteError": "カテゴリを削除できませんでした",
+        "deletePromptGlobal": "グローバルカテゴリ「{name}」を削除してよろしいですか?このカテゴリは現在、ドキュメントポータルを有効にしているすべてのお客様が利用できます。このカテゴリを削除すると、すべてのドキュメントポータルからそのカテゴリが削除され、すべてのファイル割り当ても削除されます。",
+        "deletePromptLocal": "カテゴリ「{name}」を削除してよろしいですか?",
+        "deleteSuccess": "カテゴリが削除されました",
+        "deleteTitle": "カテゴリを削除",
+        "disable": "無効",
+        "disablePromptGlobal": "グローバルカテゴリ「{name}」を無効にしてもよろしいですか?このカテゴリは現在、ドキュメントポータルを有効にしているすべてのお客様が利用できます。すべてのカスタマーポータルから非表示になり、ファイル割り当てもすべて削除されます。",
+        "disablePromptLocal": "カテゴリ「{name}」を無効にしてもよろしいですか？このカスタマーには非表示になり、ファイルには割り当てられなくなります。",
+        "disableSuccess": "カテゴリー無効",
+        "disableTitle": "カテゴリーを無効にする",
+        "documentTypes": {
+            "credit_note": "クレジットノート",
+            "delivery_note": "配送メモ",
+            "invoice": "請求書",
+            "partial_cancellation": "部分キャンセル",
+            "quotes": "引用",
+            "storno": "キャンセル請求書"
+        },
+        "enableLabel": "カテゴリを有効にする",
+        "enableSuccess": "カテゴリー有効",
+        "globalDeleteTooltip": "グローバルカテゴリはグローバル設定でのみ削除できます",
+        "hiddenTooltipGlobal": "このカテゴリはすべてのお客様には非表示になっています。コンテキストメニューで非表示を解除すると、再び表示されます。",
+        "hiddenTooltipLocal": "このお客様にはこのカテゴリは非表示になっています。コンテキストメニューで非表示を解除すると、再び表示されます。",
+        "loadError": "カテゴリを読み込めませんでした",
+        "nameExistsError": "同じ名前のカテゴリが既に存在します。別の名前を選択してください。",
+        "nameLabel": "カテゴリ名",
+        "namePlaceholder": "カテゴリ名を入力してください",
+        "reassignCategoryLabel": "カテゴリー",
+        "reassignCategoryPlaceholder": "カテゴリを選択する",
+        "reassignFiles": "ファイルの再割り当て",
+        "rename": "名前を変更",
+        "renameSuccess": "カテゴリ名が変更されました",
+        "renameTitle": "カテゴリ \"{name}「の名前を変更",
+        "saveError": "カテゴリを保存できませんでした",
+        "sourceGlobal": "グローバル",
+        "sourceLocal": "ローカル",
+        "sourceSystem": "システム",
+        "systemDeleteTooltip": "システムカテゴリは削除できません",
+        "systemDisableTooltip": "システムカテゴリは無効にできません"
+    },
+    "sw-b2b-folders-management-card": {
+        "cardSubtitle": "すべてのドキュメントポータルのフォルダを管理します。変更は既存のポータルと新しいポータルに自動的に適用されます。",
+        "cardTitle": "グローバルフォルダーの管理",
+        "columnCreatedAt": "作成日",
+        "columnCreatedBy": "作成者",
+        "columnName": "フォルダ名",
+        "columnUpdatedAt": "最終更新日",
+        "create": "作成",
+        "createButton": "新しいフォルダーの作成",
+        "createDescription": "このフォルダは、既存および新規のすべてのドキュメントポータルに追加されます。",
+        "createSubfolder": "新しいサブフォルダーの作成",
+        "createSubfolderDescription": "このサブフォルダーは、既存および新規のすべてのドキュメントポータルに追加されます。",
+        "createSubfolderTitle": "新しいグローバルサブフォルダーの作成",
+        "createSuccess": "フォルダが作成されました",
+        "createTitle": "新しいグローバルフォルダーの作成",
+        "deleteChildrenTooltip": "親フォルダーを削除する前に、すべてのサブフォルダーを削除します。",
+        "deleteError": "フォルダを削除できませんでした",
+        "deletePrompt": "このグローバルフォルダを削除してよろしいですか?このフォルダは既存のすべてのドキュメントポータルから削除されます。ローカルファイルまたはサブフォルダーを含むフォルダーはローカルフォルダーになり、削除されません。",
+        "deleteRestrictedError": "このフォルダにはサブフォルダが含まれている間は削除できません",
+        "deleteSuccess": "フォルダが削除されました",
+        "deleteTitle": "グローバルフォルダ「{name}」を削除しますか?",
+        "emptyStateDescription": "グローバルフォルダはこちらで管理できます。",
+        "emptyStateTitle": "グローバルフォルダはまだありません",
+        "loadError": "グローバルフォルダを読み込めませんでした",
+        "nameLabel": "フォルダ名",
+        "namePlaceholder": "フォルダ名を入力...",
+        "nameReservedError": "「{name}」という名前のフォルダは、最初の階層レベルには作成できません。",
+        "nameTakenByFoldersError": "「{name}」という名前のフォルダは、既存のドキュメントポータルのこのレベルにすでに存在しています。",
+        "nameTakenError": "同じ名前のフォルダは、同じ階層レベルにすでに存在します。",
+        "noResultsDescription": "別の検索語を試してください。",
+        "noResultsTitle": "フォルダが見つかりません",
+        "rename": "名前を変更",
+        "renameDescription": "更新されたフォルダー名は、既存および新規のすべてのドキュメントポータルで使用されます。",
+        "renameSuccess": "フォルダーの名前が変更されました",
+        "renameTitle": "グローバルフォルダ「{name}」の名前を変更",
+        "renameWarning": "これにより、既存のすべてのドキュメントポータルのフォルダー名が上書きされます。",
+        "saveError": "フォルダを保存できませんでした",
+        "searchPlaceholder": "グローバルフォルダを検索する",
+        "toggleFolder": "フォルダー「{name}」を展開または折りたたむ"
+    },
     "sw-budget": {
         "detail": {
             "generalInformation": {
@@ -1175,10 +1310,15 @@
             },
             "toPlaceholder": "終了値を入力..."
         },
-        "bundlePriceModal": {
+        "currencyDependentPricingModal": {
+            "columnDiscountedPrice": "割引価格 (総額/純額)",
+            "columnPrice": "価格 (総額/純額)",
+            "title": "通貨に依存する価格設定"
+        },
+        "currencyDependentValuesModal": {
             "currency": "通貨",
-            "price": "価値",
-            "title": "アドバンス価格"
+            "title": "アドバンス価格",
+            "value": "価値"
         },
         "detail": {
             "bundleItems": {
@@ -1224,7 +1364,7 @@
                 "absoluteDiscountHint": "絶対割引はバンドル価格の上限となるため、商品価格が {currency}0を下回ることはできません。",
                 "addDiscount": "割引を追加",
                 "conditionsTitle": "条件",
-                "currencyDependingPrices": "通貨は価格によって異なります",
+                "currencyDependentPricing": "通貨は価格によって異なります",
                 "discount": "ディスカウント",
                 "discountHigherThanBundleValue": "設定したディスカウントは、現在のバンドル価格よりも高くなっています。適用できるのは {value} だけです。",
                 "discountRules": "割引ルール",
@@ -1484,6 +1624,7 @@
                 "error": {
                     "download": "ダウンロードファイルの作成中にエラーが発生しました。",
                     "fetch-data": "エンティティデータの取得中にエラーが発生しました。",
+                    "missing-privileges": "権限がありません: {privileges}",
                     "read-data": "エンティティデータの読み取り中にエラーが発生しました: {error}",
                     "upload": "ファイルのアップロード中にエラーが発生しました: {error}"
                 },
@@ -1580,6 +1721,352 @@
             "columnOrganizationUnit": "組織単位",
             "columnOrganizationUnitEmpty": "ユニットなし"
         },
+        "documentPortal": {
+            "activityList": {
+                "loadingLabel": "アクティビティ… をロード中"
+            },
+            "archive": {
+                "cancel": "ダウンロードをキャンセル",
+                "cancelMessage": "この ZIP ファイルの準備をキャンセルしてもよろしいですか?",
+                "cancelTitle": "ZIP の準備をキャンセルしますか?",
+                "download": "[ダウンロード]",
+                "preparing": "ZIP ファイルの準備",
+                "ready": "ZIP ファイルの準備ができました"
+            },
+            "autoRenamedTooltip": "サフィックス「(1)」は、同じ名前のグローバルフォルダが作成された後に自動的に追加されました。ローカルフォルダーの名前は手動で変更できます。",
+            "breadcrumb": {
+                "ariaLabel": "フォルダナビゲーション",
+                "rootLabel": "[概要]"
+            },
+            "bulkDownloadError": "選択したドキュメントをダウンロードできませんでした。",
+            "categoryColumn": "カテゴリー",
+            "categoryDeassignSuccess": "カテゴリの割り当てが削除されました",
+            "categoryFilter": "カテゴリー",
+            "categoryFilterPlaceholder": "カテゴリー",
+            "categoryManagementSubtitle": "変更は自動的に保存され、すぐに有効になります。",
+            "categoryManagementTitle": "ドキュメントポータルのカテゴリー",
+            "categoryReassignSuccess": "ファイルカテゴリが更新されました",
+            "contextMenu": {
+                "createSubfolder": "新しいサブフォルダーの作成",
+                "download": "[ダウンロード]",
+                "jumpToSource": "ソースへジャンプ",
+                "manageCategory": "カテゴリを管理",
+                "preview": "プレビュー",
+                "rename": "名前を変更",
+                "showHistory": "履歴を表示"
+            },
+            "createFolder": "フォルダーの作成",
+            "createFolderError": "フォルダを作成できませんでした",
+            "createFolderSuccess": "フォルダが作成されました",
+            "createFolderTitle": "新しいフォルダーの作成",
+            "createNewFolder": "新しいフォルダーの作成",
+            "createSubfolder": "作成",
+            "createSubfolderSuccess": "サブフォルダが作成されました",
+            "createSubfolderTitle": "「{name}」に新しいサブフォルダを作成",
+            "createdAtColumn": "作成日",
+            "createdByColumn": "作成者",
+            "dateFilter": {
+                "currentMonth": "現在の月",
+                "currentYear": "現在の年",
+                "last12Months": "過去 12 か月間",
+                "last3Months": "過去 3 か月",
+                "last6Months": "過去 6 か月",
+                "last7Days": "過去 7 日間",
+                "lastYear": "過去 1 年",
+                "placeholder": "日付範囲を選択してください",
+                "previousMonth": "前月",
+                "today": "今日",
+                "yesterday": "昨日"
+            },
+            "deleteDocumentSuccess": "ファイルが削除されました",
+            "deleteError": "「{name}」を削除できませんでした",
+            "deleteFolderSuccess": "フォルダが削除されました",
+            "deleteModal": {
+                "fileDescription": "「{name}」を削除してよろしいですか？",
+                "fileTitle": "文書を削除",
+                "folderDescription": "フォルダ「{name}」を削除してよろしいですか?これにより、すべてのサブフォルダーとそれに含まれる文書も削除されます。",
+                "folderTitle": "フォルダを削除"
+            },
+            "deselectItem": "{name} を選択解除",
+            "deselectingItems": "項目の選択解除",
+            "downloadError": "「{name}」をダウンロードできませんでした",
+            "downloadSelected": "選択したものをダウンロード",
+            "duplicateError": "「{name}」は複製できませんでした",
+            "duplicateSuccess": "ファイルが複製されました",
+            "editModal": {
+                "categoryLabel": "カテゴリー",
+                "categoryPlaceholder": "カテゴリを選択...",
+                "fileFormatHelpText": "ファイル形式は、アップロードされたファイルの拡張子に基づいて検出されます。検出された形式が正しくない場合でも、手動で変更できます。",
+                "fileFormatLabel": "ファイルフォーマット",
+                "fileFormatPlaceholder": "ファイル形式を選択...",
+                "fileNameCheckError": "ファイル名を確認できませんでした。もう一度やり直してください。",
+                "fileNameDuplicate": "同じ名前のファイルは、同じ階層レベルにすでに存在します。",
+                "fileNameLabel": "[ファイル名]",
+                "fileSaveSuccess": "ファイルの変更が保存されました",
+                "fileTitle": "[ファイルを編集]",
+                "folderNameLabel": "フォルダ名",
+                "folderSaveSuccess": "フォルダの変更が保存されました",
+                "folderTitle": "[フォルダを編集]",
+                "invalidCategoryReference": "選択したカテゴリは利用できなくなりました。別のカテゴリーを選択してください。",
+                "notifications": {
+                    "adminRecipientsLabel": "管理者ユーザー受信者",
+                    "customerRecipientsLabel": "顧客ユーザー受信者",
+                    "enableHelpText": "ドキュメントをアップロードしたユーザーには、常に電子メール通知が届きます。",
+                    "enableLabel": "通知を有効にする",
+                    "recipientsLoadError": "カスタマーの受信者を読み込めませんでした。後でもう一度試してください。",
+                    "recipientsPlaceholder": "ユーザーを選択する"
+                },
+                "relatedToLabel": "関連する",
+                "relatedToPlaceholder": "注文、見積もり、返品を選択してください…",
+                "saveError": "変更を保存できませんでした"
+            },
+            "emptyState": {
+                "noResultsDescription": "フィルターや検索語を編集して結果を見つけましょう。",
+                "noResultsHeadline": "アイテムが見つかりません",
+                "searchInAllFolders": "すべてのフォルダを検索する"
+            },
+            "fileFormatColumn": "ファイルフォーマット",
+            "fileFormatFilter": "ファイルフォーマット",
+            "fileNameExistsError": "この名前のファイルはすでに階層レベルに存在します",
+            "fileSizeColumn": "ファイルサイズ",
+            "filterButtonLabel": "その他のフィルター",
+            "filterCreatedAt": "作成日",
+            "filterCreatedBy": "作成者",
+            "filterCreatedByPlaceholder": "作成者を選択する",
+            "filterCurrency": "通貨",
+            "filterCurrencyPlaceholder": "通貨を選択する",
+            "filterValue": "価値",
+            "filterValueEndClearLabel": "終了値をクリア",
+            "filterValueEndPlaceholder": "最終価値",
+            "filterValueStartClearLabel": "開始値をクリア",
+            "filterValueStartPlaceholder": "開始値",
+            "filtersTitle": "フィルター",
+            "folderFileFormat": "フォルダー",
+            "folderNameDuplicate": "同じ名前のフォルダは、同じ階層レベルにすでに存在します。",
+            "folderNameExistsError": "同じ名前のフォルダが階層レベルにすでに存在します",
+            "folderNameLabel": "フォルダ名",
+            "folderNameRequired": "フォルダ名を入力します。",
+            "globalFolderCannotMove": "グローバルフォルダは移動できません",
+            "globalFolderDeleteTooltip": "グローバルフォルダは削除できません",
+            "globalFolderTooltip": "グローバルフォルダの名前は変更できません",
+            "invalidValueRange": "開始値は終了値以下でなければなりません。",
+            "itemsSelected": "{count} アイテムが選択されました | {count} アイテムが選択されました",
+            "lastUpdatedColumn": "最終更新日",
+            "leaveModal": {
+                "leave": "ポータルを出る",
+                "message": "終了すると ZIP ファイルの準備がキャンセルされます。ダウンロードは開始されません。",
+                "stay": "ポータルに滞在",
+                "title": "ドキュメントポータルを退会しますか?"
+            },
+            "loadError": "ドキュメントポータルのデータを読み込めませんでした",
+            "loadMore": "さらに読み込む",
+            "loadingMore": "さらに商品をロード中…",
+            "manageCategoryError": "「{name}」のカテゴリは変更できませんでした",
+            "manageCategoryModal": {
+                "assignOption": "選択したアイテムにカテゴリを割り当てる",
+                "assignSelectedItemsOption": "選択したアイテムにカテゴリを割り当てる",
+                "bulkTitle": "ファイルカテゴリの管理- {count} アイテム | ファイルカテゴリの管理- {count} アイテム",
+                "categoryLabel": "カテゴリー",
+                "categoryPlaceholder": "カテゴリを選択する",
+                "fileTitle": "ファイル「{name}「のカテゴリを管理",
+                "noCategoryTooltip": "このファイルには削除するカテゴリがありません。",
+                "removeOption": "選択したアイテムからカテゴリを削除",
+                "removeSelectedItemsOption": "選択したアイテムからカテゴリを削除"
+            },
+            "manageFileCategories": "ファイルカテゴリの管理",
+            "moveError": "「{name}」を移動できませんでした",
+            "moveSuccess": "「{name}」は「{folder}」に移動されました",
+            "nameColumn": "[名前]",
+            "navigationHistory": {
+                "backHistoryLabel": "クリックして戻る",
+                "forwardHistoryLabel": "クリックして次に進む"
+            },
+            "noAssignment": "割り当てなし",
+            "organizationUnitColumn": "組織単位",
+            "previewError": "「{name}」を開くことができませんでした",
+            "relatedFolderHelpText": "このフォルダを既存の注文、見積書、返品、またはその他の参考資料にリンクして、追加のコンテキストを提供してください。",
+            "relatedFolderLabel": "関連する",
+            "relatedFolderPlaceholder": "既存のフォルダを選択する",
+            "relatedToColumn": "関連する",
+            "relatedToFilter": "関連する",
+            "renameError": "「{name}」の名前を変更できませんでした",
+            "renameModal": {
+                "fileNameLabel": "[ファイル名]",
+                "fileNameTakenError": "同じ名前のファイルは、同じ階層レベルにすでに存在します。",
+                "fileTitle": "ファイル「{name}「の名前を変更",
+                "folderNameLabel": "フォルダ名",
+                "folderNameTakenError": "同じ名前のフォルダは、同じ階層レベルにすでに存在します。",
+                "folderTitle": "フォルダ「{name}「の名前を変更"
+            },
+            "renameSuccess": "「{name}」は「{newName}」に名前が変更されました",
+            "resetAllFilters": "すべてのフィルターをリセット",
+            "searchPlaceholder": "検索",
+            "selectItem": "{name} を選択",
+            "selectedFiles": "{count} 選択したファイル | {count} 選択したファイル",
+            "selectingItems": "アイテムを選択する",
+            "settingsButtonLabel": "ドキュメントポータル設定",
+            "sidebar": {
+                "closeLabel": "詳細を閉じる",
+                "history": {
+                    "actions": {
+                        "document_create": "作成済みファイル",
+                        "document_delete": "削除済みファイル",
+                        "document_download": "ダウンロードしたファイル",
+                        "document_duplicate": "複製による作成",
+                        "document_update": "更新済みファイル",
+                        "document_upload": "アップロードされたファイル",
+                        "folder_create": "作成されたフォルダー",
+                        "folder_delete": "削除済みフォルダ",
+                        "folder_update": "更新済みフォルダー"
+                    },
+                    "afterLabel": "新しい値:",
+                    "beforeLabel": "以前の値:",
+                    "changesLabel": "変更",
+                    "emptyStateDescription": "このアイテムに対するアクションはここに表示されます。",
+                    "emptyStateHeadline": "履歴はまだありません",
+                    "fields": {
+                        "categoryId": "カテゴリー:",
+                        "createdBy": "作成者:",
+                        "documentFormat": "ファイル形式:",
+                        "fileExtension": "ファイル拡張子:",
+                        "fileName": "ファイル名:",
+                        "folderId": "移動したファイル:",
+                        "name": "フォルダ名:",
+                        "parentId": "移動したフォルダ:",
+                        "relatedFolderId": "関連項目:"
+                    },
+                    "reasonLabel": "理由",
+                    "reasons": {
+                        "category_auto_assigned": "グローバルオートメーションによる割り当て",
+                        "category_deactivated_global": "カテゴリはグローバル設定で無効化されました",
+                        "category_deactivated_local": "ローカル設定でカテゴリが非アクティブになりました",
+                        "category_deactivated_reassigned_global": "カテゴリが非アクティブ化され、グローバル設定で再割り当てされました",
+                        "category_deactivated_reassigned_local": "カテゴリが非アクティブ化され、ローカル設定で再割り当てされました",
+                        "category_deleted_global": "グローバル設定でカテゴリが削除されました",
+                        "category_deleted_local": "ローカル設定でカテゴリが削除されました",
+                        "category_deleted_reassigned_global": "カテゴリが削除され、グローバル設定で再割り当てされました",
+                        "category_deleted_reassigned_local": "カテゴリが削除され、ローカル設定で再割り当てされました",
+                        "category_name_conflict": "グローバルカテゴリ名の重複によりカテゴリ名が変更されました",
+                        "category_renamed_global": "グローバル設定でカテゴリの名前が変更されました",
+                        "category_renamed_local": "ローカル設定でカテゴリの名前が変更されました",
+                        "file_name_conflict": "システムファイルの名前が重複しているためファイル名が変更されました",
+                        "folder_created_global": "グローバル設定で作成されたフォルダー",
+                        "folder_name_conflict": "グローバルフォルダ名の重複によりフォルダ名が変更されました",
+                        "folder_released_global": "B2B 設定でグローバルフォルダが削除されました。このドキュメントポータルにはカスタムファイルまたはサブフォルダが含まれているため、このドキュメントポータルには保存されています。",
+                        "folder_renamed_global": "グローバル設定でフォルダの名前が変更されました"
+                    },
+                    "rootFolderLabel": "[概要]",
+                    "unassignedLabel": "割り当てなし",
+                    "unknownActorLabel": "不明",
+                    "unknownReferenceLabel": "ご利用いただけないリファレンス"
+                },
+                "messageComposer": {
+                    "deliveryNotice": "メッセージはすぐにお客様に送信されます",
+                    "inputLabel": "メッセージ",
+                    "label": "メッセージコンポーザー",
+                    "placeholder": "メッセージを書く...",
+                    "sendError": "メッセージを送信できませんでした。もう一度やり直してください。",
+                    "sendLabel": "メッセージを送信"
+                },
+                "messages": {
+                    "emptyDescription": "このアイテムに関するメッセージがここに表示されます。",
+                    "emptyHeadline": "メッセージはまだありません",
+                    "listLabel": "メッセージ",
+                    "seenError": "メッセージを既読としてマークできませんでした。メッセージを再度開いて再試行してください。",
+                    "unreadLabel": "未読メッセージ"
+                },
+                "metadata": {
+                    "additionalInformation": "[追加情報]",
+                    "adminUserRecipients": "管理者ユーザー受信者",
+                    "customerUserRecipients": "顧客ユーザー受信者",
+                    "fileInformation": "ファイル情報",
+                    "folderInformation": "フォルダ情報",
+                    "notificationRecipients": "通知受信者",
+                    "opensInNewTab": "新しいタブで開く",
+                    "order": "注文",
+                    "permissionDenied": "この情報を閲覧する権限がありません。",
+                    "quote": "見積もり",
+                    "referenceUnavailable": "リンクされたレコードは利用できなくなりました",
+                    "source": "[ソース]"
+                },
+                "preview": {
+                    "openLabel": "{name} を開く (新しいタブで開くか、ファイルをダウンロードします)",
+                    "unavailableLabel": "ファイルプレビューはありません"
+                },
+                "tabListLabel": "アイテム詳細",
+                "tabs": {
+                    "common": "[情報]",
+                    "history": "歴史",
+                    "messages": "メッセージ"
+                }
+            },
+            "sync": {
+                "available": "新規または更新されたドキュメントが利用可能です。",
+                "backToOverview": "概要に戻る",
+                "checking": "更新を確認中...",
+                "current": "すべてのドキュメントは最新です。",
+                "error": "更新を確認できませんでした。もう一度試してください。",
+                "folder-gone": "このフォルダは削除されました。",
+                "refresh": "リフレッシュ",
+                "refreshing": "ドキュメントを更新中...",
+                "retry": "もう一度やり直してください",
+                "success": "ドキュメントは正常に更新されました。"
+            },
+            "systemDocumentCannotMove": "システムファイルを移動できない",
+            "systemFileDeleteTooltip": "システムファイルは削除できません",
+            "systemFileDuplicateTooltip": "システムファイルは複製できません",
+            "systemFileRenameTooltip": "システムファイルの名前を変更できない",
+            "systemFolderCannotMove": "システムフォルダは移動できません",
+            "systemFolderDeleteTooltip": "システムフォルダは削除できません",
+            "systemFolderTooltip": "システムフォルダの名前は変更できません",
+            "tabLabel": "ドキュメントポータル",
+            "toggleItem": "{name} を展開または折りたたむ",
+            "treeTable": {
+                "general": {
+                    "treeHeadline": "文書"
+                }
+            },
+            "uploadDocument": "ファイルをアップロード",
+            "uploadModal": {
+                "categoryLabel": "カテゴリー",
+                "categoryPlaceholder": "カテゴリを選択...",
+                "createError": "「{name}」はアップロードされましたが、ドキュメントポータルに追加できませんでした",
+                "documentUploadLabel": "文書アップロード",
+                "duplicateCheckError": "ファイル名を確認できませんでした。もう一度やり直してください。",
+                "duplicateNameError": "「{name}」という名前のファイルは既に存在します。ファイルの名前を変更して、やり直してください。",
+                "fileExtensionPlaceholder": "jpg",
+                "fileFormatHelpText": "ファイル形式は、アップロードされたファイルの拡張子に基づいて検出されます。検出された形式が正しくない場合でも、手動で変更できます。",
+                "fileFormatLabel": "ファイルフォーマット",
+                "fileFormatPlaceholder": "ファイル形式を選択...",
+                "fileNameDuplicate": "このフォルダには、「{name}」という名前のファイルが既に存在します。",
+                "fileNameLabel": "[ファイル名]",
+                "fileSizeError": "ファイルサイズは {limit} を超えてはいけません。",
+                "fileTypeError": "サポートされていないファイル形式です。次のファイルタイプのいずれかをアップロードしてください: {types}.",
+                "maxFileSizeHint": "最大ファイルサイズは {limit} です。",
+                "notifications": {
+                    "adminRecipientsLabel": "管理者ユーザー受信者",
+                    "customerRecipientsLabel": "顧客ユーザー受信者",
+                    "enableHelpText": "ドキュメントをアップロードしたユーザーには、常に電子メール通知が届きます。",
+                    "enableLabel": "通知を有効にする",
+                    "recipientsLoadError": "カスタマーの受信者を読み込めませんでした。通知をオフにしてから再度オンにして、再試行してください。",
+                    "recipientsPlaceholder": "ユーザーを選択する"
+                },
+                "relatedToHelpText": "ドキュメントを注文または見積のフォルダにリンクします。ファイルは現在表示しているフォルダに保存されたままになります。",
+                "relatedToLabel": "関連する",
+                "relatedToPlaceholder": "注文、見積もり、返品を選択してください…",
+                "submit": "アップロード",
+                "title": "ファイルアップロード",
+                "uploadError": "ファイルのアップロードを開始できませんでした",
+                "uploadFailedError": "「{name}」をアップロードできませんでした",
+                "urlLabel": "URL"
+            },
+            "uploadOptionsLabel": "アップロードオプションを表示",
+            "uploadRefreshError": "ファイルはアップロードされましたが、詳細またはリストを更新できませんでした。ページを更新してもう一度試してください。",
+            "uploadSuccess": "ファイルをアップロードしました",
+            "valueColumn": "価値",
+            "zugferdEmbeddedPdf": "ツークフェルド PDF",
+            "zugferdXml": "ツークフェルド XML"
+        },
         "employee": {
             "assign": {
                 "clearSearch": "検索をクリア",
@@ -1648,6 +2135,7 @@
             "labelSalesChannelInvitation": "招待に使用した販売チャネル",
             "labelStatus": "ステータス",
             "notification": {
+                "companyLoadFailed": "会社を読み込めませんでした。",
                 "existingEmployeeEmail": "このメールアドレスは既に使用されています。",
                 "inviteFailedMessage": "招待状を送信できませんでした。",
                 "inviteSuccessMessage": "招待状が送信されました。",
@@ -1749,9 +2237,13 @@
                     "title": "権限",
                     "tooltipDependenciesTitle": "権限は次の要素によって異なります。",
                     "tree": {
+                        "groupHelpTexts": {
+                            "document_portal": "このロールを持つユーザーは、従業員とその組織単位、注文、返品、見積もりに関する情報をドキュメントポータル内でのみ確認できます。"
+                        },
                         "groups": {
                             "approval_rule": "承認ルール管理",
                             "budget": "予算管理",
+                            "document_portal": "ドキュメントポータル",
                             "employee": "従業員管理",
                             "order": "注文",
                             "organization_unit": "組織単位",
@@ -1784,6 +2276,11 @@
                                 "read": {
                                     "all": "すべての予算を表示"
                                 }
+                            },
+                            "document_portal": {
+                                "create": "アイテムのアップロードと作成",
+                                "delete": "アイテムを削除する",
+                                "update": "項目を編集"
                             },
                             "employee": {
                                 "create": "従業員を作成できる",
@@ -1827,6 +2324,7 @@
                             "pending_order": {
                                 "approve_decline": "保留中の注文を承認/却下できます",
                                 "approve_decline_all": "保留中のすべての注文を承認/拒否できます",
+                                "edit_items": "保留中の注文の商品を編集する",
                                 "read_all": "保留中の注文をすべて表示できます"
                             },
                             "quote": {
@@ -1841,6 +2339,9 @@
                                 "request": "見積もりを依頼できます",
                                 "request_change": "見積もりの変更をリクエストできます",
                                 "request_line_item_price": "見積品目価格の変更をリクエストする"
+                            },
+                            "return": {
+                                "manage": "返品管理"
                             },
                             "role": {
                                 "create": "ロールを作成できます",
@@ -1949,11 +2450,13 @@
             "accepted": "承認済み",
             "adminRequested": "管理者がリクエストしました",
             "approved": "承認済み",
+            "available": "利用可能",
             "budgetManagement": "予算管理",
             "budgetNotification": "予算の通知",
             "changeRequest": "変更要求",
             "created": "作成日",
             "declined": "拒否",
+            "documentPortal": "ドキュメントポータル",
             "done": "完了",
             "draft": "下書き",
             "draftCreated": "ドラフト作成日",
@@ -1961,6 +2464,9 @@
             "expired": "期限切れ",
             "inReview": "審査中",
             "invite": "招待",
+            "label": "配送ラベル",
+            "lineItemsChanged": "修正されたアイテム",
+            "notification": "通知",
             "open": "開く",
             "orderApproval": "注文承認",
             "orderReturn": "注文返品",
@@ -2048,6 +2554,7 @@
     },
     "sw-flow-custom-event": {
         "flow-list": {
+            "document_portal_notification": "ドキュメントポータル:通知",
             "employee_invite": "B2Bの新入社員が招待されました",
             "employee_recovery_request": "従業員が新しいパスワードを要求",
             "employee_status_changed": "B2B 従業員のステータスが変更されました",
@@ -2267,6 +2774,7 @@
             "emptyStateTiersTitle": "ボリューム価格階層は設定されていません",
             "errorActionAmountRequired": "アクション金額フィールドは必須です。",
             "errorCompanyAssignmentsRequired": "「法人のお客様」を選択した場合は、少なくとも1つの会社割り当てが必要です。",
+            "errorCustomerGroupsRequired": "「顧客グループ」を選択する場合、少なくとも1つの顧客グループが必要です。",
             "errorDiscountTypeRequired": "割引タイプフィールドは必須です。",
             "errorLoadingEntity": "個々の価格設定ルールを読み込んでいるときにエラーが発生しました。",
             "errorNameRequired": "名前フィールドは必須です。",
@@ -2277,6 +2785,7 @@
             "errorValidFromRequired": "有効範囲が有効になっている場合は、「有効開始日」の日付が必要です。",
             "errorValidUntilRequired": "有効範囲が有効になっている場合は、「有効期限」の日付が必要です。",
             "helpTextApplyToAllProducts": "有効にすると、この価格設定ルールはすべての製品に適用されます。それ以外の場合は、設定済みの商品フィルターが適用されます。",
+            "helpTextAssignedCustomerGroups": "選択した顧客グループのお客様のみが調整後の価格を受け取ります。",
             "helpTextAssignedCustomers": "選択したターゲットのユーザーのみが調整後の価格を受け取ります。",
             "helpTextAssignedTags": "選択したタグを持つユーザーのみが調整後の価格を受け取ります。",
             "helpTextCanBeCombined": "有効にすると、この価格設定ルールを他の個別の価格設定ルールと一緒に適用できます。",
@@ -2292,6 +2801,7 @@
             "labelApplyToAllProducts": "すべての製品に適用",
             "labelCanBeCombined": "他のすべての個別の価格設定ルールと組み合わせることができます",
             "labelCombinationMode": "コンビネーションモード",
+            "labelCustomerGroups": "顧客グループ",
             "labelCustomers": "顧客",
             "labelDescription": "説明",
             "labelDiscountType": "割引タイプ",
@@ -2308,10 +2818,12 @@
             "messageSaveSuccess": "個別価格が保存されました。",
             "messageValidationError": "すべての必須フィールドに正しく入力してください。",
             "optionBusinessCustomers": "会社と組織単位",
+            "optionCustomerGroups": "顧客グループ",
             "optionCustomerTags": "タグ",
             "placeholderActionAmount": "金額を入力...",
             "placeholderActionValue": "アクション値を入力...",
             "placeholderCombinationMode": "組み合わせモードを選択...",
+            "placeholderCustomerGroups": "顧客グループを選択...",
             "placeholderCustomers": "顧客を選択...",
             "placeholderDescription": "説明を入力...",
             "placeholderDiscountType": "割引タイプを選択...",
@@ -2323,6 +2835,7 @@
             "placeholderValidUntil": "日付を選択...",
             "scopeAllOrgUnits": "すべての組織ユニットが選択されました",
             "scopeWholeCompany": "全社選択",
+            "sectionTitleAssignedCustomerGroups": "割り当てられた顧客グループ",
             "sectionTitleAssignedCustomers": "割り当てられた会社と組織単位",
             "sectionTitleAssignedTags": "割り当てられたタグ",
             "tabConditions": "条件",
@@ -2338,6 +2851,10 @@
             "companyFilter": {
                 "label": "対象顧客企業",
                 "placeholder": "顧客企業を選択..."
+            },
+            "customerGroupFilter": {
+                "label": "対象顧客グループ",
+                "placeholder": "顧客グループを選択..."
             },
             "nameFilter": {
                 "label": "名前",
@@ -2370,6 +2887,7 @@
             "gridHeaderName": "名前",
             "gridHeaderPriority": "優先度",
             "gridHeaderTargetCompany": "対象顧客企業",
+            "gridHeaderTargetCustomerGroup": "対象顧客グループ",
             "gridHeaderTargetTag": "ターゲットカスタマータグ",
             "gridHeaderValidFrom": "有効開始",
             "gridHeaderValidUntil": "有効期限",
@@ -2434,6 +2952,13 @@
                 "documentTypes": {
                     "partial_cancellation": "部分キャンセル"
                 }
+            }
+        },
+        "documentModal": {
+            "partialCancellation": {
+                "helpTextReturn": "部分的なキャンセルには、この返品の商品と返金された配送のみが含まれます。すべてのキャンセルには、完了または承認されたすべての返品と、注文でキャンセルされた商品が含まれます。",
+                "labelReturn": "戻る",
+                "optionAllCancellations": "注文のすべてのキャンセル"
             }
         }
     },
@@ -2633,6 +3158,9 @@
             "b2b_components_budget": {
                 "label": "予算管理"
             },
+            "b2b_components_document_portal": {
+                "label": "ドキュメントポータル"
+            },
             "b2b_components_organization": {
                 "label": "組織単位"
             },
@@ -2666,6 +3194,9 @@
             },
             "quote": {
                 "label": "見積もり管理"
+            },
+            "return_management_settings": {
+                "label": "返品について"
             },
             "spatial_scene": {
                 "label": "シーンエディター"
@@ -2833,6 +3364,13 @@
                 "order": {
                     "returnNumber": "返品番号"
                 },
+                "order_return": {
+                    "customerNumber": "顧客番号",
+                    "email": "Eメールアドレス",
+                    "orderNumber": "注文番号",
+                    "returnNumber": "返品番号",
+                    "trackingCode": "追跡番号"
+                },
                 "quote": {
                     "company": "会社名",
                     "customerNumber": "顧客番号",
@@ -2971,6 +3509,7 @@
             "messageEmptyDocument": "ドキュメントはまだ追加されていません",
             "messageEmptyItem": "商品が追加されていません",
             "messageNoFoundItem": "アイテムは見つかりませんでした",
+            "messageQuoteDeleted": "この引用は別のユーザーによって削除されました。保存していない変更は保存できません。",
             "messageQuoteOutdated": "この見積書は別のユーザーから送信されたばかりです。最新バージョンを表示するには、ページを再読み込みしてください。",
             "messageReopenSuccess": "見積もり #{quoteNumber} が正常に再開されました",
             "messageResolved": "メッセージは解決されました",
@@ -3274,6 +3813,12 @@
             "errorSpatialSceneDuplicated": "シーン \"{name}\" は既に追加されています。",
             "spatialSceneLabel": "シーン"
         },
+        "serviceBanner": {
+            "askAdministrator": "Shopware サービス設定で権限を付与するよう管理者に依頼してください。",
+            "description": "シーンエディターが Shopware サービスとして利用できるようになりました。新しいバージョンに切り替えるには、サービスに必要な権限を付与してください。シーン、設定、設定は自動的に引き継がれます。",
+            "linkLabel": "Shopware サービスでの権限の付与",
+            "title": "新しいシーンエディターに切り替える"
+        },
         "sidebar": {
             "base": {
                 "position": {
@@ -3567,6 +4112,11 @@
             "aisearchTab": "AI コパイロット"
         }
     },
+    "sw-settings-b2b-components": {
+        "documentPortal": {
+            "tabLabel": "ドキュメントポータル"
+        }
+    },
     "sw-settings-basic-information": {
         "captcha": {
             "label": {
@@ -3590,6 +4140,7 @@
         "registration": {
             "activateCheckbox": {
                 "budget_management_activate_feature": "B2B コンポーネント予算管理を有効にする",
+                "document_portal_activate_feature": "B2B コンポーネントドキュメントポータルを有効にする",
                 "employee_management_activate_feature": "B2B コンポーネント従業員管理を有効にする",
                 "order_approval_activate_feature": "B2B コンポーネント注文承認を有効にする",
                 "organization_units_activate_feature": "B2B コンポーネント組織単位を有効にする",
@@ -3600,6 +4151,7 @@
             "activateHelptext": {
                 "features": {
                     "budget_management_activate_feature": "予算管理",
+                    "document_portal_activate_feature": "ドキュメントポータル",
                     "employee_management_activate_feature": "従業員管理",
                     "order_approval_activate_feature": "注文承認",
                     "organization_units_activate_feature": "組織単位",
@@ -3632,6 +4184,85 @@
         "typeHelpText": "すべての SSO プロバイダーが利用可能なすべてのプロトコルをサポートしているわけではありません。\n選択したプロトコルが希望する SSO プロバイダーと互換性があるかどうかを事前に確認してください。",
         "typeLabel": "プロトコル",
         "typePlaceholder": "プロトコルを選択..."
+    },
+    "sw-settings-return-management": {
+        "general": {
+            "title": "返品について"
+        },
+        "notification": {
+            "eligibilityRuleNotFound": "選択した返品資格ルールはもう存在しません。セルフサービス返品が有効になっているすべての販売チャネルに対応するルールを選択してください。",
+            "eligibilityRuleNotFoundForSalesChannel": "販売チャネル \"{salesChannel}\" で選択された返品適格ルールはもう存在しません。別のルールを選択してください。",
+            "eligibilityRuleRequired": "セルフサービス返品が有効になっているすべての販売チャネルの返品適格ルールを選択してください。",
+            "eligibilityRuleRequiredForSalesChannel": "販売チャネル \"{salesChannel}\" ではセルフサービス返品が有効になっていますが、返品適格ルールが選択されていません。",
+            "saveSuccess": "返品設定が保存されました。"
+        },
+        "reasonsCard": {
+            "buttonAddReason": "返品理由を追加",
+            "buttonRestoreInheritance": "継承を復元する",
+            "columnActive": "アクティブ",
+            "columnPosition": "ポジション",
+            "columnReason": "理由",
+            "deleteModalText": "返品理由「{reason}」を削除してよろしいですか？新規返品にはご利用いただけなくなります。すでにこの理由を使用している既存の返品には影響しません。",
+            "deleteModalTitle": "返品理由を削除",
+            "errorDuplicateReason": "同じ名前の返品理由が既に存在します。",
+            "helpTextActive": "有効な返品理由が顧客に表示され、新しい返品対象として選択できます。理由を無効にしても、既存の返品には影響しません。",
+            "messageDeleteError": "返品理由を削除できませんでした。",
+            "messageRestoreError": "継承された返品理由を復元できませんでした。",
+            "messageSaveError": "返品理由を保存できませんでした。",
+            "placeholderReason": "理由を入力してください...",
+            "restoreModalText": "本当に相続を回復してもよろしいですか？この販売チャネルの返品理由に対するカスタム変更はすべて破棄され、継承された設定に置き換えられます。",
+            "restoreModalTitle": "引き継いだ返品理由を復元",
+            "subtitle": "返品をリクエストする際に、顧客が個々の商品を選択できる理由を定義してください。",
+            "title": "返品理由",
+            "tooltipAddReasonSystemLanguage": "新しい返品理由は、システムのデフォルト言語でのみ追加できます。"
+        },
+        "returnableProductsCard": {
+            "addModalTitle": "返品制限を追加",
+            "buttonAddRestriction": "制限を追加",
+            "buttonRestoreInheritance": "継承を復元する",
+            "columnPosition": "ポジション",
+            "columnPriority": "優先度",
+            "columnProductStream": "ダイナミック商品グループ",
+            "columnReason": "制限理由",
+            "deleteModalText": "{productStream}の返品制限を削除してもよろしいですか？このグループの商品が上記の返品対象商品に含まれていた場合、その商品は再び返品可能になります。既存の返品には影響しません。",
+            "deleteModalTitle": "返品制限を削除",
+            "editModalTitle": "{productStream} の編集制限",
+            "emptyStateRestrictions": "返品制限はまだありません",
+            "helpTextMode": "顧客がセルフサービスで返品できる製品を選択してください。管理者は引き続きすべての製品を手動で返品できます。",
+            "helpTextReason": "理由が指定されていない場合、購入者には「この商品は返品の対象外です」という一般的なメッセージが表示されます。",
+            "helpTextRestrictions": "上記の返品可能な商品の選択は、制限事項に優先します。商品が複数のグループと一致する場合、優先度の高いグループが理由を提示します。",
+            "hintReason": "商品が返品の対象とならない場合にお客様に表示されます。",
+            "labelMode": "購入者はどの商品を返品できますか？",
+            "labelModeAll": "すべての製品",
+            "labelModeProductStreams": "選択した動的製品グループの製品のみ",
+            "labelProductStreams": "ダイナミック商品グループ",
+            "labelReason": "制限理由",
+            "labelRestrictionProductStream": "ダイナミック商品グループ",
+            "messageDeleteError": "返品制限を削除できませんでした。",
+            "messageRestoreError": "引き継いだ返品可能な商品は元に戻せませんでした。",
+            "messageSaveAllSalesChannelsFirst": "継承を削除する前に、すべての販売チャネルの変更を保存してください。",
+            "messageSaveError": "返品可能な商品を保存できませんでした。",
+            "placeholderProductStreams": "動的製品グループを選択",
+            "placeholderReason": "例：衛生用品は健康上の理由で返品できません",
+            "placeholderRestrictionProductStream": "動的な商品グループを選択してください",
+            "restoreModalText": "本当に相続を回復してもよろしいですか？この販売チャネルの返品対象商品に対するカスタム変更はすべて破棄され、継承された設定に置き換えられます。",
+            "restoreModalTitle": "引き継いだ返品可能な商品の復元",
+            "subtitleRestrictions": "返品できない商品グループを定義し、購入者に理由を示してください。",
+            "textNoReason": "理由はありません。一般的なメッセージが表示されます",
+            "title": "返品可能な商品",
+            "titleRestrictions": "返品制限",
+            "tooltipAddRestrictionInherited": "制限はすべての販売チャネルから継承されます。継承を解除すると、この販売チャネルに制限が追加されます。",
+            "tooltipAddRestrictionSystemLanguage": "新しい返品制限は、システムのデフォルト言語でのみ追加できます。",
+            "tooltipAlreadyRestricted": "すでに制限として追加されています"
+        },
+        "settingsCard": {
+            "helpTextEnabled": "有効にすると、お客様はストアフロントで返品をリクエストできます。返品は管理画面でいつでも手動で作成できます。",
+            "hintEligibilityRule": "選択したルールによって、顧客がストアフロントで返品をリクエストできるタイミングが決まります。",
+            "labelEligibilityRule": "返品資格規則",
+            "labelEnabled": "購入者が返品をリクエストできるようにする",
+            "placeholderEligibilityRule": "ルールを選択...",
+            "title": "セルフサービス返品"
+        }
     },
     "sw-settings-search": {
         "notification": {
@@ -3848,6 +4479,8 @@
     "swag-b2b-features": {
         "budgetManagementDescription": "顧客は予算制限を定義および管理して、組織部門の支出をより適切に管理できます。",
         "budgetManagementName": "予算",
+        "documentPortalDescription": "顧客は、1つのセルフサービスポータルで企業文書にアクセスし、アップロード、ダウンロード、共同作業を行うことができます。",
+        "documentPortalName": "ドキュメントポータル",
         "employeeManagementDescription": "顧客は、個々の注文プロセスを実現するための役割と権限を持つ従業員アカウントを作成できます。",
         "employeeManagementName": "従業員管理",
         "globalDefaults": {
@@ -3855,7 +4488,8 @@
             "description": "新しく作成した法人のお客様向けにデフォルトで有効にするB2Bコンポーネントを選択してください。顧客作成後に行われた変更は、それぞれの企業設定で管理する必要があります。",
             "emptyStateTitle": "B2B コンポーネントはありません",
             "loadErrorTitle": "B2B コンポーネントを読み込めませんでした",
-            "saveSuccess": "デフォルトの B2B コンポーネントは正常に保存されました。"
+            "saveSuccess": "デフォルトの B2B コンポーネントは正常に保存されました。",
+            "tabLabel": "デフォルト B2B コンポーネント"
         },
         "individualPricingDescription": "B2B 顧客向けの個別の価格設定ルールを管理できます。",
         "individualPricingName": "個別価格設定",
@@ -3873,6 +4507,7 @@
             "activateHelpText": {
                 "features": {
                     "BUDGET_MANAGEMENT": "予算管理",
+                    "DOCUMENT_PORTAL": "ドキュメントポータル",
                     "EMPLOYEE_MANAGEMENT": "従業員管理",
                     "ORDER_APPROVAL": "注文承認",
                     "ORGANIZATION_UNITS": "組織単位",
@@ -3968,50 +4603,183 @@
     "swag-return-management": {
         "changeStateModal": {
             "buttonUpdateStatus": "更新",
+            "cancel": {
+                "button": "返品をキャンセル",
+                "description": "返品 {returnNumber}をキャンセルしてもよろしいですか?返金価格はすべて自動的に {price}に設定されます。この返品に含まれるすべての商品は「キャンセル済み」に設定され、元の注文商品のステータスは以前の状態に戻ります。",
+                "descriptionWithoutRestore": "返品 {returnNumber}をキャンセルしてもよろしいですか?返金価格はすべて自動的に {price}に設定されます。この返品に含まれるすべての商品は「キャンセル済み」に設定されます。",
+                "title": "返品をキャンセル"
+            },
+            "decline": {
+                "button": "拒否",
+                "description": "{returnNumber}の返品を拒否してもよろしいですか？返金価格はすべて自動的に {price}に設定されます。この返品に含まれるすべての商品は「拒否」に設定され、元の注文商品のステータスは以前の状態に戻ります。",
+                "descriptionWithoutRestore": "{returnNumber}の返品を拒否してもよろしいですか？返金価格はすべて自動的に {price}に設定されます。この返品に含まれるすべての商品は「拒否」に設定されます。",
+                "title": "返品拒否"
+            },
             "description": "この返品のステータスを {state}に変更してもよろしいですか?",
+            "finalize": {
+                "button": "ファイナライズ",
+                "description": "ドラフトが完成すると、お客様はストアフロントで返品できるようになります。",
+                "title": "下書きを完成させてお客様に送信"
+            },
+            "restoreHint": {
+                "action": "確認後、注文の「一般」タブを開き、「商品ステータスを設定」を使用して商品を「オープン」または「発送済み」に戻します。",
+                "reason": "この返品商品の以前のステータスは保存されていないため、自動的に復元することはできません。"
+            },
+            "restoreQuantities": "将来の返品に備えて、返品された数量を復元する",
             "title": "ステータスを変更"
         },
+        "condition": {
+            "daysSinceStatus": {
+                "statePlaceholder": "返品状況"
+            }
+        },
         "deleteLineItemModal": {
-            "description": "この商品はすでに返品対象に追加されています。注文から外して返品してもよろしいですか?| これらの商品はすでに返品対象に追加されています。本当に注文から削除して返品してもよろしいですか?"
+            "buttonDelete": "アイテムを削除する | アイテムを削除する",
+            "description": "この商品はすでに返品対象に追加されています。注文から外して返品してもよろしいですか?| これらの商品はすでに返品対象に追加されています。本当に注文から削除して返品してもよろしいですか?",
+            "title": "アイテムを削除する | アイテムを削除する"
         },
         "deleteReturnItemModal": {
-            "description": "本当にこの商品を返品対象から外してもよろしいですか？| 本当にこれらの商品を返品対象から外してもよろしいですか?"
+            "description": "本当にこの商品を返品対象から外してもよろしいですか？| 本当にこれらの商品を返品対象から外してもよろしいですか?",
+            "quantitiesRestored": "元の注文の商品ステータスは復元され、返品数量は今後の返品に使用できます。",
+            "title": "返品商品の削除 | 返品商品の削除"
         },
         "deleteReturnModal": {
             "confirmation": "この返品 (#{returnNumber}) を本当に削除しますか?",
-            "warning": "アイテムのステータスは更新されません。<br>これは手動で行う必要があります。"
+            "quantitiesRestored": "返品数量は自動的に復元され、今後の返品に使用できます。",
+            "title": "返品を削除"
         },
         "detail": {
-            "buttonReturnItems": "商品の返品",
+            "buttonCreateReturn": "返品を作成",
             "buttonSetStatus": "ステータスを設定",
             "contextMenuSetStatus": "ステータスを設定",
             "messageErrorCreateReturnModal": "返品に追加できるのは、返品に含まれていない、またはステータスが「キャンセル」、「返品済み」、「部分的に返品された」のいずれでもない物理的な製品およびカスタムアイテムのみです。",
             "messageErrorSetStatusModal": "製品アイテムまたはカスタムアイテムのみがステータスを設定できます",
-            "tooltipChangeItemStatusManually": "この商品は現在の注文返品に含まれていないか、注文の返品から既に削除されています。ステータス (オープンまたは発送済み) を手動で更新してください"
+            "tooltipChangeItemStatusManually": "この商品は現在の注文返品に含まれていないか、注文の返品から既に削除されています。ステータス (オープンまたは発送済み) を手動で更新してください",
+            "tooltipDeleteLineItemInReturn": "この商品は返品商品の一部であり、削除することはできません。最初に返品品から削除してください。",
+            "tooltipDeleteSelectedItemsInReturn": "選択した商品の中には返品商品の一部であり、削除できないものがあります。最初に返品品から削除してください。",
+            "tooltipReturnInProgress": "この注文の返品はすでに進行中です。"
         },
         "documentConfig": {
             "helpTextPartialCancellation": "部分的なキャンセル請求書は、請求書がないと作成できません。"
         },
+        "filters": {
+            "amountTotalFilter": {
+                "label": "払い戻し総額"
+            },
+            "customerNumberFilter": {
+                "label": "顧客番号",
+                "placeholder": "お客様番号を入力..."
+            },
+            "returnCreatedAtFilter": {
+                "label": "作成日"
+            },
+            "returnNumberFilter": {
+                "label": "返品番号",
+                "placeholder": "返品番号を入力..."
+            },
+            "salesChannelFilter": {
+                "label": "販売チャネル",
+                "placeholder": "販売チャネルを選択..."
+            },
+            "stateFilter": {
+                "label": "返品状況",
+                "placeholder": "返品状況を選択..."
+            }
+        },
+        "general": {
+            "mainMenuItemGeneral": "返品について",
+            "placeholderSearchBar": "すべての返品を検索..."
+        },
+        "itemDetailModal": {
+            "discountScope": {
+                "cart": "ショッピングカートの割引",
+                "delivery": "配送料の割引",
+                "set": "セット割引",
+                "setgroup": "セットグループの割引"
+            },
+            "errorItemNotAvailable": "この商品は返品できなくなりました。返品から削除してください。",
+            "errorQuantityExceeded": "返品数量を {quantity} 以下に減らしてください。",
+            "hintAvailableQuantity": "返品可能: {quantity}",
+            "hintReasonDeleted": "この理由は削除され、選択できなくなりました。",
+            "hintRefundAmountExceeded": "払い戻し金額が計算された払い戻し額を超えています。",
+            "labelCalculatedRefundAmount": "計算された払い戻し額",
+            "labelDiscount": "ディスカウント \"{name}\" {value}",
+            "labelDiscountWithoutValue": "ディスカウント \"{name}」",
+            "labelDiscountsFromOrder": "元の注文からの割引",
+            "labelReason": "返品理由",
+            "labelRefundAmount": "払い戻し金額",
+            "placeholderReason": "返品理由を選択してください",
+            "title": "返品商品 {name} を編集"
+        },
+        "list": {
+            "columnCustomerCompany": "会社",
+            "columnCustomerName": "顧客名",
+            "columnReturnAmountTotal": "払い戻し総額",
+            "columnReturnCreatedAt": "作成日",
+            "columnReturnNumber": "返品番号",
+            "columnReturnOrder": "注文番号",
+            "columnReturnStatus": "返品状況",
+            "columnSalesChannel": "販売チャネル",
+            "messageEmpty": {
+                "description": "顧客または管理者が作成した返品はここに表示されます。",
+                "title": "まだ返品はありません"
+            },
+            "textBulkDeleteConfirm": "この返品を削除してもよろしいですか？この返品を削除しても、元の順序の商品ステータスは更新されません。手動で調整する必要があるかもしれません。| この {count} 返品を削除してもよろしいですか?これらの返品を削除しても、元の注文の商品ステータスは更新されません。手動で調整する必要がある場合があります。",
+            "textDeleteConfirm": "返品 {orderReturnNumber}を削除してよろしいですか?この返品を削除しても、商品のステータスは元の順序では更新されません。手動で調整する必要があるかもしれません。",
+            "textReturns": "返品について",
+            "titleSidebarItemRefresh": "リフレッシュ"
+        },
         "notification": {
+            "labelErrorItemStateChange": "アイテムは保存されましたが、ステータスを変更できませんでした: {message}",
+            "labelErrorItemStateChangeWithoutReason": "アイテムは保存されましたが、ステータスを変更できませんでした。",
             "labelErrorNoAction": "ステータスは変わりません。",
+            "labelErrorRestoreCheck": "アイテムのステータスを復元できるかどうかを確認しているときにエラーが発生しました: {message}",
+            "labelErrorRestoreCheckWithoutReason": "アイテムのステータスを復元できるかどうかを確認しているときにエラーが発生しました。",
             "labelErrorStateChange": "ステータスの更新中にエラーが発生しました: ",
+            "labelErrorStateChangeWithoutReason": "ステータスの更新中にエラーが発生しました。",
+            "labelErrorUpdateItem": "アイテムを保存できませんでした: {message}",
+            "labelErrorUpdateItemWithoutReason": "アイテムを保存できませんでした。",
             "labelErrorUpdateRefund": "払い戻し金額の更新中にエラーが発生しました",
             "messageErrorLineItemQuantity": "注文した商品の数量は、返品数量以上でなければなりません: {returnQuantity}",
-            "requiredFields": "すべての必須フィールドに入力してください。"
+            "messageErrorLoadReturnQuantities": "返品数量を読み込めませんでした。",
+            "messageErrorLoadReturnReasons": "返品理由を読み込めませんでした。",
+            "messageErrorLoadReturnStates": "リターンステートを読み込めませんでした。"
         },
         "openReturnDetails": {
             "fieldComment": "コメント",
-            "fieldTotalAmount": "合計金額"
+            "fieldStatus": "ステータス"
+        },
+        "orderList": {
+            "columnLatestReturn": "最新の返品",
+            "filterLatestReturn": "返品日"
         },
         "returnCard": {
+            "buttonFinalizeDraft": "ドラフトを最終決定",
             "excludedTax": "付加価値税を除く:",
             "generalTab": {
+                "headlineNotes": "メモと顧客情報",
                 "headlineOrderState": "返品状況",
-                "items": "(アイテムなし) | ({total} アイテム) | ({total} アイテム)",
-                "labelComment": "コメント",
+                "headlineShipping": "配送",
+                "hintCustomerComment": "ストアフロントでお客様に表示されます。",
+                "hintInternalComment": "管理画面でのみ表示されます。",
+                "labelCreatedAt": "作成日",
+                "labelCreatedBy": "作成者",
+                "labelCustomerComment": "[追加情報]",
                 "labelGeneralInformation": "一般情報",
-                "numberOfProducts": "製品数",
-                "placeholderComment": "コメントを入力..."
+                "labelInternalComment": "内部コメント",
+                "labelLabelFormat": "配送ラベルフォーマット",
+                "labelReturnLabel": "配送ラベル",
+                "labelTotalItems": "返品された商品の合計数",
+                "labelTotalRefund": "払い戻し総額",
+                "labelTrackingCode": "返品追跡番号",
+                "optionLabelFormatFile": "[ファイル]",
+                "optionLabelFormatUrl": "URL",
+                "placeholderComment": "コメントを入力...",
+                "placeholderCustomerComment": "カスタマーの情報を追加...",
+                "placeholderInternalComment": "内部コメントを追加...",
+                "placeholderLabelUrl": "URL を入力...",
+                "placeholderTrackingCode": "追跡番号を入力...",
+                "tooltipStateSelectBlocked": "別の返品はすでに開いています。この返品を再度開く前に閉じてください。"
             },
             "labelReturnCreated": "{time} に {user}が作成したリターン",
             "labelTitle": "リターン #{returnNumber}",
@@ -4028,29 +4796,32 @@
             "summaryLabelAmount": "合計",
             "summaryLabelAmountTotal": "VATを含む払い戻し総額",
             "summaryLabelAmountWithoutTaxes": "VATを除く払い戻し総額",
-            "summaryLabelShippingCosts": "追加配送料",
-            "summaryLabelTaxes": "追加 {taxRate}% VAT"
+            "summaryLabelItemsSubtotal": "商品の小計",
+            "summaryLabelRefundShippingCosts": "配送料の払い戻し",
+            "summaryLabelTaxes": "追加 {taxRate}% VAT",
+            "tooltipFinalizeBlocked": "別の返品はすでに開いています。このドラフトは、もう一方の返品が締め切られるまで最終決定できません。",
+            "tooltipFinalizeQuantitiesUnavailable": "一部の商品は返品できなくなりました。ドラフトを完成させる前に返品数量を調整してください。"
         },
         "returnFilter": {
             "label": "返品状況",
             "placeholder": "返品ステータスを選択..."
         },
         "returnItemGrid": {
-            "buttonSetStatus": "ステータスを設定",
-            "buttonUpdateRefund": "払い戻しを更新",
+            "buttonAddItems": "商品を追加",
+            "buttonRemoveFromReturn": "返品から削除",
+            "columnDiscounted": "割引済み",
             "columnPriceGross": "価格(総額)",
             "columnPriceNet": "価格(定価)",
             "columnPriceTaxFree": "価格 (免税)",
             "columnProductName": "商品名",
             "columnQuantity": "数量",
+            "columnReason": "理由",
             "columnRefund": "払い戻し",
             "columnStatus": "ステータス",
             "columnSubTotal": "小計",
             "columnTax": "VAT",
             "contextMenuDelete": "返品から削除",
             "contextMenuOpenReturnDetails": "商品詳細を開く",
-            "contextMenuReturn": "商品の返品",
-            "contextMenuSetStatus": "ステータスを設定",
             "contextMenuShowProduct": "商品を表示",
             "discountWarning": {
                 "textCheckRefundAmount": "返金金額を確認して更新してください",
@@ -4058,7 +4829,9 @@
                 "textOrderHasDiscount": "この注文にはプロモーションアイテムまたはクレジットアイテムが含まれています:"
             },
             "placeholderSearchBarItem": "商品を検索...",
-            "textNoItemFound": "アイテムは見つかりませんでした",
+            "tooltipItemProcessed": "返品または拒否された商品は削除できません。",
+            "tooltipRemoveAllItems": "返品には少なくとも1つの商品が必要です。代わりに返品を削除してください。",
+            "tooltipReturnClosed": "クローズド返品は変更できなくなりました。",
             "tooltipSuggestedPrice": "商品の返金価格はプロモーションの影響を受けます。<br>希望価格: {price}"
         },
         "returnModal": {
@@ -4070,15 +4843,33 @@
             "columnReturnQuantity": "返品数量",
             "includesShippingCosts": "送料を含む",
             "messageErrorNoItemHasQuantity": "返品するには、数量が0を超える品目が少なくとも1つ必要です",
+            "messageErrorReturnQuantity": "選択した各商品の返品数量を、1から返品可能な数量まで選択してください。",
             "messagePreventAddItem": "この商品はすでに返品されているか、ステータスがキャンセル、返品済み、または部分的に返品されています。",
             "placeholderComment": "コメントを入力...",
-            "subtitle": "{time} に {user}で作成された #{returnNumber} ({state}) を返す",
             "title": "商品の返品",
-            "titleEmptyState": "受け入れ可能な商品は追加されていません"
+            "titleAddItems": "商品を追加"
+        },
+        "selectReturnItemsModal": {
+            "columnAmount": "金額",
+            "columnAvailable": "返品可能",
+            "columnProduct": "[製品]",
+            "columnUnitPrice": "単価",
+            "labelReturnReason": "返品理由",
+            "labelSelectAll": "対象商品をすべて選択",
+            "placeholderReturnReason": "返品理由を選択してください",
+            "title": "注文 {orderNumber} から返品する商品を選択してください",
+            "tooltipAlreadyInReturn": "この商品は既に追加されています。返品概要で、返品内容を編集するか、返品から削除してください。",
+            "tooltipAlreadyReturned": "この商品には返品できる数量が残っていません。",
+            "tooltipCancelled": "この商品はキャンセルされたため返品できません。"
+        },
+        "selfServiceAnnouncement": {
+            "buttonReviewSettings": "レビュー設定",
+            "text": "返品理由と資格設定を見直して、返品が購入者の期待どおりに機能することを確認してください。",
+            "title": "新しい返品設定が利用可能"
         },
         "setStatusModal": {
+            "buttonUpdateStatus": "更新状況",
             "labelStatus": "ステータス",
-            "positions": "{quantity} ポジション",
             "title": "ステータスを設定-アイテムが選択されていません | ステータスを設定- {content} | ステータスを設定- {content} ポジション"
         },
         "tabReturns": "返品"
