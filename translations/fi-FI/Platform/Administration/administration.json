@@ -494,6 +494,7 @@
             }
         },
         "error-codes": {
+            "463d3548-1caf-11eb-adc1-0242ac120002": "Antamallasi ALV-numerossa ei ole oikeaa muotoa.",
             "CONTENT__INVALID_CATEGORY_TYPE_AS_ENTRY_POINT": "Tyyppiä ei voi määrittää, kun luokka on syöttöpiste.",
             "CONTENT__INVALID_CUSTOM_ENTITY_FIELD_TYPE": "Kenttätyyppiä ei voi renderöidä. Ota yhteyttä järjestelmänvalvojaasi.",
             "CONTENT__MEDIA_EMPTY_FILE": "Voimassa oleva tiedostonimi on annettava.",
@@ -519,6 +520,8 @@
             "SHOPWARE_INVALID_IP": "Anna kelvollinen IP-osoite.",
             "SHOPWARE_INVALID_IP_CIDR": "Anna kelvollinen IP-osoite tai kelvollinen IP-osoite, jossa on CIDR-peite.",
             "THEME__INVALID_SCSS_VAR": "SCSS-arvo \"{value}\" ei kelpaa tyypille \"{type}”.",
+            "USER__USERNAME_NOT_UNIQUE": "Tämä käyttäjänimi on jo käytössä.",
+            "USER__USERNAME_WHITESPACE": "Käyttäjätunnuksessa ei saa olla välilyöntejä alku- tai loppupuolella.",
             "c1051bb4-d103-4f74-8988-acbcafc7fdc3": "Tämä kenttä ei saa olla tyhjä."
         },
         "notification": {
@@ -621,6 +624,7 @@
         },
         "sw-admin-menu": {
             "administrator": "Hallin",
+            "firstRoleAndMore": "{role} ja paljon muuta",
             "linkCloseMenu": "Sulje valikko",
             "linkExpandMenu": "Laajenna valikko",
             "linkLogout": "Kirjaudu ulos",
@@ -697,6 +701,10 @@
                 "daysSinceLastOrderRule": "Aika viimeisestä tilauksesta",
                 "deleteAllConditions": "Poista kaikki ehdot",
                 "deleteConditions": "Poista säiliö",
+                "deliveryCondition": {
+                    "cart": "Koko ostoskori",
+                    "delivery": "Tämä toimitus"
+                },
                 "differentAddressesRule": "Asiakas, jolla on poikkeava toimitusosoite",
                 "emailRule": {
                     "label": "Asiakkaan sähköpostiosoite",
@@ -734,6 +742,8 @@
                 "lineItemCustomFieldRule": "Kohde mukautetun kentän",
                 "lineItemDimensionHeightRule": "Kohde, jonka korkeus",
                 "lineItemDimensionLengthRule": "Tuote, jonka pituus",
+                "lineItemDimensionLongestAndGirthRule": "Tuote, jolla on pisin sivu ja ympärysmitta",
+                "lineItemDimensionLongestAndShortestRule": "Tuote, jolla on pisin ja lyhin sivu",
                 "lineItemDimensionVolumeRule": "Tuote äänenvoimakkuudella",
                 "lineItemDimensionWeightRule": "Tuote painolla",
                 "lineItemDimensionWidthRule": "Tuote leveydellä",
@@ -1048,6 +1058,9 @@
         "sw-entity-multi-select": {
             "messageNoResults": "\"{term}”ei löytynyt tuloksia."
         },
+        "sw-extension-floating-section": {
+            "label": "Sisältö laajennuksista"
+        },
         "sw-field": {
             "ariaLinkInheritance": "Linkkiperintö",
             "ariaUnlinkInheritance": "Perinnön linkityksen poistaminen",
@@ -1189,9 +1202,16 @@
                 "settingsSuccess": {
                     "message": "Asetukset on tallennettu."
                 }
-            }
+            },
+            "tooltipCaptions": "Kuvatekstit: {languages}"
         },
         "sw-media-modal-delete": {
+            "captionFile": {
+                "loadError": "Ei voitu tarkistaa, onko tämä kuvatekstitiedosto linkitetty videoon.",
+                "message": "{video} menettää {language} -kuvatekstit.",
+                "messageLastCaption": "{video} menettää {language} -kuvatekstit eikä sillä ole kuvatekstejä jäljellä. Ostajat eivät näe kuvatekstejä tässä videossa.",
+                "title": "Poista kuvatekstitiedosto?"
+            },
             "deleteMessage": {
                 "folder": "Oletko varma, että haluat poistaa kansion \"{name}”?<br>Kaikki alikansiot ja sisältyneet mediatiedostot poistetaan myös. | Oletko varma, että haluat poistaa {count} kansiota?<br>Kaikki alikansiot ja sisältyneet mediatiedostot poistetaan myös.",
                 "media": "Oletko varma, että haluat poistaa \"{name}”? | Haluatko varmasti poistaa nämä {count} mediatiedostoa?",
@@ -1301,6 +1321,7 @@
             "textNoMedia": "Tietovälinettä ei käytettävissä"
         },
         "sw-media-preview-v2": {
+            "captionsLoadError": "Kaikkia tämän videon kuvatekstejä ei voitu ladata.",
             "fallbackAudioTagSupport": "Selaimesi ei tue äänitunnistusta",
             "fallbackVideoTagSupport": "Selaimesi ei tue videotunnistetta",
             "textNoMedia": "Tietovälinettä ei käytettävissä",
@@ -1408,7 +1429,8 @@
             "enterValidData": "Anna kelvollinen arvo..."
         },
         "sw-page": {
-            "backButton": "Mene takaisin"
+            "backButton": "Mene takaisin",
+            "backButtonTo": "Takaisin {title}"
         },
         "sw-pagination": {
             "labelItemsPerPage": "Merkintöjä per sivu:",
@@ -1558,6 +1580,17 @@
             "minutesAgo": "Yksi minuutti sitten | {minutesAgo} minuuttia sitten",
             "minutesFromNow": "Minuutin päässä | {minutesFromNow} minuutin päässä nyt"
         },
+        "sw-verify-user-modal": {
+            "buttonVerifyWithSso": "Vahvista kertakirjautuminen",
+            "failure": {
+                "no-session": "Sisäänkirjautuminen henkilöllisyyden tarjoajalla ei päättynyt uuteen istuntoon. Yritä uudelleen.",
+                "other-user": "Olet kirjautunut sisään toisella tilillä. Turvallisuutesi vuoksi, sinut on kirjautunut ulos.",
+                "sso-not-configured": "Sisäänkirjautumista henkilöllisyyden tarjoajallasi ei voitu aloittaa. Yritä uudelleen.",
+                "sso-window-blocked": "Selaimesi esti kirjautumisikkunan. Salli ponnahdusikkunat hallinnolle ja yritä uudelleen."
+            },
+            "textVerifyWithSso": "Kirjaudu sisään uudelleen henkilöllisyyden tarjoajallesi jatkaaksesi.",
+            "titleVerifyWithSso": "Vahvista henkilöllisyytesi"
+        },
         "tax-rates": {
             "Reduced rate": "Alennettu verokanta",
             "Reduced rate 2": "Superalennettu verokanta",
@@ -1685,6 +1718,11 @@
                         "label": "Myyntikanavan verkkotunnukset"
                     }
                 },
+                "moveShopPermanently": {
+                    "confirm": "Säilytä myymälän tunnus",
+                    "text": "Tee tämä vain, jos olet siirtänyt live-kauppasi pysyvästi tähän asennukseen. Sovellukset siirtyvät tänne ja lakkaavat toimimasta edellisessä asennuksessa, vaikka se olisi edelleen käynnissä. Jos kyseessä on lavastus- tai testikopio, peruuta ja valitse sen sijaan Luo uusi kauppatunnus.",
+                    "title": "Säilytätkö kaupan tunnuksen?"
+                },
                 "newValue": "Uusi arvo",
                 "noStrategySelected": "Valitse ensin vaihtoehto.",
                 "oldValue": "Vanha arvo",
@@ -1807,7 +1845,11 @@
                     "openLog": "Avaa lokitiedost"
                 },
                 "description": "Irtotavarana muokkaus valmis virheillä.",
-                "title": "Joukkomuokkaus - Virhe"
+                "failedStatusChanges": "Seuraava tilamuutos epäonnistui: | Seuraavat {count} -tilamuutokset epäonnistuivat:",
+                "orderLoadFailed": "Tilausta ei voitu ladata. Tilanmuutosta ei yritetty muuttaa.",
+                "orderNotFound": "Tilausta ei löydy tai sitä ei ole enää saatavilla.",
+                "title": "Joukkomuokkaus - Virhe",
+                "transitionFailed": "Tilan muutos ilmoitti virheestä. Tarkista nykyinen tilauksen tila ennen kuin yrität uudelleen."
             },
             "messageBeforeTabLeave": "Joukkomuokkauksia tehdään. Jos suljet välilehden, kaikkia muutoksia ei ehkä oteta käyttöön.",
             "process": {
@@ -1904,6 +1946,11 @@
                         "newest": "Uusin"
                     },
                     "skipSentDocuments": "Ohita jo lähetetyt asiakirjat"
+                },
+                "failedFields": {
+                    "orderDeliveries": "Toimituksen tila",
+                    "orderTransactions": "Maksun tila",
+                    "orders": "Tilauksen tila"
                 },
                 "order": {
                     "label": "Muuta: Tilauksen tila",
@@ -2974,6 +3021,7 @@
                     "label": {
                         "description": "Kuvaus",
                         "descriptionAndReviews": "Tuotekuvaus ja arvostelut",
+                        "documents": "Asiakirjat",
                         "reviews": "Arviot"
                     }
                 }
@@ -3423,7 +3471,10 @@
             "tooltipImitateCustomerInactive": "Passiivisia asiakkaita ei voi jäljitellä.",
             "tooltipImitateCustomerInactiveSalesChannel": "Asiakkaiden myyntikanava ei ole aktiivinen.",
             "tooltipImitateCustomerNoDomain": "Asiakkaan myyntikanavalla ei ole määritetty verkkotunnusta.",
-            "tooltipImitateCustomerNoStorefront": "Asiakkaan myyntikanava ei ole tyyppiä Storefront."
+            "tooltipImitateCustomerNoStorefront": "Asiakkaan myyntikanava ei ole tyyppiä Storefront.",
+            "warningVatIdFormatNotCorrect": "Antamallasi ALV-numerossa ei ole oikeaa muotoa.",
+            "warningVatIdFormatUnusual": "ALV-rek.nro ei ole tavanomaista muotoa. Ole hyvä ja tarkista se.",
+            "warningVatIdRequired": "Laskutusmaa vaatii ALV-tunnuksen, mutta tätä asiakasta ei tallenneta."
         },
         "convertGuest": {
             "mail": {
@@ -3579,11 +3630,11 @@
             "tooltipLanguageSwitch": "Kielivalinta on poistettu käytöstä, koska käännettävissä olevia kenttiä ei ole."
         },
         "imitateCustomerModal": {
-            "modalDescription": "Valitse myyntikanava, johon haluat kirjautua sisään nimellä {firstname} {lastname}.",
+            "modalDescription": "Valitse myyntikanava, johon haluat kirjautua sisään nimellä {name}.",
             "modalInfo": "Muista {logout} , kun olet lopettanut työsi.",
             "modalInfoLogout": "kirjaudu ulos",
             "modalInfoNoDomains": "Aktiivista verkkotunnusta ei löytynyt. Tarkista myyntikanavan asetukset.",
-            "modalTitle": "Kirjaudu sisään nimellä {firstname} {lastname}"
+            "modalTitle": "Kirjaudu sisään nimellä {name}"
         },
         "list": {
             "buttonAddCustomer": "Lisää asiakas",
@@ -3796,6 +3847,7 @@
                 "message": "Varmista, että lisenssialueesi on määritetty oikein ja että olet kirjautunut sisään Shopware-tililläsi, jolle tämä laajennus on lisensoitu.",
                 "title": "Laajennuksen lisenssiä ei voitu tarkistaa"
             },
+            "appValidationFailed": "Sovelluksessa on vahvistusvirheitä",
             "messageDeactivationFailedDependencies": "Laajennusta \"{dependency}\" ei voi poistaa käytöstä, koska siitä riippuen on olemassa muita laajennuksia. Poista seuraavien laajennusten aktivointi ennen päivityksen uudelleenkäynnistämistä: {dependantNames}",
             "messageDeactivationFailedThemeAssignment": "Teemaa \"{themeName}”ei voi poistaa käytöstä tai poistaa sen käytöstä. Poista seuraavat teematehtävät: {assignments}.",
             "messageGenericFailure": "Se ei toiminut.",
@@ -3977,6 +4029,7 @@
                 "allowDisableTooltip": "Tämä sovellus käyttää omia tietorakenteitaan, jotka vaikuttavat järjestelmään. Siksi sovellusta ei voi deaktivoida.",
                 "contextMenu": {
                     "cancelAndRemoveLabel": "Peruuta ja poista",
+                    "cancelSubscriptionLabel": "Peruuta tilaus",
                     "getHelpLabel": "Hae apua",
                     "openExtension": "Avaa laajennus",
                     "permissions": "Katso käyttöoikeudet",
@@ -4093,10 +4146,13 @@
             },
             "sw-extension-removal-modal": {
                 "alertCancel": "Oletko varma, että haluat peruuttaa ja poistaa laajennuksen?",
+                "alertCancelSubscription": "Haluatko varmasti peruuttaa tilauksen?",
                 "alertRemove": "Oletko varma, että haluat poistaa laajennuksen?",
                 "description": "Jos poistat laajennuksen, et voi enää käyttää sitä.",
                 "labelCancel": "Peruuta ja poista",
+                "labelCancelSubscription": "Peruuta tilaus",
                 "titleCancel": "”{extensionName}\" peruuttaa ja poistaa",
+                "titleCancelSubscription": "”{extensionName}\" peruuta tilaus",
                 "titleRemove": "”{extensionName}\" poista"
             },
             "sw-extension-uninstall-modal": {
@@ -5077,6 +5133,7 @@
         "ignorePlugin": "Ohita pysyvästi",
         "messageDeleteConfirm": "Haluatko poistaa laajennuksen \"{pluginName}\" kokonaan?",
         "reload": "Lataa uudelleen",
+        "removeExternally": "Poista ulkopuolinen hallinto, esimerkiksi Composerilla.",
         "successfullyDeleted": "Laajennus on poistettu",
         "table": {
             "plugin": "Laajennus"
@@ -5318,6 +5375,68 @@
         }
     },
     "sw-media": {
+        "captions": {
+            "addModal": {
+                "buttonAdd": "Lisää kuvatekstejä | Lisää {count} -kuvatekstit",
+                "buttonNext": "Seuraava",
+                "buttonUpload": "Lataa tiedostoja",
+                "emptyDescription": "Lataa kuvatekstitiedosto lisätäksesi sen tähän.",
+                "emptySearchDescription": "Kokeile toista hakutermiä.",
+                "emptySearchLinked": "Videoon linkitettyjä kuvatekstitiedostoja ei näytetä.",
+                "emptySearchTitle": "Ei tuloksia haulla '{term}'",
+                "emptyTitle": "Kaikki kuvatekstitiedostot on linkitetty",
+                "labelLanguageOf": "Kieli {name}",
+                "labelSelect": "Valitse {name}",
+                "missingLanguages": "Valitse kieli {count} -tiedostolle. | Valitse kieli {count} -tiedostoille.",
+                "placeholderSearch": "Etsi tekstitystiedostoja...",
+                "titleFiles": "Lisää kuvatekstejä",
+                "titleLanguages": "Valitse kielet",
+                "unsupportedFormat": "Valitun tiedoston \"{name}\" muotoa ei tueta. Käytä jotakin seuraavista tyypeistä: VTT, SRT.",
+                "uploadError": "”{name}\" ei voitu ladata.",
+                "uploadFailed": "Kuvatekstitiedostoja ei voitu ladata."
+            },
+            "buttonAdd": "Lisää kuvatekstejä",
+            "convert": {
+                "error": "SubRip-tiedostoa ei voitu muuntaa WebVTT: ksi.",
+                "text": "Videosoittimet näyttävät vain WebVTT-kuvatekstit. \"{names}\" on SubRip-tiedosto. Luo WebVTT-kopio ja linkitä se? SubRip-tiedosto pysyy muuttumattomana. | Videosoittimet näyttävät vain WebVTT-kuvatekstit. Nämä ovat SubRip-tiedostoja: {names}. Luo WebVTT-kopioita ja linkitä ne? SubRip-tiedostot pysyvät muuttumattomina.",
+                "title": "Muunna WebVTT: ksi?"
+            },
+            "detailsModal": {
+                "checkboxDefault": "Käytä oletustekstityinä",
+                "errorLanguageTaken": "Tässä videossa on jo {language} -kuvatekstit.",
+                "helpTextLabel": "Nimi ostajat näkevät videosoittimen kuvatekstivalikossa. Jätä tyhjäksi kielen näyttämiseksi.",
+                "labelLabel": "Etiketti",
+                "title": "{language} kuvatekstit"
+            },
+            "labelDefault": "Oletus",
+            "labelLanguage": "Kieli",
+            "linkModal": {
+                "buttonLink": "Linkki videoon",
+                "empty": "Videoita ei löytynyt",
+                "labelLanguage": "Kuvatekstin kieli",
+                "placeholderLanguage": "Valitse kieli",
+                "placeholderSearch": "Etsi videoita...",
+                "title": "Linkki videoon"
+            },
+            "linkedTo": {
+                "buttonSelectVideo": "Valitse video",
+                "sectionTitle": "Linkitetty"
+            },
+            "notificationAdded": "{languages} kuvatekstit lisätty. | {count} kuvatekstit lisätty: {languages}.",
+            "notificationLinked": "{language} -kuvatekstit linkitetty {video}.",
+            "notificationLoadError": "Kuvatekstejä ei voitu ladata.",
+            "notificationSaveError": "Kuvatekstejä ei voitu tallentaa.",
+            "notificationSaved": "Kuvatekstit tallennettu.",
+            "notificationUnlinked": "{language} kuvatekstit linkittämättä.",
+            "notificationUnlinkedFromVideo": "{language} -kuvatekstit, jotka eivät ole linkitetty {video}: stä.",
+            "preview": {
+                "empty": "Tässä tiedostossa ei ole kuvatekstejä.",
+                "summary": "{count} kuvateksti · Päättyy {time} | {count} kuvatekstit · Päättyy osoitteeseen {time}",
+                "unreadable": "Tätä tiedostoa ei voi lukea."
+            },
+            "sectionTitle": "Kuvatekstit",
+            "tooltipUnlink": "Poista linkki {name}"
+        },
         "general": {
             "descriptionTextModule": "Hallitse mediaa täällä.",
             "mainMenuItemGeneral": "Media",
@@ -5500,6 +5619,7 @@
             "deny": "Kieltää",
             "loggedInAs": "Kirjautunut sisään nimellä {username}",
             "permissionHint": "Sovellus voi käyttää tietoja ja suorittaa toimintoja puolestasi samoilla oikeuksilla kuin käyttäjätilisi. Jos olet järjestelmänvalvoja, tämä sisältää täyden pääsyn kauppaasi.",
+            "permissionHintResource": "Sovellus voi käyttää tietoja ja suorittaa toimintoja puolestasi samoilla oikeuksilla kuin käyttäjätilisi. Jos olet järjestelmänvalvoja, tämä sisältää täyden pääsyn kauppaasi. Sovellus voi käyttää tätä käyttöoikeutta vain MCP-päätepisteen kautta osoitteessa {resource}.",
             "permissionTitle": "Tämä sovellus saa käyttöoikeutesi",
             "redirectHint": "Sinut ohjataan sivulle {host}",
             "title": "{clientName} haluaa pääsyn {shopName}",
@@ -5825,6 +5945,7 @@
             "summaryLabelAmountTotal": "Yhteensä sisältäen arvonlisäveron",
             "summaryLabelAmountTotalRounded": "Pyöristetty kokonaismäärä arvonlisäveron mukaan",
             "summaryLabelAmountWithoutTaxes": "Ilman arvonlisäveroa yhteensä",
+            "summaryLabelShipmentShippingCosts": "lähetyksen toimituskulut {count} ({shippingMethod})",
             "summaryLabelShippingCosts": "plus toimituskulut",
             "summaryLabelTaxes": "plus {taxRate}prosenttia alv",
             "tax": "Sisältyvät verot:",
@@ -5936,6 +6057,8 @@
             "labelNoItems": "Luottoa ei näytetä",
             "labelPreview": "esikatselu",
             "labelPreviewOnlyHtml": "HTML-esikatselu",
+            "labelShipment": "Lähetys",
+            "labelWholeOrder": "Koko tilaus",
             "modalTitle": "Luo asiakirja",
             "selectInvoiceNumber": "Valitse laskun numero"
         },
@@ -6090,6 +6213,7 @@
                 "titleCustomerChanges": "Vaihda asiakasta",
                 "titleSelectSalesChannel": "Valitse myyntikanava"
             },
+            "messageCancelCartError": "Kärryä ei voitu heittää pois.",
             "options": {
                 "labelSameAsBillingAddress": "Toimitusosoite on sama kuin laskutusosoite",
                 "labelShippingCosts": "Toimituskulut",
@@ -6432,6 +6556,9 @@
             },
             "users_and_permissions": {
                 "label": "Käyttäjät ja käyttöoikeudet"
+            },
+            "webhook": {
+                "label": "Webhookit"
             }
         },
         "roles": {
@@ -6540,6 +6667,7 @@
             "restoreInheritanceConfirmTitle": "Palauta ristiinmyynnin perintö"
         },
         "detail": {
+            "buttonOpenInStorefront": "Avaa myymälässä",
             "buttonSaveAndNew": "Tallenna ja luo uusia",
             "buttonSaveDuplicate": "Tallenna ja kopioi",
             "errorMinMaxPurchase": "Tuotetta ei voitu tallentaa, min-ostomäärä on suurempi kuin ostomäärä.",
@@ -6584,6 +6712,60 @@
             "manageStockLabel": "Hallitse varastoa",
             "manageStockTooltip": "Jos varastoa ei hallita, digitaalinen tuote on saatavana äärettömään määrään tapahtumia."
         },
+        "documentForm": {
+            "addLanguageVersion": "Lisää {language} -versio",
+            "applySuccess": "Asiakirjaa \"{name}\" on käytetty. | Asiakirjaa \"{name}\" on otettu käyttöön ja päivitetty {count} -versiossa. | Asiakirjaa \"{name}\" on sovellettu ja päivitetty {count} versioissa.",
+            "applyToVariants": "Koskee myös muunnelmia, joissa asiakirjan perintö on poistettu",
+            "applyToVariantsHelp": "Päivittää asiakirjan myös muunnelmissa, joissa perintö on poistettu, kunhan niiden kopiolla on edelleen sama nimi ja tiedosto. Muunnelmat, jotka perivät emotuotteen asiakirjat, päivitetään kumpaankin suuntaan.",
+            "bulkRemoveDescription": "Valitut asiakirjat poistetaan tuotteesta kaikilla kielillä. Tiedostot pysyvät mediassa.",
+            "bulkRemoveLanguageVersionSuccess": "{count} -asiakirjojen {language} -versiot on poistettu.",
+            "bulkRemoveLanguageVersionTitle": "Poista {count} -asiakirjojen {language} -versiot?",
+            "bulkRemoveSuccess": "{count} -asiakirjat on poistettu.",
+            "bulkRemoveTitle": "Poista {count} -asiakirjat?",
+            "buttonAdd": "Lisää asiakirjoja",
+            "cardSubtitle": "Tiedostot, joita asiakkaat voivat ladata myymälän tuotetietosivulta.",
+            "cardTitle": "Asiakirjat ({count})",
+            "changedForLanguage": "Muutettu tälle kielelle.",
+            "columnFileName": "Tiedostot",
+            "columnFileSize": "Koko",
+            "columnFileType": "Muoto",
+            "columnPosition": "Asema",
+            "columnTitle": "Nimi",
+            "contextDownload": "Lataa",
+            "contextMoveDown": "Siirry alas",
+            "contextMoveUp": "Siirry ylöspäin",
+            "defaultLanguage": "oletuskieli",
+            "draftHint": "Muutokset otetaan käyttöön tuotteen tallentamisen jälkeen.",
+            "editTitle": "Muokkaa asiakirjaa",
+            "emptyDescription": "Lisää tiedostoja, kuten käyttöoppaita, taulukoita tai varmenteita. Asiakkaat lataavat ne myymälän tuotetietosivulta.",
+            "emptyDescriptionOtherLanguage": "Vaihda sisältökieli oletuskielelle {language} lisätäksesi asiakirjoja.",
+            "emptyState": "Ei vielä asiakirjoja",
+            "errorDocumentDuplicated": "Tämä tiedosto on jo määritetty tuotteelle.",
+            "errorFileRequired": "Valitse tiedosto.",
+            "errorLoadMedia": "Ladattua tiedostoa ei voitu ladata. Yritä uudelleen.",
+            "errorLoadVariants": "Vaihtoehtoisia asiakirjoja ei voitu ladata. Yritä uudelleen.",
+            "errorNameRequired": "Anna nimi.",
+            "errorSaveVariants": "Tuote tallennettiin, mutta sen muunnelmia ei voitu päivittää.",
+            "fileFallbackHint": "Ilman tiedostoa täällä asiakkaat saavat tiedoston varakieleltä.",
+            "fileUploadLabel": "Tiedoston lataus",
+            "nameHint": "Asiakkaat näkevät tämän nimen tuotetietosivulla.",
+            "removeDescription": "Asiakirja poistetaan tuotteesta kaikilla kielillä. Tiedosto pysyy Mediassa.",
+            "removeFromVariants": "Poista myös versioista, joissa asiakirjan perintö on poistettu",
+            "removeFromVariantsHelp": "Poistaa asiakirjan myös muunnelmista, joista perintö on poistettu, kunhan niiden kopiolla on edelleen sama nimi ja tiedosto. Muunnelmat, jotka perivät emotuotteen asiakirjat, menettävät dokumentin kummallakin tavalla.",
+            "removeLanguageVersion": "Poista {language} versio",
+            "removeLanguageVersionDescription": "{language} -versio poistetaan. Sen sijaan käytetään nimen ja tiedoston vara-arvoja. Tiedosto on edelleen käytettävissä Mediassa.",
+            "removeLanguageVersionSuccess": "{language} -versio \"{name}\" on poistettu.",
+            "removeLanguageVersionTitle": "Poista {language} -versio \"{name}”?",
+            "removeSuccess": "”{name}\" on poistettu. | \"{name}\" on poistettu, myös {count} -versiosta. | \"{name}\" on poistettu, myös {count} -versioista.",
+            "removeTitle": "Poista \"{name}”?",
+            "restoreInheritanceButton": "Palauta perintö",
+            "restoreInheritanceDescription": "Vaihtoehto saa uudelleen emotuotteen asiakirjat, joilla on samat nimet, tiedostot ja järjestys. Tähän versioon tehdyt muutokset menetetään.",
+            "restoreInheritanceSuccess": "Tämä versio käyttää uudelleen emotuotteen asiakirjoja.",
+            "restoreInheritanceTitle": "Palauta kaikkien asiakirjojen perintö?",
+            "unlinkToAdd": "Poista perintö, jos haluat lisätä asiakirjoja tähän versioon.",
+            "uploadHint": "{extensions}, jopa {size} kukin.",
+            "variantOnly": "Vain variantti"
+        },
         "featureSets": {
             "cardTitle": "Olennaiset ominaisuudet",
             "configInformation": "Luo ensin {0} mallia ja määritä ne kullekin tuotteellesi alla olevan avattavan valikko.",
@@ -6600,6 +6782,12 @@
             "categoriesFilter": {
                 "label": "Luokat",
                 "placeholder": "Valitse luokat..."
+            },
+            "documentsFilter": {
+                "label": "Asiakirjat",
+                "placeholder": "Valitse asiakirjan tila...",
+                "textHasCriteria": "Vähintään yksi asiakirja on määritetty",
+                "textNoCriteria": "Asiakirjoja ei ole määritetty"
             },
             "fromPlaceholder": "Kirjoita aloitusarvo...",
             "imagesFilter": {
@@ -6655,6 +6843,7 @@
         },
         "general": {
             "backToGeneralOverview": "Palaa yleiskatsaukseen",
+            "backToMainProduct": "Päätuote",
             "backToParent": "Palaa version yleiskatsaukseen",
             "cloneNotice": "Tuotevariantit on kopioitu. Jos tämä prosessi keskeytyy, on mahdollista, että kaikki vaihtoehdot eivät ole päällekkäisiä kokonaan. Tässä tapauksessa voit luoda uuden tuotteen variantit uudelleen.",
             "cloneSuffix": "variantit",
@@ -6738,6 +6927,27 @@
         "notification": {
             "notificationSaveErrorProductNoAlreadyExists": "Tuotenro \"{productNo}\" on jo määritetty."
         },
+        "openInStorefrontModal": {
+            "checks": {
+                "hasDomain": "Myyntikanavalla ei ole verkkotunnusta.",
+                "inStock": "Tuote on loppuunmyyty, ja tämä myyntikanava piilottaa loppuunmyytyjä myyntituotteita.",
+                "inStockPossibly": "Tuote on loppuunmyyty, ja tämä myyntikanava voi piilottaa loppuunmyytyjä myyntituotteita.",
+                "maintenanceAllowlist": "Tuotteen URL-osoitteita ei voi ladata, koska myyntikanava on ylläpitotilassa eikä IP-osoitettasi ole sen sallittujen luettelossa.",
+                "productActive": "Tuote on passiivinen.",
+                "salesChannelActive": "Myyntikanava ei ole aktiivinen.",
+                "storefrontShowsProduct": "Tämä myyntikanava ei näytä tuotetta esimerkiksi näkyvyyden, varaston tai asennetun laajennuksen vuoksi."
+            },
+            "description": "Valitse myyntikanava, jossa haluat avata tuotteen.",
+            "infoDomainsWithoutValidUrl": "Tällä verkkotunnuksella ei ole kelvollista http- tai https-URL-osoitetta: {urls} | Näillä verkkotunnuksilla ei ole kelvollista http- tai https-URL-osoitetta: {urls}",
+            "infoNoSalesChannels": "Tuotetta ei ole määritetty mihinkään Storefront Sales Channel -kanavaan.",
+            "infoUnsavedChanges": "Tuotteessa on tallentamattomia muutoksia. Storefront näyttää viimeisen tallennetun tilan.",
+            "labelDomains": "Verkkotunnukset",
+            "labelSalesChannel": "Myyntikanava",
+            "maintenanceHint": "Myyntikanava on huoltotilassa. Vain sen sallittujen luetteloiden IP-osoitteet voivat avata sen.",
+            "notificationOpenInStorefrontError": "Tuotteen myymälän URL-osoitteita ei voitu ladata.",
+            "placeholderSalesChannel": "Valitse myyntikanava...",
+            "title": "Avaa myymälässä"
+        },
         "packagingForm": {
             "description": "Määritä, miten tuote myydään ja pakataan. Nämä tiedot näytetään asiakkaille myymälässä.",
             "helpTextBasicUnit": "Vaaditaan tuotteen yksikköhinnan laskemiseksi. Annettava perusarvo riippuu valitusta mittakaavayksiköstä.<ul><li>Yksikköhinta = (tuotteen hinta * perusyksikkö)/myyntiyksikkö.</li></ul>Yksikköhinta ei näytetä, jos myyntiyksiköllä ja perusyksiköllä on sama arvo.",
@@ -6752,6 +6962,10 @@
             "placeholderSellingUnit": "esim. 6..."
         },
         "priceForm": {
+            "displayPrices": {
+                "description": "Näytetään asiakkaille.",
+                "title": "Myyntihinta"
+            },
             "labelPackUnit": "Pakkausyksikkö",
             "labelPackUnitPlural": "Pakkausyksikkö monikko",
             "labelPurchasePriceGross": "Kauppahinta (brutto)",
@@ -6771,6 +6985,10 @@
             "placeholderPurchaseUnit": "Anna myyntiyksikkö...",
             "placeholderReferenceUnit": "Syötä perusyksikkö...",
             "placeholderTaxRate": "Valitse veroluokka...",
+            "purchasePrices": {
+                "description": "Ei näytetä asiakkaille. Vain sisäisiin laskelmiin.",
+                "title": "Kauppahinta"
+            },
             "taxRateHelpText": {
                 "label": "Mukauta sovellettavaa arvonlisäverokantaa. Useimmissa maissa on ennalta määritetty alv-kanta ja enintään kaksi alennettua verokantaa. Jos aktivoit verotarjoajan, määritetty verokanta voidaan korvata. Voit tarkistaa ja muuttaa todellisia arvonlisäverokantoja tai lisätä lisähintoja ja maakohtaisia tehtäviä {link}.",
                 "linkText": "asetukset"
@@ -7107,6 +7325,7 @@
                 "deliveryTime": "Toimitusaika",
                 "description": "Kuvaus",
                 "descriptionLong": "Kuvaus pitkä",
+                "documents": "Sisältää asiakirjoja",
                 "ean": "GTIN/EAN",
                 "gross": "Brut",
                 "group": "Kiinteistö",
@@ -8075,6 +8294,7 @@
             "placeholderInputCategories": "Lisää luokkia...",
             "placeholderName": "Kirjoita Myyntikanavan nimi...",
             "productAssignmentModal": {
+                "buttonAddProducts": "Lisää {productCount} tuotteeseen | Lisää jopa {productCount} tuotetta",
                 "categories": {
                     "emptySearchResults": "Kategorioita ei löytynyt.",
                     "textInfo": "Tässä tehdyt tehtävät eivät ole dynaamisia ja edustavat vain tuotteen nykyistä tilaa. Tuoteryhmien tuotekoostumuksen myöhemmät muutokset eivät vaikuta tehtävään.",
@@ -8199,6 +8419,11 @@
                 "columnProductName": "Tuotteen nimi",
                 "columnProductNumber": "Tuotenumero",
                 "inheritVariantNotRemovableTooltip": "Tämän varianttituotteen myyntikanavan määritys periytyy sen päätuotteesta.",
+                "messageCategoryLimitExceeded": "Voit lisätä jopa {limit} -luokkia kerralla. Pienennä valintaa ja yritä uudelleen.",
+                "messageProductLimitExceeded": "Voit lisätä jopa {limit} -tuotteita kerralla. Pienennä valintaa ja yritä uudelleen.",
+                "messageProductStreamLimitExceeded": "Voit lisätä enintään {limit} dynaamisia tuoteryhmiä kerralla. Pienennä valintaa ja yritä uudelleen.",
+                "messageProductsAssigned": "{count} -tuote, joka on määritetty myyntikanavalle. | {count} -tuotteet, jotka on määritetty myyntikanavalle.",
+                "messageProductsAssignmentIncomplete": "{count} -tuote, joka on osoitettu myyntikanavalle toistaiseksi. Lisää sama valinta uudelleen määrittääksesi jäljellä olevat tuotteet. | {count} -tuotteita, jotka on määritetty myyntikanavalle tähän mennessä. Lisää sama valinta uudelleen määrittääksesi jäljellä olevat tuotteet.",
                 "titleEmptyState": "Tuotteita ei löytynyt",
                 "titleEmptyStateTable": "Vastaava tuote ei löytynyt"
             },
@@ -8397,6 +8622,9 @@
             "mainMenuItemGeneral": "Perustiedot",
             "messageSaveSuccess": "Kokoonpano on tallennettu.",
             "textHeadline": "Perustiedot"
+        },
+        "sellerCountryNotification": {
+            "message": "Valitse kaupan omistajan maa kohdassa Asetukset > Perustiedot. Ennen kuin teet niin, uusia verovapaita toimituksia yrityksille koskevia EU:n sääntöjä ei sovelleta."
         }
     },
     "sw-settings-cache": {
@@ -8748,7 +8976,22 @@
             "notificationErrorMessage": "Asiakasryhmän tallennuksessa tapahtui virhe.",
             "placeholderName": "Kirjoita nimi...",
             "placeholderNewCustomerGroup": "Uusi asiakasryhmä",
-            "registrationForm": "Mukautettu ilmoittautumislomake"
+            "priceBasis": {
+                "grossDescription": "Bruttohinnat pysyvät ennallaan, kun verokannat muuttuvat. Nettonäytöllä nettohinnat johdetaan asiakkaan maan veroprosentista. Verovapaasta tilauksesta veloitetaan aina nettohinta.",
+                "grossLabel": "Brutto pysyy vakiona",
+                "label": "Hintaperusteet",
+                "netDescription": "Nettohinnat pysyvät ennallaan, kun verokannat muuttuvat. Bruttohinnat lasketaan asiakkaan maan verokannasta, eivätkä ne laskeudu pyöristettyihin summiin (10,00€ netto näkyy 11,90€ 19 prosentilla ja 12,00€ 20 prosentilla).",
+                "netLabel": "Netto pysyy vakiona"
+            },
+            "registrationForm": "Mukautettu ilmoittautumislomake",
+            "registrationFormTitle": "Ilmoittautumislomake",
+            "taxDisplay": {
+                "grossDescription": "Hinnat näkyvät sisältäen verot.",
+                "grossLabel": "Brutto",
+                "label": "Veronäyttö",
+                "netDescription": "Hinnat näkyvät ilman veroja.",
+                "netLabel": "Verkko"
+            }
         },
         "general": {
             "buttonCreate": "Lisää asiakasryhmä",
@@ -8757,7 +9000,9 @@
         },
         "list": {
             "columnDisplayGross": "Veronäyttö",
-            "columnName": "Nimi"
+            "columnName": "Nimi",
+            "columnPriceBasis": "Hintaperusteet",
+            "columnRegistrationActive": "Mukautettu ilmoittautumislomake"
         },
         "modal": {
             "seoUrl": {
@@ -9344,6 +9589,8 @@
             "labelType": "Tyyppi",
             "messageSaveError": "Numeroaluetta \"{name}\" ei ole tallennettu.",
             "messageSaveSuccess": "Numeroalue \"{name}\" on tallennettu.",
+            "patternCollisionWarning": "Kuviota \"{pattern}\" käyttää myös \"{names}\" samalle asiakirjatyypille. Asiakirjanumeroiden on oltava yksilöllisiä asiakirjatyypeittäin, joten molemmat alueet voivat lopulta tuottaa saman numeron. Lisää jokaiselle alueelle yksilöllinen etuliite tai jälkiliite.",
+            "patternCollisionWarningTitle": "Kuvio, jota toinen numeroalue on jo käyttänyt",
             "placeholderDescription": "Kirjoita kuvaus...",
             "placeholderName": "Kirjoita nimi...",
             "placeholderPattern": "Kirjoita kuvio... ”etuliite{n}_suffix”",
@@ -10444,7 +10691,14 @@
         "detail": {
             "fieldLabels": {
                 "name": "Asteikon nimi",
-                "shortCode": "Lyhyt koodi"
+                "shortCode": "Lyhyt koodi",
+                "uneceCode": "Yksikkökoodi (UN/ECE)"
+            },
+            "helpTexts": {
+                "uneceCode": "Vakiokoodi verkkolaskuille ja integraatioille, esimerkiksi KGM kilogrammalle."
+            },
+            "placeholders": {
+                "uneceCode": "Valitse yksikkökoodi..."
             }
         },
         "empty-state": {
@@ -10459,11 +10713,54 @@
         },
         "grid": {
             "columnName": "Skaalayksikkö",
-            "columnShortCode": "Pikakirjoitus"
+            "columnShortCode": "Pikakirjoitus",
+            "columnUneceCode": "Yksikön koodi"
         },
         "notification": {
+            "errorLoadingUneceCodes": "Yksikkökoodeja ei voitu ladata.",
             "errorMessage": "Skaalayksikköä ei voitu tallentaa. Täytä kaikki vaaditut kentät.",
             "successMessage": "Skaalayksikkö on tallennettu."
+        },
+        "uneceCodes": {
+            "ANN": "vuosi",
+            "C62": "yksi (yksikkö)",
+            "CLT": "senttilitri",
+            "CMT": "senttimetriä",
+            "DAY": "päivä",
+            "DZN": "tusina",
+            "E48": "palveluyksikkö",
+            "FOT": "jalka",
+            "GRM": "gramma",
+            "H87": "pala",
+            "HUR": "tunnin",
+            "INH": "tuuma",
+            "KGM": "kilogramma",
+            "KMT": "kilometri",
+            "KWH": "kilowattitunti",
+            "LBR": "kiloa",
+            "LS": "kertakorvaus",
+            "LTR": "litra",
+            "MGM": "milligramma",
+            "MIN": "minuutti",
+            "MLT": "millilitra",
+            "MMT": "millimetri",
+            "MON": "kuukausi",
+            "MTK": "neliömetri",
+            "MTQ": "kuutiometri",
+            "MTR": "metri",
+            "ONZ": "unssi",
+            "P1": "prosenttia",
+            "PR": "pari",
+            "SET": "asetettu",
+            "TNE": "tonni",
+            "WEE": "viikko",
+            "XBG": "laukku",
+            "XBO": "pullo",
+            "XBX": "laatikko",
+            "XCA": "voin",
+            "XCT": "kartonki",
+            "XPK": "paketti",
+            "XPX": "lava"
         }
     },
     "sw-settings-usage-data": {
@@ -10540,6 +10837,95 @@
     },
     "sw-settings-usage-data-general": {
         "tabHeadline": "Kenraali"
+    },
+    "sw-settings-webhook": {
+        "deliveries": {
+            "buttonBack": "Takaisin toimituksiin",
+            "columnCode": "Koodi",
+            "columnDate": "Treffi",
+            "columnDuration": "Kesto",
+            "columnPayload": "Hyötykuorma",
+            "columnResponse": "Vastaus",
+            "columnStatus": "Tila",
+            "durationSeconds": "{seconds} s",
+            "durationUnderOneSecond": "< 1 s",
+            "emptyStateDescription": "Toimitukset näkyvät täällä, kun tapahtuma tapahtuu.",
+            "emptyStateHeadline": "Ei vielä toimituksia",
+            "hiddenDescription": "Vain tämän webhookin omistaja tai järjestelmänvalvoja voi nähdä sen toimitukset.",
+            "hiddenHeadline": "Ei toimituksia näytettävissä",
+            "loadErrorDescription": "Sulje toimitukset ja avaa ne uudelleen yrittääksesi uudelleen.",
+            "loadErrorHeadline": "Toimituksia ei voitu ladata",
+            "noBody": "Vastauksella ei ole kehoa.",
+            "noResponse": "Vastausta ei saatu.",
+            "status": {
+                "failed": "Epäonnistunut",
+                "not_permitted": "Ei sallittu",
+                "pending_retry": "Yritetään uudelleen",
+                "queued": "Jonossa",
+                "running": "Lähettäminen",
+                "success": "Toimitetaan"
+            },
+            "tabPayload": "Hyötykuorma",
+            "tabResponse": "Vastaus",
+            "title": "Toimitukset \"{name}\""
+        },
+        "general": {
+            "descriptionTextModule": "Tarkastele ja hallinnoi käyttäjien, integraatioiden ja sovellusten webhookeja",
+            "mainMenuItemGeneral": "Webhookit"
+        },
+        "list": {
+            "actionEditRoles": "Rajoita rooleihin",
+            "actionSetSecret": "Aseta allekirjoitussalaisuus",
+            "actionShowDeliveries": "Näytä toimitukset",
+            "allOwnerRoles": "Kaikki omistajan roolit",
+            "columnActive": "Aktiivinen",
+            "columnErrorCount": "Virheet",
+            "columnEvent": "Tapahtuma",
+            "columnName": "Nimi",
+            "columnOwner": "Omistaja",
+            "columnRoles": "Rajoitettu",
+            "columnUrl": "VERKKO-OSOITE",
+            "deletedRole": "Poistettu rooli",
+            "emptyStateDescription": "Ohjelmointirajapinnan kautta luodut tai sovellusten rekisteröimät Webhookit näytetään tässä.",
+            "emptyStateHeadline": "Ei vielä webhookeja",
+            "loadErrorDescription": "Lataa sivu uudelleen yrittääksesi uudelleen.",
+            "loadErrorHeadline": "Webhookeja ei voitu ladata",
+            "messageDeleteError": "Webhookia ei voitu poistaa.",
+            "messageSaveError": "Webhookia \"{name}\" ei voitu tallentaa.",
+            "messageSaveSuccess": "Webhook \"{name}\" on tallennettu.",
+            "ownerApp": "Sovellus",
+            "ownerAppIntegration": "Sovellusten integrointi",
+            "ownerFilter": "Omistaja",
+            "ownerFilterApps": "Sovellukset",
+            "ownerFilterServices": "Palvelut",
+            "ownerFilterUsers": "Käyttäjät",
+            "ownerIntegration": "Integraatio",
+            "ownerUser": "Käyttäjä",
+            "placeholderSearchBar": "Etsi webhookeja...",
+            "tooltipAppInactive": "Tämän webhookin sovellus ei ole aktiivinen, joten webhookia ei lähetetä.",
+            "tooltipAppWebhookNotDeletable": "Tämä webhook kuuluu sovellukseen.",
+            "tooltipAppWebhookNotEditable": "Sovellusten webhookeja ei voi rajoittaa rooleihin.",
+            "tooltipWebhookNotOwned": "Vain tämän webhookin omistaja tai järjestelmänvalvoja voi poistaa sen.",
+            "tooltipWebhookNotOwnedEdit": "Vain tämän webhookin omistaja tai järjestelmänvalvoja voi muuttaa sitä."
+        },
+        "roles": {
+            "helpText": "Webhook lähettää vain tapahtumia, jotka nämä roolit saavat nähdä. Jätä tyhjäksi käyttääksesi kaikkia omistajan rooleja.",
+            "hintUnheldRoles": "Omistajalla ei ole enää näitä rooleja, joten webhook ei voi käyttää niitä: {roles}",
+            "label": "Roolit",
+            "messageEventNotCovered": "Nämä roolit eivät salli tapahtumaa \"{name}”. Valitse roolit, jotka näkevät sen.",
+            "placeholder": "Kaikki omistajan roolit",
+            "title": "Rajoita \"{name}\" rooleihin"
+        },
+        "secret": {
+            "buttonGenerate": "Luo",
+            "description": "Jokainen toimitus saa shopware-shop-allekirjoitusotsikon, jossa on pyynnön rungon HMAC-SHA256, joka on tehty tällä salaisuudella. Vastaanottaja tarkistaa sen avulla, että pyyntö tuli tästä kaupasta. Tallentaminen korvaa nykyisen salaisuuden heti, joten vastaanotin on päivitettävä uudella.",
+            "hintShownOnce": "Kopioi salaisuus ennen tallentamista. Sitä ei voi näyttää uudestaan.",
+            "labelSecret": "Salaisuus",
+            "messageSaveError": "”{name}\" allekirjoitussalaisuutta ei voitu tallentaa.",
+            "messageSaveSuccess": "Allekirjoitussalaisuus \"{name}\" on tallennettu.",
+            "placeholderSecret": "Anna vastaanottimen salaisuus tai luo se",
+            "title": "Allekirjoitussalaisuus \"{name}\""
+        }
     },
     "sw-shortcut-overview": {
         "disableShortcuts": "Poista pikanäppäimet käytöstä",
@@ -10640,6 +11026,11 @@
         "resetButton": "Nollaa kaikki"
     },
     "sw-text-editor-toolbar": {
+        "childSearch": {
+            "label": "Etsi merkintöjä",
+            "noResults": "Tuloksia ei löytynyt.",
+            "placeholder": "Etsi..."
+        },
         "link": {
             "buttonVariant": "Painike variantti",
             "buttonVariantPrimary": "Pääasiallinen",
@@ -10764,6 +11155,7 @@
                             "label": "Mobiili"
                         },
                         "sw-logo-share": {
+                            "helpText": "Käytetään sovelluskuvakkeena, kun kauppa lisätään iOS-laitteiden aloitusnäyttöön (apple-touch-kuvake). Suositeltava: PNG, 180 × 180 px.",
                             "label": "Sovellus- ja jakokuvake"
                         },
                         "sw-logo-tablet": {
@@ -11059,6 +11451,7 @@
                 "messageEmptyTitle": "Ei vielä rooleja",
                 "notification": {
                     "deleteError": {
+                        "FRAMEWORK__WEBHOOK_ACL_ROLE_USED_BY_WEBHOOK": "Webhook {webhookNames} käyttää sitä. | Webhookit {webhookNames} käyttävät sitä.",
                         "message": "Roolia \"{name}\" ei voitu poistaa."
                     },
                     "deleteSuccess": {
@@ -11117,8 +11510,13 @@
                 "placeholderSearchBar": "Etsi käyttäjiä..."
             },
             "user-detail": {
+                "accessKeyOwnershipHelpText": "Vain tämä käyttäjä tai järjestelmänvalvoja voi luoda henkilökohtaisia käyttöavaimia.",
+                "accessKeySaveUserHelpText": "Tallenna käyttäjä ennen henkilökohtaisten käyttöavaimien luomista.",
                 "addAccessKey": "Luo käyttöavain",
+                "adminActiveHelpText": "Vain järjestelmänvalvojat voivat aktivoida tai deaktivoida järjestelmänvalvojan tilit.",
+                "adminUsernameHelpText": "Vain järjestelmänvalvojat voivat muuttaa järjestelmänvalvojan käyttäjänimeä.",
                 "contextMenuEdit": "Edit",
+                "credentialsOwnershipHelpText": "Vain tämä käyttäjä tai järjestelmänvalvoja voi muuttaa sähköpostiosoitetta ja salasanaa.",
                 "disabledRoleSelectWarning": "Roolit ovat käytettävissä vain käyttäjille, joilla ei ole järjestelmänvalvojan oikeuksia.",
                 "errorEmailUsed": "Tämä sähköpostiosoite on jo käytössä.",
                 "errorUsernameUsed": "Tämä käyttäjätunnus on jo käytössä.",

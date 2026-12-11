@@ -11,6 +11,9 @@
         }
     },
     "commercial": {
+        "b2b": {
+            "backToCustomerDetails": "Kunduppgifter"
+        },
         "checkout-sweetener": {
             "activateAiCopilot": "Aktivera AI Copilot-genererade utcheckningsmeddelanden",
             "availabilityRule": "Tillgänglighetsregel",
@@ -61,7 +64,8 @@
                     "labelPlans": "Prenumerationsplaner",
                     "placeholderPlans": "Välj prenumerationsplaner...",
                     "title": "Prenumerationer"
-                }
+                },
+                "deleteWarning": "Om du tar bort avbryts prenumerationen {count} när den nästa förfaller, och kunden får e-postmeddelandet om avbokning. | Om du raderar {count} -prenumerationer avbryts nästa gång de förfaller, och varje kund får e-postmeddelandet om avbokning."
             },
             "settings": {
                 "activeLabel": "Aktiv",
@@ -302,7 +306,9 @@
         "businessEvents": {
             "budget_management_budget_notification": "Budget anmälan",
             "checkout_order_return_created": "Orderretur skapad",
+            "checkout_order_return_label_available": "Returfraktsedel tillgänglig",
             "checkout_subscription_placed": "Prenumeration skapad",
+            "order_approval_pending_order_line_items_changed": "Väntande beställningsartiklar ändrade",
             "order_approval_pending_order_requested": "Väntande beställning begärd",
             "quote_admin_requested": "Offert admin begärt",
             "quote_change_request": "Begäran om offertändring",
@@ -312,9 +318,11 @@
             "state_enter_b2b_components_pending_order_state_declined": "Väntande order avvisad",
             "state_enter_b2b_components_pending_order_state_ordered": "Väntande beställning beställd",
             "state_enter_order_return_state_cancelled": "Orderretur anger status annullerad",
+            "state_enter_order_return_state_declined": "Retur anger status avvisad",
             "state_enter_order_return_state_done": "Orderretur anger status klar",
             "state_enter_order_return_state_in_progress": "Orderretur anger status pågår",
             "state_enter_order_return_state_open": "Orderretur anger status öppen",
+            "state_enter_order_return_state_requested": "Retur anger begärd status",
             "state_enter_quote_state_accepted": "Offert anger status accepterad",
             "state_enter_quote_state_declined": "Offert anger status avvisad",
             "state_enter_quote_state_draft": "Offert går in i statusutkast",
@@ -328,9 +336,11 @@
             "state_enter_subscription_state_flagged_cancelled": "Prenumeration anger status flaggad för uppsägning",
             "state_enter_subscription_state_paused": "Prenumeration anger status pausad",
             "state_leave_order_return_state_cancelled": "Orderretur lämnar status annullerad",
+            "state_leave_order_return_state_declined": "Retur lämnar status avvisad",
             "state_leave_order_return_state_done": "Orderretur lämnar status klar",
             "state_leave_order_return_state_in_progress": "Orderretur lämnar status pågående",
             "state_leave_order_return_state_open": "Orderretur lämnar status öppen",
+            "state_leave_order_return_state_requested": "Retur lämnar status begärd",
             "state_leave_quote_state_accepted": "Offert lämnar status accepterad",
             "state_leave_quote_state_declined": "Offert lämnar status avvisad",
             "state_leave_quote_state_draft": "Offert lämnar statusutkast",
@@ -353,13 +363,15 @@
             "bundle": "Bundle | Bundlar",
             "bundle_item": "Paketobjekt | Paketartiklar",
             "export_assistant": "Exportassistent",
+            "order_return": "Retur | Returer",
             "quote": "Citat | Citat",
             "quote_line_item": "Citatradpost | Citatradposter",
             "search_assistant": "AI Copilot",
             "spatial_scene": "Scener",
             "subscription": "Prenumeration",
             "subscription_interval": "Prenumerationsintervall",
-            "subscription_plan": "Prenumerationsplan"
+            "subscription_plan": "Prenumerationsplan",
+            "system_config": "Systemkonfiguration | Systemkonfiguration"
         },
         "error-codes": {
             "ADVANCED_SEARCH_ACTION_NAME_DUPLICATED": "Det här namnet har redan använts i en annan åtgärd",
@@ -374,8 +386,27 @@
             "BUDGET_REVIEWER_ROLE_REQUIRED": "Detta fält är obligatoriskt när ordergodkännande är aktiverat.",
             "BUDGET_TRIGGER_VALUE_INVALID": "Ange ett giltigt värde för den här utlösningstypen.",
             "BUDGET_TRIGGER_VALUE_REQUIRED": "Detta fält är obligatoriskt när aviseringar är aktiverade.",
+            "CANNOT_AGGREGATION_ORDER_RETURN": "Kundomsättningen kunde inte beräknas.",
+            "INVALID_RETURN_ITEM_STATES": "Statusen för de markerade objekten kan inte ändras.",
+            "ORDER_RETURN_NOT_FOUND": "Returen kunde inte hittas.",
+            "ORDER_RETURN__CUSTOMER_NOT_FOUND": "Kunden kunde inte hittas.",
+            "ORDER_RETURN__LINE_ITEM_IN_RETURN": "Denna artikel är en del av en retur och kan inte ändras.",
+            "ORDER_RETURN__LINE_ITEM_NOT_RETURNABLE": "En av artiklarna kan inte returneras.",
+            "ORDER_RETURN__ORDER_LINE_ITEM_NOT_FOUND": "En av beställningsartiklarna kunde inte hittas.",
+            "ORDER_RETURN__ORDER_NOT_FOUND": "Beställningen kunde inte hittas.",
+            "ORDER_RETURN__RETURN_ALREADY_ACTIVE": "Denna order har redan en öppen retur.",
+            "ORDER_RETURN__RETURN_ALREADY_PROCESSED": "Denna retur behandlas redan och dess artiklar kan inte längre släppas.",
+            "ORDER_RETURN__RETURN_ITEMS_REQUIRED": "En retur kräver minst en artikel.",
+            "ORDER_RETURN__RETURN_ITEM_ALREADY_PROCESSED": "Behandlade artiklar kan inte längre tas bort från returen.",
+            "ORDER_RETURN__RETURN_LINE_ITEM_NOT_FOUND": "En av de returnerade artiklarna kunde inte hittas.",
+            "ORDER_RETURN__RETURN_NOT_EDITABLE": "Stängda returer kan inte längre redigeras.",
+            "ORDER_RETURN__RETURN_QUANTITY_EXCEEDED": "Returkvantiteten överstiger den kvantitet som är tillgänglig för retur.",
+            "ORDER_RETURN__RETURN_REASON_NOT_FOUND": "Den valda returorsaken finns inte längre.",
+            "ORDER_RETURN__RETURN_SNAPSHOTS_MISSING": "Denna retur skapades innan artikelstatus sparades, så dess artiklar kan inte släppas automatiskt.",
+            "ORDER_RETURN__RETURN_TERMINAL": "Denna retur är redan stängd.",
             "ORGANIZATION_UNIT_FIELD_REQUIRED": "Fältet får inte vara tomt.",
             "ORGANIZATION_UNIT_INVALID_EMAIL": "Ange en giltig e-postadress.",
+            "PARTIAL_CANCELLATION_NO_RETURNED_ITEMS": "Returen har inga returnerade artiklar för en partiell avbokning.",
             "SHOPPING_LIST_FIELD_REQUIRED": "Fältet får inte vara tomt."
         },
         "sw-condition": {
@@ -383,11 +414,14 @@
                 "cartHasSubscriptionLineItemRule": "Radobjekt är en prenumeration",
                 "lineItemIsBundleItemRule": "Artikeln är paketartikel",
                 "lineItemOfBundleRule": "Objekt i vald bunt",
+                "orderReturnDaysSinceStatusRule": "Tid sedan returstatus",
+                "orderReturnStatusRule": "Returstatus",
                 "subscriptionCartRule": "Prenumerationskorg",
                 "subscriptionIntervalRule": "Prenumerationsintervall",
                 "subscriptionPlanRule": "Prenumerationsplan"
             },
             "group": {
+                "return": "Returnera",
                 "subscription": "Prenumeration"
             }
         },
@@ -888,6 +922,107 @@
             }
         }
     },
+    "sw-b2b-categories-management-card": {
+        "addPlaceholder": "Lägg till en kategori...",
+        "assignmentDocumentType": "Dokumenttyp: {type}",
+        "assignmentHelpText": "Systemkategorier tilldelas automatiskt baserat på dokumenttypen och gäller för alla dokumentportaler. Lokala kategorier tilldelas manuellt.",
+        "assignmentManual": "Manuellt",
+        "assignmentsWarningDelete": "Denna kategori är för närvarande tilldelad filen {count} . Du kan tilldela den om innan du tar bort kategorin. Annars kommer den här uppgiften att tas bort. | Denna kategori är för närvarande tilldelad {count} -filer. Du kan tilldela dem om innan du tar bort kategorin. Annars kommer dessa uppdrag att tas bort.",
+        "assignmentsWarningDisable": "Denna kategori är för närvarande tilldelad filen {count} . Du kan tilldela den om innan du inaktiverar kategorin. Annars kommer den här uppgiften att tas bort. | Denna kategori är för närvarande tilldelad {count} -filer. Du kan tilldela dem igen innan du inaktiverar kategorin. Annars kommer dessa uppdrag att tas bort.",
+        "autoRenamedTooltip": "Suffixet ”(1)” lades till automatiskt efter att en global kategori med samma namn skapades. Du kan byta namn på den lokala kategorin manuellt.",
+        "cardSubtitle": "Tillgängligt för alla kunder med Document Portal aktiverad.",
+        "cardTitle": "Hantera globala kategorier",
+        "columnAssignment": "Uppdrag",
+        "columnCategory": "Kategori",
+        "columnCreatedAt": "Skapad på",
+        "columnCreatedBy": "Skapad av",
+        "columnFileAssignments": "Filtilldelningar",
+        "columnSource": "Källa",
+        "columnUpdatedAt": "Senast uppdaterad",
+        "createSuccess": "Kategori skapad",
+        "createdByCustomer": "Kund",
+        "createdBySystem": "Systemet",
+        "createdByUnknown": "Okänd",
+        "deleteError": "Kategorin kunde inte raderas",
+        "deletePromptGlobal": "Är du säker på att du vill ta bort den globala kategorin ”{name}”? Den här kategorin är för närvarande tillgänglig för alla kunder som har Document Portal aktiverat. Om du tar bort den tas kategorin bort från alla dokumentportaler och alla filtilldelningar tas också bort.",
+        "deletePromptLocal": "Är du säker på att du vill ta bort kategorin ”{name}”?",
+        "deleteSuccess": "Kategori borttagen",
+        "deleteTitle": "Ta bort kategori",
+        "disable": "Inaktivera",
+        "disablePromptGlobal": "Är du säker på att du vill inaktivera den globala kategorin ”{name}”? Den här kategorin är för närvarande tillgänglig för alla kunder som har Document Portal aktiverat. Det kommer att döljas från alla kundportaler och alla filtilldelningar kommer att tas bort.",
+        "disablePromptLocal": "Är du säker på att du vill inaktivera kategorin ”{name}”? Det kommer att döljas för den här kunden och kan inte längre tilldelas filer.",
+        "disableSuccess": "Kategori inaktiverad",
+        "disableTitle": "Inaktivera kategori",
+        "documentTypes": {
+            "credit_note": "kreditnoter",
+            "delivery_note": "följesedlar",
+            "invoice": "faktura",
+            "partial_cancellation": "partiell annullering",
+            "quotes": "citat",
+            "storno": "avbeställningsfaktura"
+        },
+        "enableLabel": "Aktivera kategori",
+        "enableSuccess": "Kategori aktiverad",
+        "globalDeleteTooltip": "Globala kategorier kan bara raderas i Globala inställningar",
+        "hiddenTooltipGlobal": "Denna kategori är dold för alla kunder. Visa den i snabbmenyn för att göra den synlig igen.",
+        "hiddenTooltipLocal": "Denna kategori är dold för den här kunden. Visa den i snabbmenyn för att göra den synlig igen.",
+        "loadError": "Kategorier kunde inte laddas",
+        "nameExistsError": "En kategori med detta namn finns redan. Välj ett annat namn.",
+        "nameLabel": "Kategorinamn",
+        "namePlaceholder": "Ange ett kategorinamn",
+        "reassignCategoryLabel": "Kategori",
+        "reassignCategoryPlaceholder": "Välj en kategori",
+        "reassignFiles": "Omtilldela filer",
+        "rename": "Byt namn",
+        "renameSuccess": "Kategori döptes om",
+        "renameTitle": "Byt namn på kategori \"{name}”",
+        "saveError": "Kategorin kunde inte sparas",
+        "sourceGlobal": "Globalt",
+        "sourceLocal": "Lokala",
+        "sourceSystem": "Systemet",
+        "systemDeleteTooltip": "Systemkategorier kan inte raderas",
+        "systemDisableTooltip": "Systemkategorier kan inte inaktiveras"
+    },
+    "sw-b2b-folders-management-card": {
+        "cardSubtitle": "Hantera mappar för alla dokumentportaler. Ändringar gäller automatiskt befintliga och nya portaler.",
+        "cardTitle": "Hantera globala mappar",
+        "columnCreatedAt": "Skapad på",
+        "columnCreatedBy": "Skapad av",
+        "columnName": "Mappnamn",
+        "columnUpdatedAt": "Senast uppdaterad",
+        "create": "Skapa",
+        "createButton": "Skapa ny mapp",
+        "createDescription": "Den här mappen läggs till i alla befintliga och nya dokumentportaler.",
+        "createSubfolder": "Skapa ny undermapp",
+        "createSubfolderDescription": "Denna undermapp läggs till i alla befintliga och nya dokumentportaler.",
+        "createSubfolderTitle": "Skapa ny global undermapp",
+        "createSuccess": "Mapp skapad",
+        "createTitle": "Skapa ny global mapp",
+        "deleteChildrenTooltip": "Ta bort alla undermappar innan du tar bort den överordnade mappen.",
+        "deleteError": "Mappen kunde inte raderas",
+        "deletePrompt": "Är du säker på att du vill ta bort den här globala mappen? Det kommer att tas bort från alla befintliga dokumentportaler. Mappar som innehåller lokala filer eller undermappar blir lokala mappar och raderas inte.",
+        "deleteRestrictedError": "Den här mappen kan inte raderas medan den innehåller undermappar",
+        "deleteSuccess": "Mapp raderad",
+        "deleteTitle": "Ta bort global mapp ”{name}”?",
+        "emptyStateDescription": "Hantera dina globala mappar här.",
+        "emptyStateTitle": "Inga globala mappar ännu",
+        "loadError": "Globala mappar kunde inte laddas",
+        "nameLabel": "Mappnamn",
+        "namePlaceholder": "Ange ett mappnamn...",
+        "nameReservedError": "En mapp med namnet{name}kan inte skapas på den första hierarkinivån.",
+        "nameTakenByFoldersError": "En mapp med namnet ”{name}” finns redan på den här nivån i befintliga dokumentportaler.",
+        "nameTakenError": "En mapp med detta namn finns redan på samma hierarkinivå.",
+        "noResultsDescription": "Prova en annan sökterm.",
+        "noResultsTitle": "Inga mappar hittades",
+        "rename": "Byt namn",
+        "renameDescription": "Det uppdaterade mappnamnet kommer att användas i alla befintliga och nya dokumentportaler.",
+        "renameSuccess": "Mapp bytt namn",
+        "renameTitle": "Byt namn på global mapp ”{name}”",
+        "renameWarning": "Detta kommer att skriva över mappnamnet i alla befintliga dokumentportaler.",
+        "saveError": "Mappen kunde inte sparas",
+        "searchPlaceholder": "Sök i globala mappar",
+        "toggleFolder": "Expandera eller komprimera mappen ”{name}”"
+    },
     "sw-budget": {
         "detail": {
             "generalInformation": {
@@ -1175,10 +1310,15 @@
             },
             "toPlaceholder": "Ange slutvärde..."
         },
-        "bundlePriceModal": {
+        "currencyDependentPricingModal": {
+            "columnDiscountedPrice": "Rabatterade priser (brutto/netto)",
+            "columnPrice": "Priser (brutto/netto)",
+            "title": "Valutaberoende prissättning"
+        },
+        "currencyDependentValuesModal": {
             "currency": "Valuta",
-            "price": "Värde",
-            "title": "Avancerade priser"
+            "title": "Avancerade priser",
+            "value": "Värde"
         },
         "detail": {
             "bundleItems": {
@@ -1224,7 +1364,7 @@
                 "absoluteDiscountHint": "Absoluta rabatter är begränsade till paketvärdet så att artikelpriserna inte kan gå under {currency}0.",
                 "addDiscount": "Lägg till rabatt",
                 "conditionsTitle": "Villkor",
-                "currencyDependingPrices": "Valuta beroende på priser",
+                "currencyDependentPricing": "Valuta beroende på priser",
                 "discount": "Rabatt",
                 "discountHigherThanBundleValue": "Den konfigurerade rabatten är högre än det aktuella paketvärdet. Endast {value} kan tillämpas.",
                 "discountRules": "Rabattregler",
@@ -1484,6 +1624,7 @@
                 "error": {
                     "download": "Ett fel uppstod när nedladdningsfilen skapades.",
                     "fetch-data": "Ett fel uppstod vid hämtning av entitetsdata.",
+                    "missing-privileges": "Behörigheter saknas: {privileges}",
                     "read-data": "Ett fel uppstod vid läsning av entitetsdata: {error}",
                     "upload": "Ett fel uppstod vid uppladdning av filen: {error}"
                 },
@@ -1580,6 +1721,352 @@
             "columnOrganizationUnit": "Organisationsenheter",
             "columnOrganizationUnitEmpty": "Ingen enhet"
         },
+        "documentPortal": {
+            "activityList": {
+                "loadingLabel": "Laddar aktiviteter…"
+            },
+            "archive": {
+                "cancel": "Avbryt nedladdning",
+                "cancelMessage": "Är du säker på att du vill avbryta förberedelsen av den här ZIP-filen?",
+                "cancelTitle": "Avbryt ZIP-förberedelser?",
+                "download": "Ladda ner",
+                "preparing": "Förbereda ZIP-fil",
+                "ready": "ZIP-filen är klar"
+            },
+            "autoRenamedTooltip": "Suffixet ”(1)” lades till automatiskt efter att en global mapp med samma namn skapades. Du kan byta namn på den lokala mappen manuellt.",
+            "breadcrumb": {
+                "ariaLabel": "Mappnavigering",
+                "rootLabel": "Översikt"
+            },
+            "bulkDownloadError": "Det gick inte att ladda ner de valda dokumenten.",
+            "categoryColumn": "Kategori",
+            "categoryDeassignSuccess": "Kategoritilldelning borttagen",
+            "categoryFilter": "Kategori",
+            "categoryFilterPlaceholder": "Kategori",
+            "categoryManagementSubtitle": "Ändringar sparas automatiskt och träder i kraft omedelbart.",
+            "categoryManagementTitle": "Dokumentportalkategorier",
+            "categoryReassignSuccess": "Filkategori uppdaterad",
+            "contextMenu": {
+                "createSubfolder": "Skapa ny undermapp",
+                "download": "Ladda ner",
+                "jumpToSource": "Hoppa till källa",
+                "manageCategory": "Hantera kategori",
+                "preview": "Förhandsvisning",
+                "rename": "Byt namn",
+                "showHistory": "Visa historik"
+            },
+            "createFolder": "Skapa mapp",
+            "createFolderError": "Mappen kunde inte skapas",
+            "createFolderSuccess": "Mapp skapad",
+            "createFolderTitle": "Skapa ny mapp",
+            "createNewFolder": "Skapa ny mapp",
+            "createSubfolder": "Skapa",
+            "createSubfolderSuccess": "Undermapp skapad",
+            "createSubfolderTitle": "Skapa ny undermapp i ”{name}”",
+            "createdAtColumn": "Skapad på",
+            "createdByColumn": "Skapad av",
+            "dateFilter": {
+                "currentMonth": "Aktuell månad",
+                "currentYear": "Nuvarande år",
+                "last12Months": "Senaste 12 månaderna",
+                "last3Months": "Senaste 3 månaderna",
+                "last6Months": "Senaste 6 månaderna",
+                "last7Days": "Senaste 7 dagarna",
+                "lastYear": "Förra året",
+                "placeholder": "Välj ett datumintervall",
+                "previousMonth": "Föregående månad",
+                "today": "I dag",
+                "yesterday": "Igår"
+            },
+            "deleteDocumentSuccess": "Fil borttagen",
+            "deleteError": "”{name}” kunde inte tas bort",
+            "deleteFolderSuccess": "Mapp raderad",
+            "deleteModal": {
+                "fileDescription": "Är du säker på att du vill ta bort ”{name}”?",
+                "fileTitle": "Ta bort dokument",
+                "folderDescription": "Är du säker på att du vill ta bort mappen ”{name}”? Detta kommer också att ta bort alla undermappar och innehållna dokument.",
+                "folderTitle": "Ta bort mapp"
+            },
+            "deselectItem": "Avmarkera {name}",
+            "deselectingItems": "Avmarkera objekt",
+            "downloadError": "”{name}” kunde inte laddas ner",
+            "downloadSelected": "Ladda ner vald",
+            "duplicateError": "”{name}” kunde inte dupliceras",
+            "duplicateSuccess": "Fil duplicerad",
+            "editModal": {
+                "categoryLabel": "Kategori",
+                "categoryPlaceholder": "Välj en kategori...",
+                "fileFormatHelpText": "Filformatet identifieras baserat på den uppladdade filens tillägg. Om det upptäckta formatet är felaktigt kan du fortfarande ändra det manuellt.",
+                "fileFormatLabel": "Filformat",
+                "fileFormatPlaceholder": "Välj ett filformat...",
+                "fileNameCheckError": "Filnamnet kunde inte kontrolleras. Försök igen.",
+                "fileNameDuplicate": "En fil med detta namn finns redan på samma hierarkinivå.",
+                "fileNameLabel": "Filnamn",
+                "fileSaveSuccess": "Filändringar sparade",
+                "fileTitle": "Redigera fil",
+                "folderNameLabel": "Mappnamn",
+                "folderSaveSuccess": "Mappändringar sparade",
+                "folderTitle": "Redigera mapp",
+                "invalidCategoryReference": "Den valda kategorin är inte längre tillgänglig. Välj en annan kategori.",
+                "notifications": {
+                    "adminRecipientsLabel": "Administratörsanvändarmottagare",
+                    "customerRecipientsLabel": "Kundanvändarmottagare",
+                    "enableHelpText": "Användaren som laddar upp dokumentet kommer alltid att få ett e-postmeddelande.",
+                    "enableLabel": "Aktivera aviseringar",
+                    "recipientsLoadError": "Kundmottagare kunde inte laddas. Försök igen senare.",
+                    "recipientsPlaceholder": "Välj användare"
+                },
+                "relatedToLabel": "Relaterat till",
+                "relatedToPlaceholder": "Välj en beställning, offert eller retur…",
+                "saveError": "Ändringar kunde inte sparas"
+            },
+            "emptyState": {
+                "noResultsDescription": "Redigera dina filter eller dina söktermer för att hitta resultat.",
+                "noResultsHeadline": "Inga objekt hittades",
+                "searchInAllFolders": "Sök i alla mappar"
+            },
+            "fileFormatColumn": "Filformat",
+            "fileFormatFilter": "Filformat",
+            "fileNameExistsError": "En fil med detta namn finns redan på hierarkinivå",
+            "fileSizeColumn": "Filstorlek",
+            "filterButtonLabel": "Fler filter",
+            "filterCreatedAt": "Skapad på",
+            "filterCreatedBy": "Skapad av",
+            "filterCreatedByPlaceholder": "Välj en skapare",
+            "filterCurrency": "Valuta",
+            "filterCurrencyPlaceholder": "Välj en valuta",
+            "filterValue": "Värde",
+            "filterValueEndClearLabel": "Rensa slutvärde",
+            "filterValueEndPlaceholder": "Slutvärde",
+            "filterValueStartClearLabel": "Rensa startvärde",
+            "filterValueStartPlaceholder": "Startvärde",
+            "filtersTitle": "Filtrera",
+            "folderFileFormat": "Mapp",
+            "folderNameDuplicate": "En mapp med detta namn finns redan på samma hierarkinivå.",
+            "folderNameExistsError": "En mapp med detta namn finns redan på hierarkinivå",
+            "folderNameLabel": "Mappnamn",
+            "folderNameRequired": "Ange ett mappnamn.",
+            "globalFolderCannotMove": "Globala mappar kan inte flyttas",
+            "globalFolderDeleteTooltip": "Globala mappar kan inte tas bort",
+            "globalFolderTooltip": "Globala mappar kan inte bytas om",
+            "invalidValueRange": "Startvärdet måste vara mindre än eller lika med slutvärdet.",
+            "itemsSelected": "{count} objekt valt | {count} objekt markerade",
+            "lastUpdatedColumn": "Senast uppdaterad",
+            "leaveModal": {
+                "leave": "Lämna portalen",
+                "message": "Om du lämnar filen avbryts förberedelsen av ZIP-filen. Din nedladdning startar inte.",
+                "stay": "Stanna i portalen",
+                "title": "Lämna dokumentportalen?"
+            },
+            "loadError": "Dokumentportalens data kunde inte läsas in",
+            "loadMore": "Ladda mer",
+            "loadingMore": "Laddar fler artiklar…",
+            "manageCategoryError": "Kategorin ”{name}” kunde inte ändras",
+            "manageCategoryModal": {
+                "assignOption": "Tilldela kategori till markerat objekt",
+                "assignSelectedItemsOption": "Tilldela kategori till markerade objekt",
+                "bulkTitle": "Hantera filkategori - {count} objekt | Hantera filkategori - {count} objekt",
+                "categoryLabel": "Kategori",
+                "categoryPlaceholder": "Välj en kategori",
+                "fileTitle": "Hantera filkategori ”{name}”",
+                "noCategoryTooltip": "Den här filen har ingen kategori att ta bort.",
+                "removeOption": "Ta bort kategori från markerat objekt",
+                "removeSelectedItemsOption": "Ta bort kategori från markerade objekt"
+            },
+            "manageFileCategories": "Hantera filkategorier",
+            "moveError": "”{name}” kunde inte flyttas",
+            "moveSuccess": "”{name}” flyttades till ”{folder}”",
+            "nameColumn": "Namn",
+            "navigationHistory": {
+                "backHistoryLabel": "Klicka för att gå tillbaka",
+                "forwardHistoryLabel": "Klicka för att gå framåt"
+            },
+            "noAssignment": "Ingen uppgift",
+            "organizationUnitColumn": "Organisationsenhet",
+            "previewError": "”{name}” kunde inte öppnas",
+            "relatedFolderHelpText": "Länka den här mappen till en befintlig beställning, offert, retur eller annan referens för att ge ytterligare sammanhang.",
+            "relatedFolderLabel": "Relaterat till",
+            "relatedFolderPlaceholder": "Välj en befintlig mapp",
+            "relatedToColumn": "Relaterat till",
+            "relatedToFilter": "Relaterat till",
+            "renameError": "”{name}” kunde inte bytas om",
+            "renameModal": {
+                "fileNameLabel": "Filnamn",
+                "fileNameTakenError": "En fil med detta namn finns redan på samma hierarkinivå.",
+                "fileTitle": "Byt namn på filen ”{name}”",
+                "folderNameLabel": "Mappnamn",
+                "folderNameTakenError": "En mapp med detta namn finns redan på samma hierarkinivå.",
+                "folderTitle": "Byt namn på mappen ”{name}”"
+            },
+            "renameSuccess": "”{name}” döptes om till ”{newName}”",
+            "resetAllFilters": "Återställ alla filter",
+            "searchPlaceholder": "Sök",
+            "selectItem": "Välj {name}",
+            "selectedFiles": "{count} vald fil | {count} valda filer",
+            "selectingItems": "Välja objekt",
+            "settingsButtonLabel": "Inställningar för dokumentportal",
+            "sidebar": {
+                "closeLabel": "Stäng detaljer",
+                "history": {
+                    "actions": {
+                        "document_create": "Skapad fil",
+                        "document_delete": "Borttagen fil",
+                        "document_download": "Nedladdad fil",
+                        "document_duplicate": "Skapad via duplikat",
+                        "document_update": "Uppdaterad fil",
+                        "document_upload": "Uppladdad fil",
+                        "folder_create": "Skapad mapp",
+                        "folder_delete": "Borttagen mapp",
+                        "folder_update": "Uppdaterad mapp"
+                    },
+                    "afterLabel": "Nytt värde:",
+                    "beforeLabel": "Tidigare värde:",
+                    "changesLabel": "Ändringar",
+                    "emptyStateDescription": "Åtgärder på det här objektet kommer att visas här.",
+                    "emptyStateHeadline": "Ingen historia än",
+                    "fields": {
+                        "categoryId": "Kategori:",
+                        "createdBy": "Skapad av:",
+                        "documentFormat": "Filformat:",
+                        "fileExtension": "Filtillägg:",
+                        "fileName": "Filnamn:",
+                        "folderId": "Fil flyttad:",
+                        "name": "Mappnamn:",
+                        "parentId": "Mapp flyttad:",
+                        "relatedFolderId": "Relaterat till:"
+                    },
+                    "reasonLabel": "Anledning",
+                    "reasons": {
+                        "category_auto_assigned": "Tilldelad av global automation",
+                        "category_deactivated_global": "Kategori inaktiverad i globala inställningar",
+                        "category_deactivated_local": "Kategori inaktiverad i lokala inställningar",
+                        "category_deactivated_reassigned_global": "Kategori inaktiverad och omfördelad i globala inställningar",
+                        "category_deactivated_reassigned_local": "Kategori inaktiverad och omfördelad i lokala inställningar",
+                        "category_deleted_global": "Kategori borttagen i globala inställningar",
+                        "category_deleted_local": "Kategori borttagen i lokala inställningar",
+                        "category_deleted_reassigned_global": "Kategori har tagits bort och tilldelats om i globala inställningar",
+                        "category_deleted_reassigned_local": "Kategori har tagits bort och tilldelats om i lokala inställningar",
+                        "category_name_conflict": "Kategori döptes om på grund av global kategorinamningskonflikt",
+                        "category_renamed_global": "Kategori döptes om i globala inställningar",
+                        "category_renamed_local": "Kategori döptes om i lokala inställningar",
+                        "file_name_conflict": "Fil bytt namn på grund av systemfilnamnskonflikt",
+                        "folder_created_global": "Mapp skapad i globala inställningar",
+                        "folder_name_conflict": "Mapp bytt namn på grund av global mappnamnskonflikt",
+                        "folder_released_global": "Global mapp raderad i B2B-inställningar. Behålls i den här dokumentportalen eftersom den innehåller anpassade filer eller undermappar.",
+                        "folder_renamed_global": "Mapp bytt namn i globala inställningar"
+                    },
+                    "rootFolderLabel": "Översikt",
+                    "unassignedLabel": "Ingen uppgift",
+                    "unknownActorLabel": "Okänd",
+                    "unknownReferenceLabel": "Ej tillgänglig referens"
+                },
+                "messageComposer": {
+                    "deliveryNotice": "Meddelanden skickas omedelbart till kunden",
+                    "inputLabel": "Meddelande",
+                    "label": "Meddelandekompositör",
+                    "placeholder": "Skriv ett meddelande...",
+                    "sendError": "Ditt meddelande kunde inte skickas. Försök igen.",
+                    "sendLabel": "Skicka meddelande"
+                },
+                "messages": {
+                    "emptyDescription": "Meddelanden för det här objektet visas här.",
+                    "emptyHeadline": "Inga meddelanden än",
+                    "listLabel": "Meddelanden",
+                    "seenError": "Meddelanden kunde inte markeras som lästa. Öppna dem igen för att försöka igen.",
+                    "unreadLabel": "Oläst meddelande"
+                },
+                "metadata": {
+                    "additionalInformation": "Ytterligare upplysningar",
+                    "adminUserRecipients": "Administratörsanvändarmottagare",
+                    "customerUserRecipients": "Kundanvändarmottagare",
+                    "fileInformation": "Filinformation",
+                    "folderInformation": "Mappinformation",
+                    "notificationRecipients": "Anmälningsmottagare",
+                    "opensInNewTab": "Öppnas i en ny flik",
+                    "order": "Beställ",
+                    "permissionDenied": "Du har inte behörighet att se denna information.",
+                    "quote": "Citat",
+                    "referenceUnavailable": "Den länkade posten är inte längre tillgänglig",
+                    "source": "Källa"
+                },
+                "preview": {
+                    "openLabel": "Öppna {name} (öppnas i en ny flik eller hämtar filen)",
+                    "unavailableLabel": "Ingen förhandsgranskning av filen tillgänglig"
+                },
+                "tabListLabel": "Artikeldetaljer",
+                "tabs": {
+                    "common": "Information",
+                    "history": "Historia",
+                    "messages": "Meddelanden"
+                }
+            },
+            "sync": {
+                "available": "Nya eller uppdaterade dokument finns tillgängliga.",
+                "backToOverview": "Tillbaka till översikten",
+                "checking": "Söker efter uppdateringar...",
+                "current": "Alla dokument är uppdaterade.",
+                "error": "Uppdateringar kunde inte kontrolleras. Vänligen försök igen.",
+                "folder-gone": "Den här mappen har tagits bort.",
+                "refresh": "Uppdatera",
+                "refreshing": "Uppdaterar dokument...",
+                "retry": "Försök igen",
+                "success": "Dokument uppdaterades framgångsrikt."
+            },
+            "systemDocumentCannotMove": "Systemfiler kan inte flyttas",
+            "systemFileDeleteTooltip": "Systemfiler kan inte raderas",
+            "systemFileDuplicateTooltip": "Systemfiler kan inte dupliceras",
+            "systemFileRenameTooltip": "Systemfiler kan inte bytas om",
+            "systemFolderCannotMove": "Systemmappar kan inte flyttas",
+            "systemFolderDeleteTooltip": "Systemmappar kan inte raderas",
+            "systemFolderTooltip": "Systemmappar kan inte bytas om",
+            "tabLabel": "Dokumentportal",
+            "toggleItem": "Expandera eller komprimera {name}",
+            "treeTable": {
+                "general": {
+                    "treeHeadline": "Dokument"
+                }
+            },
+            "uploadDocument": "Ladda upp fil",
+            "uploadModal": {
+                "categoryLabel": "Kategori",
+                "categoryPlaceholder": "Välj en kategori...",
+                "createError": "”{name}” laddades upp men kunde inte läggas till i dokumentportalen",
+                "documentUploadLabel": "Dokument uppladdning",
+                "duplicateCheckError": "Filnamnet kunde inte kontrolleras. Försök igen.",
+                "duplicateNameError": "En fil med namnet ”{name}” finns redan. Byt namn på filen och försök igen.",
+                "fileExtensionPlaceholder": "jpg",
+                "fileFormatHelpText": "Filformatet identifieras baserat på den uppladdade filens tillägg. Om det upptäckta formatet är felaktigt kan du fortfarande ändra det manuellt.",
+                "fileFormatLabel": "Filformat",
+                "fileFormatPlaceholder": "Välj ett filformat...",
+                "fileNameDuplicate": "En fil med namnet ”{name}” finns redan i den här mappen.",
+                "fileNameLabel": "Filnamn",
+                "fileSizeError": "Filstorleken får inte överstiga {limit}.",
+                "fileTypeError": "Filformat som inte stöds. Ladda upp en av följande filtyper: {types}.",
+                "maxFileSizeHint": "Maximal filstorlek är {limit}.",
+                "notifications": {
+                    "adminRecipientsLabel": "Administratörsanvändarmottagare",
+                    "customerRecipientsLabel": "Kundanvändarmottagare",
+                    "enableHelpText": "Användaren som laddar upp dokumentet kommer alltid att få ett e-postmeddelande.",
+                    "enableLabel": "Aktivera aviseringar",
+                    "recipientsLoadError": "Kundmottagare kunde inte laddas. Stäng av och slå på aviseringar igen för att försöka igen.",
+                    "recipientsPlaceholder": "Välj användare"
+                },
+                "relatedToHelpText": "Länkar dokumentet till mappen för en beställning eller offert. Den förblir arkiverad i mappen du för närvarande tittar på.",
+                "relatedToLabel": "Relaterat till",
+                "relatedToPlaceholder": "Välj en beställning, offert eller retur…",
+                "submit": "Ladda upp",
+                "title": "Filuppladdning",
+                "uploadError": "Filuppladdning kunde inte startas",
+                "uploadFailedError": "”{name}” kunde inte laddas upp",
+                "urlLabel": "URL"
+            },
+            "uploadOptionsLabel": "Visa uppladdningsalternativ",
+            "uploadRefreshError": "Filen laddades upp, men dess detaljer eller listan kunde inte uppdateras. Uppdatera sidan för att försöka igen.",
+            "uploadSuccess": "Fil uppladdad",
+            "valueColumn": "Värde",
+            "zugferdEmbeddedPdf": "ZugFerd PDF",
+            "zugferdXml": "Expedition XML"
+        },
         "employee": {
             "assign": {
                 "clearSearch": "Rensa sökning",
@@ -1648,6 +2135,7 @@
             "labelSalesChannelInvitation": "Försäljningskanal som används för inbjudan",
             "labelStatus": "Status",
             "notification": {
+                "companyLoadFailed": "Företagen kunde inte laddas.",
                 "existingEmployeeEmail": "E-postadressen används redan.",
                 "inviteFailedMessage": "Inbjudan kunde inte skickas.",
                 "inviteSuccessMessage": "Inbjudan skickades.",
@@ -1749,9 +2237,13 @@
                     "title": "Behörigheter",
                     "tooltipDependenciesTitle": "Tillståndet beror på:",
                     "tree": {
+                        "groupHelpTexts": {
+                            "document_portal": "Användare med den här rollen kan bara se information om anställda och deras organisationsenheter, beställningar, returer och offerter inom dokumentportalen."
+                        },
                         "groups": {
                             "approval_rule": "Hantering av godkännanderegler",
                             "budget": "Budgetförvaltning",
+                            "document_portal": "Dokumentportal",
                             "employee": "Medarbetarledning",
                             "order": "Beställningar",
                             "organization_unit": "Organisationsenheter",
@@ -1784,6 +2276,11 @@
                                 "read": {
                                     "all": "Visa alla budgetar"
                                 }
+                            },
+                            "document_portal": {
+                                "create": "Ladda upp och skapa objekt",
+                                "delete": "Ta bort objekt",
+                                "update": "Redigera objekt"
                             },
                             "employee": {
                                 "create": "Kan skapa anställda",
@@ -1827,6 +2324,7 @@
                             "pending_order": {
                                 "approve_decline": "Kan godkänna/avslå väntande order",
                                 "approve_decline_all": "Kan godkänna/avslå alla väntande order",
+                                "edit_items": "Redigera poster i väntande order",
                                 "read_all": "Kan visa alla väntande beställningar"
                             },
                             "quote": {
@@ -1841,6 +2339,9 @@
                                 "request": "Kan begära offert",
                                 "request_change": "Kan begära ändring av offert",
                                 "request_line_item_price": "Begär ändring av offertartikelpris"
+                            },
+                            "return": {
+                                "manage": "Hantera returer"
                             },
                             "role": {
                                 "create": "Kan skapa roller",
@@ -1949,11 +2450,13 @@
             "accepted": "Accepterad",
             "adminRequested": "Admin begärde",
             "approved": "Godkänd",
+            "available": "Tillgängliga",
             "budgetManagement": "Budgetförvaltning",
             "budgetNotification": "Budget anmälan",
             "changeRequest": "Ändringsförfrågan",
             "created": "Tillverkad",
             "declined": "Avböjt",
+            "documentPortal": "Dokumentportal",
             "done": "Klart",
             "draft": "Utkast",
             "draftCreated": "Utkast skapat",
@@ -1961,6 +2464,9 @@
             "expired": "Utgångna",
             "inReview": "I översyn",
             "invite": "Bjud in",
+            "label": "Fraktetikett",
+            "lineItemsChanged": "Ändrade poster",
+            "notification": "Anmälan",
             "open": "Öppna",
             "orderApproval": "Beställningsgodkännande",
             "orderReturn": "Beställningsretur",
@@ -2048,6 +2554,7 @@
     },
     "sw-flow-custom-event": {
         "flow-list": {
+            "document_portal_notification": "Dokumentportal: anmälan",
             "employee_invite": "Ny B2B-anställd är inbjuden",
             "employee_recovery_request": "Medarbetaren begär nytt lösenord",
             "employee_status_changed": "B2B-medarbetarstatus har ändrats",
@@ -2267,6 +2774,7 @@
             "emptyStateTiersTitle": "Inga volymprisnivåer konfigurerade",
             "errorActionAmountRequired": "Fältet åtgärdsbelopp är obligatoriskt.",
             "errorCompanyAssignmentsRequired": "Minst en företagsuppgift krävs när ”Företagskunder” väljs.",
+            "errorCustomerGroupsRequired": "Minst en kundgrupp krävs när ”Kundgrupper” väljs.",
             "errorDiscountTypeRequired": "Fältet för rabatttyp är obligatoriskt.",
             "errorLoadingEntity": "Ett fel uppstod när den enskilda prissättningsregeln lästes in.",
             "errorNameRequired": "Namnfältet är obligatoriskt.",
@@ -2277,6 +2785,7 @@
             "errorValidFromRequired": "Datumet ”Giltigt från” krävs när giltighetsområdet är aktiverat.",
             "errorValidUntilRequired": "Datumet ”Giltigt till” krävs när giltighetsområdet är aktiverat.",
             "helpTextApplyToAllProducts": "Om den är aktiverad tillämpas den här prissättningsregeln på alla produkter. Annars kommer konfigurerade produktfilter att tillämpas.",
+            "helpTextAssignedCustomerGroups": "Endast kunder i de valda kundgrupperna får de justerade priserna.",
             "helpTextAssignedCustomers": "Endast användare från de valda målen får de justerade priserna.",
             "helpTextAssignedTags": "Endast användare med de valda taggarna får de justerade priserna.",
             "helpTextCanBeCombined": "Om den är aktiverad kan den här prissättningsregeln tillämpas tillsammans med andra individuella prissättningsregler",
@@ -2292,6 +2801,7 @@
             "labelApplyToAllProducts": "Gäller för alla produkter",
             "labelCanBeCombined": "Kan kombineras med alla andra individuella prisregler",
             "labelCombinationMode": "Kombinationsläge",
+            "labelCustomerGroups": "Kundgrupper",
             "labelCustomers": "Kunder",
             "labelDescription": "Beskrivning",
             "labelDiscountType": "Typ av rabatt",
@@ -2308,10 +2818,12 @@
             "messageSaveSuccess": "Individuell prissättning har sparats.",
             "messageValidationError": "Fyll i alla obligatoriska fält korrekt.",
             "optionBusinessCustomers": "Företag och organisationsenheter",
+            "optionCustomerGroups": "Kundgrupper",
             "optionCustomerTags": "Taggar",
             "placeholderActionAmount": "Ange belopp...",
             "placeholderActionValue": "Ange åtgärdsvärde...",
             "placeholderCombinationMode": "Välj kombinationsläge...",
+            "placeholderCustomerGroups": "Välj en kundgrupp...",
             "placeholderCustomers": "Välj kunder...",
             "placeholderDescription": "Ange beskrivning...",
             "placeholderDiscountType": "Välj rabatttyp...",
@@ -2323,6 +2835,7 @@
             "placeholderValidUntil": "Välj datum...",
             "scopeAllOrgUnits": "Alla organisationsenheter valda",
             "scopeWholeCompany": "Hela företaget valt",
+            "sectionTitleAssignedCustomerGroups": "Tilldelade kundgrupper",
             "sectionTitleAssignedCustomers": "Tilldelade företag och organisationsenheter",
             "sectionTitleAssignedTags": "Tilldelade taggar",
             "tabConditions": "Villkor",
@@ -2338,6 +2851,10 @@
             "companyFilter": {
                 "label": "Målkundföretag",
                 "placeholder": "Välj kundföretag..."
+            },
+            "customerGroupFilter": {
+                "label": "Målgrupper",
+                "placeholder": "Välj kundgrupper..."
             },
             "nameFilter": {
                 "label": "Namn",
@@ -2370,6 +2887,7 @@
             "gridHeaderName": "Namn",
             "gridHeaderPriority": "Prioritet",
             "gridHeaderTargetCompany": "Målkundföretag",
+            "gridHeaderTargetCustomerGroup": "Målgrupp",
             "gridHeaderTargetTag": "Målkundtagg",
             "gridHeaderValidFrom": "Giltig från",
             "gridHeaderValidUntil": "Giltig till",
@@ -2434,6 +2952,13 @@
                 "documentTypes": {
                     "partial_cancellation": "Delvis avbokning"
                 }
+            }
+        },
+        "documentModal": {
+            "partialCancellation": {
+                "helpTextReturn": "Den partiella avbokningen innehåller endast artiklarna och den återbetalda frakten för denna retur. Med alla avbokningar, den innehåller varje slutförd eller accepterad retur och de artiklar som annullerats i beställningen.",
+                "labelReturn": "Returnera",
+                "optionAllCancellations": "Alla annulleringar av beställningen"
             }
         }
     },
@@ -2633,6 +3158,9 @@
             "b2b_components_budget": {
                 "label": "Budgetförvaltning"
             },
+            "b2b_components_document_portal": {
+                "label": "Dokumentportal"
+            },
             "b2b_components_organization": {
                 "label": "Organisationsenheter"
             },
@@ -2666,6 +3194,9 @@
             },
             "quote": {
                 "label": "Offerthantering"
+            },
+            "return_management_settings": {
+                "label": "Returnerar"
             },
             "spatial_scene": {
                 "label": "Scenredigerare"
@@ -2833,6 +3364,13 @@
                 "order": {
                     "returnNumber": "Returnummer"
                 },
+                "order_return": {
+                    "customerNumber": "Kundnummer",
+                    "email": "E-postadress",
+                    "orderNumber": "Beställningsnummer",
+                    "returnNumber": "Returnummer",
+                    "trackingCode": "Spårningsnummer"
+                },
                 "quote": {
                     "company": "Företag",
                     "customerNumber": "Kundnummer",
@@ -2971,6 +3509,7 @@
             "messageEmptyDocument": "Inga dokument har lagts till ännu",
             "messageEmptyItem": "Inga positioner tillgängliga än",
             "messageNoFoundItem": "Inga objekt hittades",
+            "messageQuoteDeleted": "Detta citat raderades av en annan användare. Dina osparade ändringar kan inte sparas.",
             "messageQuoteOutdated": "Denna offert har just skickats av en annan användare. Ladda om sidan för att se den senaste versionen.",
             "messageReopenSuccess": "Citat #{quoteNumber} har öppnats igen",
             "messageResolved": "Meddelande löst",
@@ -3274,6 +3813,12 @@
             "errorSpatialSceneDuplicated": "Scenen \"{name}\" har redan lagts till.",
             "spatialSceneLabel": "scen"
         },
+        "serviceBanner": {
+            "askAdministrator": "Be en administratör att bevilja behörigheterna i Shopware Services-inställningarna.",
+            "description": "Scenredigeraren är nu tillgänglig som en Shopware-tjänst. För att byta till den nya versionen, ge tjänsterna de behörigheter som krävs. Dina scener, inställningar och konfigurationer överförs automatiskt.",
+            "linkLabel": "Bevilja behörigheter i Shopware Services",
+            "title": "Växla till den nya scenredigeraren"
+        },
         "sidebar": {
             "base": {
                 "position": {
@@ -3567,6 +4112,11 @@
             "aisearchTab": "AI Copilot"
         }
     },
+    "sw-settings-b2b-components": {
+        "documentPortal": {
+            "tabLabel": "Dokumentportal"
+        }
+    },
     "sw-settings-basic-information": {
         "captcha": {
             "label": {
@@ -3590,6 +4140,7 @@
         "registration": {
             "activateCheckbox": {
                 "budget_management_activate_feature": "Aktivera B2B-komponentbudgethantering",
+                "document_portal_activate_feature": "Aktivera B2B Component Document Portal",
                 "employee_management_activate_feature": "Aktivera personalhantering för B2B-komponenter",
                 "order_approval_activate_feature": "Aktivera godkännande av B2B-komponentorder",
                 "organization_units_activate_feature": "Aktivera B2B-komponentorganisationsenheter",
@@ -3600,6 +4151,7 @@
             "activateHelptext": {
                 "features": {
                     "budget_management_activate_feature": "Budgethantering",
+                    "document_portal_activate_feature": "Dokumentportal",
                     "employee_management_activate_feature": "Medarbetarledning",
                     "order_approval_activate_feature": "Beställningsgodkännande",
                     "organization_units_activate_feature": "Organisationsenheter",
@@ -3632,6 +4184,85 @@
         "typeHelpText": "Inte alla SSO-leverantörer stöder alla tillgängliga protokoll.\nKontrollera i förväg om det valda protokollet är kompatibelt med önskad SSO-leverantör.",
         "typeLabel": "Protokoll",
         "typePlaceholder": "Välj protokoll..."
+    },
+    "sw-settings-return-management": {
+        "general": {
+            "title": "Returnerar"
+        },
+        "notification": {
+            "eligibilityRuleNotFound": "Den valda regeln för returrätt finns inte längre. Välj en regel för varje försäljningskanal med självbetjäningsreturer aktiverade.",
+            "eligibilityRuleNotFoundForSalesChannel": "Returvalsregeln som valts för försäljningskanalen \"{salesChannel}\" finns inte längre. Välj en annan regel.",
+            "eligibilityRuleRequired": "Välj en returbehörighetsregel för varje försäljningskanal med självbetjäningsreturer aktiverade.",
+            "eligibilityRuleRequiredForSalesChannel": "Självbetjäningsreturer är aktiverade för försäljningskanalen \"{salesChannel}”, men ingen regel för returrätt har valts.",
+            "saveSuccess": "Returinställningarna har sparats."
+        },
+        "reasonsCard": {
+            "buttonAddReason": "Lägg till returorsak",
+            "buttonRestoreInheritance": "Återställ arv",
+            "columnActive": "Aktiv",
+            "columnPosition": "Position",
+            "columnReason": "Anledning",
+            "deleteModalText": "Är du säker på att du vill ta bort returorsaken ”{reason}”? Det kommer inte längre att vara tillgängligt för nya returer. Befintliga avkastningar som redan använder denna anledning påverkas inte.",
+            "deleteModalTitle": "Ta bort returorsak",
+            "errorDuplicateReason": "En returanledning med detta namn finns redan.",
+            "helpTextActive": "Aktiva returskäl visas för kunder och kan väljas för nya returer. Att inaktivera en orsak påverkar inte befintliga avkastningar.",
+            "messageDeleteError": "Returskälet kunde inte raderas.",
+            "messageRestoreError": "De ärvda returskälen kunde inte återställas.",
+            "messageSaveError": "Returskälen kunde inte sparas.",
+            "placeholderReason": "Ange en anledning...",
+            "restoreModalText": "Är du säker på att du vill återställa arvet? Alla anpassade ändringar av returskälen för den här försäljningskanalen kommer att kasseras och ersättas med de ärvda inställningarna.",
+            "restoreModalTitle": "Återställ ärvda returskäl",
+            "subtitle": "Definiera anledningarna till att kunderna kan välja för enskilda produkter när de begär en retur.",
+            "title": "Returskäl",
+            "tooltipAddReasonSystemLanguage": "Nya returskäl kan bara läggas till på systemets standardspråk."
+        },
+        "returnableProductsCard": {
+            "addModalTitle": "Lägg till returbegränsning",
+            "buttonAddRestriction": "Lägg till begränsning",
+            "buttonRestoreInheritance": "Återställ arv",
+            "columnPosition": "Position",
+            "columnPriority": "Prioritet",
+            "columnProductStream": "Dynamisk produktgrupp",
+            "columnReason": "Begränsningsskäl",
+            "deleteModalText": "Är du säker på att du vill ta bort returbegränsningen för {productStream}? Om produkter i denna grupp ingår i de returnerbara produkterna ovan kommer de att bli returnerbara igen. Befintliga avkastningar påverkas inte.",
+            "deleteModalTitle": "Ta bort returbegränsning",
+            "editModalTitle": "Redigera begränsning för {productStream}",
+            "emptyStateRestrictions": "Inga returbegränsningar ännu",
+            "helpTextMode": "Välj vilka produkter kunderna kan returnera via självbetjäning. Administratörer kan fortfarande returnera alla produkter manuellt.",
+            "helpTextReason": "Om ingen anledning anges kommer kunderna att se det generiska meddelandet: ”Den här artikeln är inte berättigad till retur.”",
+            "helpTextRestrictions": "Begränsningar åsidosätter det returnerbara produktvalet ovan. Om en produkt matchar flera grupper anger gruppen med högre prioritet orsaken.",
+            "hintReason": "Visas för kunder när produkten inte är berättigad till retur.",
+            "labelMode": "Vilka produkter kan kunderna returnera?",
+            "labelModeAll": "Alla produkter",
+            "labelModeProductStreams": "Endast produkter i utvalda dynamiska produktgrupper",
+            "labelProductStreams": "Dynamiska produktgrupper",
+            "labelReason": "Begränsningsskäl",
+            "labelRestrictionProductStream": "Dynamiska produktgrupper",
+            "messageDeleteError": "Returbegränsningen kunde inte tas bort.",
+            "messageRestoreError": "De ärvda returprodukterna kunde inte återställas.",
+            "messageSaveAllSalesChannelsFirst": "Spara ändringarna för alla försäljningskanaler innan du tar bort arvet.",
+            "messageSaveError": "De returnerbara produkterna kunde inte sparas.",
+            "placeholderProductStreams": "Välj dynamiska produktgrupper",
+            "placeholderReason": "t.ex. hygienprodukter kan inte returneras av hälsoskäl",
+            "placeholderRestrictionProductStream": "Välj en dynamisk produktgrupp",
+            "restoreModalText": "Är du säker på att du vill återställa arvet? Alla anpassade ändringar av de returnerbara produkterna för den här försäljningskanalen kommer att kasseras och ersättas med de ärvda inställningarna.",
+            "restoreModalTitle": "Återställ ärvda returnerbara produkter",
+            "subtitleRestrictions": "Definiera produktgrupper som inte kan returneras och ange en anledning som visas för kunderna.",
+            "textNoReason": "Ingen anledning, det generiska meddelandet visas",
+            "title": "Returprodukter",
+            "titleRestrictions": "Returbegränsningar",
+            "tooltipAddRestrictionInherited": "Begränsningar ärvs från alla försäljningskanaler. Ta bort arvet om du vill lägga till begränsningar för den här försäljningskanalen.",
+            "tooltipAddRestrictionSystemLanguage": "Nya returbegränsningar kan endast läggas till på systemets standardspråk.",
+            "tooltipAlreadyRestricted": "Redan tillagd som begränsning"
+        },
+        "settingsCard": {
+            "helpTextEnabled": "När det är aktiverat kan kunder begära returer i butiksfronten. Returer kan alltid skapas manuellt i administrationen.",
+            "hintEligibilityRule": "Den valda regeln avgör när kunder kan begära en retur i butiksfronten.",
+            "labelEligibilityRule": "Returvalsregel",
+            "labelEnabled": "Tillåt kunder att begära returer",
+            "placeholderEligibilityRule": "Välj en regel...",
+            "title": "Självbetjäningsreturer"
+        }
     },
     "sw-settings-search": {
         "notification": {
@@ -3848,6 +4479,8 @@
     "swag-b2b-features": {
         "budgetManagementDescription": "Dina kunder kan definiera och hantera budgetgränser för att bättre kontrollera sina organisationsenheternas utgifter.",
         "budgetManagementName": "budgetar",
+        "documentPortalDescription": "Dina kunder kan komma åt, ladda upp, ladda ner och samarbeta om företagsdokument i en självbetjäningsportal.",
+        "documentPortalName": "Dokumentportal",
         "employeeManagementDescription": "Dina kunder kan skapa medarbetarkonton med roller och behörigheter för att realisera individuella orderprocesser.",
         "employeeManagementName": "Medarbetarledning",
         "globalDefaults": {
@@ -3855,7 +4488,8 @@
             "description": "Välj de B2B-komponenter som ska vara aktiverade som standard för nyskapade kommersiella kunder. Ändringar som görs efter kundens skapande måste hanteras i respektive företagsinställningar.",
             "emptyStateTitle": "Inga B2B-komponenter tillgängliga",
             "loadErrorTitle": "B2B-komponenter kunde inte laddas",
-            "saveSuccess": "Standard B2B-komponenter har sparats framgångsrikt."
+            "saveSuccess": "Standard B2B-komponenter har sparats framgångsrikt.",
+            "tabLabel": "Standard B2B-komponenter"
         },
         "individualPricingDescription": "Hantera individuella prisregler för B2B-kunder.",
         "individualPricingName": "Individuell prissättning",
@@ -3873,6 +4507,7 @@
             "activateHelpText": {
                 "features": {
                     "BUDGET_MANAGEMENT": "Budgetförvaltning",
+                    "DOCUMENT_PORTAL": "Dokumentportal",
                     "EMPLOYEE_MANAGEMENT": "Medarbetarledning",
                     "ORDER_APPROVAL": "Beställningsgodkännande",
                     "ORGANIZATION_UNITS": "Organisationsenheter",
@@ -3968,50 +4603,183 @@
     "swag-return-management": {
         "changeStateModal": {
             "buttonUpdateStatus": "Uppdatera",
+            "cancel": {
+                "button": "Avbryt retur",
+                "description": "Är du säker på att du vill avbryta retur {returnNumber}? Alla återbetalningspriser kommer automatiskt att ställas in på {price}. Alla artiklar i denna retur kommer att ställas in på ”Avbruten” och den ursprungliga orderartikelstatusen kommer att återställas till sitt tidigare tillstånd.",
+                "descriptionWithoutRestore": "Är du säker på att du vill avbryta retur {returnNumber}? Alla återbetalningspriser kommer automatiskt att ställas in på {price}. Alla objekt i denna retur kommer att ställas in på ”Avbruten”.",
+                "title": "Avbryt retur"
+            },
+            "decline": {
+                "button": "Nedgång",
+                "description": "Är du säker på att du vill avböja retur {returnNumber}? Alla återbetalningspriser kommer automatiskt att ställas in på {price}. Alla artiklar i denna retur kommer att ställas in på ”Avvisade” och de ursprungliga orderartikelstatusen återställs till sitt tidigare tillstånd.",
+                "descriptionWithoutRestore": "Är du säker på att du vill avböja retur {returnNumber}? Alla återbetalningspriser kommer automatiskt att ställas in på {price}. Alla objekt i denna retur kommer att ställas in på ”Avvisade”.",
+                "title": "Avvisa avkastning"
+            },
             "description": "Är du säker på att du vill ändra status för denna återgång till {state}?",
+            "finalize": {
+                "button": "Slutför",
+                "description": "Slutförandet av utkastet gör returen tillgänglig för kunden i butiksfronten.",
+                "title": "Slutför utkastet och skicka till kund"
+            },
+            "restoreHint": {
+                "action": "Efter bekräftelse öppnar du orderns allmänna flik och använder ”Ange artikelstatus” för att ställa in artiklarna tillbaka till Öppna eller Skickat.",
+                "reason": "Den tidigare statusen för objekten i denna retur sparades inte, så den kan inte återställas automatiskt."
+            },
+            "restoreQuantities": "Återställ returnerade kvantiteter för framtida returer",
             "title": "Ändra status"
         },
+        "condition": {
+            "daysSinceStatus": {
+                "statePlaceholder": "Returstatus"
+            }
+        },
         "deleteLineItemModal": {
-            "description": "Denna artikel har redan lagts till för retur. Vill du verkligen ta bort det från beställning och retur? | Dessa artiklar har redan lagts till för retur. Vill du verkligen ta bort dem från beställning och retur?"
+            "buttonDelete": "Ta bort objekt | Ta bort objekt",
+            "description": "Denna artikel har redan lagts till för retur. Vill du verkligen ta bort det från beställning och retur? | Dessa artiklar har redan lagts till för retur. Vill du verkligen ta bort dem från beställning och retur?",
+            "title": "Ta bort objekt | Ta bort objekt"
         },
         "deleteReturnItemModal": {
-            "description": "Vill du verkligen ta bort den här artikeln från returen? | Vill du verkligen ta bort dessa artiklar från returen?"
+            "description": "Vill du verkligen ta bort den här artikeln från returen? | Vill du verkligen ta bort dessa artiklar från returen?",
+            "quantitiesRestored": "Artikelstatusen i den ursprungliga ordern återställs och returkvantiteterna kan användas för framtida returer.",
+            "title": "Ta bort returartikel | Ta bort returartiklar"
         },
         "deleteReturnModal": {
             "confirmation": "Vill du verkligen ta bort denna retur (#{returnNumber})?",
-            "warning": "Status för objekten kommer inte att uppdateras.<br>Detta måste göras manuellt."
+            "quantitiesRestored": "Returkvantiteterna återställs automatiskt och kan användas för framtida returer.",
+            "title": "Ta bort retur"
         },
         "detail": {
-            "buttonReturnItems": "Returnera artiklar",
+            "buttonCreateReturn": "Skapa retur",
             "buttonSetStatus": "Ställ in status",
             "contextMenuSetStatus": "Ställ in status",
             "messageErrorCreateReturnModal": "Endast fysiska produkter och anpassade artiklar som inte ingår i returen eller statusen som inte är Avbruten, Returnerad eller Returnerad delvis kan läggas till i en retur.",
             "messageErrorSetStatusModal": "Endast produktobjekt eller anpassad artikel kan ställa in status",
-            "tooltipChangeItemStatusManually": "Denna artikel finns inte i den aktuella orderreturen eller har redan tagits bort från orderreturen. Uppdatera dess status (Öppen eller Skickad) manuellt"
+            "tooltipChangeItemStatusManually": "Denna artikel finns inte i den aktuella orderreturen eller har redan tagits bort från orderreturen. Uppdatera dess status (Öppen eller Skickad) manuellt",
+            "tooltipDeleteLineItemInReturn": "Denna artikel är en del av en retur och kan inte raderas. Ta bort den från returen först.",
+            "tooltipDeleteSelectedItemsInReturn": "Vissa markerade objekt är en del av en retur och kan inte tas bort. Ta bort dem från returen först.",
+            "tooltipReturnInProgress": "En retur pågår redan för denna beställning."
         },
         "documentConfig": {
             "helpTextPartialCancellation": "En delavbokningsfaktura kan inte skapas utan en faktura."
         },
+        "filters": {
+            "amountTotalFilter": {
+                "label": "Total återbetalning"
+            },
+            "customerNumberFilter": {
+                "label": "Kundnummer",
+                "placeholder": "Ange kundnummer..."
+            },
+            "returnCreatedAtFilter": {
+                "label": "Skapad på"
+            },
+            "returnNumberFilter": {
+                "label": "Returnummer",
+                "placeholder": "Ange returnummer..."
+            },
+            "salesChannelFilter": {
+                "label": "Försäljningskanaler",
+                "placeholder": "Välj försäljningskanaler..."
+            },
+            "stateFilter": {
+                "label": "Returstatus",
+                "placeholder": "Välj returstatus..."
+            }
+        },
+        "general": {
+            "mainMenuItemGeneral": "Returnerar",
+            "placeholderSearchBar": "Sök i alla returer..."
+        },
+        "itemDetailModal": {
+            "discountScope": {
+                "cart": "Rabatt på kundvagn",
+                "delivery": "Rabatt på fraktkostnader",
+                "set": "Rabatt på en uppsättning",
+                "setgroup": "Rabatt på en bestämd grupp"
+            },
+            "errorItemNotAvailable": "Denna artikel är inte längre tillgänglig för retur. Ta bort den från returen.",
+            "errorQuantityExceeded": "Minska returkvantiteten till {quantity} eller mindre.",
+            "hintAvailableQuantity": "Tillgängligt att returnera: {quantity}",
+            "hintReasonDeleted": "Denna anledning har tagits bort och kan inte längre väljas.",
+            "hintRefundAmountExceeded": "Återbetalningsbeloppet överstiger det beräknade återbetalningsbeloppet.",
+            "labelCalculatedRefundAmount": "Beräknat återbetalningsbelopp",
+            "labelDiscount": "Rabatt \"{name}\" {value}",
+            "labelDiscountWithoutValue": "Rabatt \"{name}”",
+            "labelDiscountsFromOrder": "Rabatter från den ursprungliga beställningen",
+            "labelReason": "Returskäl",
+            "labelRefundAmount": "Återbetalningsbelopp",
+            "placeholderReason": "Välj en returorsak",
+            "title": "Redigera returartikel {name}"
+        },
+        "list": {
+            "columnCustomerCompany": "Företag",
+            "columnCustomerName": "Kundens namn",
+            "columnReturnAmountTotal": "Total återbetalning",
+            "columnReturnCreatedAt": "Skapad på",
+            "columnReturnNumber": "Returnummer",
+            "columnReturnOrder": "Beställningsnummer",
+            "columnReturnStatus": "Returstatus",
+            "columnSalesChannel": "Försäljningskanal",
+            "messageEmpty": {
+                "description": "Returer skapade av kunder eller administratörer visas här.",
+                "title": "Inga returer än"
+            },
+            "textBulkDeleteConfirm": "Är du säker på att du vill ta bort denna retur? Om du tar bort denna retur uppdateras inte artikelstatusen i den ursprungliga ordningen. Du kan behöva justera dem manuellt. | Är du säker på att du vill ta bort dessa {count} -returneringar? Om du tar bort dessa returer uppdateras inte artikelstatusen i de ursprungliga beställningarna. Du kan behöva justera dem manuellt.",
+            "textDeleteConfirm": "Är du säker på att du vill ta bort retur {orderReturnNumber}? Om du tar bort denna retur uppdateras inte artikelstatusen i den ursprungliga ordningen. Du kan behöva justera dem manuellt.",
+            "textReturns": "Returnerar",
+            "titleSidebarItemRefresh": "Uppdatera"
+        },
         "notification": {
+            "labelErrorItemStateChange": "Objektet sparades, men dess status kunde inte ändras: {message}",
+            "labelErrorItemStateChangeWithoutReason": "Objektet sparades, men dess status kunde inte ändras.",
             "labelErrorNoAction": "Inget nytt tillstånd har valts.",
+            "labelErrorRestoreCheck": "Ett fel uppstod när du kontrollerade om objektstatus kan återställas: {message}",
+            "labelErrorRestoreCheckWithoutReason": "Ett fel uppstod när du kontrollerade om objektstatus kan återställas.",
             "labelErrorStateChange": "Ett fel uppstod vid uppdatering av status: ",
+            "labelErrorStateChangeWithoutReason": "Ett fel uppstod när statusen uppdaterades.",
+            "labelErrorUpdateItem": "Objektet kunde inte sparas: {message}",
+            "labelErrorUpdateItemWithoutReason": "Objektet kunde inte sparas.",
             "labelErrorUpdateRefund": "Ett fel uppstod vid uppdatering av återbetalningsbeloppet",
             "messageErrorLineItemQuantity": "Kvantiteten på den beställda artikeln måste vara större än eller lika med dess returnerade kvantitet: {returnQuantity}",
-            "requiredFields": "Vänligen fyll i alla obligatoriska fält."
+            "messageErrorLoadReturnQuantities": "Returkvantiteterna kunde inte laddas.",
+            "messageErrorLoadReturnReasons": "Returskälen kunde inte laddas.",
+            "messageErrorLoadReturnStates": "Returtillstånden kunde inte laddas."
         },
         "openReturnDetails": {
             "fieldComment": "Kommentar",
-            "fieldTotalAmount": "Totalt belopp"
+            "fieldStatus": "Status"
+        },
+        "orderList": {
+            "columnLatestReturn": "Senaste avkastningen",
+            "filterLatestReturn": "Återlämningsdatum"
         },
         "returnCard": {
+            "buttonFinalizeDraft": "Slutför utkastet",
             "excludedTax": "Exklusive moms:",
             "generalTab": {
+                "headlineNotes": "Anteckningar och kundinformation",
                 "headlineOrderState": "Returstatus",
-                "items": "(Inga föremål) | ({total} objekt) | ({total} artiklar)",
-                "labelComment": "Kommentar",
+                "headlineShipping": "Frakt",
+                "hintCustomerComment": "Visas för kunden i butiksfronten.",
+                "hintInternalComment": "Endast synlig i administrationen.",
+                "labelCreatedAt": "Skapad på",
+                "labelCreatedBy": "Skapad av",
+                "labelCustomerComment": "Ytterligare upplysningar",
                 "labelGeneralInformation": "Information",
-                "numberOfProducts": "Antal produkter",
-                "placeholderComment": "Skriv en kommentar..."
+                "labelInternalComment": "Intern kommentar",
+                "labelLabelFormat": "Fraktetikettens format",
+                "labelReturnLabel": "Fraktetikett",
+                "labelTotalItems": "Totalt antal returnerade artiklar",
+                "labelTotalRefund": "Total återbetalning",
+                "labelTrackingCode": "Returspårningsnummer",
+                "optionLabelFormatFile": "Arkiv",
+                "optionLabelFormatUrl": "URL",
+                "placeholderComment": "Skriv en kommentar...",
+                "placeholderCustomerComment": "Lägg till information för kunden...",
+                "placeholderInternalComment": "Lägg till en intern kommentar...",
+                "placeholderLabelUrl": "Ange URL...",
+                "placeholderTrackingCode": "Ange spårningsnummer...",
+                "tooltipStateSelectBlocked": "En annan retur är redan öppen. Stäng den innan du öppnar denna retur igen."
             },
             "labelReturnCreated": "Retur skapad {time} av {user}",
             "labelTitle": "Återvänd #{returnNumber}",
@@ -4028,29 +4796,32 @@
             "summaryLabelAmount": "Totalt",
             "summaryLabelAmountTotal": "Total återbetalning inklusive moms",
             "summaryLabelAmountWithoutTaxes": "Total återbetalning exklusive moms",
-            "summaryLabelShippingCosts": "Fraktkostnader",
-            "summaryLabelTaxes": "plus {taxRate}% moms."
+            "summaryLabelItemsSubtotal": "Delsumma för poster",
+            "summaryLabelRefundShippingCosts": "Återbetala fraktkostnader",
+            "summaryLabelTaxes": "plus {taxRate}% moms.",
+            "tooltipFinalizeBlocked": "En annan retur är redan öppen. Detta utkast kan inte slutföras förrän den andra returen är avslutad.",
+            "tooltipFinalizeQuantitiesUnavailable": "Vissa artiklar är inte längre tillgängliga för retur. Justera returkvantiteterna innan du slutför utkastet."
         },
         "returnFilter": {
             "label": "Returstatus",
             "placeholder": "Välj returstatus..."
         },
         "returnItemGrid": {
-            "buttonSetStatus": "Ställ in status",
-            "buttonUpdateRefund": "Uppdatera återbetalning",
+            "buttonAddItems": "Lägg till objekt",
+            "buttonRemoveFromReturn": "Ta bort från retur",
+            "columnDiscounted": "Rabatterade",
             "columnPriceGross": "Bruttopris",
             "columnPriceNet": "Nettopris",
             "columnPriceTaxFree": "Pris (skattefria)",
             "columnProductName": "Produktens namn",
             "columnQuantity": "Belopp",
+            "columnReason": "Anledning",
             "columnRefund": "Återbetalning",
             "columnStatus": "Status",
             "columnSubTotal": "Totalt",
             "columnTax": "Skattesats",
             "contextMenuDelete": "Ta bort från retur",
             "contextMenuOpenReturnDetails": "Öppna artikeldetaljer",
-            "contextMenuReturn": "Returnera",
-            "contextMenuSetStatus": "Ställ in status",
             "contextMenuShowProduct": "Visa produkt",
             "discountWarning": {
                 "textCheckRefundAmount": "Kontrollera och uppdatera återbetalningsbeloppet",
@@ -4058,7 +4829,9 @@
                 "textOrderHasDiscount": "Denna beställning har kampanj- eller kreditartiklar:"
             },
             "placeholderSearchBarItem": "Sök objekt...",
-            "textNoItemFound": "Inga objekt hittades",
+            "tooltipItemProcessed": "Returnerade eller avvisade artiklar kan inte tas bort.",
+            "tooltipRemoveAllItems": "En retur kräver minst en artikel. Ta bort returen istället.",
+            "tooltipReturnClosed": "Stängda returer kan inte längre ändras.",
             "tooltipSuggestedPrice": "Produktens återbetalningspris påverkas av kampanjer.<br>Rekommenderat pris: {price}"
         },
         "returnModal": {
@@ -4070,15 +4843,33 @@
             "columnReturnQuantity": "Returkvantitet",
             "includesShippingCosts": "Inklusive fraktkostnader",
             "messageErrorNoItemHasQuantity": "Bör ha minst 1 rad objekt har en kvantitet mer än 0 för att skapa en retur",
+            "messageErrorReturnQuantity": "Välj en hel returkvantitet mellan 1 och den tillgängliga kvantiteten för varje vald artikel.",
             "messagePreventAddItem": "Denna artikel är redan en del av returen eller dess status är Avbruten, Returnerad eller Returnerad delvis.",
             "placeholderComment": "Ange kommentar...",
-            "subtitle": "Retur #{returnNumber} ({state}) skapad på {time} av {user}",
             "title": "Returnera artiklar",
-            "titleEmptyState": "Inga godtagbara artiklar tillagda"
+            "titleAddItems": "Lägg till objekt"
+        },
+        "selectReturnItemsModal": {
+            "columnAmount": "Belopp",
+            "columnAvailable": "Tillgänglig för retur",
+            "columnProduct": "Produkt",
+            "columnUnitPrice": "Enhetspris",
+            "labelReturnReason": "Returskäl",
+            "labelSelectAll": "Välj alla berättigade artiklar",
+            "placeholderReturnReason": "Välj en returorsak",
+            "title": "Välj artiklar att returnera från beställning {orderNumber}",
+            "tooltipAlreadyInReturn": "Denna artikel har redan lagts till. Redigera eller ta bort den från returen i returöversikten.",
+            "tooltipAlreadyReturned": "Det finns ingen kvantitet kvar att returnera för denna artikel.",
+            "tooltipCancelled": "Denna artikel annullerades och kan inte returneras."
+        },
+        "selfServiceAnnouncement": {
+            "buttonReviewSettings": "Granska inställningar",
+            "text": "Granska dina returskäl och behörighetsinställningar för att se till att returer fungerar som förväntat för dina kunder.",
+            "title": "Nya returinställningar tillgängliga"
         },
         "setStatusModal": {
+            "buttonUpdateStatus": "Uppdatera status",
             "labelStatus": "Status",
-            "positions": "{quantity} positioner",
             "title": "Ange status - Inga objekt markerade | Ställ in status - {content} | Ställ in status - {content} positioner"
         },
         "tabReturns": "Returnerar"

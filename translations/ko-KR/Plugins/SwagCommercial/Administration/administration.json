@@ -11,6 +11,9 @@
         }
     },
     "commercial": {
+        "b2b": {
+            "backToCustomerDetails": "고객 세부 정보"
+        },
         "checkout-sweetener": {
             "activateAiCopilot": "AI Copilot이 생성한 체크아웃 메시지 활성화",
             "availabilityRule": "가용성 규칙",
@@ -61,7 +64,8 @@
                     "labelPlans": "서브스크립션 플랜",
                     "placeholderPlans": "구독 플랜 선택...",
                     "title": "서브스크립션"
-                }
+                },
+                "deleteWarning": "삭제하면 다음 기한이 도래하여 {count} 구독이 취소되고 고객은 취소 이메일을 받게 됩니다. | 삭제하면 다음 기한이 도래하는 {count} 구독이 취소되고 각 고객은 취소 이메일을 받게 됩니다."
             },
             "settings": {
                 "activeLabel": "활성",
@@ -302,7 +306,9 @@
         "businessEvents": {
             "budget_management_budget_notification": "예산 알림",
             "checkout_order_return_created": "주문 반품 생성됨",
+            "checkout_order_return_label_available": "반품 배송 라벨 사용 가능",
             "checkout_subscription_placed": "구독 생성됨",
+            "order_approval_pending_order_line_items_changed": "보류 중인 주문 품목이 수정됨",
             "order_approval_pending_order_requested": "보류 중인 주문 요청됨",
             "quote_admin_requested": "견적 관리자 요청",
             "quote_change_request": "견적 변경 요청",
@@ -312,9 +318,11 @@
             "state_enter_b2b_components_pending_order_state_declined": "보류 중인 주문이 거부됨",
             "state_enter_b2b_components_pending_order_state_ordered": "보류 중인 주문",
             "state_enter_order_return_state_cancelled": "주문 반품이 취소됨 상태로 전환됨",
+            "state_enter_order_return_state_declined": "반품 상태가 거부됨",
             "state_enter_order_return_state_done": "주문 반품이 완료 상태로 전환됨",
             "state_enter_order_return_state_in_progress": "주문 반품이 진행 중으로 전환됨",
             "state_enter_order_return_state_open": "주문 반품이 진행 중 상태로 전환됨",
+            "state_enter_order_return_state_requested": "반품은 요청됨 상태로 들어갑니다.",
             "state_enter_quote_state_accepted": "견적 입력 상태 수락",
             "state_enter_quote_state_declined": "견적 입력 상태 거절",
             "state_enter_quote_state_draft": "상태 초안에 견적 입력",
@@ -328,9 +336,11 @@
             "state_enter_subscription_state_flagged_cancelled": "구독은 취소 플래그가 지정된 상태로 전환됩니다.",
             "state_enter_subscription_state_paused": "구독이 일시 중지 상태로 전환됨",
             "state_leave_order_return_state_cancelled": "주문 반품이 취소됨 상태 남음",
+            "state_leave_order_return_state_declined": "귀국 휴가 상태 거부됨",
             "state_leave_order_return_state_done": "주문 반품 완료 상태로 남음",
             "state_leave_order_return_state_in_progress": "주문 반품 진행 중 상태 유지",
             "state_leave_order_return_state_open": "주문 반품 상태는 미결 상태로 남습니다.",
+            "state_leave_order_return_state_requested": "휴가 반납 상태 요청됨",
             "state_leave_quote_state_accepted": "견적은 상태를 수락함",
             "state_leave_quote_state_declined": "견적 종료 상태 거부됨",
             "state_leave_quote_state_draft": "견적은 상태 초안을 남깁니다",
@@ -353,13 +363,15 @@
             "bundle": "번들 | 번들",
             "bundle_item": "번들 아이템 | 번들 아이템",
             "export_assistant": "수출 도우미",
+            "order_return": "반품 | 반품",
             "quote": "견적 | 인용문",
             "quote_line_item": "견적 라인 항목 | 견적 라인 항목",
             "search_assistant": "AI 코파일럿",
             "spatial_scene": "장면들",
             "subscription": "서브스크립션",
             "subscription_interval": "서브스크립션 간격",
-            "subscription_plan": "서브스크립션 플랜"
+            "subscription_plan": "서브스크립션 플랜",
+            "system_config": "시스템 구성 | 시스템 구성"
         },
         "error-codes": {
             "ADVANCED_SEARCH_ACTION_NAME_DUPLICATED": "이 이름은 이미 다른 작업에 사용되었습니다.",
@@ -374,8 +386,27 @@
             "BUDGET_REVIEWER_ROLE_REQUIRED": "이 필드는 주문 승인이 활성화된 경우 필수입니다.",
             "BUDGET_TRIGGER_VALUE_INVALID": "이 트리거 유형에 유효한 값을 입력하십시오.",
             "BUDGET_TRIGGER_VALUE_REQUIRED": "이 필드는 알림이 활성화된 경우 필수입니다.",
+            "CANNOT_AGGREGATION_ORDER_RETURN": "고객 매출액을 계산할 수 없습니다.",
+            "INVALID_RETURN_ITEM_STATES": "선택한 항목의 상태는 변경할 수 없습니다.",
+            "ORDER_RETURN_NOT_FOUND": "반품을 찾을 수 없습니다.",
+            "ORDER_RETURN__CUSTOMER_NOT_FOUND": "고객을 찾을 수 없습니다.",
+            "ORDER_RETURN__LINE_ITEM_IN_RETURN": "이 품목은 반품의 일부이며 변경할 수 없습니다.",
+            "ORDER_RETURN__LINE_ITEM_NOT_RETURNABLE": "품목 중 하나는 반품할 수 없습니다.",
+            "ORDER_RETURN__ORDER_LINE_ITEM_NOT_FOUND": "주문 항목 중 하나를 찾을 수 없습니다.",
+            "ORDER_RETURN__ORDER_NOT_FOUND": "주문을 찾을 수 없습니다.",
+            "ORDER_RETURN__RETURN_ALREADY_ACTIVE": "이 주문에는 이미 반품이 진행 중입니다.",
+            "ORDER_RETURN__RETURN_ALREADY_PROCESSED": "이 반품은 이미 처리 중이며 해당 품목은 더 이상 릴리즈할 수 없습니다.",
+            "ORDER_RETURN__RETURN_ITEMS_REQUIRED": "반품에는 최소 한 개의 품목이 필요합니다.",
+            "ORDER_RETURN__RETURN_ITEM_ALREADY_PROCESSED": "처리된 품목은 더 이상 반품에서 제거할 수 없습니다.",
+            "ORDER_RETURN__RETURN_LINE_ITEM_NOT_FOUND": "반품 품목 중 하나를 찾을 수 없습니다.",
+            "ORDER_RETURN__RETURN_NOT_EDITABLE": "마감된 반품은 더 이상 편집할 수 없습니다.",
+            "ORDER_RETURN__RETURN_QUANTITY_EXCEEDED": "반품 수량이 반품 가능한 수량을 초과했습니다.",
+            "ORDER_RETURN__RETURN_REASON_NOT_FOUND": "선택한 반품 사유가 더 이상 존재하지 않습니다.",
+            "ORDER_RETURN__RETURN_SNAPSHOTS_MISSING": "이 반품은 품목 상태가 저장되기 전에 생성되었으므로 해당 품목을 자동으로 릴리즈할 수 없습니다.",
+            "ORDER_RETURN__RETURN_TERMINAL": "이 반품은 이미 마감되었습니다.",
             "ORGANIZATION_UNIT_FIELD_REQUIRED": "이 필드는 비어 있으면 안 됩니다.",
             "ORGANIZATION_UNIT_INVALID_EMAIL": "유효한 이메일 주소를 입력합니다.",
+            "PARTIAL_CANCELLATION_NO_RETURNED_ITEMS": "반품에는 부분 취소에 대한 반품 품목이 없습니다.",
             "SHOPPING_LIST_FIELD_REQUIRED": "이 필드는 비어 있으면 안 됩니다."
         },
         "sw-condition": {
@@ -383,11 +414,14 @@
                 "cartHasSubscriptionLineItemRule": "품목은 구독입니다.",
                 "lineItemIsBundleItemRule": "품목은 번들 품목입니다",
                 "lineItemOfBundleRule": "선택한 번들 아이템",
+                "orderReturnDaysSinceStatusRule": "반품 상태 이후 경과한 시간",
+                "orderReturnStatusRule": "반품 상태",
                 "subscriptionCartRule": "서브스크립션 카트",
                 "subscriptionIntervalRule": "서브스크립션 간격",
                 "subscriptionPlanRule": "서브스크립션 플랜"
             },
             "group": {
+                "return": "귀환",
                 "subscription": "서브스크립션"
             }
         },
@@ -888,6 +922,107 @@
             }
         }
     },
+    "sw-b2b-categories-management-card": {
+        "addPlaceholder": "카테고리 추가...",
+        "assignmentDocumentType": "문서 유형: {type}",
+        "assignmentHelpText": "시스템 범주는 문서 유형에 따라 자동으로 할당되며 모든 문서 포털에 적용됩니다.로컬 범주는 수동으로 할당됩니다.",
+        "assignmentManual": "수동으로",
+        "assignmentsWarningDelete": "이 범주는 현재 {count} 파일에 지정되어 있습니다.범주를 삭제하기 전에 범주를 재할당할 수 있습니다.그렇지 않으면 이 할당은 제거됩니다. | 이 범주는 현재 {count} 파일에 할당되어 있습니다.범주를 삭제하기 전에 다시 할당할 수 있습니다.그렇지 않으면 해당 과제는 제거됩니다.",
+        "assignmentsWarningDisable": "이 범주는 현재 {count} 파일에 지정되어 있습니다.범주를 비활성화하기 전에 다시 할당할 수 있습니다.그렇지 않으면 이 할당은 제거됩니다. | 이 범주는 현재 {count} 파일에 할당되어 있습니다.범주를 비활성화하기 전에 다시 할당할 수 있습니다.그렇지 않으면 해당 과제는 삭제됩니다.",
+        "autoRenamedTooltip": "같은 이름의 글로벌 범주가 생성된 후 접미사 “(1)\" 이 자동으로 추가되었습니다.로컬 범주의 이름을 수동으로 바꿀 수 있습니다.",
+        "cardSubtitle": "문서 포털이 활성화된 모든 고객이 사용할 수 있습니다.",
+        "cardTitle": "글로벌 카테고리 관리",
+        "columnAssignment": "과제",
+        "columnCategory": "카테고리",
+        "columnCreatedAt": "에서 생성됨",
+        "columnCreatedBy": "만든 사람",
+        "columnFileAssignments": "파일 할당",
+        "columnSource": "소스",
+        "columnUpdatedAt": "최종 업데이트",
+        "createSuccess": "카테고리 생성됨",
+        "createdByCustomer": "고객",
+        "createdBySystem": "시스템",
+        "createdByUnknown": "알 수 없음",
+        "deleteError": "범주를 삭제할 수 없습니다.",
+        "deletePromptGlobal": "글로벌 카테고리 \"{name}“을 (를) 정말로 삭제하시겠습니까?이 카테고리는 현재 Document Portal을 활성화한 모든 고객이 사용할 수 있습니다.범주를 삭제하면 모든 문서 포털에서 해당 범주가 제거되고 모든 파일 할당도 제거됩니다.",
+        "deletePromptLocal": "정말로 \"{name}\" 카테고리를 삭제하시겠습니까?",
+        "deleteSuccess": "카테고리 삭제됨",
+        "deleteTitle": "카테고리 삭제",
+        "disable": "비활성화",
+        "disablePromptGlobal": "정말로 글로벌 카테고리 \"{name}“를 비활성화하시겠습니까?이 카테고리는 현재 Document Portal을 활성화한 모든 고객이 사용할 수 있습니다.이 범주는 모든 고객 포털에서 숨겨지고 모든 파일 할당이 제거됩니다.",
+        "disablePromptLocal": "정말로 \"{name}\" 카테고리를 비활성화하시겠습니까?이 고객에게는 숨겨지므로 더 이상 파일에 할당할 수 없습니다.",
+        "disableSuccess": "카테고리 사용 안 함",
+        "disableTitle": "카테고리 비활성화",
+        "documentTypes": {
+            "credit_note": "크레딧 노트",
+            "delivery_note": "배송 메모",
+            "invoice": "송장",
+            "partial_cancellation": "부분 취소",
+            "quotes": "견적",
+            "storno": "취소 인보이스"
+        },
+        "enableLabel": "카테고리 활성화",
+        "enableSuccess": "카테고리 활성화",
+        "globalDeleteTooltip": "글로벌 카테고리는 글로벌 설정에서만 삭제할 수 있습니다.",
+        "hiddenTooltipGlobal": "이 카테고리는 모든 고객에게 숨겨져 있습니다.컨텍스트 메뉴에서 숨김을 해제하면 다시 볼 수 있습니다.",
+        "hiddenTooltipLocal": "이 고객에게는 이 카테고리가 숨겨져 있습니다.컨텍스트 메뉴에서 숨김을 해제하면 다시 볼 수 있습니다.",
+        "loadError": "카테고리를 로드할 수 없습니다.",
+        "nameExistsError": "이 이름의 범주가 이미 있습니다.다른 이름을 선택하세요.",
+        "nameLabel": "카테고리 이름",
+        "namePlaceholder": "카테고리 이름 입력",
+        "reassignCategoryLabel": "카테고리",
+        "reassignCategoryPlaceholder": "카테고리 선택",
+        "reassignFiles": "파일 재할당",
+        "rename": "이름 바꾸기",
+        "renameSuccess": "카테고리 이름이 변경됨",
+        "renameTitle": "카테고리 이름 변경 \"{name}”",
+        "saveError": "범주를 저장할 수 없습니다.",
+        "sourceGlobal": "글로벌",
+        "sourceLocal": "현지",
+        "sourceSystem": "시스템",
+        "systemDeleteTooltip": "시스템 범주는 삭제할 수 없습니다.",
+        "systemDisableTooltip": "시스템 범주는 비활성화할 수 없습니다."
+    },
+    "sw-b2b-folders-management-card": {
+        "cardSubtitle": "모든 문서 포털의 폴더를 관리합니다.변경 사항은 기존 포털과 새 포털에 자동으로 적용됩니다.",
+        "cardTitle": "글로벌 폴더 관리",
+        "columnCreatedAt": "에서 생성됨",
+        "columnCreatedBy": "만든 사람",
+        "columnName": "폴더 이름",
+        "columnUpdatedAt": "최종 업데이트",
+        "create": "작성",
+        "createButton": "새 폴더 생성",
+        "createDescription": "이 폴더는 모든 기존 문서 포털과 새 문서 포털에 추가됩니다.",
+        "createSubfolder": "새 하위 폴더 생성",
+        "createSubfolderDescription": "이 하위 폴더는 모든 기존 문서 포털과 새 문서 포털에 추가됩니다.",
+        "createSubfolderTitle": "새 글로벌 하위 폴더 생성",
+        "createSuccess": "폴더 생성됨",
+        "createTitle": "새 글로벌 폴더 생성",
+        "deleteChildrenTooltip": "상위 폴더를 삭제하기 전에 모든 하위 폴더를 삭제합니다.",
+        "deleteError": "폴더를 삭제할 수 없습니다.",
+        "deletePrompt": "정말로 이 글로벌 폴더를 삭제하시겠습니까?기존 문서 포털에서 모두 제거됩니다.로컬 파일 또는 하위 폴더가 포함된 폴더는 로컬 폴더가 되며 삭제되지 않습니다.",
+        "deleteRestrictedError": "이 폴더에 하위 폴더가 있는 동안에는 삭제할 수 없습니다.",
+        "deleteSuccess": "폴더 삭제됨",
+        "deleteTitle": "글로벌 폴더 \"{name} “을 삭제하시겠습니까?",
+        "emptyStateDescription": "여기에서 글로벌 폴더를 관리하세요.",
+        "emptyStateTitle": "아직 글로벌 폴더가 없습니다.",
+        "loadError": "글로벌 폴더를 로드할 수 없습니다.",
+        "nameLabel": "폴더 이름",
+        "namePlaceholder": "폴더 이름 입력...",
+        "nameReservedError": "첫 번째 계층 레벨에는 이름이 \"{name}“인 폴더를 만들 수 없습니다.",
+        "nameTakenByFoldersError": "이름이 \"{name}“인 폴더가 기존 문서 포털의 이 수준에 이미 있습니다.",
+        "nameTakenError": "같은 이름의 폴더가 동일한 계층 수준에 이미 있습니다.",
+        "noResultsDescription": "다른 검색어로 검색해 보세요.",
+        "noResultsTitle": "폴더를 찾을 수 없음",
+        "rename": "이름 바꾸기",
+        "renameDescription": "업데이트된 폴더 이름은 모든 기존 문서 포털과 새 문서 포털에서 사용됩니다.",
+        "renameSuccess": "폴더 이름이 변경됨",
+        "renameTitle": "글로벌 폴더 이름 변경 \"{name}”",
+        "renameWarning": "이렇게 하면 기존 문서 포털의 폴더 이름이 모두 덮어쓰여집니다.",
+        "saveError": "폴더를 저장할 수 없습니다.",
+        "searchPlaceholder": "글로벌 폴더 검색",
+        "toggleFolder": "폴더 \"{name}\" 확장 또는 축소"
+    },
     "sw-budget": {
         "detail": {
             "generalInformation": {
@@ -1175,10 +1310,15 @@
             },
             "toPlaceholder": "최종 값 입력..."
         },
-        "bundlePriceModal": {
+        "currencyDependentPricingModal": {
+            "columnDiscountedPrice": "할인된 가격 (총액/순액)",
+            "columnPrice": "가격 (총액/순액)",
+            "title": "통화에 따른 가격 책정"
+        },
+        "currencyDependentValuesModal": {
             "currency": "화폐",
-            "price": "가치",
-            "title": "고급 가격"
+            "title": "고급 가격",
+            "value": "가치"
         },
         "detail": {
             "bundleItems": {
@@ -1224,7 +1364,7 @@
                 "absoluteDiscountHint": "절대 할인은 번들 가격으로 제한되므로 아이템 가격은 {currency}0 이하로 내려갈 수 없습니다.",
                 "addDiscount": "할인 추가",
                 "conditionsTitle": "조건",
-                "currencyDependingPrices": "가격에 따른 통화",
+                "currencyDependentPricing": "가격에 따른 통화",
                 "discount": "할인",
                 "discountHigherThanBundleValue": "구성된 할인이 현재 번들 값보다 높습니다. {value} 만 적용할 수 있습니다.",
                 "discountRules": "할인 규정",
@@ -1484,6 +1624,7 @@
                 "error": {
                     "download": "다운로드 파일을 만드는 동안 오류가 발생했습니다.",
                     "fetch-data": "개체 데이터를 가져오는 동안 오류가 발생했습니다.",
+                    "missing-privileges": "권한 누락: {privileges}",
                     "read-data": "개체 데이터를 읽는 동안 오류가 발생했습니다. {error}",
                     "upload": "파일을 업로드하는 동안 오류가 발생했습니다. {error}"
                 },
@@ -1580,6 +1721,352 @@
             "columnOrganizationUnit": "조직 단위",
             "columnOrganizationUnitEmpty": "유닛 없음"
         },
+        "documentPortal": {
+            "activityList": {
+                "loadingLabel": "활동 불러오기…"
+            },
+            "archive": {
+                "cancel": "다운로드 취소",
+                "cancelMessage": "정말로 이 ZIP 파일 준비를 취소하시겠습니까?",
+                "cancelTitle": "ZIP 준비를 취소하시겠습니까?",
+                "download": "다운로드",
+                "preparing": "ZIP 파일 준비 중",
+                "ready": "ZIP 파일이 준비되었습니다."
+            },
+            "autoRenamedTooltip": "같은 이름의 글로벌 폴더를 만든 후 접미사 “(1)\" 이 자동으로 추가되었습니다.로컬 폴더의 이름을 수동으로 바꿀 수 있습니다.",
+            "breadcrumb": {
+                "ariaLabel": "폴더 탐색",
+                "rootLabel": "개요"
+            },
+            "bulkDownloadError": "선택한 문서를 다운로드할 수 없습니다.",
+            "categoryColumn": "카테고리",
+            "categoryDeassignSuccess": "카테고리 지정 제거됨",
+            "categoryFilter": "카테고리",
+            "categoryFilterPlaceholder": "카테고리",
+            "categoryManagementSubtitle": "변경 사항은 자동으로 저장되고 즉시 적용됩니다.",
+            "categoryManagementTitle": "문서 포털 카테고리",
+            "categoryReassignSuccess": "파일 범주 업데이트됨",
+            "contextMenu": {
+                "createSubfolder": "새 하위 폴더 생성",
+                "download": "다운로드",
+                "jumpToSource": "소스로 이동",
+                "manageCategory": "카테고리 관리",
+                "preview": "시사",
+                "rename": "이름 바꾸기",
+                "showHistory": "기록 보기"
+            },
+            "createFolder": "폴더 생성",
+            "createFolderError": "폴더를 생성할 수 없습니다.",
+            "createFolderSuccess": "폴더 생성됨",
+            "createFolderTitle": "새 폴더 생성",
+            "createNewFolder": "새 폴더 생성",
+            "createSubfolder": "작성",
+            "createSubfolderSuccess": "하위 폴더 생성됨",
+            "createSubfolderTitle": "“{name} “에 새 하위 폴더 만들기",
+            "createdAtColumn": "에서 생성됨",
+            "createdByColumn": "만든 사람",
+            "dateFilter": {
+                "currentMonth": "이번 달",
+                "currentYear": "현재 연도",
+                "last12Months": "지난 12개월",
+                "last3Months": "지난 3개월",
+                "last6Months": "지난 6개월",
+                "last7Days": "지난 7일",
+                "lastYear": "지난 해",
+                "placeholder": "날짜 범위 선택",
+                "previousMonth": "이전 달",
+                "today": "오늘",
+                "yesterday": "어제"
+            },
+            "deleteDocumentSuccess": "파일 삭제됨",
+            "deleteError": "“{name}”를 삭제할 수 없습니다.",
+            "deleteFolderSuccess": "폴더 삭제됨",
+            "deleteModal": {
+                "fileDescription": "정말로 \"{name} “을 삭제하시겠습니까?",
+                "fileTitle": "문서 삭제",
+                "folderDescription": "정말로 \"{name}\" 폴더를 삭제하시겠습니까?이렇게 하면 하위 폴더와 포함된 문서도 모두 삭제됩니다.",
+                "folderTitle": "폴더 삭제"
+            },
+            "deselectItem": "{name} 선택 취소",
+            "deselectingItems": "항목 선택 취소",
+            "downloadError": "“{name}”를 다운로드할 수 없습니다",
+            "downloadSelected": "다운로드 선택",
+            "duplicateError": "“{name}“은 (는) 복제할 수 없습니다.",
+            "duplicateSuccess": "파일이 복제됨",
+            "editModal": {
+                "categoryLabel": "카테고리",
+                "categoryPlaceholder": "카테고리 선택...",
+                "fileFormatHelpText": "파일 형식은 업로드된 파일의 확장자를 기반으로 감지됩니다.감지된 형식이 잘못된 경우에도 수동으로 변경할 수 있습니다.",
+                "fileFormatLabel": "파일 형식",
+                "fileFormatPlaceholder": "파일 형식 선택...",
+                "fileNameCheckError": "파일 이름을 확인할 수 없습니다.다시 시도하세요.",
+                "fileNameDuplicate": "같은 이름의 파일이 동일한 계층 수준에 이미 있습니다.",
+                "fileNameLabel": "파일 이름",
+                "fileSaveSuccess": "파일 변경 사항 저장됨",
+                "fileTitle": "파일 편집",
+                "folderNameLabel": "폴더 이름",
+                "folderSaveSuccess": "폴더 변경 사항 저장됨",
+                "folderTitle": "폴더 편집",
+                "invalidCategoryReference": "선택한 카테고리는 더 이상 사용할 수 없습니다.다른 카테고리를 선택하세요.",
+                "notifications": {
+                    "adminRecipientsLabel": "관리자 사용자 수신자",
+                    "customerRecipientsLabel": "고객 사용자 수신자",
+                    "enableHelpText": "문서를 업로드한 사용자는 항상 이메일 알림을 받게 됩니다.",
+                    "enableLabel": "알림 활성화",
+                    "recipientsLoadError": "고객 수신자를 로드할 수 없습니다.나중에 다시 시도하세요.",
+                    "recipientsPlaceholder": "사용자 선택"
+                },
+                "relatedToLabel": "관련",
+                "relatedToPlaceholder": "주문, 견적 또는 반품 선택…",
+                "saveError": "변경 사항을 저장할 수 없습니다."
+            },
+            "emptyState": {
+                "noResultsDescription": "필터 또는 검색어를 편집하여 결과를 찾을 수 있습니다.",
+                "noResultsHeadline": "항목을 찾을 수 없음",
+                "searchInAllFolders": "모든 폴더에서 검색"
+            },
+            "fileFormatColumn": "파일 형식",
+            "fileFormatFilter": "파일 형식",
+            "fileNameExistsError": "이 이름의 파일이 계층 수준에 이미 있습니다.",
+            "fileSizeColumn": "파일 크기",
+            "filterButtonLabel": "더 많은 필터",
+            "filterCreatedAt": "에서 생성됨",
+            "filterCreatedBy": "만든 사람",
+            "filterCreatedByPlaceholder": "크리에이터 선택",
+            "filterCurrency": "화폐",
+            "filterCurrencyPlaceholder": "통화 선택",
+            "filterValue": "가치",
+            "filterValueEndClearLabel": "최종 값 지우기",
+            "filterValueEndPlaceholder": "최종 값",
+            "filterValueStartClearLabel": "시작 값 지우기",
+            "filterValueStartPlaceholder": "시작 값",
+            "filtersTitle": "필터",
+            "folderFileFormat": "폴더",
+            "folderNameDuplicate": "같은 이름의 폴더가 동일한 계층 수준에 이미 있습니다.",
+            "folderNameExistsError": "이 이름의 폴더가 이미 계층 수준에 있습니다.",
+            "folderNameLabel": "폴더 이름",
+            "folderNameRequired": "폴더 이름을 입력합니다.",
+            "globalFolderCannotMove": "글로벌 폴더는 이동할 수 없습니다.",
+            "globalFolderDeleteTooltip": "글로벌 폴더는 삭제할 수 없습니다.",
+            "globalFolderTooltip": "글로벌 폴더의 이름은 바꿀 수 없습니다.",
+            "invalidValueRange": "시작 값은 종료 값보다 작거나 같아야 합니다.",
+            "itemsSelected": "{count} 항목 선택 | {count} 항목 선택",
+            "lastUpdatedColumn": "최종 업데이트",
+            "leaveModal": {
+                "leave": "포털 탈퇴",
+                "message": "종료하면 ZIP 파일 준비가 취소됩니다.다운로드가 시작되지 않습니다.",
+                "stay": "포털에서 머무르세요",
+                "title": "문서 포털을 탈퇴하시겠습니까?"
+            },
+            "loadError": "문서 포털 데이터를 로드할 수 없습니다.",
+            "loadMore": "더 불러오기",
+            "loadingMore": "더 많은 항목 불러오는 중…",
+            "manageCategoryError": "“{name}”의 범주를 변경할 수 없습니다.",
+            "manageCategoryModal": {
+                "assignOption": "선택한 항목에 범주 지정",
+                "assignSelectedItemsOption": "선택한 항목에 범주 지정",
+                "bulkTitle": "파일 범주 관리 - {count} 항목 | 파일 범주 관리 - {count} 항목",
+                "categoryLabel": "카테고리",
+                "categoryPlaceholder": "카테고리 선택",
+                "fileTitle": "파일 \"{name} “의 범주 관리",
+                "noCategoryTooltip": "이 파일에는 제거할 범주가 없습니다.",
+                "removeOption": "선택한 항목에서 범주 제거",
+                "removeSelectedItemsOption": "선택한 항목에서 범주 제거"
+            },
+            "manageFileCategories": "파일 범주 관리",
+            "moveError": "“{name}“을 (를) 이동할 수 없습니다.",
+            "moveSuccess": "\"{name}“가\"{folder} “로 이동되었습니다.",
+            "nameColumn": "이름",
+            "navigationHistory": {
+                "backHistoryLabel": "돌아가려면 클릭",
+                "forwardHistoryLabel": "다음 단계로 이동하려면 클릭"
+            },
+            "noAssignment": "양도 없음",
+            "organizationUnitColumn": "조직 단위",
+            "previewError": "\"{name}“을 (를) 열 수 없습니다.",
+            "relatedFolderHelpText": "이 폴더를 기존 주문, 견적, 반품 또는 기타 참조에 연결하여 추가 컨텍스트를 제공합니다.",
+            "relatedFolderLabel": "관련",
+            "relatedFolderPlaceholder": "기존 폴더 선택",
+            "relatedToColumn": "관련",
+            "relatedToFilter": "관련",
+            "renameError": "“{name}”의 이름을 바꿀 수 없습니다.",
+            "renameModal": {
+                "fileNameLabel": "파일 이름",
+                "fileNameTakenError": "같은 이름의 파일이 동일한 계층 수준에 이미 있습니다.",
+                "fileTitle": "파일 이름 변경 \"{name}”",
+                "folderNameLabel": "폴더 이름",
+                "folderNameTakenError": "같은 이름의 폴더가 동일한 계층 수준에 이미 있습니다.",
+                "folderTitle": "폴더 이름 변경 \"{name}”"
+            },
+            "renameSuccess": "\"{name}“는\"{newName} “로 이름이 변경되었습니다.",
+            "resetAllFilters": "모든 필터 초기화",
+            "searchPlaceholder": "검색",
+            "selectItem": "{name} 선택",
+            "selectedFiles": "{count} 선택한 파일 | {count} 선택한 파일",
+            "selectingItems": "항목 선택",
+            "settingsButtonLabel": "문서 포털 설정",
+            "sidebar": {
+                "closeLabel": "세부 정보 닫기",
+                "history": {
+                    "actions": {
+                        "document_create": "생성된 파일",
+                        "document_delete": "삭제된 파일",
+                        "document_download": "다운로드한 파일",
+                        "document_duplicate": "복제를 통해 생성됨",
+                        "document_update": "업데이트된 파일",
+                        "document_upload": "업로드한 파일",
+                        "folder_create": "생성된 폴더",
+                        "folder_delete": "삭제된 폴더",
+                        "folder_update": "업데이트된 폴더"
+                    },
+                    "afterLabel": "새 값:",
+                    "beforeLabel": "이전 값:",
+                    "changesLabel": "변경사항",
+                    "emptyStateDescription": "이 항목에 대한 작업이 여기에 표시됩니다.",
+                    "emptyStateHeadline": "아직 기록 없음",
+                    "fields": {
+                        "categoryId": "카테고리:",
+                        "createdBy": "만든 사람:",
+                        "documentFormat": "파일 형식:",
+                        "fileExtension": "파일 확장명:",
+                        "fileName": "파일 이름:",
+                        "folderId": "파일 이동:",
+                        "name": "폴더 이름:",
+                        "parentId": "폴더 이동:",
+                        "relatedFolderId": "관련 대상:"
+                    },
+                    "reasonLabel": "이유",
+                    "reasons": {
+                        "category_auto_assigned": "글로벌 오토메이션에 의해 지정",
+                        "category_deactivated_global": "글로벌 설정에서 카테고리가 비활성화됨",
+                        "category_deactivated_local": "로컬 설정에서 카테고리가 비활성화됨",
+                        "category_deactivated_reassigned_global": "글로벌 설정에서 카테고리가 비활성화되고 재할당되었습니다.",
+                        "category_deactivated_reassigned_local": "로컬 설정에서 카테고리 비활성화 및 재지정",
+                        "category_deleted_global": "글로벌 설정에서 카테고리가 삭제됨",
+                        "category_deleted_local": "로컬 설정에서 카테고리 삭제됨",
+                        "category_deleted_reassigned_global": "글로벌 설정에서 카테고리 삭제 및 재지정",
+                        "category_deleted_reassigned_local": "로컬 설정에서 카테고리 삭제 및 재지정",
+                        "category_name_conflict": "글로벌 범주 이름 충돌로 인해 범주 이름이 변경되었습니다.",
+                        "category_renamed_global": "글로벌 설정에서 카테고리 이름이 변경됨",
+                        "category_renamed_local": "로컬 설정에서 카테고리 이름이 변경됨",
+                        "file_name_conflict": "시스템 파일 이름 지정 충돌로 인해 파일 이름이 변경됨",
+                        "folder_created_global": "글로벌 설정에서 생성된 폴더",
+                        "folder_name_conflict": "글로벌 폴더 이름 지정 충돌로 인해 폴더 이름이 변경됨",
+                        "folder_released_global": "글로벌 폴더가 B2B 설정에서 삭제되었습니다.사용자 지정 파일 또는 하위 폴더가 포함되어 있으므로 이 문서 포털에 보존됩니다.",
+                        "folder_renamed_global": "글로벌 설정에서 폴더 이름이 변경됨"
+                    },
+                    "rootFolderLabel": "개요",
+                    "unassignedLabel": "양도 없음",
+                    "unknownActorLabel": "알 수 없음",
+                    "unknownReferenceLabel": "사용할 수 없는 참조"
+                },
+                "messageComposer": {
+                    "deliveryNotice": "메시지가 고객에게 즉시 전송됩니다.",
+                    "inputLabel": "메세지",
+                    "label": "메시지 작성기",
+                    "placeholder": "메시지 작성...",
+                    "sendError": "메시지를 보낼 수 없습니다.다시 시도하세요.",
+                    "sendLabel": "메시지 보내기"
+                },
+                "messages": {
+                    "emptyDescription": "이 항목에 대한 메시지가 여기에 표시됩니다.",
+                    "emptyHeadline": "아직 메시지 없음",
+                    "listLabel": "메시지",
+                    "seenError": "메시지를 읽은 상태로 표시할 수 없습니다.다시 열어서 다시 시도하세요.",
+                    "unreadLabel": "읽지 않은 메시지"
+                },
+                "metadata": {
+                    "additionalInformation": "추가 정보",
+                    "adminUserRecipients": "관리자 사용자 수신자",
+                    "customerUserRecipients": "고객 사용자 수신자",
+                    "fileInformation": "파일 정보",
+                    "folderInformation": "폴더 정보",
+                    "notificationRecipients": "알림 수신자",
+                    "opensInNewTab": "새 탭에서 열림",
+                    "order": "주문",
+                    "permissionDenied": "이 정보를 볼 권한이 없습니다.",
+                    "quote": "견적",
+                    "referenceUnavailable": "연결된 레코드는 더 이상 사용할 수 없습니다",
+                    "source": "소스"
+                },
+                "preview": {
+                    "openLabel": "{name} 열기 (새 탭에서 열리거나 파일 다운로드)",
+                    "unavailableLabel": "파일 미리 보기가 제공되지 않음"
+                },
+                "tabListLabel": "항목 세부 정보",
+                "tabs": {
+                    "common": "정보",
+                    "history": "역사",
+                    "messages": "메시지"
+                }
+            },
+            "sync": {
+                "available": "새 문서나 업데이트된 문서를 사용할 수 있습니다.",
+                "backToOverview": "개요로 돌아가기",
+                "checking": "업데이트 확인 중...",
+                "current": "모든 문서는 최신 상태입니다.",
+                "error": "업데이트를 확인할 수 없습니다.다시 시도해 주세요.",
+                "folder-gone": "이 폴더는 삭제되었습니다.",
+                "refresh": "새로 고침",
+                "refreshing": "문서 업데이트 중...",
+                "retry": "다시 시도하세요",
+                "success": "문서가 성공적으로 업데이트되었습니다."
+            },
+            "systemDocumentCannotMove": "시스템 파일은 이동할 수 없습니다",
+            "systemFileDeleteTooltip": "시스템 파일은 삭제할 수 없습니다.",
+            "systemFileDuplicateTooltip": "시스템 파일은 복제할 수 없습니다.",
+            "systemFileRenameTooltip": "시스템 파일은 이름을 바꿀 수 없습니다",
+            "systemFolderCannotMove": "시스템 폴더는 이동할 수 없습니다.",
+            "systemFolderDeleteTooltip": "시스템 폴더는 삭제할 수 없습니다.",
+            "systemFolderTooltip": "시스템 폴더의 이름을 바꿀 수 없습니다.",
+            "tabLabel": "문서 포털",
+            "toggleItem": "확장 또는 축소 {name}",
+            "treeTable": {
+                "general": {
+                    "treeHeadline": "문서"
+                }
+            },
+            "uploadDocument": "파일 업로드",
+            "uploadModal": {
+                "categoryLabel": "카테고리",
+                "categoryPlaceholder": "카테고리 선택...",
+                "createError": "“{name}”가 업로드되었지만 문서 포털에 추가할 수 없습니다.",
+                "documentUploadLabel": "문서 업로드",
+                "duplicateCheckError": "파일 이름을 확인할 수 없습니다.다시 시도하세요.",
+                "duplicateNameError": "이름이 \"{name}“인 파일이 이미 있습니다.파일 이름을 바꾸고 다시 시도하세요.",
+                "fileExtensionPlaceholder": "jpg",
+                "fileFormatHelpText": "파일 형식은 업로드된 파일의 확장자를 기반으로 감지됩니다.감지된 형식이 잘못된 경우에도 수동으로 변경할 수 있습니다.",
+                "fileFormatLabel": "파일 형식",
+                "fileFormatPlaceholder": "파일 형식 선택...",
+                "fileNameDuplicate": "이름이 \"{name}“인 파일이 이 폴더에 이미 있습니다.",
+                "fileNameLabel": "파일 이름",
+                "fileSizeError": "파일 크기는 {limit} 를 초과할 수 없습니다.",
+                "fileTypeError": "지원되지 않는 파일 형식입니다.다음 파일 형식 중 하나를 업로드하세요: {types}.",
+                "maxFileSizeHint": "최대 파일 크기는 {limit} 입니다.",
+                "notifications": {
+                    "adminRecipientsLabel": "관리자 사용자 수신자",
+                    "customerRecipientsLabel": "고객 사용자 수신자",
+                    "enableHelpText": "문서를 업로드한 사용자는 항상 이메일 알림을 받게 됩니다.",
+                    "enableLabel": "알림 활성화",
+                    "recipientsLoadError": "고객 수신자를 로드할 수 없습니다.알림을 껐다가 다시 켜서 다시 시도하세요.",
+                    "recipientsPlaceholder": "사용자 선택"
+                },
+                "relatedToHelpText": "문서를 주문 또는 견적 폴더에 연결합니다.현재 보고 있는 폴더에 보관된 상태로 유지됩니다.",
+                "relatedToLabel": "관련",
+                "relatedToPlaceholder": "주문, 견적 또는 반품 선택…",
+                "submit": "업로드",
+                "title": "파일 업로드",
+                "uploadError": "파일 업로드를 시작할 수 없습니다.",
+                "uploadFailedError": "“{name}“를 업로드할 수 없습니다",
+                "urlLabel": "URL"
+            },
+            "uploadOptionsLabel": "업로드 옵션 보기",
+            "uploadRefreshError": "파일이 업로드되었지만 세부 정보 또는 목록을 새로 고칠 수 없습니다.페이지를 새로고침하여 다시 시도하세요.",
+            "uploadSuccess": "파일 업로드",
+            "valueColumn": "가치",
+            "zugferdEmbeddedPdf": "추크페르트 PDF",
+            "zugferdXml": "주그퍼드 XML"
+        },
         "employee": {
             "assign": {
                 "clearSearch": "검색 지우기",
@@ -1648,6 +2135,7 @@
             "labelSalesChannelInvitation": "초대에 사용된 판매 채널",
             "labelStatus": "상태",
             "notification": {
+                "companyLoadFailed": "회사를 로드할 수 없습니다.",
                 "existingEmployeeEmail": "이메일 주소는 이미 사용 중입니다.",
                 "inviteFailedMessage": "초대를 보낼 수 없습니다.",
                 "inviteSuccessMessage": "초대장이 발송되었습니다.",
@@ -1749,9 +2237,13 @@
                     "title": "사용 권한",
                     "tooltipDependenciesTitle": "허가는 다음 사항에 따라 달라집니다.",
                     "tree": {
+                        "groupHelpTexts": {
+                            "document_portal": "이 역할을 가진 사용자는 문서 포털 내에서만 직원 및 조직 단위, 주문, 반품 및 견적에 대한 정보를 볼 수 있습니다."
+                        },
                         "groups": {
                             "approval_rule": "승인 규칙 관리",
                             "budget": "예산 관리",
+                            "document_portal": "문서 포털",
                             "employee": "직원 관리",
                             "order": "주문",
                             "organization_unit": "조직 단위",
@@ -1784,6 +2276,11 @@
                                 "read": {
                                     "all": "전체 예산 보기"
                                 }
+                            },
+                            "document_portal": {
+                                "create": "항목 업로드 및 생성",
+                                "delete": "항목 삭제",
+                                "update": "항목 편집"
                             },
                             "employee": {
                                 "create": "직원 생성 가능",
@@ -1827,6 +2324,7 @@
                             "pending_order": {
                                 "approve_decline": "보류 중인 주문 승인/거절 가능",
                                 "approve_decline_all": "보류 중인 모든 주문을 승인/거부 가능",
+                                "edit_items": "보류 중인 주문의 항목 편집",
                                 "read_all": "보류 중인 모든 주문을 볼 수 있습니다"
                             },
                             "quote": {
@@ -1841,6 +2339,9 @@
                                 "request": "견적 요청 가능",
                                 "request_change": "견적 변경 요청 가능",
                                 "request_line_item_price": "견적 품목 가격 변경 요청"
+                            },
+                            "return": {
+                                "manage": "반품 관리"
                             },
                             "role": {
                                 "create": "역할 생성 가능",
@@ -1949,11 +2450,13 @@
             "accepted": "수락됨",
             "adminRequested": "관리자 요청",
             "approved": "승인됨",
+            "available": "이용 가능",
             "budgetManagement": "예산 관리",
             "budgetNotification": "예산 알림",
             "changeRequest": "변경 요청",
             "created": "생성됨",
             "declined": "거절",
+            "documentPortal": "문서 포털",
             "done": "완료",
             "draft": "초안",
             "draftCreated": "초안 작성됨",
@@ -1961,6 +2464,9 @@
             "expired": "만료됨",
             "inReview": "검토 중",
             "invite": "초대하기",
+            "label": "배송 라벨",
+            "lineItemsChanged": "수정된 항목",
+            "notification": "알림",
             "open": "열기",
             "orderApproval": "주문 승인",
             "orderReturn": "주문 반품",
@@ -2048,6 +2554,7 @@
     },
     "sw-flow-custom-event": {
         "flow-list": {
+            "document_portal_notification": "문서 포털: 알림",
             "employee_invite": "B2B 신입 사원이 초대되었습니다",
             "employee_recovery_request": "직원이 새 비밀번호를 요청함",
             "employee_status_changed": "B2B 직원 상태 변경",
@@ -2267,6 +2774,7 @@
             "emptyStateTiersTitle": "볼륨 가격 책정 계층이 구성되지 않음",
             "errorActionAmountRequired": "조치 금액 필드는 필수입니다.",
             "errorCompanyAssignmentsRequired": "“비즈니스 고객”을 선택한 경우 하나 이상의 회사 지정이 필요합니다.",
+            "errorCustomerGroupsRequired": "“고객 그룹”을 선택한 경우 고객 그룹이 하나 이상 필요합니다.",
             "errorDiscountTypeRequired": "할인 유형 필드는 필수입니다.",
             "errorLoadingEntity": "개별 가격 책정 규칙을 로드하는 동안 오류가 발생했습니다.",
             "errorNameRequired": "이름 필드는 필수입니다.",
@@ -2277,6 +2785,7 @@
             "errorValidFromRequired": "유효 범위가 활성화된 경우 “유효 기간” 날짜가 필요합니다.",
             "errorValidUntilRequired": "유효 범위가 활성화된 경우 “유효 기한” 날짜가 필요합니다.",
             "helpTextApplyToAllProducts": "활성화하면 이 가격 책정 규칙이 모든 제품에 적용됩니다.그렇지 않으면 구성된 제품 필터가 적용됩니다.",
+            "helpTextAssignedCustomerGroups": "선택한 고객 그룹의 고객만 조정된 가격을 받게 됩니다.",
             "helpTextAssignedCustomers": "선택한 대상의 사용자만 조정된 가격을 받게 됩니다.",
             "helpTextAssignedTags": "선택한 태그를 가진 사용자만 조정된 가격을 받게 됩니다.",
             "helpTextCanBeCombined": "활성화된 경우 이 가격 책정 규칙을 다른 개별 가격 책정 규칙과 함께 적용할 수 있습니다.",
@@ -2292,6 +2801,7 @@
             "labelApplyToAllProducts": "모든 제품에 적용",
             "labelCanBeCombined": "다른 모든 개별 가격 책정 규칙과 함께 사용할 수 있습니다.",
             "labelCombinationMode": "콤비네이션 모드",
+            "labelCustomerGroups": "고객 그룹",
             "labelCustomers": "고객",
             "labelDescription": "설명",
             "labelDiscountType": "할인 유형",
@@ -2308,10 +2818,12 @@
             "messageSaveSuccess": "개별 가격이 저장되었습니다.",
             "messageValidationError": "모든 필수 필드를 정확하게 기입하십시오.",
             "optionBusinessCustomers": "회사 및 조직 단위",
+            "optionCustomerGroups": "고객 그룹",
             "optionCustomerTags": "태그",
             "placeholderActionAmount": "금액 입력...",
             "placeholderActionValue": "작업 값 입력...",
             "placeholderCombinationMode": "콤비네이션 모드 선택...",
+            "placeholderCustomerGroups": "고객 그룹 선택...",
             "placeholderCustomers": "고객 선택...",
             "placeholderDescription": "설명 입력...",
             "placeholderDiscountType": "할인 유형 선택...",
@@ -2323,6 +2835,7 @@
             "placeholderValidUntil": "날짜 선택...",
             "scopeAllOrgUnits": "모든 조직 단위 선택",
             "scopeWholeCompany": "회사 전체 선정",
+            "sectionTitleAssignedCustomerGroups": "지정된 고객 그룹",
             "sectionTitleAssignedCustomers": "배정된 회사 및 조직 단위",
             "sectionTitleAssignedTags": "지정된 태그",
             "tabConditions": "조건",
@@ -2338,6 +2851,10 @@
             "companyFilter": {
                 "label": "대상 고객 회사",
                 "placeholder": "고객사 선택..."
+            },
+            "customerGroupFilter": {
+                "label": "대상 고객 그룹",
+                "placeholder": "고객 그룹 선택..."
             },
             "nameFilter": {
                 "label": "이름",
@@ -2370,6 +2887,7 @@
             "gridHeaderName": "이름",
             "gridHeaderPriority": "우선 순위",
             "gridHeaderTargetCompany": "대상 고객 회사",
+            "gridHeaderTargetCustomerGroup": "대상 고객 그룹",
             "gridHeaderTargetTag": "대상 고객 태그",
             "gridHeaderValidFrom": "유효 기간",
             "gridHeaderValidUntil": "다음까지 유효",
@@ -2434,6 +2952,13 @@
                 "documentTypes": {
                     "partial_cancellation": "부분 취소"
                 }
+            }
+        },
+        "documentModal": {
+            "partialCancellation": {
+                "helpTextReturn": "부분 취소에는 해당 품목과 이 반품의 환불된 배송료만 포함됩니다.모든 취소 시에는 완료되거나 수락된 모든 반품과 주문에서 취소된 품목이 포함됩니다.",
+                "labelReturn": "귀환",
+                "optionAllCancellations": "모든 주문 취소"
             }
         }
     },
@@ -2633,6 +3158,9 @@
             "b2b_components_budget": {
                 "label": "예산 관리"
             },
+            "b2b_components_document_portal": {
+                "label": "문서 포털"
+            },
             "b2b_components_organization": {
                 "label": "조직 단위"
             },
@@ -2666,6 +3194,9 @@
             },
             "quote": {
                 "label": "견적 관리"
+            },
+            "return_management_settings": {
+                "label": "반품"
             },
             "spatial_scene": {
                 "label": "씬 에디터"
@@ -2833,6 +3364,13 @@
                 "order": {
                     "returnNumber": "반품 번호"
                 },
+                "order_return": {
+                    "customerNumber": "고객 번호",
+                    "email": "이메일 주소",
+                    "orderNumber": "주문 번호",
+                    "returnNumber": "반품 번호",
+                    "trackingCode": "추적 번호"
+                },
                 "quote": {
                     "company": "회사",
                     "customerNumber": "고객 번호",
@@ -2971,6 +3509,7 @@
             "messageEmptyDocument": "문서가 아직 추가되지 않았습니다.",
             "messageEmptyItem": "아직 추가된 항목이 없습니다.",
             "messageNoFoundItem": "항목을 찾을 수 없습니다",
+            "messageQuoteDeleted": "다른 사용자가 이 인용문을 삭제했습니다.저장하지 않은 변경 사항은 저장할 수 없습니다.",
             "messageQuoteOutdated": "이 견적은 다른 사용자가 방금 보냈습니다.페이지를 새로고침하여 최신 버전을 확인하세요.",
             "messageReopenSuccess": "쿼트 #{quoteNumber} 성공적으로 다시 열림",
             "messageResolved": "메시지 해결됨",
@@ -3274,6 +3813,12 @@
             "errorSpatialSceneDuplicated": "\"{name}\" 장면이 이미 추가되었습니다.",
             "spatialSceneLabel": "장면"
         },
+        "serviceBanner": {
+            "askAdministrator": "관리자에게 Shopware 서비스 설정에서 권한을 부여하도록 요청하십시오.",
+            "description": "이제 씬 에디터를 Shopware 서비스로 사용할 수 있습니다.새 버전으로 전환하려면 서비스에 필요한 권한을 부여하십시오.씬, 설정 및 구성이 자동으로 전달됩니다.",
+            "linkLabel": "샵웨어 서비스에서 권한 부여",
+            "title": "새 씬 에디터로 전환"
+        },
         "sidebar": {
             "base": {
                 "position": {
@@ -3567,6 +4112,11 @@
             "aisearchTab": "AI 코파일럿"
         }
     },
+    "sw-settings-b2b-components": {
+        "documentPortal": {
+            "tabLabel": "문서 포털"
+        }
+    },
     "sw-settings-basic-information": {
         "captcha": {
             "label": {
@@ -3590,6 +4140,7 @@
         "registration": {
             "activateCheckbox": {
                 "budget_management_activate_feature": "B2B 구성 요소 예산 관리 활성화",
+                "document_portal_activate_feature": "B2B 구성 요소 문서 포털 활성화",
                 "employee_management_activate_feature": "B2B 구성 요소 직원 관리 활성화",
                 "order_approval_activate_feature": "B2B 구성 요소 주문 승인 활성화",
                 "organization_units_activate_feature": "B2B 구성 요소 조직 단위 활성화",
@@ -3600,6 +4151,7 @@
             "activateHelptext": {
                 "features": {
                     "budget_management_activate_feature": "예산 관리",
+                    "document_portal_activate_feature": "문서 포털",
                     "employee_management_activate_feature": "직원 관리",
                     "order_approval_activate_feature": "주문 승인",
                     "organization_units_activate_feature": "조직 단위",
@@ -3632,6 +4184,85 @@
         "typeHelpText": "모든 SSO 공급자가 사용 가능한 모든 프로토콜을 지원하는 것은 아닙니다.\n선택한 프로토콜이 원하는 SSO 공급자와 호환되는지 미리 확인하세요.",
         "typeLabel": "프로토콜",
         "typePlaceholder": "프로토콜 선택..."
+    },
+    "sw-settings-return-management": {
+        "general": {
+            "title": "반품"
+        },
+        "notification": {
+            "eligibilityRuleNotFound": "선택한 반품 자격 규칙이 더 이상 존재하지 않습니다.셀프 서비스 반품이 활성화된 모든 판매 채널에 대해 규칙을 선택하십시오.",
+            "eligibilityRuleNotFoundForSalesChannel": "판매 채널 \"{salesChannel}“에 대해 선택한 반품 자격 규칙이 더 이상 존재하지 않습니다.다른 규칙을 선택하세요.",
+            "eligibilityRuleRequired": "셀프 서비스 반품이 활성화된 모든 판매 채널에 대해 반품 자격 규칙을 선택합니다.",
+            "eligibilityRuleRequiredForSalesChannel": "판매 채널 \"{salesChannel}“에 대해 셀프 서비스 반품이 활성화되었지만 반품 자격 규칙이 선택되지 않았습니다.",
+            "saveSuccess": "반품 설정이 저장되었습니다."
+        },
+        "reasonsCard": {
+            "buttonAddReason": "반품 사유 추가",
+            "buttonRestoreInheritance": "상속 복원",
+            "columnActive": "액티브",
+            "columnPosition": "직책",
+            "columnReason": "이유",
+            "deleteModalText": "반품 사유 \"{reason}“를 정말로 삭제하시겠습니까?새 반품에는 더 이상 사용할 수 없습니다.이미 이 사유를 사용한 기존 반품은 영향을 받지 않습니다.",
+            "deleteModalTitle": "반품 사유 삭제",
+            "errorDuplicateReason": "이 이름의 반품 사유가 이미 있습니다.",
+            "helpTextActive": "활성 반품 사유가 고객에게 표시되며 새 반품을 위해 선택할 수 있습니다.사유를 비활성화해도 기존 반품에는 영향을 미치지 않습니다.",
+            "messageDeleteError": "반품 사유를 삭제할 수 없습니다.",
+            "messageRestoreError": "상속된 반환 사유를 복원할 수 없습니다.",
+            "messageSaveError": "반품 사유를 저장할 수 없습니다.",
+            "placeholderReason": "이유 입력...",
+            "restoreModalText": "정말로 상속을 복원하시겠습니까?이 판매 채널의 반품 사유에 대한 사용자 지정 변경 사항은 모두 삭제되고 상속된 설정으로 대체됩니다.",
+            "restoreModalTitle": "상속된 반품 사유 복원",
+            "subtitle": "고객이 반품을 요청할 때 개별 상품에 대해 선택할 수 있는 이유를 정의합니다.",
+            "title": "반품 사유",
+            "tooltipAddReasonSystemLanguage": "새 반품 사유는 시스템 기본 언어로만 추가할 수 있습니다."
+        },
+        "returnableProductsCard": {
+            "addModalTitle": "반품 제한 추가",
+            "buttonAddRestriction": "제한 추가",
+            "buttonRestoreInheritance": "상속 복원",
+            "columnPosition": "직책",
+            "columnPriority": "우선순위",
+            "columnProductStream": "다이나믹 제품 그룹",
+            "columnReason": "제한 사유",
+            "deleteModalText": "{productStream}반품 제한을 정말로 삭제하시겠습니까?이 그룹의 제품이 위의 반품 가능 제품에 포함된 경우 다시 반품 가능 상태가 됩니다.기존 반품은 영향을 받지 않습니다.",
+            "deleteModalTitle": "반품 제한 삭제",
+            "editModalTitle": "{productStream} 편집 제한",
+            "emptyStateRestrictions": "아직 반품 제한 없음",
+            "helpTextMode": "고객이 셀프 서비스를 통해 반품할 수 있는 상품을 선택하세요.관리자는 여전히 모든 제품을 수동으로 반품할 수 있습니다.",
+            "helpTextReason": "이유를 제공하지 않으면 고객에게 “이 아이템은 반품할 수 없습니다.” 라는 일반 메시지가 표시됩니다.",
+            "helpTextRestrictions": "제한 사항은 위의 반품 가능 상품 선택보다 우선합니다.제품이 여러 그룹과 일치하는 경우 우선 순위가 높은 그룹이 이유를 제공합니다.",
+            "hintReason": "상품을 반품할 수 없는 경우 고객에게 표시됩니다.",
+            "labelMode": "고객이 반품할 수 있는 제품은 무엇입니까?",
+            "labelModeAll": "모든 제품",
+            "labelModeProductStreams": "선택된 동적 제품 그룹의 제품만",
+            "labelProductStreams": "동적 제품 그룹",
+            "labelReason": "제한 사유",
+            "labelRestrictionProductStream": "동적 제품 그룹",
+            "messageDeleteError": "반품 제한을 삭제할 수 없습니다.",
+            "messageRestoreError": "상속된 반품 가능 제품은 복원할 수 없습니다.",
+            "messageSaveAllSalesChannelsFirst": "상속을 제거하기 전에 모든 판매 채널의 변경 사항을 저장하십시오.",
+            "messageSaveError": "반품 가능한 제품을 저장할 수 없습니다.",
+            "placeholderProductStreams": "동적 제품 그룹 선택",
+            "placeholderReason": "예: 위생용품은 건강상의 이유로 반품할 수 없습니다",
+            "placeholderRestrictionProductStream": "동적 제품 그룹 선택",
+            "restoreModalText": "정말로 상속을 복원하시겠습니까?이 판매 채널의 반품 가능 제품에 대한 모든 사용자 지정 변경 사항은 삭제되고 상속된 설정으로 대체됩니다.",
+            "restoreModalTitle": "상속된 반품 가능 제품 복원",
+            "subtitleRestrictions": "반품할 수 없는 제품 그룹을 정의하고 고객에게 이유를 제시하십시오.",
+            "textNoReason": "이유 없음, 일반 메시지가 표시됩니다.",
+            "title": "반품 가능 제품",
+            "titleRestrictions": "반품 제한",
+            "tooltipAddRestrictionInherited": "제한 사항은 모든 판매 채널에서 상속됩니다.상속을 제거하여 이 판매 채널에 제한을 추가하십시오.",
+            "tooltipAddRestrictionSystemLanguage": "새 반품 제한은 시스템 기본 언어로만 추가할 수 있습니다.",
+            "tooltipAlreadyRestricted": "이미 제한으로 추가됨"
+        },
+        "settingsCard": {
+            "helpTextEnabled": "활성화하면 고객이 스토어프론트에서 반품을 요청할 수 있습니다.반품은 언제든지 관리부에서 수동으로 생성할 수 있습니다.",
+            "hintEligibilityRule": "선택한 규칙에 따라 고객이 Storefront에서 반품을 요청할 수 있는 시기가 결정됩니다.",
+            "labelEligibilityRule": "반품 자격 규칙",
+            "labelEnabled": "고객이 반품을 요청할 수 있도록 허용",
+            "placeholderEligibilityRule": "규칙 선택...",
+            "title": "셀프서비스 반품"
+        }
     },
     "sw-settings-search": {
         "notification": {
@@ -3848,6 +4479,8 @@
     "swag-b2b-features": {
         "budgetManagementDescription": "고객은 예산 한도를 정의하고 관리하여 조직 단위의 지출을 보다 효과적으로 관리할 수 있습니다.",
         "budgetManagementName": "예산",
+        "documentPortalDescription": "고객은 하나의 셀프 서비스 포털에서 회사 문서에 액세스하고, 업로드하고, 다운로드하고, 협업할 수 있습니다.",
+        "documentPortalName": "문서 포털",
         "employeeManagementDescription": "고객은 역할과 권한이 있는 직원 계정을 만들어 개별 주문 프로세스를 실현할 수 있습니다.",
         "employeeManagementName": "직원 관리",
         "globalDefaults": {
@@ -3855,7 +4488,8 @@
             "description": "새로 생성된 상용 고객에 대해 기본적으로 활성화해야 하는 B2B 구성 요소를 선택합니다.고객 생성 후 변경한 사항은 해당 회사 설정에서 관리해야 합니다.",
             "emptyStateTitle": "사용 가능한 B2B 구성 요소 없음",
             "loadErrorTitle": "B2B 구성 요소를 로드할 수 없습니다.",
-            "saveSuccess": "기본 B2B 구성 요소가 성공적으로 저장되었습니다."
+            "saveSuccess": "기본 B2B 구성 요소가 성공적으로 저장되었습니다.",
+            "tabLabel": "기본 B2B 컴포넌트"
         },
         "individualPricingDescription": "B2B 고객을 위한 개별 가격 책정 규칙을 관리합니다.",
         "individualPricingName": "개별 가격",
@@ -3873,6 +4507,7 @@
             "activateHelpText": {
                 "features": {
                     "BUDGET_MANAGEMENT": "예산 관리",
+                    "DOCUMENT_PORTAL": "문서 포털",
                     "EMPLOYEE_MANAGEMENT": "직원 관리",
                     "ORDER_APPROVAL": "주문 승인",
                     "ORGANIZATION_UNITS": "조직 단위",
@@ -3968,50 +4603,183 @@
     "swag-return-management": {
         "changeStateModal": {
             "buttonUpdateStatus": "업데이트",
+            "cancel": {
+                "button": "반품 취소",
+                "description": "정말로 반품 {returnNumber}취소하시겠습니까?모든 환불 가격은 자동으로 {price}로 설정됩니다.이 반품에 포함된 모든 품목은 “취소됨”으로 설정되고 원래 주문 품목 상태는 이전 상태로 복원됩니다.",
+                "descriptionWithoutRestore": "정말로 반품 {returnNumber}취소하시겠습니까?모든 환불 가격은 자동으로 {price}로 설정됩니다.이 반품에 포함된 모든 품목은 “취소됨”으로 설정됩니다.",
+                "title": "반품 취소"
+            },
+            "decline": {
+                "button": "거절",
+                "description": "정말로 반품 {returnNumber}거절 하시겠습니까?모든 환불 가격은 자동으로 {price}로 설정됩니다.이 반품에 포함된 모든 품목은 “거부됨”으로 설정되고 원래 주문 품목 상태는 이전 상태로 복원됩니다.",
+                "descriptionWithoutRestore": "정말로 반품 {returnNumber}거절 하시겠습니까?모든 환불 가격은 자동으로 {price}로 설정됩니다.이 반품에 포함된 모든 품목은 “거부됨”으로 설정됩니다.",
+                "title": "거절 수익률"
+            },
             "description": "이번 복귀 상태를 {state}로 변경하시겠습니까?",
+            "finalize": {
+                "button": "마무리",
+                "description": "초안을 완료하면 Storefront에서 고객이 반품할 수 있습니다.",
+                "title": "초안 작성 및 고객에게 전송"
+            },
+            "restoreHint": {
+                "action": "확인 후 주문의 일반 탭을 열고 “아이템 상태 설정”을 사용하여 아이템을 미결 또는 배송됨으로 다시 설정합니다.",
+                "reason": "이 반품 품목의 이전 상태는 저장되지 않았으므로 자동으로 복원할 수 없습니다."
+            },
+            "restoreQuantities": "향후 반품을 위해 반품된 수량을 복원합니다.",
             "title": "상태 변경"
         },
+        "condition": {
+            "daysSinceStatus": {
+                "statePlaceholder": "반품 상태"
+            }
+        },
         "deleteLineItemModal": {
-            "description": "이 품목은 이미 반품 품목에 추가되었습니다.주문 및 반품에서 해당 품목을 정말로 삭제하시겠습니까?| 이러한 품목은 이미 반품 품목에 추가되었습니다.주문 및 반품에서 해당 품목을 정말로 삭제하시겠습니까?"
+            "buttonDelete": "항목 삭제 | 항목 삭제",
+            "description": "이 품목은 이미 반품 품목에 추가되었습니다.주문 및 반품에서 해당 품목을 정말로 삭제하시겠습니까?| 이러한 품목은 이미 반품 품목에 추가되었습니다.주문 및 반품에서 해당 품목을 정말로 삭제하시겠습니까?",
+            "title": "항목 삭제 | 항목 삭제"
         },
         "deleteReturnItemModal": {
-            "description": "이 품목을 반품에서 정말로 제거하시겠습니까?| 반품에서 이러한 품목을 정말로 제거하시겠습니까?"
+            "description": "이 품목을 반품에서 정말로 제거하시겠습니까?| 반품에서 이러한 품목을 정말로 제거하시겠습니까?",
+            "quantitiesRestored": "원래 주문의 아이템 상태가 복원되며 반품 수량은 향후 반품에 사용할 수 있습니다.",
+            "title": "반품 품목 제거 | 반품 품목 제거"
         },
         "deleteReturnModal": {
             "confirmation": "이 반품 (#{returnNumber}) 을 정말로 삭제하시겠습니까?",
-            "warning": "항목의 상태는 업데이트되지 않습니다.<br>이 작업은 수동으로 수행해야 합니다."
+            "quantitiesRestored": "반품 수량은 자동으로 복원되며 향후 반품에 사용할 수 있습니다.",
+            "title": "반품 삭제"
         },
         "detail": {
-            "buttonReturnItems": "반품 품목",
+            "buttonCreateReturn": "반품 생성",
             "buttonSetStatus": "상태 설정",
             "contextMenuSetStatus": "상태 설정",
             "messageErrorCreateReturnModal": "반품에 속하지 않거나 상태가 취소됨, 반품됨 또는 부분 반품됨이 아닌 실제 제품 및 사용자 지정 품목만 반품에 추가할 수 있습니다.",
             "messageErrorSetStatusModal": "제품 항목 또는 사용자 지정 항목만 상태를 설정할 수 있습니다.",
-            "tooltipChangeItemStatusManually": "이 품목이 현재 주문 반품에 존재하지 않거나 주문 반품에서 이미 제거되었습니다. 상태 (개설 또는 배송) 를 수동으로 업데이트하십시오."
+            "tooltipChangeItemStatusManually": "이 품목이 현재 주문 반품에 존재하지 않거나 주문 반품에서 이미 제거되었습니다. 상태 (개설 또는 배송) 를 수동으로 업데이트하십시오.",
+            "tooltipDeleteLineItemInReturn": "이 품목은 반품의 일부이며 삭제할 수 없습니다.먼저 반품에서 제거하십시오.",
+            "tooltipDeleteSelectedItemsInReturn": "일부 선택된 품목은 반품에 포함되며 삭제할 수 없습니다.먼저 반품에서 해당 항목을 제거하십시오.",
+            "tooltipReturnInProgress": "이 주문에 대한 반품이 이미 진행 중입니다."
         },
         "documentConfig": {
             "helpTextPartialCancellation": "인보이스가 없으면 부분 취소 인보이스를 생성할 수 없습니다."
         },
+        "filters": {
+            "amountTotalFilter": {
+                "label": "총 환급액"
+            },
+            "customerNumberFilter": {
+                "label": "고객 번호",
+                "placeholder": "고객 번호 입력..."
+            },
+            "returnCreatedAtFilter": {
+                "label": "에서 생성됨"
+            },
+            "returnNumberFilter": {
+                "label": "반품 번호",
+                "placeholder": "반품 번호 입력..."
+            },
+            "salesChannelFilter": {
+                "label": "판매 채널",
+                "placeholder": "판매 채널 선택..."
+            },
+            "stateFilter": {
+                "label": "반품 상태",
+                "placeholder": "반품 상태 선택..."
+            }
+        },
+        "general": {
+            "mainMenuItemGeneral": "반품",
+            "placeholderSearchBar": "모든 반품 검색..."
+        },
+        "itemDetailModal": {
+            "discountScope": {
+                "cart": "장바구니 할인",
+                "delivery": "배송 비용 할인",
+                "set": "세트 할인",
+                "setgroup": "세트 그룹 할인"
+            },
+            "errorItemNotAvailable": "이 제품은 더 이상 반품할 수 없습니다.반품에서 제거하십시오.",
+            "errorQuantityExceeded": "반품 수량을 {quantity} 이하로 줄이십시오.",
+            "hintAvailableQuantity": "반품 가능: {quantity}",
+            "hintReasonDeleted": "이 이유는 삭제되었으며 더 이상 선택할 수 없습니다.",
+            "hintRefundAmountExceeded": "환불 금액이 계산된 환불 금액을 초과합니다.",
+            "labelCalculatedRefundAmount": "계산된 환불 금액",
+            "labelDiscount": "할인 \"{name}\" {value}",
+            "labelDiscountWithoutValue": "할인 \"{name}”",
+            "labelDiscountsFromOrder": "최초 주문 시 할인",
+            "labelReason": "반품 사유",
+            "labelRefundAmount": "환불 금액",
+            "placeholderReason": "반품 사유 선택",
+            "title": "반품 품목 편집 {name}"
+        },
+        "list": {
+            "columnCustomerCompany": "회사",
+            "columnCustomerName": "고객 이름",
+            "columnReturnAmountTotal": "총 환급액",
+            "columnReturnCreatedAt": "에서 생성됨",
+            "columnReturnNumber": "반품 번호",
+            "columnReturnOrder": "주문 번호",
+            "columnReturnStatus": "반품 상태",
+            "columnSalesChannel": "판매 채널",
+            "messageEmpty": {
+                "description": "고객 또는 관리자가 생성한 반품은 여기에 표시됩니다.",
+                "title": "아직 반품 없음"
+            },
+            "textBulkDeleteConfirm": "정말로 이 반품을 삭제하시겠습니까?이 반품을 삭제해도 원래 주문의 아이템 상태는 업데이트되지 않습니다.수동으로 조정해야 할 수도 있습니다. | 이 {count} 반품을 정말로 삭제하시겠습니까?이러한 반품을 삭제해도 원래 주문의 품목 상태는 업데이트되지 않습니다.수동으로 조정해야 할 수도 있습니다.",
+            "textDeleteConfirm": "반품 {orderReturnNumber}을 정말로 삭제하시겠습니까?이 반품을 삭제해도 원래 주문의 품목 상태는 업데이트되지 않습니다.수동으로 조정해야 할 수도 있습니다.",
+            "textReturns": "반품",
+            "titleSidebarItemRefresh": "새로 고침"
+        },
         "notification": {
+            "labelErrorItemStateChange": "항목이 저장되었지만 상태를 변경할 수 없습니다. {message}",
+            "labelErrorItemStateChangeWithoutReason": "항목이 저장되었지만 상태를 변경할 수 없습니다.",
             "labelErrorNoAction": "상태가 변경되지 않았습니다.",
+            "labelErrorRestoreCheck": "항목 상태를 복원할 수 있는지 확인하는 동안 오류가 발생했습니다. {message}",
+            "labelErrorRestoreCheckWithoutReason": "항목 상태를 복원할 수 있는지 확인하는 동안 오류가 발생했습니다.",
             "labelErrorStateChange": "상태를 업데이트하는 동안 오류가 발생했습니다. ",
+            "labelErrorStateChangeWithoutReason": "상태를 업데이트하는 동안 오류가 발생했습니다.",
+            "labelErrorUpdateItem": "항목을 저장할 수 없습니다: {message}",
+            "labelErrorUpdateItemWithoutReason": "항목을 저장할 수 없습니다.",
             "labelErrorUpdateRefund": "환불 금액을 업데이트하는 중 오류가 발생했습니다.",
             "messageErrorLineItemQuantity": "주문한 아이템의 수량은 반품 수량보다 크거나 같아야 합니다. {returnQuantity}",
-            "requiredFields": "모든 필수 필드를 입력하십시오."
+            "messageErrorLoadReturnQuantities": "반품 수량을 로드할 수 없습니다.",
+            "messageErrorLoadReturnReasons": "반품 사유를 로드할 수 없습니다.",
+            "messageErrorLoadReturnStates": "반환 상태를 로드할 수 없습니다."
         },
         "openReturnDetails": {
             "fieldComment": "코멘트",
-            "fieldTotalAmount": "총 금액"
+            "fieldStatus": "상태"
+        },
+        "orderList": {
+            "columnLatestReturn": "최신 수익률",
+            "filterLatestReturn": "귀국 날짜"
         },
         "returnCard": {
+            "buttonFinalizeDraft": "초안 마무리",
             "excludedTax": "부가세 제외:",
             "generalTab": {
+                "headlineNotes": "메모 및 고객 정보",
                 "headlineOrderState": "반품 상태",
-                "items": "(항목 없음) | ({total} 항목) | ({total} 항목)",
-                "labelComment": "코멘트",
+                "headlineShipping": "배송",
+                "hintCustomerComment": "스토어프론트에서 고객에게 표시됩니다.",
+                "hintInternalComment": "관리부에서만 볼 수 있습니다.",
+                "labelCreatedAt": "에서 생성됨",
+                "labelCreatedBy": "만든 사람",
+                "labelCustomerComment": "추가 정보",
                 "labelGeneralInformation": "일반 정보",
-                "numberOfProducts": "제품 개수",
-                "placeholderComment": "의견 입력..."
+                "labelInternalComment": "내부 의견",
+                "labelLabelFormat": "배송 라벨 형식",
+                "labelReturnLabel": "배송 라벨",
+                "labelTotalItems": "반품된 총 품목",
+                "labelTotalRefund": "총 환급액",
+                "labelTrackingCode": "반품 추적 번호",
+                "optionLabelFormatFile": "파일",
+                "optionLabelFormatUrl": "URL",
+                "placeholderComment": "의견 입력...",
+                "placeholderCustomerComment": "고객을 위한 정보 추가...",
+                "placeholderInternalComment": "내부 의견 추가...",
+                "placeholderLabelUrl": "URL 입력...",
+                "placeholderTrackingCode": "추적 번호 입력...",
+                "tooltipStateSelectBlocked": "또 다른 반품이 이미 열려 있습니다.이 반품을 다시 열기 전에 해당 제품을 닫으십시오."
             },
             "labelReturnCreated": "{user}님이 {time} 에 작성한 신고서",
             "labelTitle": "반품 #{returnNumber}",
@@ -4028,29 +4796,32 @@
             "summaryLabelAmount": "합계",
             "summaryLabelAmountTotal": "부가세 포함 총액 환급",
             "summaryLabelAmountWithoutTaxes": "부가가치세를 제외한 총액 환급액",
-            "summaryLabelShippingCosts": "배송비 추가",
-            "summaryLabelTaxes": "플러스 {taxRate}% 부가세"
+            "summaryLabelItemsSubtotal": "항목 소계",
+            "summaryLabelRefundShippingCosts": "배송 비용 환불",
+            "summaryLabelTaxes": "플러스 {taxRate}% 부가세",
+            "tooltipFinalizeBlocked": "또 다른 반품이 이미 열려 있습니다.이 초안은 다른 반품이 마감될 때까지 확정될 수 없습니다.",
+            "tooltipFinalizeQuantitiesUnavailable": "일부 품목은 더 이상 반품할 수 없습니다.초안을 완성하기 전에 반품 수량을 조정하세요."
         },
         "returnFilter": {
             "label": "반품 상태",
             "placeholder": "반품 상태 선택..."
         },
         "returnItemGrid": {
-            "buttonSetStatus": "상태 설정",
-            "buttonUpdateRefund": "환불 업데이트",
+            "buttonAddItems": "항목 추가",
+            "buttonRemoveFromReturn": "반품에서 삭제",
+            "columnDiscounted": "할인됨",
             "columnPriceGross": "가격 (총)",
             "columnPriceNet": "프라이스 (순)",
             "columnPriceTaxFree": "요금 (소비세)",
             "columnProductName": "제품 이름",
             "columnQuantity": "수량",
+            "columnReason": "이유",
             "columnRefund": "환불",
             "columnStatus": "상태",
             "columnSubTotal": "소계",
             "columnTax": "통",
             "contextMenuDelete": "반품에서 제거",
             "contextMenuOpenReturnDetails": "항목 세부 정보 열기",
-            "contextMenuReturn": "반품 품목",
-            "contextMenuSetStatus": "상태 설정",
             "contextMenuShowProduct": "제품 표시",
             "discountWarning": {
                 "textCheckRefundAmount": "환불 금액을 확인하고 업데이트하세요",
@@ -4058,7 +4829,9 @@
                 "textOrderHasDiscount": "이 주문에는 프로모션 또는 크레딧 아이템이 있습니다."
             },
             "placeholderSearchBarItem": "항목 검색...",
-            "textNoItemFound": "항목을 찾을 수 없습니다",
+            "tooltipItemProcessed": "반품 또는 거부된 품목은 제거할 수 없습니다.",
+            "tooltipRemoveAllItems": "반품에는 최소 한 개의 품목이 필요합니다.대신 반품을 삭제하세요.",
+            "tooltipReturnClosed": "마감된 반품은 더 이상 변경할 수 없습니다.",
             "tooltipSuggestedPrice": "제품 환불 가격은 프로모션의 영향을 받습니다.<br>권장 가격: {price}"
         },
         "returnModal": {
@@ -4070,15 +4843,33 @@
             "columnReturnQuantity": "반품 수량",
             "includesShippingCosts": "배송비 포함",
             "messageErrorNoItemHasQuantity": "반품을 생성하려면 수량이 0보다 큰 품목이 1개 이상 있어야 합니다.",
+            "messageErrorReturnQuantity": "1과 선택한 각 아이템의 가용 수량 사이의 전체 반품 수량을 선택합니다.",
             "messagePreventAddItem": "이 품목은 이미 반품에 포함되었거나 상태가 취소됨, 반품됨 또는 부분 반품됨으로 표시됩니다.",
             "placeholderComment": "댓글 입력...",
-            "subtitle": "{user}님이 {time} 에 생성한 반품 #{returnNumber} ({state})",
             "title": "반품 품목",
-            "titleEmptyState": "허용되는 품목이 추가되지 않았습니다."
+            "titleAddItems": "항목 추가"
+        },
+        "selectReturnItemsModal": {
+            "columnAmount": "금액",
+            "columnAvailable": "반품 가능",
+            "columnProduct": "제품",
+            "columnUnitPrice": "단위 가격",
+            "labelReturnReason": "반품 사유",
+            "labelSelectAll": "모든 적격 품목 선택",
+            "placeholderReturnReason": "반품 사유 선택",
+            "title": "주문 {orderNumber} 에서 반품할 품목 선택",
+            "tooltipAlreadyInReturn": "이 항목은 이미 추가되었습니다.반품 개요에서 해당 항목을 편집하거나 반품에서 제거하십시오.",
+            "tooltipAlreadyReturned": "이 품목에 대해 반품할 수량이 남아 있지 않습니다.",
+            "tooltipCancelled": "이 품목은 취소되었으므로 반품할 수 없습니다."
+        },
+        "selfServiceAnnouncement": {
+            "buttonReviewSettings": "리뷰 설정",
+            "text": "반품 사유와 자격 설정을 검토하여 고객이 예상한 대로 반품이 이루어지는지 확인하십시오.",
+            "title": "새로운 반품 설정 사용 가능"
         },
         "setStatusModal": {
+            "buttonUpdateStatus": "업데이트 상태",
             "labelStatus": "상태",
-            "positions": "{quantity} 포지션",
             "title": "상태 설정 - 선택한 항목 없음 | 상태 설정 - {content} | 상태 설정 - {content} 위치"
         },
         "tabReturns": "반품"

@@ -11,6 +11,9 @@
         }
     },
     "commercial": {
+        "b2b": {
+            "backToCustomerDetails": "Detalii client"
+        },
         "checkout-sweetener": {
             "activateAiCopilot": "Activați mesajele de plată generate de AI Copilot",
             "availabilityRule": "Regulă de disponibilitate",
@@ -61,7 +64,8 @@
                     "labelPlans": "Planuri de abonament",
                     "placeholderPlans": "Selectați planurile de abonament...",
                     "title": "Abonamente"
-                }
+                },
+                "deleteWarning": "Ștergerea anulează abonamentul {count} la următoarea scadență, iar clientul primește e-mailul de anulare. | Ștergerea anulează abonamentele {count} la următoarea scadență și fiecare client primește e-mailul de anulare."
             },
             "settings": {
                 "activeLabel": "Activ",
@@ -302,7 +306,9 @@
         "businessEvents": {
             "budget_management_budget_notification": "Notificare bugetară",
             "checkout_order_return_created": "Returnarea comenzii creată",
+            "checkout_order_return_label_available": "Etichetă de expediere de retur disponibilă",
             "checkout_subscription_placed": "Abonament creat",
+            "order_approval_pending_order_line_items_changed": "Articole de comandă în așteptare modificate",
             "order_approval_pending_order_requested": "Comanda în așteptare solicitată",
             "quote_admin_requested": "Cotație solicitată de administrator",
             "quote_change_request": "Cerere de modificare a cotației",
@@ -312,9 +318,11 @@
             "state_enter_b2b_components_pending_order_state_declined": "Ordinul în așteptare refuzat",
             "state_enter_b2b_components_pending_order_state_ordered": "Comandă în așteptare comandată",
             "state_enter_order_return_state_cancelled": "Returnarea comenzii intră în starea anulată",
+            "state_enter_order_return_state_declined": "Returnarea intră în starea refuzată",
             "state_enter_order_return_state_done": "Returnarea comenzii intră în starea finalizată",
             "state_enter_order_return_state_in_progress": "Returnarea comenzii intră în stare în curs",
             "state_enter_order_return_state_open": "Returnarea comenzii intră în starea deschisă",
+            "state_enter_order_return_state_requested": "Returnarea introduce starea solicitată",
             "state_enter_quote_state_accepted": "Oferta intră în starea acceptată",
             "state_enter_quote_state_declined": "Cotația intră în starea refuzată",
             "state_enter_quote_state_draft": "Cotația intră în schița de stare",
@@ -328,9 +336,11 @@
             "state_enter_subscription_state_flagged_cancelled": "Abonamentul intră în starea semnalată pentru anulare",
             "state_enter_subscription_state_paused": "Abonamentul intră în starea întreruptă",
             "state_leave_order_return_state_cancelled": "Returnarea comenzii lasă statutul anulat",
+            "state_leave_order_return_state_declined": "Returnarea părăsește statutul refuzat",
             "state_leave_order_return_state_done": "Returnarea comenzii lasă starea finalizată",
             "state_leave_order_return_state_in_progress": "Returnarea comenzii lasă starea în curs",
             "state_leave_order_return_state_open": "Returnarea comenzii lasă starea deschisă",
+            "state_leave_order_return_state_requested": "Returnarea lasă statutul solicitat",
             "state_leave_quote_state_accepted": "Cotația lasă statutul acceptat",
             "state_leave_quote_state_declined": "Cotația lasă statutul refuzat",
             "state_leave_quote_state_draft": "Citatul lasă schița de stare",
@@ -353,13 +363,15 @@
             "bundle": "Pachet | Pachete",
             "bundle_item": "Obiect pachet | Articole pachet",
             "export_assistant": "Asistent export",
+            "order_return": "Retur | Returnări",
             "quote": "Citat | Citate",
             "quote_line_item": "Articol de linie de cotație | Elemente din linia de cotație",
             "search_assistant": "Copilot AI",
             "spatial_scene": "Scene",
             "subscription": "Abonament",
             "subscription_interval": "Intervalul abonamentului",
-            "subscription_plan": "Plan de abonament"
+            "subscription_plan": "Plan de abonament",
+            "system_config": "Configurarea sistemului | Configurarea sistemului"
         },
         "error-codes": {
             "ADVANCED_SEARCH_ACTION_NAME_DUPLICATED": "Acest nume a fost deja folosit într-o altă acțiune",
@@ -374,8 +386,27 @@
             "BUDGET_REVIEWER_ROLE_REQUIRED": "Acest câmp este obligatoriu atunci când este activată aprobarea comenzii.",
             "BUDGET_TRIGGER_VALUE_INVALID": "Vă rugăm să introduceți o valoare validă pentru acest tip de declanșare.",
             "BUDGET_TRIGGER_VALUE_REQUIRED": "Acest câmp este obligatoriu atunci când notificările sunt activate.",
+            "CANNOT_AGGREGATION_ORDER_RETURN": "Cifra de afaceri a clienților nu a putut fi calculată.",
+            "INVALID_RETURN_ITEM_STATES": "Starea elementelor selectate nu poate fi modificată.",
+            "ORDER_RETURN_NOT_FOUND": "Returnarea nu a putut fi găsită.",
+            "ORDER_RETURN__CUSTOMER_NOT_FOUND": "Clientul nu a putut fi găsit.",
+            "ORDER_RETURN__LINE_ITEM_IN_RETURN": "Acest articol face parte dintr-o returnare și nu poate fi schimbat.",
+            "ORDER_RETURN__LINE_ITEM_NOT_RETURNABLE": "Unul dintre articole nu poate fi returnat.",
+            "ORDER_RETURN__ORDER_LINE_ITEM_NOT_FOUND": "Unul dintre articolele comenzii nu a putut fi găsit.",
+            "ORDER_RETURN__ORDER_NOT_FOUND": "Comanda nu a putut fi găsită.",
+            "ORDER_RETURN__RETURN_ALREADY_ACTIVE": "Această comandă are deja o întoarcere deschisă.",
+            "ORDER_RETURN__RETURN_ALREADY_PROCESSED": "Această returnare este deja procesată și articolele sale nu mai pot fi eliberate.",
+            "ORDER_RETURN__RETURN_ITEMS_REQUIRED": "O returnare are nevoie de cel puțin un articol.",
+            "ORDER_RETURN__RETURN_ITEM_ALREADY_PROCESSED": "Articolele procesate nu mai pot fi eliminate din returnare.",
+            "ORDER_RETURN__RETURN_LINE_ITEM_NOT_FOUND": "Unul dintre articolele returnate nu a putut fi găsit.",
+            "ORDER_RETURN__RETURN_NOT_EDITABLE": "Returnările închise nu mai pot fi editate.",
+            "ORDER_RETURN__RETURN_QUANTITY_EXCEEDED": "Cantitatea returnată depășește cantitatea disponibilă pentru returnare.",
+            "ORDER_RETURN__RETURN_REASON_NOT_FOUND": "Motivul returnării selectat nu mai există.",
+            "ORDER_RETURN__RETURN_SNAPSHOTS_MISSING": "Această întoarcere a fost creată înainte ca stările articolelor să fie salvate, astfel încât articolele sale nu pot fi eliberate automat.",
+            "ORDER_RETURN__RETURN_TERMINAL": "Această întoarcere este deja închisă.",
             "ORGANIZATION_UNIT_FIELD_REQUIRED": "Acest câmp nu trebuie să fie gol.",
             "ORGANIZATION_UNIT_INVALID_EMAIL": "Introduceți o adresă de e-mail validă.",
+            "PARTIAL_CANCELLATION_NO_RETURNED_ITEMS": "Returul nu are articole returnate pentru o anulare parțială.",
             "SHOPPING_LIST_FIELD_REQUIRED": "Acest câmp nu trebuie să fie gol."
         },
         "sw-condition": {
@@ -383,11 +414,14 @@
                 "cartHasSubscriptionLineItemRule": "Elementul de linie este un abonament",
                 "lineItemIsBundleItemRule": "Elementul este un articol pachet",
                 "lineItemOfBundleRule": "Articol din pachetul selectat",
+                "orderReturnDaysSinceStatusRule": "Timpul de la starea de întoarcere",
+                "orderReturnStatusRule": "Starea returnării",
                 "subscriptionCartRule": "Coș de abonament",
                 "subscriptionIntervalRule": "Intervalul abonamentului",
                 "subscriptionPlanRule": "Plan de abonament"
             },
             "group": {
+                "return": "Întoarcerea",
                 "subscription": "Abonament"
             }
         },
@@ -888,6 +922,107 @@
             }
         }
     },
+    "sw-b2b-categories-management-card": {
+        "addPlaceholder": "Adaugă o categorie...",
+        "assignmentDocumentType": "Tip document: {type}",
+        "assignmentHelpText": "Categoriile de sistem sunt atribuite automat pe baza tipului de document și se aplică tuturor portalurilor de documente. Categoriile locale sunt atribuite manual.",
+        "assignmentManual": "Manual",
+        "assignmentsWarningDelete": "Această categorie este atribuită în prezent fișierului {count} . Puteți să o reasignați înainte de a șterge categoria. În caz contrar, această atribuire va fi eliminată. | Această categorie este atribuită în prezent fișierelor {count} . Puteți să le reasignați înainte de a șterge categoria. În caz contrar, aceste atribuții vor fi eliminate.",
+        "assignmentsWarningDisable": "Această categorie este atribuită în prezent fișierului {count} . Puteți să o reasignați înainte de a dezactiva categoria. În caz contrar, această atribuire va fi eliminată. | Această categorie este atribuită în prezent fișierelor {count} . Puteți să le reasignați înainte de a dezactiva categoria. În caz contrar, aceste atribuții vor fi eliminate.",
+        "autoRenamedTooltip": "Sufixul „(1)” a fost adăugat automat după crearea unei categorii globale cu același nume. Puteți redenumi manual categoria locală.",
+        "cardSubtitle": "Disponibil pentru toți clienții cu Portalul documentelor activat.",
+        "cardTitle": "Gestionarea categoriilor globale",
+        "columnAssignment": "Atribuire",
+        "columnCategory": "Categorie",
+        "columnCreatedAt": "Creat la",
+        "columnCreatedBy": "Creat de",
+        "columnFileAssignments": "Atribuții de fișiere",
+        "columnSource": "Sursa",
+        "columnUpdatedAt": "Ultima actualizare",
+        "createSuccess": "Categorie creată",
+        "createdByCustomer": "Client",
+        "createdBySystem": "Sistem",
+        "createdByUnknown": "Necunoscut",
+        "deleteError": "Categoria nu a putut fi ștearsă",
+        "deletePromptGlobal": "Sigur doriți să ștergeți categoria globală „{name}”? Această categorie este disponibilă în prezent pentru toți clienții care au activat Portalul documentelor. Ștergerea acesteia va elimina categoria din toate portalurile de documente și toate atribuirile de fișiere vor fi, de asemenea, eliminate.",
+        "deletePromptLocal": "Sigur doriți să ștergeți categoria „{name}”?",
+        "deleteSuccess": "Categoria eliminată",
+        "deleteTitle": "Ștergeți categoria",
+        "disable": "Dezactivați",
+        "disablePromptGlobal": "Sigur doriți să dezactivați categoria globală „{name}”? Această categorie este disponibilă în prezent tuturor clienților care au activat Portalul documentelor. Acesta va fi ascuns de toate portalurile clienților și toate atribuirile de fișiere vor fi eliminate.",
+        "disablePromptLocal": "Sigur doriți să dezactivați categoria „{name}”? Acesta va fi ascuns pentru acest client și nu mai poate fi atribuit fișierelor.",
+        "disableSuccess": "Categorie dezactivată",
+        "disableTitle": "Dezactivați categoria",
+        "documentTypes": {
+            "credit_note": "note de credit",
+            "delivery_note": "note de livrare",
+            "invoice": "factură",
+            "partial_cancellation": "anulare parțială",
+            "quotes": "a cita",
+            "storno": "factura de anulare"
+        },
+        "enableLabel": "Activați categoria",
+        "enableSuccess": "Categorie activată",
+        "globalDeleteTooltip": "Categoriile globale pot fi șterse numai în Setări globale",
+        "hiddenTooltipGlobal": "Această categorie este ascunsă pentru toți clienții. Descoperiți-l în meniul contextual pentru a-l face vizibil din nou.",
+        "hiddenTooltipLocal": "Această categorie este ascunsă pentru acest client. Descoperiți-l în meniul contextual pentru a-l face vizibil din nou.",
+        "loadError": "Categoriile nu au putut fi încărcate",
+        "nameExistsError": "O categorie cu acest nume există deja. Vă rugăm să alegeți un alt nume.",
+        "nameLabel": "Denumirea categoriei",
+        "namePlaceholder": "Introduceți un nume de categorie",
+        "reassignCategoryLabel": "Categorie",
+        "reassignCategoryPlaceholder": "Selectați o categorie",
+        "reassignFiles": "Reasignaţi fişierele",
+        "rename": "Redenumiți",
+        "renameSuccess": "Categoria redenumită",
+        "renameTitle": "Redenumiți categoria \"{name}”",
+        "saveError": "Categoria nu a putut fi salvată",
+        "sourceGlobal": "Globale",
+        "sourceLocal": "Local",
+        "sourceSystem": "Sistem",
+        "systemDeleteTooltip": "Categoriile de sistem nu pot fi șterse",
+        "systemDisableTooltip": "Categoriile de sistem nu pot fi dezactivate"
+    },
+    "sw-b2b-folders-management-card": {
+        "cardSubtitle": "Gestionați folderele pentru toate portalurile de documente. Modificările se aplică automat portalurilor existente și noi.",
+        "cardTitle": "Gestionați folderele globale",
+        "columnCreatedAt": "Creat la",
+        "columnCreatedBy": "Creat de",
+        "columnName": "Numele folderului",
+        "columnUpdatedAt": "Ultima actualizare",
+        "create": "Creați",
+        "createButton": "Creați un dosar nou",
+        "createDescription": "Acest dosar va fi adăugat la toate portalurile de documente existente și noi.",
+        "createSubfolder": "Creați un subfolder nou",
+        "createSubfolderDescription": "Acest subfolder va fi adăugat la toate portalurile de documente existente și noi.",
+        "createSubfolderTitle": "Creați un nou subfolder global",
+        "createSuccess": "Dosarul creat",
+        "createTitle": "Creați un nou folder global",
+        "deleteChildrenTooltip": "Ștergeți toate subfolderele înainte de a șterge folderul părinte.",
+        "deleteError": "Dosarul nu a putut fi șters",
+        "deletePrompt": "Sigur doriți să ștergeți acest folder global? Acesta va fi eliminat din toate portalurile de documente existente. Dosarele care conțin fișiere locale sau subfoldere vor deveni foldere locale și nu vor fi șterse.",
+        "deleteRestrictedError": "Acest dosar nu poate fi șters în timp ce conține subfoldere",
+        "deleteSuccess": "Dosarul șters",
+        "deleteTitle": "Ștergeți folderul global „{name}”?",
+        "emptyStateDescription": "Gestionați folderele globale aici.",
+        "emptyStateTitle": "Încă nu există foldere globale",
+        "loadError": "Folderele globale nu au putut fi încărcate",
+        "nameLabel": "Numele folderului",
+        "namePlaceholder": "Introduceți un nume de dosar...",
+        "nameReservedError": "Un dosar numit „{name}” nu poate fi creat la primul nivel de ierarhie.",
+        "nameTakenByFoldersError": "Un dosar numit „{name}” există deja la acest nivel în portalurile de documente existente.",
+        "nameTakenError": "Un dosar cu acest nume există deja la același nivel de ierarhie.",
+        "noResultsDescription": "Încercați un alt termen de căutare.",
+        "noResultsTitle": "Nu au fost găsite dosare",
+        "rename": "Redenumiți",
+        "renameDescription": "Numele folderului actualizat va fi utilizat în toate portalurile de documente existente și noi.",
+        "renameSuccess": "Dosarul redenumit",
+        "renameTitle": "Redenumiți folderul global „{name}”",
+        "renameWarning": "Aceasta va suprascrie numele folderului în toate portalurile de documente existente.",
+        "saveError": "Dosarul nu a putut fi salvat",
+        "searchPlaceholder": "Căutați foldere globale",
+        "toggleFolder": "Extindeți sau restrângeți folderul „{name}”"
+    },
     "sw-budget": {
         "detail": {
             "generalInformation": {
@@ -1175,10 +1310,15 @@
             },
             "toPlaceholder": "Introduceți valoarea finală..."
         },
-        "bundlePriceModal": {
+        "currencyDependentPricingModal": {
+            "columnDiscountedPrice": "Prețuri reduse (brut/net)",
+            "columnPrice": "Prețuri (brut/net)",
+            "title": "Prețuri dependente de monedă"
+        },
+        "currencyDependentValuesModal": {
             "currency": "Moneda",
-            "price": "Valoare",
-            "title": "Prețuri avansate"
+            "title": "Prețuri avansate",
+            "value": "Valoare"
         },
         "detail": {
             "bundleItems": {
@@ -1224,7 +1364,7 @@
                 "absoluteDiscountHint": "Reducerile absolute sunt limitate la valoarea pachetului, astfel încât prețurile articolelor nu pot scădea sub {currency}0.",
                 "addDiscount": "Adaugă reducere",
                 "conditionsTitle": "Condiții",
-                "currencyDependingPrices": "Valută în funcție de prețuri",
+                "currencyDependentPricing": "Valută în funcție de prețuri",
                 "discount": "Reducere",
                 "discountHigherThanBundleValue": "Reducerea configurată este mai mare decât valoarea pachetului curent. Doar {value} poate fi aplicat.",
                 "discountRules": "Reguli de reducere",
@@ -1484,6 +1624,7 @@
                 "error": {
                     "download": "A apărut o eroare la crearea fișierului de descărcare.",
                     "fetch-data": "A apărut o eroare la preluarea datelor entității.",
+                    "missing-privileges": "Permisiuni lipsă: {privileges}",
                     "read-data": "A apărut o eroare la citirea datelor entității: {error}",
                     "upload": "A apărut o eroare la încărcarea fișierului: {error}"
                 },
@@ -1580,6 +1721,352 @@
             "columnOrganizationUnit": "Unități de organizare",
             "columnOrganizationUnitEmpty": "Fără unitate"
         },
+        "documentPortal": {
+            "activityList": {
+                "loadingLabel": "Activități de încărcare…"
+            },
+            "archive": {
+                "cancel": "Anulează descărcarea",
+                "cancelMessage": "Sigur doriți să anulați pregătirea acestui fișier ZIP?",
+                "cancelTitle": "Anulați pregătirea ZIP?",
+                "download": "Descarca",
+                "preparing": "Pregătirea fișierului ZIP",
+                "ready": "Fișierul ZIP este gata"
+            },
+            "autoRenamedTooltip": "Sufixul „(1)” a fost adăugat automat după crearea unui folder global cu același nume. Puteți redenumi manual folderul local.",
+            "breadcrumb": {
+                "ariaLabel": "Navigarea în dosare",
+                "rootLabel": "Prezentare generală"
+            },
+            "bulkDownloadError": "Documentele selectate nu au putut fi descărcate.",
+            "categoryColumn": "Categorie",
+            "categoryDeassignSuccess": "Alocarea categoriei a fost eliminată",
+            "categoryFilter": "Categorie",
+            "categoryFilterPlaceholder": "Categorie",
+            "categoryManagementSubtitle": "Modificările sunt salvate automat și intră în vigoare imediat.",
+            "categoryManagementTitle": "Categorii Portal de documente",
+            "categoryReassignSuccess": "Categoria de fișiere actualizată",
+            "contextMenu": {
+                "createSubfolder": "Creați un subfolder nou",
+                "download": "Descarca",
+                "jumpToSource": "Sari la sursă",
+                "manageCategory": "Gestionați categoria",
+                "preview": "previzualizare",
+                "rename": "Redenumiți",
+                "showHistory": "Arată istoricul"
+            },
+            "createFolder": "Creați folderul",
+            "createFolderError": "Dosarul nu a putut fi creat",
+            "createFolderSuccess": "Dosarul creat",
+            "createFolderTitle": "Creați un dosar nou",
+            "createNewFolder": "Creați un dosar nou",
+            "createSubfolder": "Creați",
+            "createSubfolderSuccess": "Subfolder creat",
+            "createSubfolderTitle": "Creați un nou subfolder în „{name}”",
+            "createdAtColumn": "Creat la",
+            "createdByColumn": "Creat de",
+            "dateFilter": {
+                "currentMonth": "Luna curentă",
+                "currentYear": "Anul curent",
+                "last12Months": "Ultimele 12 luni",
+                "last3Months": "Ultimele 3 luni",
+                "last6Months": "Ultimele 6 luni",
+                "last7Days": "Ultimele 7 zile",
+                "lastYear": "Anul trecut",
+                "placeholder": "Selectați un interval de date",
+                "previousMonth": "Luna precedentă",
+                "today": "Astăzi",
+                "yesterday": "Ieri"
+            },
+            "deleteDocumentSuccess": "Fișier șters",
+            "deleteError": "„{name}” nu a putut fi șters",
+            "deleteFolderSuccess": "Dosarul șters",
+            "deleteModal": {
+                "fileDescription": "Sigur doriți să ștergeți „{name}”?",
+                "fileTitle": "Ștergeți documentul",
+                "folderDescription": "Sigur doriți să ștergeți folderul „{name}”? Aceasta va șterge, de asemenea, toate subfolderele și documentele conținute.",
+                "folderTitle": "Ștergeți dosarul"
+            },
+            "deselectItem": "Deselectați {name}",
+            "deselectingItems": "Deselectarea articolelor",
+            "downloadError": "„{name}” nu a putut fi descărcat",
+            "downloadSelected": "Descărcați selecția",
+            "duplicateError": "„{name}” nu a putut fi duplicat",
+            "duplicateSuccess": "Fișier duplicat",
+            "editModal": {
+                "categoryLabel": "Categorie",
+                "categoryPlaceholder": "Selectați o categorie...",
+                "fileFormatHelpText": "Formatul de fișier este detectat pe baza extensiei fișierului încărcat. Dacă formatul detectat este incorect, îl puteți modifica manual.",
+                "fileFormatLabel": "Formatul fişierului",
+                "fileFormatPlaceholder": "Selectați un format de fișier...",
+                "fileNameCheckError": "Numele fișierului nu a putut fi verificat. Încearcă din nou.",
+                "fileNameDuplicate": "Un fișier cu acest nume există deja la același nivel de ierarhie.",
+                "fileNameLabel": "Nume fisier",
+                "fileSaveSuccess": "Modificările fișierelor salvate",
+                "fileTitle": "Editați fișierul",
+                "folderNameLabel": "Numele folderului",
+                "folderSaveSuccess": "Modificările folderului salvate",
+                "folderTitle": "Editați folderul",
+                "invalidCategoryReference": "Categoria selectată nu mai este disponibilă. Selectați o altă categorie.",
+                "notifications": {
+                    "adminRecipientsLabel": "Destinatarii utilizatorilor de administrare",
+                    "customerRecipientsLabel": "Destinatarii utilizatorilor clientului",
+                    "enableHelpText": "Utilizatorul care încarcă documentul va primi întotdeauna o notificare prin e-mail.",
+                    "enableLabel": "Activați notificările",
+                    "recipientsLoadError": "Destinatarii clienților nu au putut fi încărcați. Încercați din nou mai târziu.",
+                    "recipientsPlaceholder": "Selectați utilizatorii"
+                },
+                "relatedToLabel": "Legat de",
+                "relatedToPlaceholder": "Selectați o comandă, o ofertă sau un retur…",
+                "saveError": "Modificările nu au putut fi salvate"
+            },
+            "emptyState": {
+                "noResultsDescription": "Editați filtrele sau termenii de căutare pentru a găsi rezultate.",
+                "noResultsHeadline": "Nu au fost găsite articole",
+                "searchInAllFolders": "Căutați în toate folderele"
+            },
+            "fileFormatColumn": "Formatul fişierului",
+            "fileFormatFilter": "Formatul fişierului",
+            "fileNameExistsError": "Un fișier cu acest nume există deja la nivel de ierarhie",
+            "fileSizeColumn": "Dimensiunea fişierului",
+            "filterButtonLabel": "Mai multe filtre",
+            "filterCreatedAt": "Creat la",
+            "filterCreatedBy": "Creat de",
+            "filterCreatedByPlaceholder": "Selectați un creator",
+            "filterCurrency": "Moneda",
+            "filterCurrencyPlaceholder": "Selectați o monedă",
+            "filterValue": "Valoare",
+            "filterValueEndClearLabel": "Ștergeți valoarea finală",
+            "filterValueEndPlaceholder": "Valoarea finală",
+            "filterValueStartClearLabel": "Ștergeți valoarea de pornire",
+            "filterValueStartPlaceholder": "Valoarea de pornire",
+            "filtersTitle": "Filtre",
+            "folderFileFormat": "Dosar",
+            "folderNameDuplicate": "Un dosar cu acest nume există deja la același nivel de ierarhie.",
+            "folderNameExistsError": "Un dosar cu acest nume există deja la nivel de ierarhie",
+            "folderNameLabel": "Numele folderului",
+            "folderNameRequired": "Introduceți un nume de folder.",
+            "globalFolderCannotMove": "Folderele globale nu pot fi mutate",
+            "globalFolderDeleteTooltip": "Folderele globale nu pot fi șterse",
+            "globalFolderTooltip": "Folderele globale nu pot fi redenumite",
+            "invalidValueRange": "Valoarea inițială trebuie să fie mai mică sau egală cu valoarea finală.",
+            "itemsSelected": "{count} element selectat | {count} articole selectate",
+            "lastUpdatedColumn": "Ultima actualizare",
+            "leaveModal": {
+                "leave": "Părăsiți portalul",
+                "message": "Plecarea va anula pregătirea fișierului ZIP. Descărcarea dvs. nu va începe.",
+                "stay": "Rămâneți în portal",
+                "title": "Lăsați portalul documentelor?"
+            },
+            "loadError": "Datele portalului documentelor nu au putut fi încărcate",
+            "loadMore": "Încărcați mai mult",
+            "loadingMore": "Se încarcă mai multe articole…",
+            "manageCategoryError": "Categoria „{name}” nu a putut fi schimbată",
+            "manageCategoryModal": {
+                "assignOption": "Atribuiți categoria elementului selectat",
+                "assignSelectedItemsOption": "Atribuirea categoriei articolelor selectate",
+                "bulkTitle": "Gestionați categoria de fișiere - element {count} | Gestionați categoria de fișiere - {count} articole",
+                "categoryLabel": "Categorie",
+                "categoryPlaceholder": "Selectați o categorie",
+                "fileTitle": "Gestionați categoria de fișier „{name}”",
+                "noCategoryTooltip": "Acest fișier nu are nicio categorie de eliminat.",
+                "removeOption": "Eliminați categoria din elementul selectat",
+                "removeSelectedItemsOption": "Eliminarea categoriei din elementele selectate"
+            },
+            "manageFileCategories": "Gestionați categoriile de fișiere",
+            "moveError": "„{name}” nu a putut fi mutat",
+            "moveSuccess": "„{name}” a fost mutat în „{folder}”",
+            "nameColumn": "Nume",
+            "navigationHistory": {
+                "backHistoryLabel": "Faceți clic pentru a reveni",
+                "forwardHistoryLabel": "Faceți clic pentru a merge mai departe"
+            },
+            "noAssignment": "Fără atribuire",
+            "organizationUnitColumn": "Unitatea de organizare",
+            "previewError": "„{name}” nu a putut fi deschis",
+            "relatedFolderHelpText": "Conectați acest dosar la o comandă existentă, o ofertă, o returnare sau o altă referință pentru a oferi context suplimentar.",
+            "relatedFolderLabel": "Legat de",
+            "relatedFolderPlaceholder": "Selectați un dosar existent",
+            "relatedToColumn": "Legat de",
+            "relatedToFilter": "Legat de",
+            "renameError": "„{name}” nu a putut fi redenumit",
+            "renameModal": {
+                "fileNameLabel": "Nume fisier",
+                "fileNameTakenError": "Un fișier cu acest nume există deja la același nivel de ierarhie.",
+                "fileTitle": "Redenumiți fișierul „{name}”",
+                "folderNameLabel": "Numele folderului",
+                "folderNameTakenError": "Un dosar cu acest nume există deja la același nivel de ierarhie.",
+                "folderTitle": "Redenumiți folderul „{name}”"
+            },
+            "renameSuccess": "„{name}” a fost redenumit în „{newName}”",
+            "resetAllFilters": "Resetați toate filtrele",
+            "searchPlaceholder": "Caută",
+            "selectItem": "Selectați {name}",
+            "selectedFiles": "{count} fişierul selectat | {count} fişierele selectate",
+            "selectingItems": "Selectarea articolelor",
+            "settingsButtonLabel": "Setările portalului documentelor",
+            "sidebar": {
+                "closeLabel": "Închideți detaliile",
+                "history": {
+                    "actions": {
+                        "document_create": "Fișier creat",
+                        "document_delete": "Fișier șters",
+                        "document_download": "Fișier descărcat",
+                        "document_duplicate": "Creat prin duplicat",
+                        "document_update": "Fișier actualizat",
+                        "document_upload": "Fișier încărcat",
+                        "folder_create": "Dosarul creat",
+                        "folder_delete": "Dosarul șters",
+                        "folder_update": "Dosar actualizat"
+                    },
+                    "afterLabel": "Valoare nouă:",
+                    "beforeLabel": "Valoarea anterioară:",
+                    "changesLabel": "Modificări",
+                    "emptyStateDescription": "Acțiunile asupra acestui element vor apărea aici.",
+                    "emptyStateHeadline": "Nici o istorie încă",
+                    "fields": {
+                        "categoryId": "Categorie:",
+                        "createdBy": "Creat de:",
+                        "documentFormat": "Formatul fişierului:",
+                        "fileExtension": "Extensia fişierului:",
+                        "fileName": "Nume fisier:",
+                        "folderId": "Fișier mutat:",
+                        "name": "Numele folderului:",
+                        "parentId": "Dosarul mutat:",
+                        "relatedFolderId": "Legat de:"
+                    },
+                    "reasonLabel": "Motivul",
+                    "reasons": {
+                        "category_auto_assigned": "Atribuit de automatizare globală",
+                        "category_deactivated_global": "Categoria dezactivată în setările globale",
+                        "category_deactivated_local": "Categoria dezactivată în setările locale",
+                        "category_deactivated_reassigned_global": "Categoria dezactivată și reasignată în setările globale",
+                        "category_deactivated_reassigned_local": "Categoria dezactivată și reasignată în setările locale",
+                        "category_deleted_global": "Categorie ștearsă în setările globale",
+                        "category_deleted_local": "Categoria ștearsă în setările locale",
+                        "category_deleted_reassigned_global": "Categoria ștearsă și reasignată în setările globale",
+                        "category_deleted_reassigned_local": "Categoria ștearsă și reasignată în setările locale",
+                        "category_name_conflict": "Categoria redenumită din cauza conflictului global de denumire a categoriilor",
+                        "category_renamed_global": "Categoria redenumită în setările globale",
+                        "category_renamed_local": "Categoria redenumită în setările locale",
+                        "file_name_conflict": "Fișier redenumit din cauza conflictului de denumire a fișierelor de sistem",
+                        "folder_created_global": "Dosarul creat în setările globale",
+                        "folder_name_conflict": "Dosarul redenumit din cauza conflictului global de denumire a folderelor",
+                        "folder_released_global": "Dosarul global șters în setările B2B. Păstrat în acest portal de documente deoarece conține fișiere sau subfoldere particularizate.",
+                        "folder_renamed_global": "Dosarul redenumit în setările globale"
+                    },
+                    "rootFolderLabel": "Prezentare generală",
+                    "unassignedLabel": "Fără atribuire",
+                    "unknownActorLabel": "Necunoscut",
+                    "unknownReferenceLabel": "Referință indisponibilă"
+                },
+                "messageComposer": {
+                    "deliveryNotice": "Mesajele vor fi trimise clientului imediat",
+                    "inputLabel": "Mesaj",
+                    "label": "Compozitor de mesaje",
+                    "placeholder": "Scrie un mesaj...",
+                    "sendError": "Mesajul dvs. nu a putut fi trimis. Încearcă din nou.",
+                    "sendLabel": "Trimite mesaj"
+                },
+                "messages": {
+                    "emptyDescription": "Mesajele pentru acest element vor apărea aici.",
+                    "emptyHeadline": "Niciun mesaj încă",
+                    "listLabel": "Mesaje",
+                    "seenError": "Mesajele nu au putut fi marcate ca citite. Deschideți-le din nou pentru a încerca din nou.",
+                    "unreadLabel": "Mesaj necitit"
+                },
+                "metadata": {
+                    "additionalInformation": "Informații suplimentare",
+                    "adminUserRecipients": "Destinatarii utilizatorilor de administrare",
+                    "customerUserRecipients": "Destinatarii utilizatorilor clientului",
+                    "fileInformation": "Informații despre fișier",
+                    "folderInformation": "Informații despre dosar",
+                    "notificationRecipients": "Destinatarii notificărilor",
+                    "opensInNewTab": "Se deschide într-o filă nouă",
+                    "order": "Comanda",
+                    "permissionDenied": "Nu aveți permisiunea de a vizualiza aceste informații.",
+                    "quote": "Citat",
+                    "referenceUnavailable": "Înregistrarea legată nu mai este disponibilă",
+                    "source": "Sursa"
+                },
+                "preview": {
+                    "openLabel": "Deschideți {name} (se deschide într-o filă nouă sau descarcă fișierul)",
+                    "unavailableLabel": "Nu există previzualizare de fișier disponibilă"
+                },
+                "tabListLabel": "Detalii articol",
+                "tabs": {
+                    "common": "Informatii",
+                    "history": "Istorie",
+                    "messages": "Mesaje"
+                }
+            },
+            "sync": {
+                "available": "Sunt disponibile documente noi sau actualizate.",
+                "backToOverview": "Înapoi la prezentare generală",
+                "checking": "Verifică actualizările...",
+                "current": "Toate documentele sunt actualizate.",
+                "error": "Actualizările nu au putut fi verificate. Vă rugăm să încercați din nou.",
+                "folder-gone": "Acest dosar a fost șters.",
+                "refresh": "Reîmprospătați",
+                "refreshing": "Actualizarea documentelor...",
+                "retry": "Încearcă din nou",
+                "success": "Documentele au fost actualizate cu succes."
+            },
+            "systemDocumentCannotMove": "Fișierele de sistem nu pot fi mutate",
+            "systemFileDeleteTooltip": "Fișierele de sistem nu pot fi șterse",
+            "systemFileDuplicateTooltip": "Fișierele de sistem nu pot fi duplicate",
+            "systemFileRenameTooltip": "Fișierele de sistem nu pot fi redenumite",
+            "systemFolderCannotMove": "Folderele de sistem nu pot fi mutate",
+            "systemFolderDeleteTooltip": "Folderele de sistem nu pot fi șterse",
+            "systemFolderTooltip": "Folderele de sistem nu pot fi redenumite",
+            "tabLabel": "Portalul documentelor",
+            "toggleItem": "Extindeți sau restrângeți {name}",
+            "treeTable": {
+                "general": {
+                    "treeHeadline": "Documente"
+                }
+            },
+            "uploadDocument": "Încărcați fișierul",
+            "uploadModal": {
+                "categoryLabel": "Categorie",
+                "categoryPlaceholder": "Selectați o categorie...",
+                "createError": "„{name}” a fost încărcat, dar nu a putut fi adăugat la portalul documentelor",
+                "documentUploadLabel": "Încărcarea documentului",
+                "duplicateCheckError": "Numele fișierului nu a putut fi verificat. Încearcă din nou.",
+                "duplicateNameError": "Un fișier numit „{name}” există deja. Redenumiți fișierul și încercați din nou.",
+                "fileExtensionPlaceholder": "jpg",
+                "fileFormatHelpText": "Formatul de fișier este detectat pe baza extensiei fișierului încărcat. Dacă formatul detectat este incorect, îl puteți modifica manual.",
+                "fileFormatLabel": "Formatul fişierului",
+                "fileFormatPlaceholder": "Selectați un format de fișier...",
+                "fileNameDuplicate": "Un fișier numit „{name}” există deja în acest dosar.",
+                "fileNameLabel": "Nume fisier",
+                "fileSizeError": "Dimensiunea fișierului nu trebuie să depășească {limit}.",
+                "fileTypeError": "Formatul de fișier neacceptat. Vă rugăm să încărcați unul dintre următoarele tipuri de fișiere: {types}.",
+                "maxFileSizeHint": "Dimensiunea maximă a fișierului este {limit}.",
+                "notifications": {
+                    "adminRecipientsLabel": "Destinatarii utilizatorilor de administrare",
+                    "customerRecipientsLabel": "Destinatarii utilizatorilor clientului",
+                    "enableHelpText": "Utilizatorul care încarcă documentul va primi întotdeauna o notificare prin e-mail.",
+                    "enableLabel": "Activați notificările",
+                    "recipientsLoadError": "Destinatarii clienților nu au putut fi încărcați. Dezactivați și activați din nou notificările pentru a reîncerca.",
+                    "recipientsPlaceholder": "Selectați utilizatorii"
+                },
+                "relatedToHelpText": "Conectează documentul la folderul unei comenzi sau al unei oferte. Acesta rămâne arhivat în folderul pe care îl vizualizați în prezent.",
+                "relatedToLabel": "Legat de",
+                "relatedToPlaceholder": "Selectați o comandă, o ofertă sau un retur…",
+                "submit": "Încărcați",
+                "title": "Încărcarea fișierelor",
+                "uploadError": "Încărcarea fișierului nu a putut fi pornită",
+                "uploadFailedError": "„{name}” nu a putut fi încărcat",
+                "urlLabel": "URL"
+            },
+            "uploadOptionsLabel": "Afișați opțiunile de încărcare",
+            "uploadRefreshError": "Fișierul a fost încărcat, dar detaliile sale sau lista nu au putut fi reîmprospătate. Reîmprospătați pagina pentru a încerca din nou.",
+            "uploadSuccess": "Fișier încărcat",
+            "valueColumn": "Valoare",
+            "zugferdEmbeddedPdf": "Zugferd PDF",
+            "zugferdXml": "Exercițiu XML"
+        },
         "employee": {
             "assign": {
                 "clearSearch": "Ștergeți căutarea",
@@ -1648,6 +2135,7 @@
             "labelSalesChannelInvitation": "Canalul de vânzări utilizat pentru invitație",
             "labelStatus": "Stare",
             "notification": {
+                "companyLoadFailed": "Companiile nu au putut fi încărcate.",
                 "existingEmployeeEmail": "Adresa de e-mail este deja utilizată.",
                 "inviteFailedMessage": "Invitația nu a putut fi trimisă.",
                 "inviteSuccessMessage": "Invitația a fost trimisă.",
@@ -1749,9 +2237,13 @@
                     "title": "Permisiuni",
                     "tooltipDependenciesTitle": "Permisiunea depinde de:",
                     "tree": {
+                        "groupHelpTexts": {
+                            "document_portal": "Utilizatorii cu acest rol pot vedea informații despre angajați și unitățile lor organizaționale, comenzi, retururi și oferte numai în portalul documentelor."
+                        },
                         "groups": {
                             "approval_rule": "Gestionarea regulilor de aprobare",
                             "budget": "Gestionarea bugetară",
+                            "document_portal": "Portalul documentelor",
                             "employee": "Managementul angajaților",
                             "order": "Ordine",
                             "organization_unit": "Unități de organizare",
@@ -1784,6 +2276,11 @@
                                 "read": {
                                     "all": "Vezi toate bugetele"
                                 }
+                            },
+                            "document_portal": {
+                                "create": "Încărcați și creați elemente",
+                                "delete": "Ștergeți elementele",
+                                "update": "Editați elemente"
                             },
                             "employee": {
                                 "create": "Poate crea angajați",
@@ -1827,6 +2324,7 @@
                             "pending_order": {
                                 "approve_decline": "Poate aproba/refuza comenzile în așteptare",
                                 "approve_decline_all": "Poate aproba/refuza toate comenzile în așteptare",
+                                "edit_items": "Editarea elementelor comenzilor în așteptare",
                                 "read_all": "Poate vizualiza toate comenzile în așteptare"
                             },
                             "quote": {
@@ -1841,6 +2339,9 @@
                                 "request": "Poate solicita o ofertă",
                                 "request_change": "Poate solicita modificarea ofertei",
                                 "request_line_item_price": "Solicitați modificarea prețului articolului din linia de ofertă"
+                            },
+                            "return": {
+                                "manage": "Gestionați returnările"
                             },
                             "role": {
                                 "create": "Poate crea roluri",
@@ -1949,11 +2450,13 @@
             "accepted": "Acceptat",
             "adminRequested": "Administratorul a solicitat",
             "approved": "Aprobat",
+            "available": "Disponibil",
             "budgetManagement": "Gestionarea bugetară",
             "budgetNotification": "Notificare bugetară",
             "changeRequest": "Solicitare de modificare",
             "created": "Creat",
             "declined": "Refuzat",
+            "documentPortal": "Portalul documentelor",
             "done": "Terminat",
             "draft": "Proiect",
             "draftCreated": "Proiect creat",
@@ -1961,6 +2464,9 @@
             "expired": "Expirat",
             "inReview": "În revizuire",
             "invite": "Invită",
+            "label": "Etichetă de expediere",
+            "lineItemsChanged": "Elemente modificate",
+            "notification": "Notificare",
             "open": "Deschidere",
             "orderApproval": "Aprobarea comenzii",
             "orderReturn": "Returnarea comenzii",
@@ -2048,6 +2554,7 @@
     },
     "sw-flow-custom-event": {
         "flow-list": {
+            "document_portal_notification": "Portalul documentelor: notificare",
             "employee_invite": "Un nou angajat B2B a fost invitat",
             "employee_recovery_request": "Angajatul solicită o nouă parolă",
             "employee_status_changed": "Statutul angajaților B2B s-a schimbat",
@@ -2267,6 +2774,7 @@
             "emptyStateTiersTitle": "Nu sunt configurate niveluri de prețuri de volum",
             "errorActionAmountRequired": "Câmpul suma acțiunii este obligatoriu.",
             "errorCompanyAssignmentsRequired": "Cel puțin o atribuire a companiei este necesară atunci când este selectată opțiunea „Clienți de afaceri”.",
+            "errorCustomerGroupsRequired": "Cel puțin un grup de clienți este necesar atunci când este selectat „Grupuri de clienți”.",
             "errorDiscountTypeRequired": "Câmpul tip reducere este obligatoriu.",
             "errorLoadingEntity": "A apărut o eroare la încărcarea regulii individuale de stabilire a prețurilor.",
             "errorNameRequired": "Câmpul nume este obligatoriu.",
@@ -2277,6 +2785,7 @@
             "errorValidFromRequired": "Data „Valabilă de la” este necesară atunci când intervalul de valabilitate este activat.",
             "errorValidUntilRequired": "Data „Valabilă până” este necesară atunci când intervalul de valabilitate este activat.",
             "helpTextApplyToAllProducts": "Dacă este activată, această regulă de stabilire a prețurilor va fi aplicată tuturor produselor. În caz contrar, se vor aplica filtre de produs configurate.",
+            "helpTextAssignedCustomerGroups": "Doar clienții din grupurile de clienți selectate vor primi prețurile ajustate.",
             "helpTextAssignedCustomers": "Doar utilizatorii din țintele selectate vor primi prețurile ajustate.",
             "helpTextAssignedTags": "Numai utilizatorii cu etichetele selectate vor primi prețurile ajustate.",
             "helpTextCanBeCombined": "Dacă este activată, această regulă de stabilire a prețurilor poate fi aplicată împreună cu alte reguli individuale de stabilire a prețurilor",
@@ -2292,6 +2801,7 @@
             "labelApplyToAllProducts": "Se aplică la toate produsele",
             "labelCanBeCombined": "Poate fi combinat cu toate celelalte reguli individuale de stabilire a prețurilor",
             "labelCombinationMode": "Mod combinat",
+            "labelCustomerGroups": "Grupuri de clienți",
             "labelCustomers": "Clienți",
             "labelDescription": "Descriere",
             "labelDiscountType": "Tip reducere",
@@ -2308,10 +2818,12 @@
             "messageSaveSuccess": "Prețul individual a fost salvat.",
             "messageValidationError": "Vă rugăm să completați corect toate câmpurile obligatorii.",
             "optionBusinessCustomers": "Companii și unități organizaționale",
+            "optionCustomerGroups": "Grupuri de clienți",
             "optionCustomerTags": "Etichetele",
             "placeholderActionAmount": "Introduceți suma...",
             "placeholderActionValue": "Introduceți valoarea acțiunii...",
             "placeholderCombinationMode": "Selectați modul combinare...",
+            "placeholderCustomerGroups": "Selectați un grup de clienți...",
             "placeholderCustomers": "Selectați clienții...",
             "placeholderDescription": "Introduceți descrierea...",
             "placeholderDiscountType": "Selectați tipul de reducere...",
@@ -2323,6 +2835,7 @@
             "placeholderValidUntil": "Selectați data...",
             "scopeAllOrgUnits": "Toate unitățile organizaționale selectate",
             "scopeWholeCompany": "Întreaga companie selectată",
+            "sectionTitleAssignedCustomerGroups": "Grupuri de clienți atribuite",
             "sectionTitleAssignedCustomers": "Companii atribuite și unități organizaționale",
             "sectionTitleAssignedTags": "Etichete atribuite",
             "tabConditions": "Condiții",
@@ -2338,6 +2851,10 @@
             "companyFilter": {
                 "label": "Companie client țintă",
                 "placeholder": "Selectați compania client..."
+            },
+            "customerGroupFilter": {
+                "label": "Grupuri de clienți țintă",
+                "placeholder": "Selectați grupuri de clienți..."
             },
             "nameFilter": {
                 "label": "Nume",
@@ -2370,6 +2887,7 @@
             "gridHeaderName": "Nume",
             "gridHeaderPriority": "Prioritatea",
             "gridHeaderTargetCompany": "Companie client țintă",
+            "gridHeaderTargetCustomerGroup": "Grupul țintă de clienți",
             "gridHeaderTargetTag": "Eticheta clientului țintă",
             "gridHeaderValidFrom": "Valabil de la",
             "gridHeaderValidUntil": "Valabil până la",
@@ -2434,6 +2952,13 @@
                 "documentTypes": {
                     "partial_cancellation": "Anulare parțială"
                 }
+            }
+        },
+        "documentModal": {
+            "partialCancellation": {
+                "helpTextReturn": "Anularea parțială conține numai articolele și transportul rambursat al acestei returnări. Cu toate anulările, acesta conține fiecare returnare finalizată sau acceptată și articolele anulate în comandă.",
+                "labelReturn": "Întoarcerea",
+                "optionAllCancellations": "Toate anulările comenzii"
             }
         }
     },
@@ -2633,6 +3158,9 @@
             "b2b_components_budget": {
                 "label": "Gestionarea bugetară"
             },
+            "b2b_components_document_portal": {
+                "label": "Portalul documentelor"
+            },
             "b2b_components_organization": {
                 "label": "Unități de organizare"
             },
@@ -2666,6 +3194,9 @@
             },
             "quote": {
                 "label": "Managementul cotațiilor"
+            },
+            "return_management_settings": {
+                "label": "Returnări"
             },
             "spatial_scene": {
                 "label": "Editor de scenă"
@@ -2833,6 +3364,13 @@
                 "order": {
                     "returnNumber": "Numărul de întoarcere"
                 },
+                "order_return": {
+                    "customerNumber": "Numărul clientului",
+                    "email": "Adresă de e-mail",
+                    "orderNumber": "Numărul comenzii",
+                    "returnNumber": "Numărul de întoarcere",
+                    "trackingCode": "Număr de urmărire"
+                },
                 "quote": {
                     "company": "Companie",
                     "customerNumber": "Număr de client",
@@ -2971,6 +3509,7 @@
             "messageEmptyDocument": "Niciun document adăugat încă",
             "messageEmptyItem": "Niciun produs adăugat încă",
             "messageNoFoundItem": "Nu au fost găsite articole",
+            "messageQuoteDeleted": "Acest citat a fost șters de un alt utilizator. Modificările nesalvate nu pot fi salvate.",
             "messageQuoteOutdated": "Acest citat tocmai a fost trimis de un alt utilizator. Vă rugăm să reîncărcați pagina pentru a vedea cea mai recentă versiune.",
             "messageReopenSuccess": "Citatul #{quoteNumber} a fost redeschis cu succes",
             "messageResolved": "Mesaj rezolvat",
@@ -3274,6 +3813,12 @@
             "errorSpatialSceneDuplicated": "Scena \"{name}\" a fost deja adăugată.",
             "spatialSceneLabel": "Scenă"
         },
+        "serviceBanner": {
+            "askAdministrator": "Solicitați unui administrator să acorde permisiunile în setările Serviciilor Shopware.",
+            "description": "Editorul Scene este acum disponibil ca serviciu Shopware. Pentru a trece la noua versiune, acordați Serviciilor permisiunile necesare. Scenele, setările și configurațiile dvs. sunt transmise automat.",
+            "linkLabel": "Acordați permisiuni în Serviciile Shopware",
+            "title": "Treceți la noul Editor de scenă"
+        },
         "sidebar": {
             "base": {
                 "position": {
@@ -3567,6 +4112,11 @@
             "aisearchTab": "Copilot AI"
         }
     },
+    "sw-settings-b2b-components": {
+        "documentPortal": {
+            "tabLabel": "Portalul documentelor"
+        }
+    },
     "sw-settings-basic-information": {
         "captcha": {
             "label": {
@@ -3590,6 +4140,7 @@
         "registration": {
             "activateCheckbox": {
                 "budget_management_activate_feature": "Activați gestionarea bugetului componentelor B2B",
+                "document_portal_activate_feature": "Activați portalul Document Component B2B",
                 "employee_management_activate_feature": "Activați gestionarea angajaților componentelor B2B",
                 "order_approval_activate_feature": "Activați aprobarea comenzii componentelor B2B",
                 "organization_units_activate_feature": "Activați unitățile de organizare a componentelor B2B",
@@ -3600,6 +4151,7 @@
             "activateHelptext": {
                 "features": {
                     "budget_management_activate_feature": "Managementul bugetului",
+                    "document_portal_activate_feature": "Portalul documentelor",
                     "employee_management_activate_feature": "Managementul angajaților",
                     "order_approval_activate_feature": "Aprobarea comenzii",
                     "organization_units_activate_feature": "Unități de organizare",
@@ -3632,6 +4184,85 @@
         "typeHelpText": "Nu fiecare furnizor SSO acceptă toate protocoalele disponibile.\nVerificați în prealabil dacă protocolul selectat este compatibil cu furnizorul SSO dorit.",
         "typeLabel": "Protocol",
         "typePlaceholder": "Selectați protocolul..."
+    },
+    "sw-settings-return-management": {
+        "general": {
+            "title": "Returnări"
+        },
+        "notification": {
+            "eligibilityRuleNotFound": "Regula de eligibilitate a returnării selectată nu mai există. Selectați o regulă pentru fiecare canal de vânzări cu returnări cu autoservire activată.",
+            "eligibilityRuleNotFoundForSalesChannel": "Regula de eligibilitate pentru returnare selectată pentru canalul de vânzări „{salesChannel}” nu mai există. Selectați o altă regulă.",
+            "eligibilityRuleRequired": "Selectați o regulă de eligibilitate pentru returnare pentru fiecare canal de vânzări cu returnări cu autoservire activată.",
+            "eligibilityRuleRequiredForSalesChannel": "Returnările cu autoservire sunt activate pentru canalul de vânzări \"{salesChannel}„, dar nu este selectată nicio regulă de eligibilitate pentru returnare.",
+            "saveSuccess": "Setările de returnare au fost salvate."
+        },
+        "reasonsCard": {
+            "buttonAddReason": "Adăugați motivul returnării",
+            "buttonRestoreInheritance": "Restaurați moștenirea",
+            "columnActive": "Activ",
+            "columnPosition": "Poziție",
+            "columnReason": "Motivul",
+            "deleteModalText": "Sigur doriți să ștergeți motivul returnării „{reason}”? Nu va mai fi disponibil pentru returnări noi. Returnările existente care utilizează deja acest motiv nu sunt afectate.",
+            "deleteModalTitle": "Ștergeți motivul returnării",
+            "errorDuplicateReason": "Un motiv de returnare cu acest nume există deja.",
+            "helpTextActive": "Motivele active de returnare sunt afișate clienților și pot fi selectate pentru returnări noi. Dezactivarea unui motiv nu afectează randamentele existente.",
+            "messageDeleteError": "Motivul returnării nu a putut fi șters.",
+            "messageRestoreError": "Motivele de returnare moștenite nu au putut fi restabilite.",
+            "messageSaveError": "Motivele de returnare nu au putut fi salvate.",
+            "placeholderReason": "Introduceți un motiv...",
+            "restoreModalText": "Ești sigur că vrei să restabilești moștenirea? Toate modificările personalizate ale motivelor de returnare pentru acest canal de vânzări vor fi eliminate și înlocuite cu setările moștenite.",
+            "restoreModalTitle": "Restabiliți motivele de returnare moștenite",
+            "subtitle": "Definiți motivele pentru care clienții pot selecta pentru produse individuale atunci când solicită o returnare.",
+            "title": "Motive de returnare",
+            "tooltipAddReasonSystemLanguage": "Noi motive de returnare pot fi adăugate numai în limba implicită a sistemului."
+        },
+        "returnableProductsCard": {
+            "addModalTitle": "Adăugați restricția de returnare",
+            "buttonAddRestriction": "Adăugați restricție",
+            "buttonRestoreInheritance": "Restaurați moștenirea",
+            "columnPosition": "Poziție",
+            "columnPriority": "Prioritate",
+            "columnProductStream": "Grup de produse dinamic",
+            "columnReason": "Motivul restricției",
+            "deleteModalText": "Sigur doriți să ștergeți restricția de returnare pentru {productStream}? Dacă produsele din acest grup sunt incluse în produsele returnabile de mai sus, acestea vor deveni din nou returnabile. Returnările existente nu sunt afectate.",
+            "deleteModalTitle": "Ștergeți restricția de returnare",
+            "editModalTitle": "Restricție de editare pentru {productStream}",
+            "emptyStateRestrictions": "Încă nu există restricții de returnare",
+            "helpTextMode": "Alegeți ce produse pot returna clienții prin autoservire. Administratorii pot returna în continuare manual orice produs.",
+            "helpTextReason": "Dacă nu este furnizat niciun motiv, clienții vor vedea mesajul generic: „Acest articol nu este eligibil pentru returnare”.",
+            "helpTextRestrictions": "Restricțiile anulează selecția produsului returnabil de mai sus. Dacă un produs se potrivește cu mai multe grupuri, grupul cu prioritate superioară furnizează motivul.",
+            "hintReason": "Afișat clienților atunci când produsul nu este eligibil pentru returnare.",
+            "labelMode": "Ce produse pot returna clienții?",
+            "labelModeAll": "Toate produsele",
+            "labelModeProductStreams": "Numai produsele din grupurile de produse dinamice selectate",
+            "labelProductStreams": "Grupuri dinamice de produse",
+            "labelReason": "Motivul restricției",
+            "labelRestrictionProductStream": "Grupuri dinamice de produse",
+            "messageDeleteError": "Restricția de returnare nu a putut fi ștearsă.",
+            "messageRestoreError": "Produsele returnabile moștenite nu au putut fi restaurate.",
+            "messageSaveAllSalesChannelsFirst": "Salvați modificările pentru toate canalele de vânzări înainte de a elimina moștenirea.",
+            "messageSaveError": "Produsele returnabile nu au putut fi salvate.",
+            "placeholderProductStreams": "Selectați grupuri dinamice de produse",
+            "placeholderReason": "de exemplu, produsele de igienă nu pot fi returnate din motive de sănătate",
+            "placeholderRestrictionProductStream": "Selectați un grup de produse dinamic",
+            "restoreModalText": "Ești sigur că vrei să restabilești moștenirea? Toate modificările personalizate ale produselor returnabile pentru acest canal de vânzări vor fi eliminate și înlocuite cu setările moștenite.",
+            "restoreModalTitle": "Restaurați produsele returnabile moștenite",
+            "subtitleRestrictions": "Definiți grupurile de produse care nu pot fi returnate și furnizați un motiv afișat clienților.",
+            "textNoReason": "Fără motiv, mesajul generic este afișat",
+            "title": "Produse returnabile",
+            "titleRestrictions": "Restricții de returnare",
+            "tooltipAddRestrictionInherited": "Restricțiile sunt moștenite de la toate canalele de vânzare. Eliminați moștenirea pentru a adăuga restricții pentru acest canal de vânzări.",
+            "tooltipAddRestrictionSystemLanguage": "Noile restricții de returnare pot fi adăugate numai în limba implicită a sistemului.",
+            "tooltipAlreadyRestricted": "Deja adăugat ca restricție"
+        },
+        "settingsCard": {
+            "helpTextEnabled": "Când este activată, clienții pot solicita returnări în magazin. Returnările pot fi întotdeauna create manual în Administrație.",
+            "hintEligibilityRule": "Regula selectată determină momentul în care clienții pot solicita o returnare în vitrină.",
+            "labelEligibilityRule": "Regula de eligibilitate a returnării",
+            "labelEnabled": "Permiteți clienților să solicite returnări",
+            "placeholderEligibilityRule": "Selectați o regulă...",
+            "title": "Returnări cu autoservire"
+        }
     },
     "sw-settings-search": {
         "notification": {
@@ -3848,6 +4479,8 @@
     "swag-b2b-features": {
         "budgetManagementDescription": "Clienții dvs. pot defini și gestiona limitele bugetare pentru a controla mai bine cheltuielile unităților organizației lor.",
         "budgetManagementName": "Bugete",
+        "documentPortalDescription": "Clienții dvs. pot accesa, încărca, descărca și colabora la documentele companiei într-un singur portal de autoservire.",
+        "documentPortalName": "Portalul documentelor",
         "employeeManagementDescription": "Clienții dvs. pot crea conturi de angajați cu roluri și permisiuni pentru a realiza procese individuale de comandă.",
         "employeeManagementName": "Managementul angajaților",
         "globalDefaults": {
@@ -3855,7 +4488,8 @@
             "description": "Selectați componentele B2B care ar trebui să fie activate în mod implicit pentru clienții comerciali nou creați. Modificările efectuate după crearea clientului trebuie gestionate în setările companiei respective.",
             "emptyStateTitle": "Nu sunt disponibile componente B2B",
             "loadErrorTitle": "Componentele B2B nu au putut fi încărcate",
-            "saveSuccess": "Componentele implicite B2B au fost salvate cu succes."
+            "saveSuccess": "Componentele implicite B2B au fost salvate cu succes.",
+            "tabLabel": "Componente B2B implicite"
         },
         "individualPricingDescription": "Gestionați regulile individuale de stabilire a prețurilor pentru clienții B2B.",
         "individualPricingName": "Prețuri individuale",
@@ -3873,6 +4507,7 @@
             "activateHelpText": {
                 "features": {
                     "BUDGET_MANAGEMENT": "Gestionarea bugetară",
+                    "DOCUMENT_PORTAL": "Portalul documentelor",
                     "EMPLOYEE_MANAGEMENT": "Managementul angajaților",
                     "ORDER_APPROVAL": "Aprobarea comenzii",
                     "ORGANIZATION_UNITS": "Unități de organizare",
@@ -3968,50 +4603,183 @@
     "swag-return-management": {
         "changeStateModal": {
             "buttonUpdateStatus": "Actualizare",
+            "cancel": {
+                "button": "Anulează returnarea",
+                "description": "Sigur doriți să anulați returnarea {returnNumber}? Toate prețurile de rambursare vor fi setate automat la {price}. Toate articolele din această returnare vor fi setate la „Anulate”, iar stările articolului inițial de comandă vor fi restabilite la starea lor anterioară.",
+                "descriptionWithoutRestore": "Sigur doriți să anulați returnarea {returnNumber}? Toate prețurile de rambursare vor fi setate automat la {price}. Toate articolele din această returnare vor fi setate la „Anulate”.",
+                "title": "Anulează returnarea"
+            },
+            "decline": {
+                "button": "Declinul",
+                "description": "Ești sigur că vrei să refuzi returul {returnNumber}? Toate prețurile de rambursare vor fi setate automat la {price}. Toate articolele din această returnare vor fi setate la „Refuzate”, iar stările articolului inițial de comandă vor fi restabilite la starea lor anterioară.",
+                "descriptionWithoutRestore": "Ești sigur că vrei să refuzi returul {returnNumber}? Toate prețurile de rambursare vor fi setate automat la {price}. Toate articolele din această returnare vor fi setate la „Refuzate”.",
+                "title": "Declinați randamentul"
+            },
             "description": "Sigur doriți să schimbați starea acestei reveniri la {state}?",
+            "finalize": {
+                "button": "Finalizează",
+                "description": "Finalizarea proiectului face ca returnarea să fie disponibilă clientului în vitrina magazinului.",
+                "title": "Finalizați schița și trimiteți clientului"
+            },
+            "restoreHint": {
+                "action": "După confirmare, deschideți fila generală a comenzii și utilizați „Setați starea articolului” pentru a seta articolele înapoi la Deschis sau Expediat.",
+                "reason": "Starea anterioară a articolelor din această returnare nu a fost salvată, deci nu poate fi restaurată automat."
+            },
+            "restoreQuantities": "Restabiliți cantitățile returnate pentru retururi viitoare",
             "title": "Schimbă starea"
         },
+        "condition": {
+            "daysSinceStatus": {
+                "statePlaceholder": "Starea returnării"
+            }
+        },
         "deleteLineItemModal": {
-            "description": "Acest articol este deja adăugat pentru returnare. Chiar doriți să îl ștergeți din comandă și să returnați? | Aceste articole sunt deja adăugate pentru returnare. Chiar doriți să le ștergeți din comandă și să le returnați?"
+            "buttonDelete": "Ștergeți elementul | Ștergeți elementele",
+            "description": "Acest articol este deja adăugat pentru returnare. Chiar doriți să îl ștergeți din comandă și să returnați? | Aceste articole sunt deja adăugate pentru returnare. Chiar doriți să le ștergeți din comandă și să le returnați?",
+            "title": "Ștergeți elementul | Ștergeți elementele"
         },
         "deleteReturnItemModal": {
-            "description": "Chiar doriți să eliminați acest articol din returnare? | Chiar doriți să eliminați aceste articole din returnare?"
+            "description": "Chiar doriți să eliminați acest articol din returnare? | Chiar doriți să eliminați aceste articole din returnare?",
+            "quantitiesRestored": "Stările articolelor din comanda inițială vor fi restabilite, iar cantitățile returnate pot fi utilizate pentru returnări viitoare.",
+            "title": "Eliminați articolul returnat | Eliminați articolele returnate"
         },
         "deleteReturnModal": {
             "confirmation": "Chiar doriți să ștergeți această întoarcere (#{returnNumber})?",
-            "warning": "Starea articolelor nu va fi actualizată.<br>Acest lucru trebuie făcut manual."
+            "quantitiesRestored": "Cantitățile returnate vor fi restaurate automat și pot fi utilizate pentru returnări viitoare.",
+            "title": "Ștergeți returnarea"
         },
         "detail": {
-            "buttonReturnItems": "Returnarea articolelor",
+            "buttonCreateReturn": "Creați returnarea",
             "buttonSetStatus": "Setați starea",
             "contextMenuSetStatus": "Setați starea",
             "messageErrorCreateReturnModal": "Numai produsele fizice și articolele personalizate care nu fac parte din returnare sau nu sunt Anulate, Returnate sau Returnate parțial pot fi adăugate la o returnare.",
             "messageErrorSetStatusModal": "Numai elementul de produs sau elementul personalizat pot seta starea",
-            "tooltipChangeItemStatusManually": "Acest articol nu există în returnarea comenzii curente sau a fost deja eliminat din returnarea comenzii, vă rugăm să actualizați manual starea acestuia (Deschis sau Expediat)"
+            "tooltipChangeItemStatusManually": "Acest articol nu există în returnarea comenzii curente sau a fost deja eliminat din returnarea comenzii, vă rugăm să actualizați manual starea acestuia (Deschis sau Expediat)",
+            "tooltipDeleteLineItemInReturn": "Acest articol face parte dintr-o returnare și nu poate fi șters. Scoateți-l mai întâi de la întoarcere.",
+            "tooltipDeleteSelectedItemsInReturn": "Unele articole selectate fac parte dintr-o returnare și nu pot fi șterse. Îndepărtați-le mai întâi de la întoarcere.",
+            "tooltipReturnInProgress": "O returnare este deja în curs pentru această comandă."
         },
         "documentConfig": {
             "helpTextPartialCancellation": "O factură de anulare parțială nu poate fi creată fără o factură."
         },
+        "filters": {
+            "amountTotalFilter": {
+                "label": "Rambursare totală"
+            },
+            "customerNumberFilter": {
+                "label": "Numărul clientului",
+                "placeholder": "Introduceți numărul clientului..."
+            },
+            "returnCreatedAtFilter": {
+                "label": "Creat la"
+            },
+            "returnNumberFilter": {
+                "label": "Numărul de întoarcere",
+                "placeholder": "Introduceți numărul de returnare..."
+            },
+            "salesChannelFilter": {
+                "label": "Canale de vânzări",
+                "placeholder": "Selectați Canale de vânzări..."
+            },
+            "stateFilter": {
+                "label": "Starea returnării",
+                "placeholder": "Selectați starea returnării..."
+            }
+        },
+        "general": {
+            "mainMenuItemGeneral": "Returnări",
+            "placeholderSearchBar": "Căutați toate retururile..."
+        },
+        "itemDetailModal": {
+            "discountScope": {
+                "cart": "Reducere la coșul de cumpărături",
+                "delivery": "Reducere la costurile de expediere",
+                "set": "Reducere la un set",
+                "setgroup": "Reducere la un grup stabilit"
+            },
+            "errorItemNotAvailable": "Acest articol nu mai este disponibil pentru returnare. Scoateți-l din retur.",
+            "errorQuantityExceeded": "Reduceți cantitatea returnată la {quantity} sau mai puțin.",
+            "hintAvailableQuantity": "Disponibil pentru întoarcere: {quantity}",
+            "hintReasonDeleted": "Acest motiv a fost șters și nu mai poate fi selectat.",
+            "hintRefundAmountExceeded": "Suma rambursării depășește suma calculată a rambursării.",
+            "labelCalculatedRefundAmount": "Suma calculată a restituirii",
+            "labelDiscount": "Reducere \"{name}\" {value}",
+            "labelDiscountWithoutValue": "Reducere \"{name}”",
+            "labelDiscountsFromOrder": "Reduceri de la comanda inițială",
+            "labelReason": "Motivul returnării",
+            "labelRefundAmount": "Suma rambursării",
+            "placeholderReason": "Selectați un motiv de returnare",
+            "title": "Editați articolul returnat {name}"
+        },
+        "list": {
+            "columnCustomerCompany": "Companie",
+            "columnCustomerName": "Numele clientului",
+            "columnReturnAmountTotal": "Rambursare totală",
+            "columnReturnCreatedAt": "Creat la",
+            "columnReturnNumber": "Numărul de întoarcere",
+            "columnReturnOrder": "Numărul comenzii",
+            "columnReturnStatus": "Starea returnării",
+            "columnSalesChannel": "Canal de vânzări",
+            "messageEmpty": {
+                "description": "Returnările create de clienți sau administratori vor apărea aici.",
+                "title": "Încă nu se returnează"
+            },
+            "textBulkDeleteConfirm": "Sunteți sigur că doriți să ștergeți această returnare? Ștergerea acestei retururi nu va actualiza stările articolului în ordinea inițială. Poate fi necesar să le ajustați manual. | Sigur doriți să ștergeți aceste retururi {count} ? Ștergerea acestor retururi nu va actualiza stările articolelor din comenzile originale. Poate fi necesar să le ajustați manual.",
+            "textDeleteConfirm": "Sigur doriți să ștergeți returul {orderReturnNumber}? Ștergerea acestei retururi nu va actualiza stările articolului în ordinea inițială. Poate fi necesar să le ajustați manual.",
+            "textReturns": "Returnări",
+            "titleSidebarItemRefresh": "Reîmprospătați"
+        },
         "notification": {
+            "labelErrorItemStateChange": "Elementul a fost salvat, dar starea sa nu a putut fi modificată: {message}",
+            "labelErrorItemStateChangeWithoutReason": "Elementul a fost salvat, dar starea sa nu a putut fi modificată.",
             "labelErrorNoAction": "Starea neschimbată.",
+            "labelErrorRestoreCheck": "A apărut o eroare la verificarea dacă stările articolelor pot fi restaurate: {message}",
+            "labelErrorRestoreCheckWithoutReason": "A apărut o eroare la verificarea dacă stările articolelor pot fi restaurate.",
             "labelErrorStateChange": "A apărut o eroare la actualizarea stării: ",
+            "labelErrorStateChangeWithoutReason": "A apărut o eroare la actualizarea stării.",
+            "labelErrorUpdateItem": "Elementul nu a putut fi salvat: {message}",
+            "labelErrorUpdateItemWithoutReason": "Elementul nu a putut fi salvat.",
             "labelErrorUpdateRefund": "A apărut o eroare la actualizarea sumei de rambursare",
             "messageErrorLineItemQuantity": "Cantitatea articolului comandat trebuie să fie mai mare sau egală cu cantitatea returnată: {returnQuantity}",
-            "requiredFields": "Vă rugăm să completați toate câmpurile obligatorii."
+            "messageErrorLoadReturnQuantities": "Cantitățile returnate nu au putut fi încărcate.",
+            "messageErrorLoadReturnReasons": "Motivele de returnare nu au putut fi încărcate.",
+            "messageErrorLoadReturnStates": "Stările de retur nu au putut fi încărcate."
         },
         "openReturnDetails": {
             "fieldComment": "Comentariu",
-            "fieldTotalAmount": "Suma totală"
+            "fieldStatus": "Statut"
+        },
+        "orderList": {
+            "columnLatestReturn": "Ultimul returnare",
+            "filterLatestReturn": "Data de întoarcere"
         },
         "returnCard": {
+            "buttonFinalizeDraft": "Finalizarea proiectului",
             "excludedTax": "Fără TVA:",
             "generalTab": {
+                "headlineNotes": "Note și informații despre clienți",
                 "headlineOrderState": "Starea returnării",
-                "items": "(Nu există elemente) | ({total} articol) | ({total} articole)",
-                "labelComment": "Comentariu",
+                "headlineShipping": "Expediere",
+                "hintCustomerComment": "Afișat clientului în vitrină.",
+                "hintInternalComment": "Vizibil numai în administrație.",
+                "labelCreatedAt": "Creat la",
+                "labelCreatedBy": "Creat de",
+                "labelCustomerComment": "Informații suplimentare",
                 "labelGeneralInformation": "Informaţii generale",
-                "numberOfProducts": "Numărul de produse",
-                "placeholderComment": "Introduceți un comentariu..."
+                "labelInternalComment": "Comentariu intern",
+                "labelLabelFormat": "Formatul etichetei de expediere",
+                "labelReturnLabel": "Etichetă de expediere",
+                "labelTotalItems": "Total articole returnate",
+                "labelTotalRefund": "Rambursare totală",
+                "labelTrackingCode": "Numărul de urmărire a returnării",
+                "optionLabelFormatFile": "Fișier",
+                "optionLabelFormatUrl": "URL",
+                "placeholderComment": "Introduceți un comentariu...",
+                "placeholderCustomerComment": "Adăugați informații pentru client...",
+                "placeholderInternalComment": "Adăugați un comentariu intern...",
+                "placeholderLabelUrl": "Introduceți adresa URL...",
+                "placeholderTrackingCode": "Introduceți numărul de urmărire...",
+                "tooltipStateSelectBlocked": "O altă întoarcere este deja deschisă. Închideți-l înainte de a redeschide această întoarcere."
             },
             "labelReturnCreated": "Retur creat pe {time} de {user}",
             "labelTitle": "Întoarcerea #{returnNumber}",
@@ -4028,29 +4796,32 @@
             "summaryLabelAmount": "Total",
             "summaryLabelAmountTotal": "Rambursare totală, inclusiv TVA",
             "summaryLabelAmountWithoutTaxes": "Rambursare totală fără TVA",
-            "summaryLabelShippingCosts": "plus costurile de transport",
-            "summaryLabelTaxes": "plus {taxRate}% TVA"
+            "summaryLabelItemsSubtotal": "Subtotal elemente",
+            "summaryLabelRefundShippingCosts": "Rambursarea costurilor de expediere",
+            "summaryLabelTaxes": "plus {taxRate}% TVA",
+            "tooltipFinalizeBlocked": "O altă întoarcere este deja deschisă. Acest proiect nu poate fi finalizat până când celălalt raport nu este închis.",
+            "tooltipFinalizeQuantitiesUnavailable": "Unele articole nu mai sunt disponibile pentru returnare. Ajustați cantitățile returnate înainte de a finaliza proiectul."
         },
         "returnFilter": {
             "label": "Starea returnării",
             "placeholder": "Selectați starea returnării..."
         },
         "returnItemGrid": {
-            "buttonSetStatus": "Setați starea",
-            "buttonUpdateRefund": "Actualizați rambursarea",
+            "buttonAddItems": "Adaugă elemente",
+            "buttonRemoveFromReturn": "Eliminați din returnare",
+            "columnDiscounted": "Reducere",
             "columnPriceGross": "Preț (brut)",
             "columnPriceNet": "Preț (net)",
             "columnPriceTaxFree": "Preț (duty-free)",
             "columnProductName": "Denumirea produsului",
             "columnQuantity": "Cantitate",
+            "columnReason": "Motivul",
             "columnRefund": "rambursarea",
             "columnStatus": "Stare",
             "columnSubTotal": "Subtotal",
             "columnTax": "TVA",
             "contextMenuDelete": "Eliminați din returnare",
             "contextMenuOpenReturnDetails": "Deschide detaliile articolului",
-            "contextMenuReturn": "Returnați articolul",
-            "contextMenuSetStatus": "Setați starea",
             "contextMenuShowProduct": "Arată produsul",
             "discountWarning": {
                 "textCheckRefundAmount": "Vă rugăm să verificați și să actualizați suma de rambursare",
@@ -4058,7 +4829,9 @@
                 "textOrderHasDiscount": "Această comandă are articole promoționale sau de credit:"
             },
             "placeholderSearchBarItem": "Caută elementul...",
-            "textNoItemFound": "Nu au fost găsite articole",
+            "tooltipItemProcessed": "Articolele returnate sau refuzate nu pot fi eliminate.",
+            "tooltipRemoveAllItems": "O returnare are nevoie de cel puțin un articol. Ștergeți returul în schimb.",
+            "tooltipReturnClosed": "Returnările închise nu mai pot fi modificate.",
             "tooltipSuggestedPrice": "Prețul de rambursare a produsului este influențat de promoții.<br>Preț sugerat: {price}"
         },
         "returnModal": {
@@ -4070,15 +4843,33 @@
             "columnReturnQuantity": "Cantitate returnată",
             "includesShippingCosts": "Inclusiv costurile de expediere",
             "messageErrorNoItemHasQuantity": "Ar trebui să aibă cel puțin 1 rând articol are o cantitate mai mare de 0 pentru a crea o returnare",
+            "messageErrorReturnQuantity": "Selectați o cantitate totală de returnare între 1 și cantitatea disponibilă pentru fiecare articol selectat.",
             "messagePreventAddItem": "Acest articol face deja parte din returnare sau starea sa este Anulat, Returnat sau Returnat parțial.",
             "placeholderComment": "Introdu comentariu...",
-            "subtitle": "Return #{returnNumber} ({state}) creat pe {time} de {user}",
             "title": "Returnarea articolelor",
-            "titleEmptyState": "Nu sunt adăugate elemente acceptabile"
+            "titleAddItems": "Adaugă elemente"
+        },
+        "selectReturnItemsModal": {
+            "columnAmount": "Suma",
+            "columnAvailable": "Disponibil pentru returnare",
+            "columnProduct": "Produs",
+            "columnUnitPrice": "Preț unitar",
+            "labelReturnReason": "Motivul returnării",
+            "labelSelectAll": "Selectați toate articolele eligibile",
+            "placeholderReturnReason": "Selectați un motiv de returnare",
+            "title": "Selectați articolele de returnat din comanda {orderNumber}",
+            "tooltipAlreadyInReturn": "Acest articol a fost adăugat deja. Editați sau eliminați-l din returnare în prezentarea generală a returnării.",
+            "tooltipAlreadyReturned": "Nu a mai rămas nicio cantitate de returnat pentru acest articol.",
+            "tooltipCancelled": "Acest articol a fost anulat și nu poate fi returnat."
+        },
+        "selfServiceAnnouncement": {
+            "buttonReviewSettings": "Examinați setările",
+            "text": "Examinați motivele returnării și setările de eligibilitate pentru a vă asigura că returnările funcționează conform așteptărilor pentru clienții dvs.",
+            "title": "Sunt disponibile noi setări de returnare"
         },
         "setStatusModal": {
+            "buttonUpdateStatus": "Actualizați starea",
             "labelStatus": "Stare",
-            "positions": "{quantity} poziții",
             "title": "Setare stare - Niciun element selectat | Setare stare - {content} | Setare stare - Poziții {content}"
         },
         "tabReturns": "Returnări"

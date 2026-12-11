@@ -11,6 +11,9 @@
         }
     },
     "commercial": {
+        "b2b": {
+            "backToCustomerDetails": "Інформація про клієнта"
+        },
         "checkout-sweetener": {
             "activateAiCopilot": "Активуйте повідомлення оформлення замовлення, створені AI Copilot",
             "availabilityRule": "Правило доступності",
@@ -61,7 +64,8 @@
                     "labelPlans": "Плани передплати",
                     "placeholderPlans": "Виберіть плани передплати...",
                     "title": "Підписки"
-                }
+                },
+                "deleteWarning": "Видалення скасовує підписку {count} , коли вона настає наступного терміну, і клієнт отримає електронну пошту про скасування. | Видалення скасовує підписку {count} , коли їх наступний термін сплатить, і кожен клієнт отримує електронний лист про скасування."
             },
             "settings": {
                 "activeLabel": "Активний",
@@ -302,7 +306,9 @@
         "businessEvents": {
             "budget_management_budget_notification": "Сповіщення про бюджет",
             "checkout_order_return_created": "Повернення замовлення створено",
+            "checkout_order_return_label_available": "Доступна етикетка для повернення доставки",
             "checkout_subscription_placed": "Підписка створена",
+            "order_approval_pending_order_line_items_changed": "Поправки на відкладені замовлення",
             "order_approval_pending_order_requested": "Запитується відкладене замовлення",
             "quote_admin_requested": "Цитата адміністратора запитана",
             "quote_change_request": "Запит на зміну пропозиції",
@@ -312,9 +318,11 @@
             "state_enter_b2b_components_pending_order_state_declined": "Відкладене замовлення відхилено",
             "state_enter_b2b_components_pending_order_state_ordered": "Очікуване замовлення Замовлено",
             "state_enter_order_return_state_cancelled": "Повернення замовлення вводить статус скасовано",
+            "state_enter_order_return_state_declined": "Повернення вводить статус відхилено",
             "state_enter_order_return_state_done": "Повернення замовлення вводить статус виконано",
             "state_enter_order_return_state_in_progress": "Повернення замовлення вводить статус незавершеного",
             "state_enter_order_return_state_open": "Повернення замовлення вводить статус відкрито",
+            "state_enter_order_return_state_requested": "Повернення вводить запитуваний статус",
             "state_enter_quote_state_accepted": "Цитата вводить статус прийнято",
             "state_enter_quote_state_declined": "Цитата вводить статус відхилено",
             "state_enter_quote_state_draft": "Цитата вводить чернетку статусу",
@@ -328,9 +336,11 @@
             "state_enter_subscription_state_flagged_cancelled": "Підписка вводить статус, позначений для скасування",
             "state_enter_subscription_state_paused": "Підписка вводить статус призупинено",
             "state_leave_order_return_state_cancelled": "Повернення замовлення залишає статус скасовано",
+            "state_leave_order_return_state_declined": "Повернення залишає статус відхилено",
             "state_leave_order_return_state_done": "Повернення замовлення залишає статус виконано",
             "state_leave_order_return_state_in_progress": "Повернення замовлення залишає статус незавершеного",
             "state_leave_order_return_state_open": "Повернення замовлення залишає статус відкритим",
+            "state_leave_order_return_state_requested": "Повернення залишає статус запитаний",
             "state_leave_quote_state_accepted": "Цитата залишає статус прийнятий",
             "state_leave_quote_state_declined": "Цитата залишає статус відхилений",
             "state_leave_quote_state_draft": "Цитата залишає чернетку статусу",
@@ -353,13 +363,15 @@
             "bundle": "Пакет | Пакети",
             "bundle_item": "Пакет предметів | Пакетні предмети",
             "export_assistant": "Помічник експорту",
+            "order_return": "Повернення | Повернення",
             "quote": "Цитата | Цитати",
             "quote_line_item": "Рядок цитати | Елементи рядка цитати",
             "search_assistant": "AI Копілот",
             "spatial_scene": "Сцени",
             "subscription": "Підписка",
             "subscription_interval": "Інтервал підписки",
-            "subscription_plan": "План передплати"
+            "subscription_plan": "План передплати",
+            "system_config": "Конфігурація системи | Конфігурація системи"
         },
         "error-codes": {
             "ADVANCED_SEARCH_ACTION_NAME_DUPLICATED": "Ця назва вже використовувалася в іншій дії",
@@ -374,8 +386,27 @@
             "BUDGET_REVIEWER_ROLE_REQUIRED": "Це поле є обов'язковим, якщо увімкнено затвердження замовлення.",
             "BUDGET_TRIGGER_VALUE_INVALID": "Будь ласка, введіть допустиме значення для цього типу тригера.",
             "BUDGET_TRIGGER_VALUE_REQUIRED": "Це поле обов'язкове, коли ввімкнено сповіщення.",
+            "CANNOT_AGGREGATION_ORDER_RETURN": "Оборот клієнтів не вдалося розрахувати.",
+            "INVALID_RETURN_ITEM_STATES": "Статус вибраних елементів не може бути змінений.",
+            "ORDER_RETURN_NOT_FOUND": "Повернення не вдалося знайти.",
+            "ORDER_RETURN__CUSTOMER_NOT_FOUND": "Клієнта не вдалося знайти.",
+            "ORDER_RETURN__LINE_ITEM_IN_RETURN": "Цей товар є частиною повернення і не може бути змінений.",
+            "ORDER_RETURN__LINE_ITEM_NOT_RETURNABLE": "Один з предметів не може бути повернутий.",
+            "ORDER_RETURN__ORDER_LINE_ITEM_NOT_FOUND": "Одного з елементів замовлення не вдалося знайти.",
+            "ORDER_RETURN__ORDER_NOT_FOUND": "Замовлення не знайдено.",
+            "ORDER_RETURN__RETURN_ALREADY_ACTIVE": "Це замовлення вже має відкриту віддачу.",
+            "ORDER_RETURN__RETURN_ALREADY_PROCESSED": "Це повернення вже обробляється, і його товари більше не можуть бути випущені.",
+            "ORDER_RETURN__RETURN_ITEMS_REQUIRED": "Для повернення потрібен хоча б один предмет.",
+            "ORDER_RETURN__RETURN_ITEM_ALREADY_PROCESSED": "Оброблені елементи більше не можуть бути вилучені з повернення.",
+            "ORDER_RETURN__RETURN_LINE_ITEM_NOT_FOUND": "Одного з повернутих предметів не вдалося знайти.",
+            "ORDER_RETURN__RETURN_NOT_EDITABLE": "Закриті повернення більше не можна редагувати.",
+            "ORDER_RETURN__RETURN_QUANTITY_EXCEEDED": "Кількість повернення перевищує кількість, доступну для повернення.",
+            "ORDER_RETURN__RETURN_REASON_NOT_FOUND": "Вибрана причина повернення більше не існує.",
+            "ORDER_RETURN__RETURN_SNAPSHOTS_MISSING": "Це повернення було створено до збереження статусів елементів, тому його елементи не можуть бути випущені автоматично.",
+            "ORDER_RETURN__RETURN_TERMINAL": "Це повернення вже закрито.",
             "ORGANIZATION_UNIT_FIELD_REQUIRED": "Це поле не повинно бути порожнім.",
             "ORGANIZATION_UNIT_INVALID_EMAIL": "Введіть дійсну адресу електронної пошти.",
+            "PARTIAL_CANCELLATION_NO_RETURNED_ITEMS": "Повернення не має повернутих предметів для часткового скасування.",
             "SHOPPING_LIST_FIELD_REQUIRED": "Це поле не повинно бути порожнім."
         },
         "sw-condition": {
@@ -383,11 +414,14 @@
                 "cartHasSubscriptionLineItemRule": "Рядок - це підписка",
                 "lineItemIsBundleItemRule": "Предмет - це пакувальний предмет",
                 "lineItemOfBundleRule": "Елемент обраного пакета",
+                "orderReturnDaysSinceStatusRule": "Час з моменту повернення статусу",
+                "orderReturnStatusRule": "Статус повернення",
                 "subscriptionCartRule": "Кошик підписки",
                 "subscriptionIntervalRule": "Інтервал підписки",
                 "subscriptionPlanRule": "План передплати"
             },
             "group": {
+                "return": "Повернення",
                 "subscription": "Підписка"
             }
         },
@@ -888,6 +922,107 @@
             }
         }
     },
+    "sw-b2b-categories-management-card": {
+        "addPlaceholder": "Додати категорію...",
+        "assignmentDocumentType": "Тип документа: {type}",
+        "assignmentHelpText": "Системні категорії призначаються автоматично на основі типу документа і застосовуються до всіх порталів документів. Локальні категорії призначаються вручну.",
+        "assignmentManual": "Вручну",
+        "assignmentsWarningDelete": "Ця категорія наразі присвоєно файлу {count} . Ви можете перепризначити його перед видаленням категорії. В іншому випадку це призначення буде видалено. | Ця категорія наразі присвоєно файлам {count} . Ви можете перепризначити їх перед видаленням категорії. В іншому випадку ці завдання будуть видалені.",
+        "assignmentsWarningDisable": "Ця категорія наразі присвоєно файлу {count} . Ви можете перепризначити його перед тим, як відключити категорію. В іншому випадку це призначення буде видалено. | Ця категорія наразі присвоєно файлам {count} . Ви можете перепризначити їх перед тим, як відключити категорію. В іншому випадку ці завдання будуть видалені.",
+        "autoRenamedTooltip": "Суфікс «(1)» був доданий автоматично після створення глобальної категорії з такою ж назвою. Ви можете перейменувати локальну категорію вручну.",
+        "cardSubtitle": "Доступно всім клієнтам з увімкненим Порталом документів.",
+        "cardTitle": "Керування глобальними категоріями",
+        "columnAssignment": "Призначення",
+        "columnCategory": "Категорія",
+        "columnCreatedAt": "Створено в",
+        "columnCreatedBy": "Створено",
+        "columnFileAssignments": "Призначення файлів",
+        "columnSource": "Джерело",
+        "columnUpdatedAt": "Востаннє оновлено",
+        "createSuccess": "Категорія створена",
+        "createdByCustomer": "Клієнт",
+        "createdBySystem": "Система",
+        "createdByUnknown": "Невідомий",
+        "deleteError": "Категорія не може бути видалена",
+        "deletePromptGlobal": "Ви впевнені, що хочете видалити глобальну категорію «{name}»? Ця категорія наразі доступна для всіх клієнтів, у яких увімкнено Портал документів. Видалення його призведе до видалення категорії з усіх порталів документів, а також усі присвоєння файлів будуть видалені.",
+        "deletePromptLocal": "Ви впевнені, що хочете видалити категорію «{name}»?",
+        "deleteSuccess": "Категорія видалена",
+        "deleteTitle": "Видалити категорію",
+        "disable": "Відключити",
+        "disablePromptGlobal": "Ви впевнені, що хочете відключити глобальну категорію «{name}»? Ця категорія наразі доступна для всіх клієнтів, у яких увімкнено Портал документів. Він буде прихований від усіх порталів клієнтів і всі призначення файлів будуть видалені.",
+        "disablePromptLocal": "Ви впевнені, що хочете відключити категорію «{name}»? Він буде прихований для цього клієнта і більше не може бути призначений для файлів.",
+        "disableSuccess": "Категорія інвалід",
+        "disableTitle": "Відключити категорію",
+        "documentTypes": {
+            "credit_note": "кредитні ноти",
+            "delivery_note": "накладні",
+            "invoice": "рахунок-фактура",
+            "partial_cancellation": "часткове скасування",
+            "quotes": "цитата",
+            "storno": "рахунок-фактура скасування"
+        },
+        "enableLabel": "Увімкнути категорію",
+        "enableSuccess": "Категорія включена",
+        "globalDeleteTooltip": "Глобальні категорії можна видалити лише в Глобальних налаштуваннях",
+        "hiddenTooltipGlobal": "Ця категорія прихована для всіх клієнтів. Відкрийте його в контекстному меню, щоб зробити його знову видимим.",
+        "hiddenTooltipLocal": "Ця категорія прихована для цього клієнта. Відкрийте його в контекстному меню, щоб зробити його знову видимим.",
+        "loadError": "Не вдалося завантажити категорії",
+        "nameExistsError": "Категорія з такою назвою вже існує. Будь ласка, виберіть іншу назву.",
+        "nameLabel": "Назва категорії",
+        "namePlaceholder": "Введіть назву категорії",
+        "reassignCategoryLabel": "Категорія",
+        "reassignCategoryPlaceholder": "Виберіть категорію",
+        "reassignFiles": "Перепризначити файли",
+        "rename": "Перейменувати",
+        "renameSuccess": "Категорія перейменована",
+        "renameTitle": "Перейменувати категорію \"{name}»",
+        "saveError": "Категорію не вдалося зберегти",
+        "sourceGlobal": "Глобальний",
+        "sourceLocal": "Місцеві",
+        "sourceSystem": "Система",
+        "systemDeleteTooltip": "Системні категорії не можуть бути видалені",
+        "systemDisableTooltip": "Системні категорії не можна відключити"
+    },
+    "sw-b2b-folders-management-card": {
+        "cardSubtitle": "Керуйте папками для всіх порталів документів. Зміни автоматично застосовуються до існуючих і нових порталів.",
+        "cardTitle": "Керування глобальними папками",
+        "columnCreatedAt": "Створено в",
+        "columnCreatedBy": "Створено",
+        "columnName": "Назва папки",
+        "columnUpdatedAt": "Востаннє оновлено",
+        "create": "Створити",
+        "createButton": "Створити нову папку",
+        "createDescription": "Ця папка буде додана до всіх існуючих і нових порталів документів.",
+        "createSubfolder": "Створити нову підпапку",
+        "createSubfolderDescription": "Ця підпапка буде додана до всіх існуючих і нових порталів документів.",
+        "createSubfolderTitle": "Створити нову глобальну підпапку",
+        "createSuccess": "Папка створена",
+        "createTitle": "Створити нову глобальну папку",
+        "deleteChildrenTooltip": "Видаліть усі вкладені папки перед видаленням батьківської папки.",
+        "deleteError": "Папку не вдалося видалити",
+        "deletePrompt": "Ви впевнені, що хочете видалити цю глобальну папку? Він буде видалений з усіх існуючих порталів документів. Папки, що містять локальні файли або підпапки, стануть локальними папками і не будуть видалені.",
+        "deleteRestrictedError": "Цю папку неможливо видалити, якщо вона містить підпапки",
+        "deleteSuccess": "Папка видалена",
+        "deleteTitle": "Видалити глобальну папку «{name}»?",
+        "emptyStateDescription": "Керуйте своїми глобальними папками тут.",
+        "emptyStateTitle": "Глобальних папок поки немає",
+        "loadError": "Не вдалося завантажити глобальні папки",
+        "nameLabel": "Назва папки",
+        "namePlaceholder": "Введіть назву папки...",
+        "nameReservedError": "Теку з назвою «{name}» не можна створити на першому рівні ієрархії.",
+        "nameTakenByFoldersError": "Тека з назвою «{name}» вже існує на цьому рівні в існуючих порталах документів.",
+        "nameTakenError": "Папка з такою назвою вже існує на тому ж рівні ієрархії.",
+        "noResultsDescription": "Спробуйте інший пошуковий термін.",
+        "noResultsTitle": "Папок не знайдено",
+        "rename": "Перейменувати",
+        "renameDescription": "Оновлене ім'я папки буде використовуватися у всіх існуючих та нових порталах документів.",
+        "renameSuccess": "Папка перейменована",
+        "renameTitle": "Перейменувати глобальну папку «{name}»",
+        "renameWarning": "Це призведе до перезапису назви папки у всіх існуючих порталах документів.",
+        "saveError": "Папку не вдалося зберегти",
+        "searchPlaceholder": "Пошук глобальних папок",
+        "toggleFolder": "Розгорнути або згорнути папку «{name}»"
+    },
     "sw-budget": {
         "detail": {
             "generalInformation": {
@@ -1175,10 +1310,15 @@
             },
             "toPlaceholder": "Введіть кінцеве значення..."
         },
-        "bundlePriceModal": {
+        "currencyDependentPricingModal": {
+            "columnDiscountedPrice": "Ціни зі знижкою (брутто/нетто)",
+            "columnPrice": "Ціни (брутто/ нетто)",
+            "title": "Залежне від валюти ціноутворення"
+        },
+        "currencyDependentValuesModal": {
             "currency": "Валюта",
-            "price": "Значення",
-            "title": "Додаткові ціни"
+            "title": "Додаткові ціни",
+            "value": "Значення"
         },
         "detail": {
             "bundleItems": {
@@ -1224,7 +1364,7 @@
                 "absoluteDiscountHint": "Абсолютні знижки обмежені вартістю пакета, тому ціни на товари не можуть опускатися нижче {currency}0.",
                 "addDiscount": "Додати знижку",
                 "conditionsTitle": "Умови",
-                "currencyDependingPrices": "Валюта в залежності від цін",
+                "currencyDependentPricing": "Валюта в залежності від цін",
                 "discount": "Знижка",
                 "discountHigherThanBundleValue": "Налаштована знижка перевищує поточне значення пакета. Можна застосувати лише {value}.",
                 "discountRules": "Правила знижки",
@@ -1484,6 +1624,7 @@
                 "error": {
                     "download": "Під час створення файлу завантаження сталася помилка.",
                     "fetch-data": "Під час отримання даних сутності сталася помилка.",
+                    "missing-privileges": "Відсутні дозволи: {privileges}",
                     "read-data": "Під час читання даних сутності сталася помилка: {error}",
                     "upload": "Під час завантаження файлу сталася помилка: {error}"
                 },
@@ -1580,6 +1721,352 @@
             "columnOrganizationUnit": "Організаційні підрозділи",
             "columnOrganizationUnitEmpty": "Немає одиниці"
         },
+        "documentPortal": {
+            "activityList": {
+                "loadingLabel": "Завантаження заходів…"
+            },
+            "archive": {
+                "cancel": "Скасувати завантаження",
+                "cancelMessage": "Ви впевнені, що хочете скасувати підготовку цього ZIP-файлу?",
+                "cancelTitle": "Скасувати підготовку ZIP?",
+                "download": "Завантажити",
+                "preparing": "Підготовка ZIP-файлу",
+                "ready": "ZIP-файл готовий"
+            },
+            "autoRenamedTooltip": "Суфікс «(1)» був доданий автоматично після створення глобальної папки з такою ж назвою. Ви можете перейменувати локальну папку вручну.",
+            "breadcrumb": {
+                "ariaLabel": "Навігація по папках",
+                "rootLabel": "Огляд"
+            },
+            "bulkDownloadError": "Вибрані документи не вдалося завантажити.",
+            "categoryColumn": "Категорія",
+            "categoryDeassignSuccess": "Призначення категорій видалено",
+            "categoryFilter": "Категорія",
+            "categoryFilterPlaceholder": "Категорія",
+            "categoryManagementSubtitle": "Зміни зберігаються автоматично і вступають в силу негайно.",
+            "categoryManagementTitle": "Категорії порталу документів",
+            "categoryReassignSuccess": "Категорія файлів оновлена",
+            "contextMenu": {
+                "createSubfolder": "Створити нову підпапку",
+                "download": "Завантажити",
+                "jumpToSource": "Перейти до джерела",
+                "manageCategory": "Керування категорією",
+                "preview": "Попередній перегляд",
+                "rename": "Перейменувати",
+                "showHistory": "Показати історію"
+            },
+            "createFolder": "Створити папку",
+            "createFolderError": "Не вдалося створити папку",
+            "createFolderSuccess": "Папка створена",
+            "createFolderTitle": "Створити нову папку",
+            "createNewFolder": "Створити нову папку",
+            "createSubfolder": "Створити",
+            "createSubfolderSuccess": "Підпапка створена",
+            "createSubfolderTitle": "Створіть нову підпапку в «{name}»",
+            "createdAtColumn": "Створено в",
+            "createdByColumn": "Створено",
+            "dateFilter": {
+                "currentMonth": "Поточний місяць",
+                "currentYear": "Поточний рік",
+                "last12Months": "Останні 12 місяців",
+                "last3Months": "Останні 3 місяці",
+                "last6Months": "Останні 6 місяців",
+                "last7Days": "Останні 7 днів",
+                "lastYear": "Минулого року",
+                "placeholder": "Виберіть діапазон дат",
+                "previousMonth": "Попередній місяць",
+                "today": "Сьогодні",
+                "yesterday": "Вчора"
+            },
+            "deleteDocumentSuccess": "Файл видалено",
+            "deleteError": "«{name}» не вдалося вилучити",
+            "deleteFolderSuccess": "Папка видалена",
+            "deleteModal": {
+                "fileDescription": "Ви впевнені, що хочете видалити «{name}»?",
+                "fileTitle": "Видалити документ",
+                "folderDescription": "Ви впевнені, що хочете видалити папку «{name}»? Це також видалить усі підпапки та документи, що містяться.",
+                "folderTitle": "Видалити папку"
+            },
+            "deselectItem": "Скасувати вибір {name}",
+            "deselectingItems": "Зняття вибору елементів",
+            "downloadError": "«{name}» не вдалося завантажити",
+            "downloadSelected": "Завантажити вибрані",
+            "duplicateError": "«{name}» не можна дублювати",
+            "duplicateSuccess": "Файл дубльований",
+            "editModal": {
+                "categoryLabel": "Категорія",
+                "categoryPlaceholder": "Виберіть категорію...",
+                "fileFormatHelpText": "Формат файлу визначається на основі розширення завантаженого файлу. Якщо виявлений формат неправильний, ви все одно можете змінити його вручну.",
+                "fileFormatLabel": "Формат файлу",
+                "fileFormatPlaceholder": "Виберіть формат файлу...",
+                "fileNameCheckError": "Ім'я файлу не вдалося перевірити. Спробуйте ще раз.",
+                "fileNameDuplicate": "Файл з цим ім'ям вже існує на одному рівні ієрархії.",
+                "fileNameLabel": "Назва файлу",
+                "fileSaveSuccess": "Зміни у файлі збережені",
+                "fileTitle": "Редагувати файл",
+                "folderNameLabel": "Назва папки",
+                "folderSaveSuccess": "Зміни в папці збережені",
+                "folderTitle": "Редагувати папку",
+                "invalidCategoryReference": "Вибрана категорія більше не доступна. Виберіть іншу категорію.",
+                "notifications": {
+                    "adminRecipientsLabel": "Адміністратори користувачів",
+                    "customerRecipientsLabel": "Одержувачі користувачів клієнта",
+                    "enableHelpText": "Користувач, який завантажить документ, завжди отримає повідомлення електронною поштою.",
+                    "enableLabel": "Увімкнути сповіщення",
+                    "recipientsLoadError": "Не вдалося завантажити одержувачів клієнтів. Спробуйте ще раз пізніше.",
+                    "recipientsPlaceholder": "Виберіть користувачів"
+                },
+                "relatedToLabel": "Пов'язані з",
+                "relatedToPlaceholder": "Виберіть замовлення, пропозицію або поверніть…",
+                "saveError": "Зміни не вдалося зберегти"
+            },
+            "emptyState": {
+                "noResultsDescription": "Відредагуйте свої фільтри або пошукові терміни, щоб знайти результати.",
+                "noResultsHeadline": "Товарів не знайдено",
+                "searchInAllFolders": "Пошук у всіх папках"
+            },
+            "fileFormatColumn": "Формат файлу",
+            "fileFormatFilter": "Формат файлу",
+            "fileNameExistsError": "Файл з цим ім'ям вже існує на рівні ієрархії",
+            "fileSizeColumn": "Розмір файлу",
+            "filterButtonLabel": "Більше фільтрів",
+            "filterCreatedAt": "Створено в",
+            "filterCreatedBy": "Створено",
+            "filterCreatedByPlaceholder": "Виберіть творця",
+            "filterCurrency": "Валюта",
+            "filterCurrencyPlaceholder": "Виберіть валюту",
+            "filterValue": "Значення",
+            "filterValueEndClearLabel": "Очистити кінцеве значення",
+            "filterValueEndPlaceholder": "Кінцеве значення",
+            "filterValueStartClearLabel": "Очистити початкове значення",
+            "filterValueStartPlaceholder": "Початкове значення",
+            "filtersTitle": "Фільтри",
+            "folderFileFormat": "Папка",
+            "folderNameDuplicate": "Папка з такою назвою вже існує на тому ж рівні ієрархії.",
+            "folderNameExistsError": "Папка з такою назвою вже існує на рівні ієрархії",
+            "folderNameLabel": "Назва папки",
+            "folderNameRequired": "Введіть назву папки.",
+            "globalFolderCannotMove": "Глобальні папки не можна переміщати",
+            "globalFolderDeleteTooltip": "Глобальні папки неможливо видалити",
+            "globalFolderTooltip": "Не можна перейменувати глобальні папки",
+            "invalidValueRange": "Початкове значення має бути менше або дорівнює кінцевому значенню.",
+            "itemsSelected": "{count} елемент вибрано | {count} елементів вибрано",
+            "lastUpdatedColumn": "Востаннє оновлено",
+            "leaveModal": {
+                "leave": "Залишити портал",
+                "message": "Вихід скасує підготовку ZIP-файлу. Ваше завантаження не розпочнеться.",
+                "stay": "Залишайтеся на порталі",
+                "title": "Залишити портал документів?"
+            },
+            "loadError": "Не вдалося завантажити дані порталу документів",
+            "loadMore": "Завантажте більше",
+            "loadingMore": "Завантаження ще товарів…",
+            "manageCategoryError": "Категорію «{name}» не вдалося змінити",
+            "manageCategoryModal": {
+                "assignOption": "Призначити категорію вибраному елементу",
+                "assignSelectedItemsOption": "Призначити категорію вибраним елементам",
+                "bulkTitle": "Керування категорією файлів - елемент {count} | Керування категорією файлів - {count} items",
+                "categoryLabel": "Категорія",
+                "categoryPlaceholder": "Виберіть категорію",
+                "fileTitle": "Керування категорією файлу «{name}»",
+                "noCategoryTooltip": "Цей файл не має категорії для видалення.",
+                "removeOption": "Видалити категорію з вибраного елемента",
+                "removeSelectedItemsOption": "Видалити категорію з вибраних елементів"
+            },
+            "manageFileCategories": "Керування категоріями файлів",
+            "moveError": "«{name}» не вдалося перемістити",
+            "moveSuccess": "«{name}» було перенесено на «{folder}»",
+            "nameColumn": "Назва",
+            "navigationHistory": {
+                "backHistoryLabel": "Натисніть, щоб повернутися назад",
+                "forwardHistoryLabel": "Натисніть, щоб перейти вперед"
+            },
+            "noAssignment": "Без призначення",
+            "organizationUnitColumn": "Організаційний підрозділ",
+            "previewError": "«{name}» не вдалося відкрити",
+            "relatedFolderHelpText": "Зв'яжіть цю папку з існуючим замовленням, пропозицією, поверненням або іншим посиланням, щоб надати додатковий контекст.",
+            "relatedFolderLabel": "Пов'язані з",
+            "relatedFolderPlaceholder": "Виберіть існуючу папку",
+            "relatedToColumn": "Пов'язані з",
+            "relatedToFilter": "Пов'язані з",
+            "renameError": "«{name}» не вдалося перейменувати",
+            "renameModal": {
+                "fileNameLabel": "Назва файлу",
+                "fileNameTakenError": "Файл з цим ім'ям вже існує на одному рівні ієрархії.",
+                "fileTitle": "Перейменувати файл «{name}»",
+                "folderNameLabel": "Назва папки",
+                "folderNameTakenError": "Папка з такою назвою вже існує на тому ж рівні ієрархії.",
+                "folderTitle": "Перейменувати папку «{name}»"
+            },
+            "renameSuccess": "«{name}» було перейменовано на «{newName}»",
+            "resetAllFilters": "Скинути всі фільтри",
+            "searchPlaceholder": "Пошук",
+            "selectItem": "Виберіть {name}",
+            "selectedFiles": "{count} вибраний файл | {count} вибрані файли",
+            "selectingItems": "Вибір елементів",
+            "settingsButtonLabel": "Параметри порталу документів",
+            "sidebar": {
+                "closeLabel": "Закрити деталі",
+                "history": {
+                    "actions": {
+                        "document_create": "Створений файл",
+                        "document_delete": "Видалений файл",
+                        "document_download": "Завантажений файл",
+                        "document_duplicate": "Створено через дублікат",
+                        "document_update": "Оновлений файл",
+                        "document_upload": "Завантажений файл",
+                        "folder_create": "Створена папка",
+                        "folder_delete": "Видалена папка",
+                        "folder_update": "Оновлена папка"
+                    },
+                    "afterLabel": "Нове значення:",
+                    "beforeLabel": "Попереднє значення:",
+                    "changesLabel": "Зміни",
+                    "emptyStateDescription": "Дії щодо цього пункту відображатимуться тут.",
+                    "emptyStateHeadline": "Поки немає історії",
+                    "fields": {
+                        "categoryId": "Категорія:",
+                        "createdBy": "Створено:",
+                        "documentFormat": "Формат файлу:",
+                        "fileExtension": "Розширення файлу:",
+                        "fileName": "Назва файлу:",
+                        "folderId": "Файл переміщено:",
+                        "name": "Назва папки:",
+                        "parentId": "Папка переміщена:",
+                        "relatedFolderId": "Пов'язані з:"
+                    },
+                    "reasonLabel": "Причина",
+                    "reasons": {
+                        "category_auto_assigned": "Призначено глобальною автоматизацією",
+                        "category_deactivated_global": "Категорія вимкнена в глобальних налаштуваннях",
+                        "category_deactivated_local": "Категорія відключена в локальних налаштуваннях",
+                        "category_deactivated_reassigned_global": "Категорія деактивована та перепризначена в глобальних налаштуваннях",
+                        "category_deactivated_reassigned_local": "Категорія деактивована та перепризначена в локальних налаштуваннях",
+                        "category_deleted_global": "Категорія видалена в глобальних налаштуваннях",
+                        "category_deleted_local": "Категорія видалена в локальних налаштуваннях",
+                        "category_deleted_reassigned_global": "Категорія видалена та перепризначена в глобальних налаштуваннях",
+                        "category_deleted_reassigned_local": "Категорія видалена та перепризначена в локальних налаштуваннях",
+                        "category_name_conflict": "Категорія перейменована через глобальний конфлікт іменування категорій",
+                        "category_renamed_global": "Категорія перейменована в глобальних налаштуваннях",
+                        "category_renamed_local": "Категорія перейменована в локальних налаштуваннях",
+                        "file_name_conflict": "Файл перейменовано через конфлікт іменування системних файлів",
+                        "folder_created_global": "Папка створена в глобальних налаштуваннях",
+                        "folder_name_conflict": "Тека перейменована через глобальний конфлікт іменування папок",
+                        "folder_released_global": "Глобальна папка видалена в налаштуваннях B2B. Зберігається на цьому порталі документів, оскільки він містить власні файли або підпапки.",
+                        "folder_renamed_global": "Папка перейменована в глобальних налаштуваннях"
+                    },
+                    "rootFolderLabel": "Огляд",
+                    "unassignedLabel": "Без призначення",
+                    "unknownActorLabel": "Невідомий",
+                    "unknownReferenceLabel": "Недоступна довідка"
+                },
+                "messageComposer": {
+                    "deliveryNotice": "Повідомлення будуть відправлені клієнту негайно",
+                    "inputLabel": "Повідомлення",
+                    "label": "Композитор повідомлень",
+                    "placeholder": "Написати повідомлення...",
+                    "sendError": "Ваше повідомлення не вдалося надіслати. Спробуйте ще раз.",
+                    "sendLabel": "Надіслати повідомлення"
+                },
+                "messages": {
+                    "emptyDescription": "Повідомлення для цього пункту з'являться тут.",
+                    "emptyHeadline": "Поки немає повідомлень",
+                    "listLabel": "Повідомлення",
+                    "seenError": "Повідомлення не можуть бути позначені як прочитані. Відкрийте їх ще раз, щоб повторити спробу.",
+                    "unreadLabel": "Непрочитане повідомлення"
+                },
+                "metadata": {
+                    "additionalInformation": "Додаткова інформація",
+                    "adminUserRecipients": "Адміністратори користувачів",
+                    "customerUserRecipients": "Одержувачі користувачів клієнта",
+                    "fileInformation": "Інформація про файл",
+                    "folderInformation": "Інформація про папку",
+                    "notificationRecipients": "Одержувачі сповіщень",
+                    "opensInNewTab": "Відкривається в новій вкладці",
+                    "order": "Порядок",
+                    "permissionDenied": "У вас немає дозволу на перегляд цієї інформації.",
+                    "quote": "Цитата",
+                    "referenceUnavailable": "Пов'язаний запис більше не доступний",
+                    "source": "Джерело"
+                },
+                "preview": {
+                    "openLabel": "Відкрити {name} (відкривається на новій вкладці або завантажує файл)",
+                    "unavailableLabel": "Немає попереднього перегляду файлу"
+                },
+                "tabListLabel": "Деталі товару",
+                "tabs": {
+                    "common": "Інформація",
+                    "history": "Історія",
+                    "messages": "Повідомлення"
+                }
+            },
+            "sync": {
+                "available": "Доступні нові або оновлені документи.",
+                "backToOverview": "Повернутися до огляду",
+                "checking": "Перевірка оновлень...",
+                "current": "Всі документи актуальні.",
+                "error": "Оновлення не вдалося перевірити. Будь ласка, спробуйте ще раз.",
+                "folder-gone": "Ця папка була видалена.",
+                "refresh": "Оновити",
+                "refreshing": "Оновлення документів...",
+                "retry": "Спробуйте ще раз",
+                "success": "Документи успішно оновлені."
+            },
+            "systemDocumentCannotMove": "Системні файли не можна переміщати",
+            "systemFileDeleteTooltip": "Системні файли не можуть бути видалені",
+            "systemFileDuplicateTooltip": "Системні файли не можуть бути дубльовані",
+            "systemFileRenameTooltip": "Не можна перейменувати системні файли",
+            "systemFolderCannotMove": "Системні папки не можна переміщати",
+            "systemFolderDeleteTooltip": "Системні папки неможливо видалити",
+            "systemFolderTooltip": "Системні папки неможливо перейменувати",
+            "tabLabel": "Документний портал",
+            "toggleItem": "Розгорнути або згорнути {name}",
+            "treeTable": {
+                "general": {
+                    "treeHeadline": "Документи"
+                }
+            },
+            "uploadDocument": "Завантажити файл",
+            "uploadModal": {
+                "categoryLabel": "Категорія",
+                "categoryPlaceholder": "Виберіть категорію...",
+                "createError": "«{name}» було завантажено, але його не вдалося додати до порталу документів",
+                "documentUploadLabel": "Завантаження документа",
+                "duplicateCheckError": "Ім'я файлу не вдалося перевірити. Спробуйте ще раз.",
+                "duplicateNameError": "Файл з назвою «{name}» вже існує. Перейменуйте файл і повторіть спробу.",
+                "fileExtensionPlaceholder": "jpg",
+                "fileFormatHelpText": "Формат файлу визначається на основі розширення завантаженого файлу. Якщо виявлений формат неправильний, ви все одно можете змінити його вручну.",
+                "fileFormatLabel": "Формат файлу",
+                "fileFormatPlaceholder": "Виберіть формат файлу...",
+                "fileNameDuplicate": "Файл з назвою «{name}» вже існує в цій папці.",
+                "fileNameLabel": "Назва файлу",
+                "fileSizeError": "Розмір файлу не повинен перевищувати {limit}.",
+                "fileTypeError": "Непідтримуваний формат файлу. Будь ласка, завантажте один із наступних типів файлів: {types}.",
+                "maxFileSizeHint": "Максимальний розмір файлу {limit}.",
+                "notifications": {
+                    "adminRecipientsLabel": "Адміністратори користувачів",
+                    "customerRecipientsLabel": "Одержувачі користувачів клієнта",
+                    "enableHelpText": "Користувач, який завантажить документ, завжди отримає повідомлення електронною поштою.",
+                    "enableLabel": "Увімкнути сповіщення",
+                    "recipientsLoadError": "Не вдалося завантажити одержувачів клієнтів. Вимкніть та увімкніть сповіщення, щоб повторити спробу.",
+                    "recipientsPlaceholder": "Виберіть користувачів"
+                },
+                "relatedToHelpText": "Пов'язує документ з папкою замовлення або пропозиції. Він зберігається в папці, яку ви зараз переглядаєте.",
+                "relatedToLabel": "Пов'язані з",
+                "relatedToPlaceholder": "Виберіть замовлення, пропозицію або поверніть…",
+                "submit": "Завантажити",
+                "title": "Завантаження файлу",
+                "uploadError": "Не вдалося запустити завантаження файлу",
+                "uploadFailedError": "«{name}» не вдалося завантажити",
+                "urlLabel": "URL"
+            },
+            "uploadOptionsLabel": "Показати параметри завантаження",
+            "uploadRefreshError": "Файл був завантажений, але його деталі або список не вдалося оновити. Оновіть сторінку, щоб спробувати ще раз.",
+            "uploadSuccess": "Файл завантажений",
+            "valueColumn": "Значення",
+            "zugferdEmbeddedPdf": "Затримка PDF",
+            "zugferdXml": "Підтримка XML"
+        },
         "employee": {
             "assign": {
                 "clearSearch": "Очистити пошук",
@@ -1648,6 +2135,7 @@
             "labelSalesChannelInvitation": "Канал продажу, який використовується для запрошення",
             "labelStatus": "Статус",
             "notification": {
+                "companyLoadFailed": "Компанії не вдалося завантажити.",
                 "existingEmployeeEmail": "Адреса електронної пошти вже використовується.",
                 "inviteFailedMessage": "Запрошення не вдалося надіслати.",
                 "inviteSuccessMessage": "Запрошення було надіслано.",
@@ -1749,9 +2237,13 @@
                     "title": "Дозволи",
                     "tooltipDependenciesTitle": "Дозвіл залежить від:",
                     "tree": {
+                        "groupHelpTexts": {
+                            "document_portal": "Користувачі з цією роллю можуть бачити інформацію про співробітників та їх організаційні підрозділи, замовлення, повернення та пропозиції лише на порталі документів."
+                        },
                         "groups": {
                             "approval_rule": "Управління правилами затвердження",
                             "budget": "Управління бюджетом",
+                            "document_portal": "Документний портал",
                             "employee": "Управління працівниками",
                             "order": "Замовлення",
                             "organization_unit": "Організаційні підрозділи",
@@ -1784,6 +2276,11 @@
                                 "read": {
                                     "all": "Переглянути всі бюджети"
                                 }
+                            },
+                            "document_portal": {
+                                "create": "Завантаження та створення елементів",
+                                "delete": "Видалити елементи",
+                                "update": "Редагувати елементи"
                             },
                             "employee": {
                                 "create": "Може створювати співробітників",
@@ -1827,6 +2324,7 @@
                             "pending_order": {
                                 "approve_decline": "Може затверджувати/відхиляти відкладені замовлення",
                                 "approve_decline_all": "Може затверджувати/відхилити всі відкладені замовлення",
+                                "edit_items": "Редагування елементів відкладених ордерів",
                                 "read_all": "Може переглядати всі відкладені замовлення"
                             },
                             "quote": {
@@ -1841,6 +2339,9 @@
                                 "request": "Може запросити ціну",
                                 "request_change": "Може вимагати зміни пропозиції",
                                 "request_line_item_price": "Запит на зміну ціни товару в рядку пропозиції"
+                            },
+                            "return": {
+                                "manage": "Керування поверненнями"
                             },
                             "role": {
                                 "create": "Може створювати ролі",
@@ -1949,11 +2450,13 @@
             "accepted": "Прийнято",
             "adminRequested": "Адміністратор запитав",
             "approved": "Затверджено",
+            "available": "Доступний",
             "budgetManagement": "Управління бюджетом",
             "budgetNotification": "Сповіщення про бюджет",
             "changeRequest": "Запит на зміну",
             "created": "Створено",
             "declined": "Відхилено",
+            "documentPortal": "Документний портал",
             "done": "Виконано",
             "draft": "Чернетка",
             "draftCreated": "Чернетку створено",
@@ -1961,6 +2464,9 @@
             "expired": "Термін дії минув",
             "inReview": "В огляді",
             "invite": "Запросити",
+            "label": "Етикетка для доставки",
+            "lineItemsChanged": "Пункти внесені",
+            "notification": "Повідомлення",
             "open": "Відкрити",
             "orderApproval": "Затвердження замовлення",
             "orderReturn": "Повернення замовлення",
@@ -2048,6 +2554,7 @@
     },
     "sw-flow-custom-event": {
         "flow-list": {
+            "document_portal_notification": "Портал документів: повідомлення",
             "employee_invite": "Запросили нового співробітника B2B",
             "employee_recovery_request": "Співробітник запитує новий пароль",
             "employee_status_changed": "Статус співробітника B2B змінено",
@@ -2267,6 +2774,7 @@
             "emptyStateTiersTitle": "Не налаштовано рівнів тарифів обсягу",
             "errorActionAmountRequired": "Поле сума дії є обов'язковим.",
             "errorCompanyAssignmentsRequired": "Щонайменше одне призначення компанії потрібно, коли вибрано «Бізнес-клієнти».",
+            "errorCustomerGroupsRequired": "Щонайменше одна група клієнтів потрібна, коли вибрано «Групи клієнтів».",
             "errorDiscountTypeRequired": "Поле типу знижки є обов'язковим.",
             "errorLoadingEntity": "Під час завантаження окремого правила ціноутворення сталася помилка.",
             "errorNameRequired": "Поле імені є обов'язковим.",
@@ -2277,6 +2785,7 @@
             "errorValidFromRequired": "Дата «Дійсна з» потрібна, коли увімкнено діапазон дії.",
             "errorValidUntilRequired": "Дата «Дійсна до» потрібна, коли ввімкнено діапазон дії.",
             "helpTextApplyToAllProducts": "Якщо увімкнено, це правило ціноутворення застосовуватиметься до всіх продуктів. В іншому випадку будуть застосовані налаштовані фільтри продукту.",
+            "helpTextAssignedCustomerGroups": "Тільки клієнти вибраних груп клієнтів отримають скориговані ціни.",
             "helpTextAssignedCustomers": "Тільки користувачі з вибраних цілей отримають скориговані ціни.",
             "helpTextAssignedTags": "Тільки користувачі з вибраними тегами отримають скориговані ціни.",
             "helpTextCanBeCombined": "Якщо увімкнено, це правило ціноутворення можна застосувати разом з іншими окремими правилами ціноутворення",
@@ -2292,6 +2801,7 @@
             "labelApplyToAllProducts": "Застосовувати до всіх продуктів",
             "labelCanBeCombined": "Можна поєднувати з усіма іншими індивідуальними правилами ціноутворення",
             "labelCombinationMode": "Режим комбінування",
+            "labelCustomerGroups": "Групи клієнтів",
             "labelCustomers": "Клієнти",
             "labelDescription": "Опис",
             "labelDiscountType": "Тип знижки",
@@ -2308,10 +2818,12 @@
             "messageSaveSuccess": "Індивідуальні ціни збережені.",
             "messageValidationError": "Будь ласка, заповніть всі обов'язкові поля правильно.",
             "optionBusinessCustomers": "Компанії та організаційні підрозділи",
+            "optionCustomerGroups": "Групи клієнтів",
             "optionCustomerTags": "Мітки",
             "placeholderActionAmount": "Введіть суму...",
             "placeholderActionValue": "Введіть значення дії...",
             "placeholderCombinationMode": "Виберіть режим комбінації...",
+            "placeholderCustomerGroups": "Виберіть групу клієнтів...",
             "placeholderCustomers": "Виберіть клієнтів...",
             "placeholderDescription": "Введіть опис...",
             "placeholderDiscountType": "Виберіть тип знижки...",
@@ -2323,6 +2835,7 @@
             "placeholderValidUntil": "Виберіть дату...",
             "scopeAllOrgUnits": "Вибрані всі організаційні підрозділи",
             "scopeWholeCompany": "Вибрано цілу компанію",
+            "sectionTitleAssignedCustomerGroups": "Призначені групи клієнтів",
             "sectionTitleAssignedCustomers": "Призначені компанії та організаційні підрозділи",
             "sectionTitleAssignedTags": "Призначені теги",
             "tabConditions": "Умови",
@@ -2338,6 +2851,10 @@
             "companyFilter": {
                 "label": "Цільова клієнтська компанія",
                 "placeholder": "Виберіть компанію-замовника..."
+            },
+            "customerGroupFilter": {
+                "label": "Цільові групи клієнтів",
+                "placeholder": "Виберіть групи клієнтів..."
             },
             "nameFilter": {
                 "label": "Назва",
@@ -2370,6 +2887,7 @@
             "gridHeaderName": "Назва",
             "gridHeaderPriority": "пріоритет",
             "gridHeaderTargetCompany": "Цільова клієнтська компанія",
+            "gridHeaderTargetCustomerGroup": "Цільова група клієнтів",
             "gridHeaderTargetTag": "Цільовий тег клієнта",
             "gridHeaderValidFrom": "Дійсний від",
             "gridHeaderValidUntil": "Дійсний до",
@@ -2434,6 +2952,13 @@
                 "documentTypes": {
                     "partial_cancellation": "Часткове скасування"
                 }
+            }
+        },
+        "documentModal": {
+            "partialCancellation": {
+                "helpTextReturn": "Часткове скасування включає лише товари та відшкодовану доставку цього повернення. З усіма скасуваннями він містить кожне виконане або прийняте повернення та товари, скасовані в замовленні.",
+                "labelReturn": "Повернення",
+                "optionAllCancellations": "Всі скасування замовлення"
             }
         }
     },
@@ -2633,6 +3158,9 @@
             "b2b_components_budget": {
                 "label": "Управління бюджетом"
             },
+            "b2b_components_document_portal": {
+                "label": "Документний портал"
+            },
             "b2b_components_organization": {
                 "label": "Організаційні підрозділи"
             },
@@ -2666,6 +3194,9 @@
             },
             "quote": {
                 "label": "Управління цитатами"
+            },
+            "return_management_settings": {
+                "label": "Повертається"
             },
             "spatial_scene": {
                 "label": "Редактор сцени"
@@ -2833,6 +3364,13 @@
                 "order": {
                     "returnNumber": "Номер повернення"
                 },
+                "order_return": {
+                    "customerNumber": "Номер клієнта",
+                    "email": "Адреса електронної пошти",
+                    "orderNumber": "Номер замовлення",
+                    "returnNumber": "Номер повернення",
+                    "trackingCode": "Номер відстеження"
+                },
                 "quote": {
                     "company": "Компанія",
                     "customerNumber": "Номер клієнта",
@@ -2971,6 +3509,7 @@
             "messageEmptyDocument": "Документів ще не додано",
             "messageEmptyItem": "Товар ще не додано",
             "messageNoFoundItem": "Жодних елементів не знайдено",
+            "messageQuoteDeleted": "Цю цитату видалив інший користувач. Незбережені зміни неможливо зберегти.",
             "messageQuoteOutdated": "Цю пропозицію щойно надіслав інший користувач. Будь ласка, перезавантажте сторінку, щоб побачити останню версію.",
             "messageReopenSuccess": "Цитата #{quoteNumber} успішно відкрита",
             "messageResolved": "Повідомлення вирішено",
@@ -3274,6 +3813,12 @@
             "errorSpatialSceneDuplicated": "Сцена \"{name}\" вже додана.",
             "spatialSceneLabel": "Сцена"
         },
+        "serviceBanner": {
+            "askAdministrator": "Попросіть адміністратора надати дозволи в налаштуваннях Служб Shopware.",
+            "description": "Редактор сцени тепер доступний як служба Shopware. Для переходу на нову версію надайте Сервісам необхідні дозволи. Ваші сцени, налаштування та конфігурації передаються автоматично.",
+            "linkLabel": "Надання дозволів у Службах Shopware",
+            "title": "Перехід на новий редактор сцени"
+        },
         "sidebar": {
             "base": {
                 "position": {
@@ -3567,6 +4112,11 @@
             "aisearchTab": "AI Копілот"
         }
     },
+    "sw-settings-b2b-components": {
+        "documentPortal": {
+            "tabLabel": "Документний портал"
+        }
+    },
     "sw-settings-basic-information": {
         "captcha": {
             "label": {
@@ -3590,6 +4140,7 @@
         "registration": {
             "activateCheckbox": {
                 "budget_management_activate_feature": "Увімкнути управління бюджетом компонентів B2B",
+                "document_portal_activate_feature": "Увімкнути портал Документів B2B Component",
                 "employee_management_activate_feature": "Увімкнути управління співробітниками компонентів B2B",
                 "order_approval_activate_feature": "Увімкнути затвердження замовлення компонентів B2B",
                 "organization_units_activate_feature": "Увімкнути блоки організації компонентів B2B",
@@ -3600,6 +4151,7 @@
             "activateHelptext": {
                 "features": {
                     "budget_management_activate_feature": "Бюджетний менеджмент",
+                    "document_portal_activate_feature": "Документний портал",
                     "employee_management_activate_feature": "Управління працівниками",
                     "order_approval_activate_feature": "Затвердження замовлення",
                     "organization_units_activate_feature": "Організаційні підрозділи",
@@ -3632,6 +4184,85 @@
         "typeHelpText": "Не кожен постачальник SSO підтримує всі доступні протоколи.\nПопередньо перевірте, чи вибраний протокол сумісний з вашим бажаним постачальником SSO.",
         "typeLabel": "Протокол",
         "typePlaceholder": "Виберіть протокол..."
+    },
+    "sw-settings-return-management": {
+        "general": {
+            "title": "Повертається"
+        },
+        "notification": {
+            "eligibilityRuleNotFound": "Вибране правило відповідності поверненню більше не існує. Виберіть правило для кожного каналу продажів із увімкненим поверненням самообслуговування.",
+            "eligibilityRuleNotFoundForSalesChannel": "Правило відповідності поверненню, вибране для каналу продажів \"{salesChannel}\", більше не існує. Виберіть інше правило.",
+            "eligibilityRuleRequired": "Виберіть правило відповідності поверненню для кожного каналу продажів із увімкненим поверненням самообслуговування.",
+            "eligibilityRuleRequiredForSalesChannel": "Для каналу продажів \"{salesChannel}«увімкнено повернення самообслуговування, але жодне правило відповідності поверненню не вибрано.",
+            "saveSuccess": "Налаштування повернення збережено."
+        },
+        "reasonsCard": {
+            "buttonAddReason": "Додати причину повернення",
+            "buttonRestoreInheritance": "Відновити спадщину",
+            "columnActive": "Активний",
+            "columnPosition": "Позиція",
+            "columnReason": "Причина",
+            "deleteModalText": "Ви впевнені, що хочете видалити причину повернення «{reason}»? Він більше не буде доступний для нових повернень. Існуючі прибутки, які вже використовують цю причину, не впливають.",
+            "deleteModalTitle": "Видалити причину повернення",
+            "errorDuplicateReason": "Причина повернення з цією назвою вже існує.",
+            "helpTextActive": "Активні причини повернення показуються клієнтам і можуть бути обрані для нових повернень. Відключення причини не впливає на існуючі повернення.",
+            "messageDeleteError": "Причину повернення не вдалося видалити.",
+            "messageRestoreError": "Спадкові причини повернення не вдалося відновити.",
+            "messageSaveError": "Причини повернення врятувати не вдалося.",
+            "placeholderReason": "Введіть причину...",
+            "restoreModalText": "Ви впевнені, що хочете відновити спадщину? Усі власні зміни причин повернення для цього каналу продажів будуть відкинуті та замінені успадкованими параметрами.",
+            "restoreModalTitle": "Відновити спадкові причини повернення",
+            "subtitle": "Визначте причини, через які клієнти можуть вибрати окремі товари при запиті про повернення.",
+            "title": "Причини повернення",
+            "tooltipAddReasonSystemLanguage": "Нові причини повернення можуть бути додані лише мовою за замовчуванням системи."
+        },
+        "returnableProductsCard": {
+            "addModalTitle": "Додати обмеження повернення",
+            "buttonAddRestriction": "Додати обмеження",
+            "buttonRestoreInheritance": "Відновити спадщину",
+            "columnPosition": "Позиція",
+            "columnPriority": "Пріоритет",
+            "columnProductStream": "Динамічна група товарів",
+            "columnReason": "Причина обмеження",
+            "deleteModalText": "Ви впевнені, що хочете видалити обмеження повернення для {productStream}? Якщо товари цієї групи включені до продуктів, що підлягають поверненню, вище, вони знову стануть поверненими. Існуючі прибутки не зачіпаються.",
+            "deleteModalTitle": "Видалити обмеження повернення",
+            "editModalTitle": "Обмеження редагування для {productStream}",
+            "emptyStateRestrictions": "Поки немає обмежень щодо повернення",
+            "helpTextMode": "Виберіть, які товари клієнти можуть повернути за допомогою самообслуговування. Адміністратори можуть повернути будь-який продукт вручну.",
+            "helpTextReason": "Якщо причини не вказані, клієнти побачать загальне повідомлення: «Цей товар не має права на повернення».",
+            "helpTextRestrictions": "Обмеження переважають вищезазначений вибір товару, який можна повернути. Якщо продукт відповідає декільком групам, причину вказує групу з вищим пріоритетом.",
+            "hintReason": "Показано клієнтам, коли товар не має права на повернення.",
+            "labelMode": "Які товари клієнти можуть повернути?",
+            "labelModeAll": "Вся продукція",
+            "labelModeProductStreams": "Лише товари вибраних динамічних груп товарів",
+            "labelProductStreams": "Динамічні групи товарів",
+            "labelReason": "Причина обмеження",
+            "labelRestrictionProductStream": "Динамічні групи товарів",
+            "messageDeleteError": "Обмеження повернення не вдалося видалити.",
+            "messageRestoreError": "Успадковані продукти, що підлягають поверненню, не вдалося відновити.",
+            "messageSaveAllSalesChannelsFirst": "Збережіть зміни для всіх каналів продажів перед тим, як видалити спадкування.",
+            "messageSaveError": "Продукти, що повертаються, не вдалося зберегти.",
+            "placeholderProductStreams": "Виберіть динамічні групи товарів",
+            "placeholderReason": "наприклад, засоби гігієни не можна повернути за станом здоров'я",
+            "placeholderRestrictionProductStream": "Виберіть динамічну групу товарів",
+            "restoreModalText": "Ви впевнені, що хочете відновити спадщину? Усі власні зміни до продуктів, які можна повернути, для цього каналу продажів будуть відкинуті та замінені спадковими параметрами.",
+            "restoreModalTitle": "Відновити успадковану продукцію, яку можна повернути",
+            "subtitleRestrictions": "Визначте групи товарів, які не можна повернути, і вкажіть причину, показану клієнтам.",
+            "textNoReason": "Немає причин, показано загальне повідомлення",
+            "title": "Продукція, що повертається",
+            "titleRestrictions": "Обмеження повернення",
+            "tooltipAddRestrictionInherited": "Обмеження успадковуються від усіх каналів продажів. Видаліть спадкування, щоб додати обмеження для цього каналу продажів.",
+            "tooltipAddRestrictionSystemLanguage": "Нові обмеження повернення можуть бути додані лише мовою за замовчуванням системи.",
+            "tooltipAlreadyRestricted": "Вже додано як обмеження"
+        },
+        "settingsCard": {
+            "helpTextEnabled": "Якщо увімкнено, клієнти можуть вимагати повернення у Вітрині. Повернення завжди можна створити вручну в Адміністрації.",
+            "hintEligibilityRule": "Вибране правило визначає, коли клієнти можуть подати запит на повернення у Вітрині.",
+            "labelEligibilityRule": "Правило відповідності поверненню",
+            "labelEnabled": "Дозвольте клієнтам запитувати повернення",
+            "placeholderEligibilityRule": "Виберіть правило...",
+            "title": "Повернення самообслуговування"
+        }
     },
     "sw-settings-search": {
         "notification": {
@@ -3848,6 +4479,8 @@
     "swag-b2b-features": {
         "budgetManagementDescription": "Ваші клієнти можуть визначати та керувати бюджетними обмеженнями, щоб краще контролювати витрати своїх організаційних підрозділів.",
         "budgetManagementName": "Бюджети",
+        "documentPortalDescription": "Ваші клієнти можуть отримувати доступ, завантажувати, завантажувати та співпрацювати над документами компанії на одному порталі самообслуговування.",
+        "documentPortalName": "Документний портал",
         "employeeManagementDescription": "Ваші клієнти можуть створювати облікові записи співробітників з ролями та дозволами для реалізації індивідуальних процесів замовлення.",
         "employeeManagementName": "Управління працівниками",
         "globalDefaults": {
@@ -3855,7 +4488,8 @@
             "description": "Виберіть компоненти B2B, які повинні бути включені за замовчуванням для новостворених комерційних клієнтів. Змінами, внесеними після створення клієнта, необхідно керувати у відповідних налаштуваннях компанії.",
             "emptyStateTitle": "Немає доступних компонентів B2B",
             "loadErrorTitle": "Компоненти B2B не вдалося завантажити",
-            "saveSuccess": "Компоненти B2B за замовчуванням успішно збережені."
+            "saveSuccess": "Компоненти B2B за замовчуванням успішно збережені.",
+            "tabLabel": "Компоненти B2B за замовчуванням"
         },
         "individualPricingDescription": "Керуйте індивідуальними правилами ціноутворення для клієнтів B2B.",
         "individualPricingName": "Індивідуальне ціноутворення",
@@ -3873,6 +4507,7 @@
             "activateHelpText": {
                 "features": {
                     "BUDGET_MANAGEMENT": "Управління бюджетом",
+                    "DOCUMENT_PORTAL": "Документний портал",
                     "EMPLOYEE_MANAGEMENT": "Управління працівниками",
                     "ORDER_APPROVAL": "Затвердження замовлення",
                     "ORGANIZATION_UNITS": "Організаційні підрозділи",
@@ -3968,50 +4603,183 @@
     "swag-return-management": {
         "changeStateModal": {
             "buttonUpdateStatus": "Оновити",
+            "cancel": {
+                "button": "Скасувати повернення",
+                "description": "Ви впевнені, що хочете скасувати повернення {returnNumber}? Усі ціни відшкодування автоматично встановлюються на {price}. Усі елементи цього повернення буде встановлено на «Скасовано», а статуси оригінальних елементів замовлення будуть відновлені до попереднього стану.",
+                "descriptionWithoutRestore": "Ви впевнені, що хочете скасувати повернення {returnNumber}? Усі ціни відшкодування автоматично встановлюються на {price}. Усі елементи цього повернення буде встановлено на «Скасовано».",
+                "title": "Скасувати повернення"
+            },
+            "decline": {
+                "button": "Зниження",
+                "description": "Ви впевнені, що хочете відмовитися від повернення {returnNumber}? Усі ціни відшкодування автоматично встановлюються на {price}. Усі елементи цього повернення буде встановлено на «Відхилено», а статуси оригінальних елементів замовлення будуть відновлені до попереднього стану.",
+                "descriptionWithoutRestore": "Ви впевнені, що хочете відмовитися від повернення {returnNumber}? Усі ціни відшкодування автоматично встановлюються на {price}. Усі елементи цього повернення буде встановлено на «Відхилено».",
+                "title": "Відхилити віддачу"
+            },
             "description": "Ви впевнені, що хочете змінити статус цього повернення на {state}?",
+            "finalize": {
+                "button": "Завершити",
+                "description": "Доопрацювання проекту робить повернення доступним для замовника в Вітрині.",
+                "title": "Завершити проект та надіслати замовнику"
+            },
+            "restoreHint": {
+                "action": "Після підтвердження відкрийте загальну вкладку замовлення та скористайтеся «Встановити статус товару», щоб повернути елементи на Відкриті або Відправлені.",
+                "reason": "Попередній статус елементів у цьому поверненні не був збережений, тому його неможливо відновити автоматично."
+            },
+            "restoreQuantities": "Відновити повернуті кількості для майбутніх повернень",
             "title": "Змінити статус"
         },
+        "condition": {
+            "daysSinceStatus": {
+                "statePlaceholder": "Статус повернення"
+            }
+        },
         "deleteLineItemModal": {
-            "description": "Цей елемент вже доданий для повернення. Ви дійсно хочете видалити його з замовлення і повернути? | Ці елементи вже додані для повернення. Ви дійсно хочете видалити їх з замовлення і повернути?"
+            "buttonDelete": "Видалити елемент | Видалити елементи",
+            "description": "Цей елемент вже доданий для повернення. Ви дійсно хочете видалити його з замовлення і повернути? | Ці елементи вже додані для повернення. Ви дійсно хочете видалити їх з замовлення і повернути?",
+            "title": "Видалити елемент | Видалити елементи"
         },
         "deleteReturnItemModal": {
-            "description": "Ви дійсно хочете видалити цей елемент з повернення? | Ви дійсно хочете видалити ці елементи з повернення?"
+            "description": "Ви дійсно хочете видалити цей елемент з повернення? | Ви дійсно хочете видалити ці елементи з повернення?",
+            "quantitiesRestored": "Статуси товару в початковому замовленні будуть відновлені, а кількість повернутих може бути використана для майбутніх повернень.",
+            "title": "Вилучити повернутий товар | Видалити повернуті елементи"
         },
         "deleteReturnModal": {
             "confirmation": "Ви дійсно хочете видалити це повернення (#{returnNumber})?",
-            "warning": "Статус елементів не буде оновлюватися.<br>Це потрібно зробити вручну."
+            "quantitiesRestored": "Кількість повернення буде автоматично відновлена і може бути використана для майбутніх повернень.",
+            "title": "Видалити повернення"
         },
         "detail": {
-            "buttonReturnItems": "Повернути товари",
+            "buttonCreateReturn": "Створити повернення",
             "buttonSetStatus": "Встановити статус",
             "contextMenuSetStatus": "Встановити статус",
             "messageErrorCreateReturnModal": "До повернення можна додати лише фізичний товар та спеціальні товари, які не є частиною повернення або статусу не Скасовано, Повернуто або Повернуто частково.",
             "messageErrorSetStatusModal": "Тільки товар або нестандартний елемент можуть встановити статус",
-            "tooltipChangeItemStatusManually": "Цей товар не існує в поточному поверненні замовлення або вже був видалений з повернення замовлення, будь ласка, оновіть його статус (Відкрито або Відправлено) вручну"
+            "tooltipChangeItemStatusManually": "Цей товар не існує в поточному поверненні замовлення або вже був видалений з повернення замовлення, будь ласка, оновіть його статус (Відкрито або Відправлено) вручну",
+            "tooltipDeleteLineItemInReturn": "Цей елемент є частиною повернення і не може бути видалений. Видаліть його спочатку з повернення.",
+            "tooltipDeleteSelectedItemsInReturn": "Деякі вибрані елементи є частиною повернення і не можуть бути видалені. Видаліть їх спочатку з повернення.",
+            "tooltipReturnInProgress": "Повернення цього замовлення вже триває."
         },
         "documentConfig": {
             "helpTextPartialCancellation": "Рахунок-фактуру для часткового скасування не можна створити без рахунку-фактури."
         },
+        "filters": {
+            "amountTotalFilter": {
+                "label": "Загальне відшкодування"
+            },
+            "customerNumberFilter": {
+                "label": "Номер клієнта",
+                "placeholder": "Введіть номер клієнта..."
+            },
+            "returnCreatedAtFilter": {
+                "label": "Створено в"
+            },
+            "returnNumberFilter": {
+                "label": "Номер повернення",
+                "placeholder": "Введіть номер повернення..."
+            },
+            "salesChannelFilter": {
+                "label": "Канали продажів",
+                "placeholder": "Виберіть Канали продажів..."
+            },
+            "stateFilter": {
+                "label": "Статус повернення",
+                "placeholder": "Виберіть статус повернення..."
+            }
+        },
+        "general": {
+            "mainMenuItemGeneral": "Повертається",
+            "placeholderSearchBar": "Пошук усіх повернень..."
+        },
+        "itemDetailModal": {
+            "discountScope": {
+                "cart": "Знижка на кошик",
+                "delivery": "Знижка на вартість доставки",
+                "set": "Знижка на комплект",
+                "setgroup": "Знижка на комплектну групу"
+            },
+            "errorItemNotAvailable": "Цей товар більше не доступний для повернення. Видаліть його з повернення.",
+            "errorQuantityExceeded": "Зменшіть кількість повернення до {quantity} або менше.",
+            "hintAvailableQuantity": "Доступний для повернення: {quantity}",
+            "hintReasonDeleted": "Ця причина була видалена і більше не може бути обрана.",
+            "hintRefundAmountExceeded": "Сума повернення перевищує розраховану суму відшкодування.",
+            "labelCalculatedRefundAmount": "Розрахована сума повернення коштів",
+            "labelDiscount": "Знижка \"{name}\" {value}",
+            "labelDiscountWithoutValue": "Знижка \"{name}»",
+            "labelDiscountsFromOrder": "Знижки від оригінального замовлення",
+            "labelReason": "Причина повернення",
+            "labelRefundAmount": "Сума повернення коштів",
+            "placeholderReason": "Виберіть причину повернення",
+            "title": "Редагувати повернутий елемент {name}"
+        },
+        "list": {
+            "columnCustomerCompany": "Компанія",
+            "columnCustomerName": "Ім'я клієнта",
+            "columnReturnAmountTotal": "Загальне відшкодування",
+            "columnReturnCreatedAt": "Створено в",
+            "columnReturnNumber": "Номер повернення",
+            "columnReturnOrder": "Номер замовлення",
+            "columnReturnStatus": "Статус повернення",
+            "columnSalesChannel": "Канал продажів",
+            "messageEmpty": {
+                "description": "Тут відображатимуться повернення, створені клієнтами або адміністраторами.",
+                "title": "Поки немає повернення"
+            },
+            "textBulkDeleteConfirm": "Ви впевнені, що хочете видалити це повернення? Видалення цього повернення не призведе до оновлення статусів елементів у початковому порядку. Можливо, вам доведеться налаштувати їх вручну. | Ви впевнені, що хочете видалити ці {count} повернення? Видалення цих повернень не оновить статуси елементів у вихідних замовленнях. Можливо, вам доведеться налаштувати їх вручну.",
+            "textDeleteConfirm": "Ви впевнені, що хочете видалити return {orderReturnNumber}? Видалення цього повернення не призведе до оновлення статусів елементів у початковому порядку. Можливо, вам доведеться налаштувати їх вручну.",
+            "textReturns": "Повертається",
+            "titleSidebarItemRefresh": "Оновити"
+        },
         "notification": {
+            "labelErrorItemStateChange": "Елемент було збережено, але його статус не змінено: {message}",
+            "labelErrorItemStateChangeWithoutReason": "Елемент був збережений, але його статус змінити не вдалося.",
             "labelErrorNoAction": "Статус без змін.",
+            "labelErrorRestoreCheck": "Під час перевірки того, чи можна відновити статуси елементів, сталася помилка: {message}",
+            "labelErrorRestoreCheckWithoutReason": "Виникла помилка під час перевірки того, чи можна відновити статуси елементів.",
             "labelErrorStateChange": "Під час оновлення статусу сталася помилка: ",
+            "labelErrorStateChangeWithoutReason": "Під час оновлення статусу сталася помилка.",
+            "labelErrorUpdateItem": "Матеріал не можна зберегти: {message}",
+            "labelErrorUpdateItemWithoutReason": "Елемент не вдалося зберегти.",
             "labelErrorUpdateRefund": "Під час оновлення суми повернення сталася помилка",
             "messageErrorLineItemQuantity": "Кількість замовленого товару повинна бути більшою або дорівнює його поверненій кількості: {returnQuantity}",
-            "requiredFields": "Будь ласка, заповніть всі обов'язкові поля."
+            "messageErrorLoadReturnQuantities": "Повернуті кількості не вдалося завантажити.",
+            "messageErrorLoadReturnReasons": "Причини повернення не вдалося завантажити.",
+            "messageErrorLoadReturnStates": "Не вдалося завантажити зворотні стани."
         },
         "openReturnDetails": {
             "fieldComment": "Коментар",
-            "fieldTotalAmount": "Загальна сума"
+            "fieldStatus": "Статус"
+        },
+        "orderList": {
+            "columnLatestReturn": "Останнє повернення",
+            "filterLatestReturn": "Дата повернення"
         },
         "returnCard": {
+            "buttonFinalizeDraft": "Завершити проект",
             "excludedTax": "Без ПДВ:",
             "generalTab": {
+                "headlineNotes": "Примітки та інформація про клієнтів",
                 "headlineOrderState": "Статус повернення",
-                "items": "(Немає товарів) | ({total} товар) | ({total} предметів)",
-                "labelComment": "Коментар",
+                "headlineShipping": "Доставка",
+                "hintCustomerComment": "Показано замовнику на вітрині.",
+                "hintInternalComment": "Видно лише в Адміністрації.",
+                "labelCreatedAt": "Створено в",
+                "labelCreatedBy": "Створено",
+                "labelCustomerComment": "Додаткова інформація",
                 "labelGeneralInformation": "Загальна інформація",
-                "numberOfProducts": "Кількість продуктів",
-                "placeholderComment": "Введіть коментар..."
+                "labelInternalComment": "Внутрішній коментар",
+                "labelLabelFormat": "Формат етикетки доставки",
+                "labelReturnLabel": "Етикетка для доставки",
+                "labelTotalItems": "Всього повернутих товарів",
+                "labelTotalRefund": "Загальне відшкодування",
+                "labelTrackingCode": "Номер відстеження повернення",
+                "optionLabelFormatFile": "Файл",
+                "optionLabelFormatUrl": "URL",
+                "placeholderComment": "Введіть коментар...",
+                "placeholderCustomerComment": "Додати інформацію для клієнта...",
+                "placeholderInternalComment": "Додати внутрішній коментар...",
+                "placeholderLabelUrl": "Введіть URL-адресу...",
+                "placeholderTrackingCode": "Введіть номер відстеження...",
+                "tooltipStateSelectBlocked": "Ще одне повернення вже відкрито. Закрийте його, перш ніж знову відкрити це повернення."
             },
             "labelReturnCreated": "Повернення створено на {time} {user}",
             "labelTitle": "Повернення #{returnNumber}",
@@ -4028,29 +4796,32 @@
             "summaryLabelAmount": "Всього",
             "summaryLabelAmountTotal": "Загальне відшкодування з урахуванням ПДВ",
             "summaryLabelAmountWithoutTaxes": "Загальна сума відшкодування без ПДВ",
-            "summaryLabelShippingCosts": "плюс вартість доставки",
-            "summaryLabelTaxes": "плюс {taxRate}% ПДВ"
+            "summaryLabelItemsSubtotal": "Проміжний підсумок елементів",
+            "summaryLabelRefundShippingCosts": "Повернення витрат на доставку",
+            "summaryLabelTaxes": "плюс {taxRate}% ПДВ",
+            "tooltipFinalizeBlocked": "Ще одне повернення вже відкрито. Цей проект не може бути доопрацьований, поки не буде закрито інше повернення.",
+            "tooltipFinalizeQuantitiesUnavailable": "Деякі товари більше не доступні для повернення. Відрегулюйте кількість повернення перед завершенням чернетки."
         },
         "returnFilter": {
             "label": "Статус повернення",
             "placeholder": "Виберіть статус повернення..."
         },
         "returnItemGrid": {
-            "buttonSetStatus": "Встановити статус",
-            "buttonUpdateRefund": "Оновити відшкодування",
+            "buttonAddItems": "Додати елементи",
+            "buttonRemoveFromReturn": "Вилучити з повернення",
+            "columnDiscounted": "Знижка",
             "columnPriceGross": "Ціна (брутто)",
             "columnPriceNet": "Ціна (нетто)",
             "columnPriceTaxFree": "Ціна (неоподатковуваний)",
             "columnProductName": "Назва продукту",
             "columnQuantity": "Кількість",
+            "columnReason": "Причина",
             "columnRefund": "Повернення коштів",
             "columnStatus": "Статус",
             "columnSubTotal": "Субтотальний",
             "columnTax": "ПДВ",
             "contextMenuDelete": "Вилучити з повернення",
             "contextMenuOpenReturnDetails": "Відкрити деталь елемента",
-            "contextMenuReturn": "Повернути товар",
-            "contextMenuSetStatus": "Встановити статус",
             "contextMenuShowProduct": "Показати товар",
             "discountWarning": {
                 "textCheckRefundAmount": "Будь ласка, перевірте та оновіть суму повернення коштів",
@@ -4058,7 +4829,9 @@
                 "textOrderHasDiscount": "У цьому замовленні є акційні або кредитні елементи:"
             },
             "placeholderSearchBarItem": "Пошук елемента...",
-            "textNoItemFound": "Жодних елементів не знайдено",
+            "tooltipItemProcessed": "Повернуті або відхилені елементи не можна видалити.",
+            "tooltipRemoveAllItems": "Для повернення потрібен хоча б один предмет. Натомість видаліть повернення.",
+            "tooltipReturnClosed": "Закриті повернення більше не можуть бути змінені.",
             "tooltipSuggestedPrice": "На ціну повернення товару впливають акції.<br>Рекомендована ціна: {price}"
         },
         "returnModal": {
@@ -4070,15 +4843,33 @@
             "columnReturnQuantity": "Повернута кількість",
             "includesShippingCosts": "Включаючи витрати на доставку",
             "messageErrorNoItemHasQuantity": "Повинен мати принаймні 1 рядок, елемент має кількість більше 0, щоб створити повернення",
+            "messageErrorReturnQuantity": "Виберіть цілу кількість повернення між 1 та доступною кількістю для кожного вибраного товару.",
             "messagePreventAddItem": "Цей елемент вже є частиною повернення або його статус Скасовано, Повернено або Повернено частково.",
             "placeholderComment": "Введіть коментар...",
-            "subtitle": "Повернення #{returnNumber} ({state}) створено {time} за допомогою {user}",
             "title": "Повернути товари",
-            "titleEmptyState": "Не додано прийнятних елементів"
+            "titleAddItems": "Додати елементи"
+        },
+        "selectReturnItemsModal": {
+            "columnAmount": "Сума",
+            "columnAvailable": "Доступний для повернення",
+            "columnProduct": "Продукт",
+            "columnUnitPrice": "Ціна за одиницю",
+            "labelReturnReason": "Причина повернення",
+            "labelSelectAll": "Виберіть усі відповідні елементи",
+            "placeholderReturnReason": "Виберіть причину повернення",
+            "title": "Виберіть товари для повернення з замовлення {orderNumber}",
+            "tooltipAlreadyInReturn": "Цей елемент вже був доданий. Відредагуйте або видаліть його з повернення в огляді повернення.",
+            "tooltipAlreadyReturned": "Для цього товару не залишилося кількості для повернення.",
+            "tooltipCancelled": "Цей товар був скасований і не може бути повернутий."
+        },
+        "selfServiceAnnouncement": {
+            "buttonReviewSettings": "Перегляд налаштувань",
+            "text": "Перегляньте причини повернення та налаштування відповідності, щоб переконатися, що повернення працює належним чином для ваших клієнтів.",
+            "title": "Доступні нові налаштування повернення"
         },
         "setStatusModal": {
+            "buttonUpdateStatus": "Статус оновлення",
             "labelStatus": "Статус",
-            "positions": "{quantity} позиції",
             "title": "Встановити статус - Немає вибраних елементів | Встановити статус - {content} | Встановити статус - {content} позиції"
         },
         "tabReturns": "Повернення"

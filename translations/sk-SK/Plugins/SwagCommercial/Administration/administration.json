@@ -11,6 +11,9 @@
         }
     },
     "commercial": {
+        "b2b": {
+            "backToCustomerDetails": "Údaje o zákazníkovi"
+        },
         "checkout-sweetener": {
             "activateAiCopilot": "Aktivujte správy o platbe generované AI Copilot",
             "availabilityRule": "Pravidlo dostupnosti",
@@ -61,7 +64,8 @@
                     "labelPlans": "Predplatné plány",
                     "placeholderPlans": "Vyberte plány predplatného...",
                     "title": "Predplatné"
-                }
+                },
+                "deleteWarning": "Odstránenie zruší predplatné {count} , keď je nasledujúci splatný, a zákazník dostane zrušenie e-mailu. | Odstránenie zruší predplatné {count} , keď je nasledujúci splatný, a každý zákazník dostane e-mail na zrušenie."
             },
             "settings": {
                 "activeLabel": "Aktívny",
@@ -302,7 +306,9 @@
         "businessEvents": {
             "budget_management_budget_notification": "Oznámenie o rozpočte",
             "checkout_order_return_created": "Vytvorené vrátenie objednávky",
+            "checkout_order_return_label_available": "K dispozícii je štítok na vrátenie prepravy",
             "checkout_subscription_placed": "Vytvorené predplatné",
+            "order_approval_pending_order_line_items_changed": "Zmenené položky čakajúcej objednávky",
             "order_approval_pending_order_requested": "Vyžadovaná čakajúca objednávka",
             "quote_admin_requested": "Vyžiadaný admin cenovú ponuku",
             "quote_change_request": "Žiadosť o zmenu cenovej ponuky",
@@ -312,9 +318,11 @@
             "state_enter_b2b_components_pending_order_state_declined": "Očakávajúca objednávka bola",
             "state_enter_b2b_components_pending_order_state_ordered": "Vykonaná objednávka objednaná",
             "state_enter_order_return_state_cancelled": "Vrátenie objednávky zadáva stav zrušený",
+            "state_enter_order_return_state_declined": "Vrátenie zadáva stav odmietnutý",
             "state_enter_order_return_state_done": "Vrátenie objednávky zadáva stav hotového",
             "state_enter_order_return_state_in_progress": "Návrat objednávky vstupuje do stavu prebiehajúceho",
             "state_enter_order_return_state_open": "Vrátenie objednávky vstúpi do stavu otvoreného",
+            "state_enter_order_return_state_requested": "Vrátenie zadáva požadovaný stav",
             "state_enter_quote_state_accepted": "Ponuka vstupuje stav akceptovaný",
             "state_enter_quote_state_declined": "Ponuka zadáva stav odmietnutý",
             "state_enter_quote_state_draft": "Ponuka vstupuje do návrhu stavu",
@@ -328,9 +336,11 @@
             "state_enter_subscription_state_flagged_cancelled": "Predplatné zadá stav označený pre zrušenie",
             "state_enter_subscription_state_paused": "Predplatné vstúpi do stavu pozastaveného",
             "state_leave_order_return_state_cancelled": "Vrátenie objednávky zostáva zrušené",
+            "state_leave_order_return_state_declined": "Stav návratu zanechá odmietnutý",
             "state_leave_order_return_state_done": "Vrátenie objednávky ponecháva stav hotový",
             "state_leave_order_return_state_in_progress": "Vrátenie objednávky ponecháva stav v priebehu",
             "state_leave_order_return_state_open": "Vrátenie objednávky ponecháva stav otvorený",
+            "state_leave_order_return_state_requested": "Vyžadovaný stav vrátenia odpisov",
             "state_leave_quote_state_accepted": "Citácia ponecháva stav akceptovaný",
             "state_leave_quote_state_declined": "Citácia zanecháva stav odmietnutý",
             "state_leave_quote_state_draft": "Citácia ponecháva návrh stavu",
@@ -353,13 +363,15 @@
             "bundle": "Balík | Balíky",
             "bundle_item": "Balíková položka | Balíkové položky",
             "export_assistant": "Exportný asistent",
+            "order_return": "Návrat | Vrátenie",
             "quote": "Citácia | Citácie",
             "quote_line_item": "Položka riadku ponuky | Položky riadku ponuky",
             "search_assistant": "AI Copilot",
             "spatial_scene": "scény",
             "subscription": "Predplatné",
             "subscription_interval": "Interval predplatného",
-            "subscription_plan": "Predplatný plán"
+            "subscription_plan": "Predplatný plán",
+            "system_config": "Konfigurácia systému | Konfigurácia systému"
         },
         "error-codes": {
             "ADVANCED_SEARCH_ACTION_NAME_DUPLICATED": "Tento názov už bol použitý v inej akcii",
@@ -374,8 +386,27 @@
             "BUDGET_REVIEWER_ROLE_REQUIRED": "Toto pole je povinné, keď je povolené schválenie objednávky.",
             "BUDGET_TRIGGER_VALUE_INVALID": "Zadajte platnú hodnotu pre tento typ spúšťača.",
             "BUDGET_TRIGGER_VALUE_REQUIRED": "Toto pole je povinné, keď sú povolené upozornenia.",
+            "CANNOT_AGGREGATION_ORDER_RETURN": "Obrat zákazníkov sa nedal vypočítať.",
+            "INVALID_RETURN_ITEM_STATES": "Stav vybratých položiek nie je možné zmeniť.",
+            "ORDER_RETURN_NOT_FOUND": "Návrat sa nepodarilo nájsť.",
+            "ORDER_RETURN__CUSTOMER_NOT_FOUND": "Zákazníka sa nepodarilo nájsť.",
+            "ORDER_RETURN__LINE_ITEM_IN_RETURN": "Táto položka je súčasťou návratu a nie je možné ju zmeniť.",
+            "ORDER_RETURN__LINE_ITEM_NOT_RETURNABLE": "Jednu z položiek nie je možné vrátiť.",
+            "ORDER_RETURN__ORDER_LINE_ITEM_NOT_FOUND": "Jedna z objednávkových položiek sa nepodarilo nájsť.",
+            "ORDER_RETURN__ORDER_NOT_FOUND": "Objednávka nebola nájdená.",
+            "ORDER_RETURN__RETURN_ALREADY_ACTIVE": "Táto objednávka už má otvorený návrat.",
+            "ORDER_RETURN__RETURN_ALREADY_PROCESSED": "Toto vrátenie sa už spracováva a jeho položky už nie je možné uvoľniť.",
+            "ORDER_RETURN__RETURN_ITEMS_REQUIRED": "Na vrátenie tovaru je potrebná aspoň jedna položka.",
+            "ORDER_RETURN__RETURN_ITEM_ALREADY_PROCESSED": "Spracované položky už nemôžu byť odstránené z vrátenia.",
+            "ORDER_RETURN__RETURN_LINE_ITEM_NOT_FOUND": "Jedna z vrátených položiek sa nepodarilo nájsť.",
+            "ORDER_RETURN__RETURN_NOT_EDITABLE": "Uzavreté výnosy už nie je možné upravovať.",
+            "ORDER_RETURN__RETURN_QUANTITY_EXCEEDED": "Vrátené množstvo presahuje množstvo dostupné na vrátenie.",
+            "ORDER_RETURN__RETURN_REASON_NOT_FOUND": "Zvolený dôvod vrátenia už neexistuje.",
+            "ORDER_RETURN__RETURN_SNAPSHOTS_MISSING": "Tento návrat bol vytvorený pred uložením stavov položiek, takže jeho položky nie je možné automaticky uvoľniť.",
+            "ORDER_RETURN__RETURN_TERMINAL": "Tento návrat je už uzavretý.",
             "ORGANIZATION_UNIT_FIELD_REQUIRED": "Toto pole nesmie byť prázdne.",
             "ORGANIZATION_UNIT_INVALID_EMAIL": "Zadajte platnú e-mailovú adresu.",
+            "PARTIAL_CANCELLATION_NO_RETURNED_ITEMS": "Vrátenie nemá žiadne vrátené položky pre čiastočné zrušenie.",
             "SHOPPING_LIST_FIELD_REQUIRED": "Toto pole nesmie byť prázdne."
         },
         "sw-condition": {
@@ -383,11 +414,14 @@
                 "cartHasSubscriptionLineItemRule": "Linková položka je predplatné",
                 "lineItemIsBundleItemRule": "Položka je balíková položka",
                 "lineItemOfBundleRule": "Položka vybraného balíka",
+                "orderReturnDaysSinceStatusRule": "Čas od stavu návratu",
+                "orderReturnStatusRule": "Stav návratu",
                 "subscriptionCartRule": "Predplatný košík",
                 "subscriptionIntervalRule": "Interval predplatného",
                 "subscriptionPlanRule": "Predplatný plán"
             },
             "group": {
+                "return": "Návrat",
                 "subscription": "Predplatné"
             }
         },
@@ -888,6 +922,107 @@
             }
         }
     },
+    "sw-b2b-categories-management-card": {
+        "addPlaceholder": "Pridať kategóriu...",
+        "assignmentDocumentType": "Typ dokumentu: {type}",
+        "assignmentHelpText": "Kategórie systému sú priradené automaticky na základe typu dokumentu a vzťahujú sa na všetky portály dokumentov. Miestne kategórie sú priradené manuálne.",
+        "assignmentManual": "Manuálne",
+        "assignmentsWarningDelete": "Táto kategória je aktuálne priradená súboru {count} . Pred odstránením kategórie ho môžete znova priradiť. V opačnom prípade bude toto priradenie odstránené. | Táto kategória je aktuálne priradená k súborom {count} . Pred odstránením kategórie ich môžete znova priradiť. V opačnom prípade budú tieto úlohy odstránené.",
+        "assignmentsWarningDisable": "Táto kategória je aktuálne priradená súboru {count} . Pred zakázaním kategórie ho môžete znova priradiť. V opačnom prípade bude toto priradenie odstránené. | Táto kategória je aktuálne priradená k súborom {count} . Pred zakázaním kategórie ich môžete znova priradiť. V opačnom prípade budú tieto úlohy odstránené.",
+        "autoRenamedTooltip": "Prípona „(1)“ bola pridaná automaticky po vytvorení globálnej kategórie s rovnakým názvom. Miestnu kategóriu môžete premenovať manuálne.",
+        "cardSubtitle": "K dispozícii všetkým zákazníkom s povoleným portálom dokumentov.",
+        "cardTitle": "Správa globálnych kategórií",
+        "columnAssignment": "Priradenie",
+        "columnCategory": "Kategória",
+        "columnCreatedAt": "Vytvorené v",
+        "columnCreatedBy": "Vytvoril",
+        "columnFileAssignments": "Priradenie súborov",
+        "columnSource": "Zdroj",
+        "columnUpdatedAt": "Naposledy aktualizované",
+        "createSuccess": "Vytvorená kategória",
+        "createdByCustomer": "Zákazník",
+        "createdBySystem": "Systém",
+        "createdByUnknown": "Neznámy",
+        "deleteError": "Kategória sa nepodarilo vymazať",
+        "deletePromptGlobal": "Ste si istí, že chcete odstrániť globálnu kategóriu „{name}“? Táto kategória je momentálne k dispozícii všetkým zákazníkom, ktorí majú povolený Portál dokumentov. Jeho odstránením sa odstráni kategória zo všetkých portálov dokumentov a všetky priradenia súborov budú tiež odstránené.",
+        "deletePromptLocal": "Ste si istý, že chcete odstrániť kategóriu „{name}“?",
+        "deleteSuccess": "Kategória vymazaná",
+        "deleteTitle": "Odstrániť kategóriu",
+        "disable": "Zakázať",
+        "disablePromptGlobal": "Ste si istí, že chcete zakázať globálnu kategóriu „{name}“? Táto kategória je momentálne k dispozícii všetkým zákazníkom, ktorí majú povolený Portál dokumentov. Bude skrytý pred všetkými zákazníckymi portálmi a všetky priradenia súborov budú odstránené.",
+        "disablePromptLocal": "Ste si istí, že chcete zakázať kategóriu „{name}“? Bude skrytý pre tohto zákazníka a už nebude možné ho priradiť k súborom.",
+        "disableSuccess": "Kategória zakázaná",
+        "disableTitle": "Zakázať kategóriu",
+        "documentTypes": {
+            "credit_note": "kreditné poznámky",
+            "delivery_note": "dodacie listy",
+            "invoice": "faktúra",
+            "partial_cancellation": "čiastočné zrušenie",
+            "quotes": "citácia",
+            "storno": "storno faktúra"
+        },
+        "enableLabel": "Povoliť kategóriu",
+        "enableSuccess": "Kategória povolená",
+        "globalDeleteTooltip": "Globálne kategórie je možné odstrániť iba v Globálnych nastaveniach",
+        "hiddenTooltipGlobal": "Táto kategória je skrytá pre všetkých zákazníkov. Odkryte ho v kontextovej ponuke, aby bola opäť viditeľná.",
+        "hiddenTooltipLocal": "Táto kategória je pre tohto zákazníka skrytá. Odkryte ho v kontextovej ponuke, aby bola opäť viditeľná.",
+        "loadError": "Kategórie sa nepodarilo načítať",
+        "nameExistsError": "Kategória s týmto názvom už existuje. Prosím, vyberte iný názov.",
+        "nameLabel": "Názov kategórie",
+        "namePlaceholder": "Zadajte názov kategórie",
+        "reassignCategoryLabel": "Kategória",
+        "reassignCategoryPlaceholder": "Vyberte kategóriu",
+        "reassignFiles": "Znova priraďte súbory",
+        "rename": "Premenovať",
+        "renameSuccess": "Kategória premenovaná",
+        "renameTitle": "Premenovať kategóriu \"{name}“",
+        "saveError": "Kategória sa nepodarilo uložiť",
+        "sourceGlobal": "Globálne",
+        "sourceLocal": "Miestne",
+        "sourceSystem": "Systém",
+        "systemDeleteTooltip": "Systémové kategórie nemožno odstrániť",
+        "systemDisableTooltip": "Kategórie systému nemožno zakázať"
+    },
+    "sw-b2b-folders-management-card": {
+        "cardSubtitle": "Spravujte priečinky pre všetky portály dokumentov. Zmeny sa automaticky vzťahujú na existujúce a nové portály.",
+        "cardTitle": "Správa globálnych priečinkov",
+        "columnCreatedAt": "Vytvorené v",
+        "columnCreatedBy": "Vytvoril",
+        "columnName": "Názov priečinka",
+        "columnUpdatedAt": "Naposledy aktualizované",
+        "create": "Vytvoriť",
+        "createButton": "Vytvoriť nový priečinok",
+        "createDescription": "Tento priečinok sa pridá do všetkých existujúcich a nových portálov dokumentov.",
+        "createSubfolder": "Vytvoriť nový podpriečinok",
+        "createSubfolderDescription": "Tento podpriečinok sa pridá do všetkých existujúcich a nových portálov dokumentov.",
+        "createSubfolderTitle": "Vytvorte nový globálny podpriečinok",
+        "createSuccess": "Vytvorený priečinok",
+        "createTitle": "Vytvorte nový globálny priečinok",
+        "deleteChildrenTooltip": "Pred odstránením nadradeného priečinka odstráňte všetky podpriečinky.",
+        "deleteError": "Priečinok sa nepodarilo odstrániť",
+        "deletePrompt": "Ste si istý, že chcete odstrániť tento globálny priečinok? Bude odstránený zo všetkých existujúcich portálov dokumentov. Priečinky obsahujúce lokálne súbory alebo podpriečinky sa stanú lokálnymi priečinkami a nebudú odstránené.",
+        "deleteRestrictedError": "Tento priečinok nie je možné odstrániť, keď obsahuje podpriečinky",
+        "deleteSuccess": "Priečinok odstránený",
+        "deleteTitle": "Odstrániť globálny priečinok „{name}“?",
+        "emptyStateDescription": "Spravujte svoje globálne priečinky tu.",
+        "emptyStateTitle": "Zatiaľ žiadne globálne priečinky",
+        "loadError": "Nemožno načítať globálne priečinky",
+        "nameLabel": "Názov priečinka",
+        "namePlaceholder": "Zadajte názov priečinka...",
+        "nameReservedError": "Priečinok s názvom „{name}“ nie je možné vytvoriť na prvej úrovni hierarchie.",
+        "nameTakenByFoldersError": "Priečinok s názvom „{name}“ už existuje na tejto úrovni v existujúcich portáloch dokumentov.",
+        "nameTakenError": "Priečinok s týmto názvom už existuje na rovnakej úrovni hierarchie.",
+        "noResultsDescription": "Vyskúšajte iný hľadaný výraz.",
+        "noResultsTitle": "Nenašli sa žiadne priečinky",
+        "rename": "Premenovať",
+        "renameDescription": "Aktualizovaný názov priečinka sa použije vo všetkých existujúcich a nových portáloch dokumentov.",
+        "renameSuccess": "Priečinok premenovaný",
+        "renameTitle": "Premenujte globálny priečinok „{name}“",
+        "renameWarning": "Tým sa prepíše názov priečinka vo všetkých existujúcich portáloch dokumentov.",
+        "saveError": "Priečinok sa nepodarilo uložiť",
+        "searchPlaceholder": "Hľadať globálne priečinky",
+        "toggleFolder": "Rozbaliť alebo zbaliť priečinok „{name}“"
+    },
     "sw-budget": {
         "detail": {
             "generalInformation": {
@@ -1175,10 +1310,15 @@
             },
             "toPlaceholder": "Zadajte konečnú hodnotu..."
         },
-        "bundlePriceModal": {
+        "currencyDependentPricingModal": {
+            "columnDiscountedPrice": "Diskontované ceny (brutto/ čisté)",
+            "columnPrice": "Ceny (brutto/čisté)",
+            "title": "Ceny závislé od meny"
+        },
+        "currencyDependentValuesModal": {
             "currency": "Mena",
-            "price": "Hodnota",
-            "title": "Pokročilé ceny"
+            "title": "Pokročilé ceny",
+            "value": "Hodnota"
         },
         "detail": {
             "bundleItems": {
@@ -1224,7 +1364,7 @@
                 "absoluteDiscountHint": "Absolútne zľavy sú obmedzené na hodnotu balíka, takže ceny položiek nemôžu klesnúť pod {currency}0.",
                 "addDiscount": "Pridať zľavu",
                 "conditionsTitle": "Podmienky",
-                "currencyDependingPrices": "Mena v závislosti od cien",
+                "currencyDependentPricing": "Mena v závislosti od cien",
                 "discount": "Zľava",
                 "discountHigherThanBundleValue": "Nakonfigurovaná zľava je vyššia ako aktuálna hodnota balíka. Môže sa použiť iba {value}.",
                 "discountRules": "Pravidlá zľavy",
@@ -1484,6 +1624,7 @@
                 "error": {
                     "download": "Pri vytváraní súboru na stiahnutie sa vyskytla chyba.",
                     "fetch-data": "Pri sťahovaní údajov o entite sa vyskytla chyba.",
+                    "missing-privileges": "Chýbajúce povolenia: {privileges}",
                     "read-data": "Pri čítaní údajov o entite sa vyskytla chyba: {error}",
                     "upload": "Pri nahrávaní súboru sa vyskytla chyba: {error}"
                 },
@@ -1580,6 +1721,352 @@
             "columnOrganizationUnit": "Organizačné jednotky",
             "columnOrganizationUnitEmpty": "Žiadna jednotka"
         },
+        "documentPortal": {
+            "activityList": {
+                "loadingLabel": "Načítavacie aktivity…"
+            },
+            "archive": {
+                "cancel": "Zrušiť sťahovanie",
+                "cancelMessage": "Ste si istí, že chcete zrušiť prípravu tohto súboru ZIP?",
+                "cancelTitle": "Zrušiť prípravu ZIP?",
+                "download": "Stiahnite si",
+                "preparing": "Príprava súboru ZIP",
+                "ready": "ZIP súbor je pripravený"
+            },
+            "autoRenamedTooltip": "Prípona „(1)“ bola pridaná automaticky po vytvorení globálneho priečinka s rovnakým názvom. Miestny priečinok môžete premenovať manuálne.",
+            "breadcrumb": {
+                "ariaLabel": "Navigácia priečinkov",
+                "rootLabel": "Prehľad"
+            },
+            "bulkDownloadError": "Vybrané dokumenty sa nepodarilo stiahnuť.",
+            "categoryColumn": "Kategória",
+            "categoryDeassignSuccess": "Priradenie kategórie odstránené",
+            "categoryFilter": "Kategória",
+            "categoryFilterPlaceholder": "Kategória",
+            "categoryManagementSubtitle": "Zmeny sa ukladajú automaticky a nadobudnú účinnosť okamžite.",
+            "categoryManagementTitle": "Kategórie portálu dokumentov",
+            "categoryReassignSuccess": "Kategória súboru je aktualizovaná",
+            "contextMenu": {
+                "createSubfolder": "Vytvoriť nový podpriečinok",
+                "download": "Stiahnite si",
+                "jumpToSource": "Skočiť na zdroj",
+                "manageCategory": "Spravovať kategóriu",
+                "preview": "Náhľad",
+                "rename": "Premenovať",
+                "showHistory": "Zobraziť históriu"
+            },
+            "createFolder": "Vytvoriť priečinok",
+            "createFolderError": "Nepodarilo sa vytvoriť priečinok",
+            "createFolderSuccess": "Vytvorený priečinok",
+            "createFolderTitle": "Vytvoriť nový priečinok",
+            "createNewFolder": "Vytvoriť nový priečinok",
+            "createSubfolder": "Vytvoriť",
+            "createSubfolderSuccess": "Vytvorený podpriečinok",
+            "createSubfolderTitle": "Vytvoriť nový podpriečinok v „{name}“",
+            "createdAtColumn": "Vytvorené v",
+            "createdByColumn": "Vytvoril",
+            "dateFilter": {
+                "currentMonth": "Aktuálny mesiac",
+                "currentYear": "Aktuálny rok",
+                "last12Months": "Posledných 12 mesiacov",
+                "last3Months": "Posledné 3 mesiace",
+                "last6Months": "Posledných 6 mesiacov",
+                "last7Days": "Posledných 7 dní",
+                "lastYear": "Minulý rok",
+                "placeholder": "Vyberte rozsah dátumov",
+                "previousMonth": "Predchádzajúci mesiac",
+                "today": "Dnes",
+                "yesterday": "Včera"
+            },
+            "deleteDocumentSuccess": "Súbor odstránený",
+            "deleteError": "„{name}“ nebolo možné vymazať",
+            "deleteFolderSuccess": "Priečinok odstránený",
+            "deleteModal": {
+                "fileDescription": "Ste si istý, že chcete odstrániť „{name}“?",
+                "fileTitle": "Odstrániť dokument",
+                "folderDescription": "Ste si istý, že chcete odstrániť priečinok „{name}“? Tým sa tiež odstránia všetky podpriečinky a obsiahnuté dokumenty.",
+                "folderTitle": "Odstrániť priečinok"
+            },
+            "deselectItem": "Zrušiť výber {name}",
+            "deselectingItems": "Odstránenie výberu položiek",
+            "downloadError": "Nepodarilo sa stiahnuť „{name}“",
+            "downloadSelected": "Stiahnite si vybrané",
+            "duplicateError": "„{name}“ nebolo možné duplikovať",
+            "duplicateSuccess": "Súbor duplikovaný",
+            "editModal": {
+                "categoryLabel": "Kategória",
+                "categoryPlaceholder": "Vyberte kategóriu...",
+                "fileFormatHelpText": "Formát súboru sa zistí na základe prípony nahraného súboru. Ak je zistený formát nesprávny, môžete ho zmeniť manuálne.",
+                "fileFormatLabel": "Formát súboru",
+                "fileFormatPlaceholder": "Vyberte formát súboru...",
+                "fileNameCheckError": "Názov súboru sa nepodarilo skontrolovať. Skúste to znova.",
+                "fileNameDuplicate": "Súbor s týmto názvom už existuje na rovnakej úrovni hierarchie.",
+                "fileNameLabel": "Názov súboru",
+                "fileSaveSuccess": "Zmeny súborov uložené",
+                "fileTitle": "Upraviť súbor",
+                "folderNameLabel": "Názov priečinka",
+                "folderSaveSuccess": "Zmeny priečinka uložené",
+                "folderTitle": "Upraviť priečinok",
+                "invalidCategoryReference": "Vybraná kategória už nie je k dispozícii. Vyberte inú kategóriu.",
+                "notifications": {
+                    "adminRecipientsLabel": "Príjemcovia správcu používateľov",
+                    "customerRecipientsLabel": "Príjemcovia zákazníckych používateľov",
+                    "enableHelpText": "Používateľ, ktorý nahrá dokument, vždy dostane e-mailové upozornenie.",
+                    "enableLabel": "Povoliť upozornenia",
+                    "recipientsLoadError": "Zákazníckych príjemcov nebolo možné načítať. Skúste to znova neskôr.",
+                    "recipientsPlaceholder": "Vyberte používateľov"
+                },
+                "relatedToLabel": "Súvisiace s",
+                "relatedToPlaceholder": "Vyberte objednávku, cenovú ponuku alebo vrátenie tovaru…",
+                "saveError": "Zmeny sa nepodarilo uložiť"
+            },
+            "emptyState": {
+                "noResultsDescription": "Ak chcete nájsť výsledky, upravte filtre alebo hľadané výrazy.",
+                "noResultsHeadline": "Nenašli sa žiadne položky",
+                "searchInAllFolders": "Vyhľadávanie vo všetkých priečinkoch"
+            },
+            "fileFormatColumn": "Formát súboru",
+            "fileFormatFilter": "Formát súboru",
+            "fileNameExistsError": "Súbor s týmto názvom už existuje na úrovni hierarchie",
+            "fileSizeColumn": "Veľkosť súboru",
+            "filterButtonLabel": "Viac filtrov",
+            "filterCreatedAt": "Vytvorené v",
+            "filterCreatedBy": "Vytvoril",
+            "filterCreatedByPlaceholder": "Vyberte tvorcu",
+            "filterCurrency": "Mena",
+            "filterCurrencyPlaceholder": "Vyberte menu",
+            "filterValue": "Hodnota",
+            "filterValueEndClearLabel": "Vymazať konečnú hodnotu",
+            "filterValueEndPlaceholder": "Konečná hodnota",
+            "filterValueStartClearLabel": "Vymazať počiatočnú hodnotu",
+            "filterValueStartPlaceholder": "Počiatočná hodnota",
+            "filtersTitle": "Filtre",
+            "folderFileFormat": "Priečinok",
+            "folderNameDuplicate": "Priečinok s týmto názvom už existuje na rovnakej úrovni hierarchie.",
+            "folderNameExistsError": "Priečinok s týmto názvom už existuje na úrovni hierarchie",
+            "folderNameLabel": "Názov priečinka",
+            "folderNameRequired": "Zadajte názov priečinka.",
+            "globalFolderCannotMove": "Globálne priečinky nie je možné presunúť",
+            "globalFolderDeleteTooltip": "Globálne priečinky nie je možné odstrániť",
+            "globalFolderTooltip": "Globálne priečinky nie je možné premenovať",
+            "invalidValueRange": "Počiatočná hodnota musí byť menšia alebo rovná konečnej hodnote.",
+            "itemsSelected": "{count} položka vybraná | {count} vybrané položky",
+            "lastUpdatedColumn": "Naposledy aktualizované",
+            "leaveModal": {
+                "leave": "Opustiť portál",
+                "message": "Opustenie zruší prípravu súboru ZIP. Vaše sťahovanie sa nespustí.",
+                "stay": "Zostaňte na portáli",
+                "title": "Opustiť portál dokumentov?"
+            },
+            "loadError": "Údaje portálu dokumentov sa nedajú načítať",
+            "loadMore": "Načítať viac",
+            "loadingMore": "Načítava sa viac položiek…",
+            "manageCategoryError": "Kategória „{name}“ sa nepodarilo zmeniť",
+            "manageCategoryModal": {
+                "assignOption": "Priraďte kategóriu k vybranej položke",
+                "assignSelectedItemsOption": "Priraďte kategóriu vybraným položkám",
+                "bulkTitle": "Správa kategórie súborov - položka {count} | Spravovať kategóriu súborov - položky {count}",
+                "categoryLabel": "Kategória",
+                "categoryPlaceholder": "Vyberte kategóriu",
+                "fileTitle": "Spravovať kategóriu súboru „{name}“",
+                "noCategoryTooltip": "Tento súbor nemá žiadnu kategóriu na odstránenie.",
+                "removeOption": "Odstrániť kategóriu z vybranej položky",
+                "removeSelectedItemsOption": "Odstrániť kategóriu z vybraných položiek"
+            },
+            "manageFileCategories": "Spravovať kategórie súborov",
+            "moveError": "„{name}“ nebolo možné presunúť",
+            "moveSuccess": "„{name}“ bol presunutý na „{folder}“",
+            "nameColumn": "Názov",
+            "navigationHistory": {
+                "backHistoryLabel": "Kliknutím sa vrátite späť",
+                "forwardHistoryLabel": "Kliknutím prejdete dopredu"
+            },
+            "noAssignment": "Žiadne zadanie",
+            "organizationUnitColumn": "Organizačná jednotka",
+            "previewError": "„{name}“ sa nepodarilo otvoriť",
+            "relatedFolderHelpText": "Prepojte tento priečinok s existujúcou objednávkou, cenovou ponukou, návratom alebo iným odkazom a poskytnite ďalší kontext.",
+            "relatedFolderLabel": "Súvisiace s",
+            "relatedFolderPlaceholder": "Vyberte existujúci priečinok",
+            "relatedToColumn": "Súvisiace s",
+            "relatedToFilter": "Súvisiace s",
+            "renameError": "„{name}“ nebolo možné premenovať",
+            "renameModal": {
+                "fileNameLabel": "Názov súboru",
+                "fileNameTakenError": "Súbor s týmto názvom už existuje na rovnakej úrovni hierarchie.",
+                "fileTitle": "Premenovať súbor „{name}“",
+                "folderNameLabel": "Názov priečinka",
+                "folderNameTakenError": "Priečinok s týmto názvom už existuje na rovnakej úrovni hierarchie.",
+                "folderTitle": "Premenovať priečinok „{name}“"
+            },
+            "renameSuccess": "„{name}“ bolo premenované na „{newName}“",
+            "resetAllFilters": "Obnoviť všetky filtre",
+            "searchPlaceholder": "Hľadať",
+            "selectItem": "Vyberte {name}",
+            "selectedFiles": "{count} vybratý súbor | {count} vybraté súbory",
+            "selectingItems": "Výber položiek",
+            "settingsButtonLabel": "Nastavenia portálu dokumentov",
+            "sidebar": {
+                "closeLabel": "Zatvoriť podrobnosti",
+                "history": {
+                    "actions": {
+                        "document_create": "Vytvorený súbor",
+                        "document_delete": "Odstránený súbor",
+                        "document_download": "Stiahnutý súbor",
+                        "document_duplicate": "Vytvorené prostredníctvom duplikátu",
+                        "document_update": "Aktualizovaný súbor",
+                        "document_upload": "Nahraný súbor",
+                        "folder_create": "Vytvorený priečinok",
+                        "folder_delete": "Odstránený priečinok",
+                        "folder_update": "Aktualizovaný priečinok"
+                    },
+                    "afterLabel": "Nová hodnota:",
+                    "beforeLabel": "Predchádzajúca hodnota:",
+                    "changesLabel": "Zmeny",
+                    "emptyStateDescription": "Akcie na tejto položke sa zobrazia tu.",
+                    "emptyStateHeadline": "Zatiaľ žiadna história",
+                    "fields": {
+                        "categoryId": "Kategória:",
+                        "createdBy": "Vytvoril:",
+                        "documentFormat": "Formát súboru:",
+                        "fileExtension": "Prípona súboru:",
+                        "fileName": "Názov súboru:",
+                        "folderId": "Súbor presunutý:",
+                        "name": "Názov priečinka:",
+                        "parentId": "Priečinok presunutý:",
+                        "relatedFolderId": "Súvisiace s:"
+                    },
+                    "reasonLabel": "dôvod",
+                    "reasons": {
+                        "category_auto_assigned": "Priradené globálnou automatizáciou",
+                        "category_deactivated_global": "Kategória deaktivovaná v globálnych nastaveniach",
+                        "category_deactivated_local": "Kategória deaktivovaná v lokálnych nastaveniach",
+                        "category_deactivated_reassigned_global": "Kategória deaktivovaná a preradená v globálnych nastaveniach",
+                        "category_deactivated_reassigned_local": "Kategória deaktivovaná a preradená v lokálnych nastaveniach",
+                        "category_deleted_global": "Kategória odstránená v globálnych nastaveniach",
+                        "category_deleted_local": "Kategória odstránená v lokálnych nastaveniach",
+                        "category_deleted_reassigned_global": "Kategória odstránená a preradená v globálnych nastaveniach",
+                        "category_deleted_reassigned_local": "Kategória odstránená a preradená v lokálnych nastaveniach",
+                        "category_name_conflict": "Kategória premenovaná kvôli globálnemu konfliktu pomenovania kategórií",
+                        "category_renamed_global": "Kategória premenovaná v globálnych nastaveniach",
+                        "category_renamed_local": "Kategória premenovaná v miestnych nastaveniach",
+                        "file_name_conflict": "Súbor premenovaný kvôli konfliktu pomenovania systémových súborov",
+                        "folder_created_global": "Priečinok vytvorený v globálnych nastaveniach",
+                        "folder_name_conflict": "Priečinok premenovaný kvôli globálnemu konfliktu pomenovania priečinkov",
+                        "folder_released_global": "Globálny priečinok odstránený v nastaveniach B2B. Uchovávané v tomto portáli dokumentov, pretože obsahuje vlastné súbory alebo podpriečinky.",
+                        "folder_renamed_global": "Priečinok premenovaný v globálnych nastaveniach"
+                    },
+                    "rootFolderLabel": "Prehľad",
+                    "unassignedLabel": "Žiadne zadanie",
+                    "unknownActorLabel": "Neznámy",
+                    "unknownReferenceLabel": "Nedostupná referencia"
+                },
+                "messageComposer": {
+                    "deliveryNotice": "Správy budú odoslané zákazníkovi okamžite",
+                    "inputLabel": "Správa",
+                    "label": "Skladateľ správ",
+                    "placeholder": "Napíšte správu...",
+                    "sendError": "Vaša správa sa nepodarilo odoslať. Skúste to znova.",
+                    "sendLabel": "Odoslať správu"
+                },
+                "messages": {
+                    "emptyDescription": "Tu sa zobrazia správy pre túto položku.",
+                    "emptyHeadline": "Zatiaľ žiadne správy",
+                    "listLabel": "Správy",
+                    "seenError": "Správy sa nedali označiť ako prečítané. Otvorte ich znova, aby ste sa pokúsili znova.",
+                    "unreadLabel": "Neprečítaná správa"
+                },
+                "metadata": {
+                    "additionalInformation": "Ďalšie informácie",
+                    "adminUserRecipients": "Príjemcovia správcu používateľov",
+                    "customerUserRecipients": "Príjemcovia zákazníckych používateľov",
+                    "fileInformation": "Informácie o súbore",
+                    "folderInformation": "Informácie o priečinku",
+                    "notificationRecipients": "Príjemcovia oznámení",
+                    "opensInNewTab": "Otvorí sa na novej karte",
+                    "order": "Objednať",
+                    "permissionDenied": "Nemáte povolenie na zobrazenie týchto informácií.",
+                    "quote": "Citácia",
+                    "referenceUnavailable": "Prepojený záznam už nie je k dispozícii",
+                    "source": "Zdroj"
+                },
+                "preview": {
+                    "openLabel": "Otvorte {name} (otvorí sa na novej karte alebo stiahne súbor)",
+                    "unavailableLabel": "Nie je k dispozícii žiadny náhľad súboru"
+                },
+                "tabListLabel": "Podrobnosti o položke",
+                "tabs": {
+                    "common": "Informácie",
+                    "history": "História",
+                    "messages": "Správy"
+                }
+            },
+            "sync": {
+                "available": "K dispozícii sú nové alebo aktualizované dokumenty.",
+                "backToOverview": "Späť na prehľad",
+                "checking": "Kontrola aktualizácií...",
+                "current": "Všetky dokumenty sú aktuálne.",
+                "error": "Aktualizácie sa nepodarilo skontrolovať. Skúste to znova.",
+                "folder-gone": "Tento priečinok bol odstránený.",
+                "refresh": "Obnoviť",
+                "refreshing": "Aktualizácia dokumentov...",
+                "retry": "Skúste to znova",
+                "success": "Dokumenty úspešne aktualizované."
+            },
+            "systemDocumentCannotMove": "Systémové súbory nemožno presunúť",
+            "systemFileDeleteTooltip": "Systémové súbory nemožno odstrániť",
+            "systemFileDuplicateTooltip": "Systémové súbory nie je možné duplikovať",
+            "systemFileRenameTooltip": "Systémové súbory nemožno premenovať",
+            "systemFolderCannotMove": "Systémové priečinky sa nedajú presunúť",
+            "systemFolderDeleteTooltip": "Systémové priečinky nemožno odstrániť",
+            "systemFolderTooltip": "Systémové priečinky nemožno premenovať",
+            "tabLabel": "Portál dokumentov",
+            "toggleItem": "Rozbaliť alebo zbaliť {name}",
+            "treeTable": {
+                "general": {
+                    "treeHeadline": "Dokumenty"
+                }
+            },
+            "uploadDocument": "Nahrať súbor",
+            "uploadModal": {
+                "categoryLabel": "Kategória",
+                "categoryPlaceholder": "Vyberte kategóriu...",
+                "createError": "„{name}“ bolo nahrané, ale nebolo možné ho pridať do portálu dokumentov",
+                "documentUploadLabel": "Nahrávanie dokumentu",
+                "duplicateCheckError": "Názov súboru sa nepodarilo skontrolovať. Skúste to znova.",
+                "duplicateNameError": "Súbor s názvom „{name}“ už existuje. Premenujte súbor a skúste to znova.",
+                "fileExtensionPlaceholder": "jpg",
+                "fileFormatHelpText": "Formát súboru sa zistí na základe prípony nahraného súboru. Ak je zistený formát nesprávny, môžete ho zmeniť manuálne.",
+                "fileFormatLabel": "Formát súboru",
+                "fileFormatPlaceholder": "Vyberte formát súboru...",
+                "fileNameDuplicate": "Súbor s názvom „{name}“ už existuje v tomto priečinku.",
+                "fileNameLabel": "Názov súboru",
+                "fileSizeError": "Veľkosť súboru nesmie presiahnuť {limit}.",
+                "fileTypeError": "Nepodporovaný formát súboru. Nahrajte jeden z nasledujúcich typov súborov: {types}.",
+                "maxFileSizeHint": "Maximálna veľkosť súboru je {limit}.",
+                "notifications": {
+                    "adminRecipientsLabel": "Príjemcovia správcu používateľov",
+                    "customerRecipientsLabel": "Príjemcovia zákazníckych používateľov",
+                    "enableHelpText": "Používateľ, ktorý nahrá dokument, vždy dostane e-mailové upozornenie.",
+                    "enableLabel": "Povoliť upozornenia",
+                    "recipientsLoadError": "Zákazníckych príjemcov nebolo možné načítať. Ak chcete skúsiť znova, vypnite a znova zapnite upozornenia.",
+                    "recipientsPlaceholder": "Vyberte používateľov"
+                },
+                "relatedToHelpText": "Prepojí dokument s priečinkom objednávky alebo cenovej ponuky. Zostáva uložený v priečinku, ktorý práve prezeráte.",
+                "relatedToLabel": "Súvisiace s",
+                "relatedToPlaceholder": "Vyberte objednávku, cenovú ponuku alebo vrátenie tovaru…",
+                "submit": "Nahrať",
+                "title": "Nahrávanie súboru",
+                "uploadError": "Nahrávanie súborov sa nepodarilo spustiť",
+                "uploadFailedError": "Nepodarilo sa nahrať „{name}“",
+                "urlLabel": "URL"
+            },
+            "uploadOptionsLabel": "Zobraziť možnosti nahrávania",
+            "uploadRefreshError": "Súbor bol nahraný, ale jeho podrobnosti ani zoznam nebolo možné obnoviť. Obnovte stránku a skúste to znova.",
+            "uploadSuccess": "Nahraný súbor",
+            "valueColumn": "Hodnota",
+            "zugferdEmbeddedPdf": "Zugferd PDF",
+            "zugferdXml": "ZugFerd XML"
+        },
         "employee": {
             "assign": {
                 "clearSearch": "Vymazať vyhľadávanie",
@@ -1648,6 +2135,7 @@
             "labelSalesChannelInvitation": "Predajný kanál použitý na pozvanie",
             "labelStatus": "Stav",
             "notification": {
+                "companyLoadFailed": "Spoločnosti nemohli byť naložené.",
                 "existingEmployeeEmail": "E-mailová adresa sa už používa.",
                 "inviteFailedMessage": "Pozvánku nebolo možné odoslať.",
                 "inviteSuccessMessage": "Pozvánka bola odoslaná.",
@@ -1749,9 +2237,13 @@
                     "title": "Povolenia",
                     "tooltipDependenciesTitle": "Povolenie závisí od:",
                     "tree": {
+                        "groupHelpTexts": {
+                            "document_portal": "Používatelia s touto rolou môžu vidieť informácie o zamestnancoch a ich organizačných jednotkách, objednávkach, vrátení a cenových ponukách iba v rámci portálu dokumentov."
+                        },
                         "groups": {
                             "approval_rule": "Správa pravidiel schvaľovania",
                             "budget": "Riadenie rozpočtu",
+                            "document_portal": "Portál dokumentov",
                             "employee": "Riadenie zamestnancov",
                             "order": "Objednávky",
                             "organization_unit": "Organizačné jednotky",
@@ -1784,6 +2276,11 @@
                                 "read": {
                                     "all": "Zobraziť všetky rozpočty"
                                 }
+                            },
+                            "document_portal": {
+                                "create": "Nahrávanie a vytváranie položiek",
+                                "delete": "Odstrániť položky",
+                                "update": "Upraviť položky"
                             },
                             "employee": {
                                 "create": "Môže vytvárať zamestnancov",
@@ -1827,6 +2324,7 @@
                             "pending_order": {
                                 "approve_decline": "Môže schváliť/odmietnuť čakajúce objednávky",
                                 "approve_decline_all": "Môže schváliť/odmietnuť všetky čakajúce objednávky",
+                                "edit_items": "Úprava položiek čakajúcich objednávok",
                                 "read_all": "Dokáže zobraziť všetky čakajúce objednávky"
                             },
                             "quote": {
@@ -1841,6 +2339,9 @@
                                 "request": "Môžem požiadať o cenovú ponuku",
                                 "request_change": "Môžu požiadať o zmenu cenovej ponuky",
                                 "request_line_item_price": "Žiadosť o zmenu cenovej ponuky položky"
+                            },
+                            "return": {
+                                "manage": "Správa výnosov"
                             },
                             "role": {
                                 "create": "Môže vytvárať role",
@@ -1949,11 +2450,13 @@
             "accepted": "Prijaté",
             "adminRequested": "Admin požiadal",
             "approved": "Schválené",
+            "available": "K dispozícii",
             "budgetManagement": "Riadenie rozpočtu",
             "budgetNotification": "Oznámenie o rozpočte",
             "changeRequest": "Žiadosť o zmenu",
             "created": "Vytvorené",
             "declined": "Odmietol",
+            "documentPortal": "Portál dokumentov",
             "done": "Hotovo",
             "draft": "Návrh",
             "draftCreated": "Vytvorený koncept",
@@ -1961,6 +2464,9 @@
             "expired": "Platnosť vypršala",
             "inReview": "V recenzii",
             "invite": "Pozvať",
+            "label": "Prepravný štítok",
+            "lineItemsChanged": "Zmenené položky",
+            "notification": "Oznámenie",
             "open": "Otvoriť",
             "orderApproval": "Schválenie objednávky",
             "orderReturn": "Vrátenie objednávky",
@@ -2048,6 +2554,7 @@
     },
     "sw-flow-custom-event": {
         "flow-list": {
+            "document_portal_notification": "Portál dokumentov: oznámenie",
             "employee_invite": "Nový zamestnanec B2B bol pozvaný",
             "employee_recovery_request": "Zamestnanec žiada nové heslo",
             "employee_status_changed": "Stav zamestnanca B2B sa zmenil",
@@ -2267,6 +2774,7 @@
             "emptyStateTiersTitle": "Nie sú konfigurované žiadne úrovne objemu cien",
             "errorActionAmountRequired": "Pole sumy akcie je povinné.",
             "errorCompanyAssignmentsRequired": "Pri výbere „Obchodní zákazníci“ sa vyžaduje aspoň jedno zadanie spoločnosti.",
+            "errorCustomerGroupsRequired": "Pri výbere „Skupiny zákazníkov“ je potrebná aspoň jedna skupina zákazníkov.",
             "errorDiscountTypeRequired": "Pole typu zľavy je povinné.",
             "errorLoadingEntity": "Pri načítavaní individuálneho cenového pravidla sa vyskytla chyba.",
             "errorNameRequired": "Pole Názov je povinné.",
@@ -2277,6 +2785,7 @@
             "errorValidFromRequired": "Ak je povolený rozsah platnosti, sa vyžaduje dátum „Platné od“.",
             "errorValidUntilRequired": "Ak je povolený rozsah platnosti, je potrebný dátum „Platné do“.",
             "helpTextApplyToAllProducts": "Ak je povolené, toto cenové pravidlo sa bude uplatňovať na všetky produkty. V opačnom prípade sa použijú nakonfigurované filtre produktov.",
+            "helpTextAssignedCustomerGroups": "Upravené ceny dostanú iba zákazníci vo vybraných skupinách zákazníkov.",
             "helpTextAssignedCustomers": "Upravené ceny dostanú iba používatelia z vybraných cieľov.",
             "helpTextAssignedTags": "Upravené ceny dostanú iba používatelia s vybranými značkami.",
             "helpTextCanBeCombined": "Ak je povolené, toto cenové pravidlo sa dá použiť spolu s inými individuálnymi cenovými pravidlami",
@@ -2292,6 +2801,7 @@
             "labelApplyToAllProducts": "Vzťahuje sa na všetky produkty",
             "labelCanBeCombined": "Môže byť kombinovaný so všetkými ostatnými individuálnymi cenovými pravidlami",
             "labelCombinationMode": "Kombinovaný režim",
+            "labelCustomerGroups": "Skupiny zákazníkov",
             "labelCustomers": "Zákazníci",
             "labelDescription": "Opis",
             "labelDiscountType": "Typ zľavy",
@@ -2308,10 +2818,12 @@
             "messageSaveSuccess": "Individuálne ceny boli ušetrené.",
             "messageValidationError": "Vyplňte všetky požadované polia správne.",
             "optionBusinessCustomers": "Spoločnosti a organizačné jednotky",
+            "optionCustomerGroups": "Skupiny zákazníkov",
             "optionCustomerTags": "Štítky",
             "placeholderActionAmount": "Zadajte sumu...",
             "placeholderActionValue": "Zadajte hodnotu akcie...",
             "placeholderCombinationMode": "Vyberte kombinovaný režim...",
+            "placeholderCustomerGroups": "Vyberte skupinu zákazníkov...",
             "placeholderCustomers": "Vyberte zákazníkov...",
             "placeholderDescription": "Zadajte popis...",
             "placeholderDiscountType": "Vyberte typ zľavy...",
@@ -2323,6 +2835,7 @@
             "placeholderValidUntil": "Vyberte dátum...",
             "scopeAllOrgUnits": "Všetky vybrané organizačné jednotky",
             "scopeWholeCompany": "Vybraná celá spoločnosť",
+            "sectionTitleAssignedCustomerGroups": "Priradené skupiny zákazníkov",
             "sectionTitleAssignedCustomers": "Priradené spoločnosti a organizačné jednotky",
             "sectionTitleAssignedTags": "Priradené značky",
             "tabConditions": "Podmienky",
@@ -2338,6 +2851,10 @@
             "companyFilter": {
                 "label": "Cieľová zákaznícka spoločnosť",
                 "placeholder": "Vyberte zákaznícku spoločnosť..."
+            },
+            "customerGroupFilter": {
+                "label": "Cieľové skupiny zákazníkov",
+                "placeholder": "Vyberte skupiny zákazníkov..."
             },
             "nameFilter": {
                 "label": "Meno",
@@ -2370,6 +2887,7 @@
             "gridHeaderName": "Meno",
             "gridHeaderPriority": "Priorita",
             "gridHeaderTargetCompany": "Cieľová zákaznícka spoločnosť",
+            "gridHeaderTargetCustomerGroup": "Cieľová skupina zákazníkov",
             "gridHeaderTargetTag": "Cieľová značka zákazníka",
             "gridHeaderValidFrom": "Platí od",
             "gridHeaderValidUntil": "Platné do",
@@ -2434,6 +2952,13 @@
                 "documentTypes": {
                     "partial_cancellation": "Čiastočné zrušenie"
                 }
+            }
+        },
+        "documentModal": {
+            "partialCancellation": {
+                "helpTextReturn": "Čiastočné zrušenie zahŕňa iba položky a vrátenú dopravu tohto vrátenia. Pri všetkých zrušeniach obsahuje každé dokončené alebo prijaté vrátenie tovaru a položky zrušené v objednávke.",
+                "labelReturn": "Návrat",
+                "optionAllCancellations": "Všetky zrušenia objednávky"
             }
         }
     },
@@ -2633,6 +3158,9 @@
             "b2b_components_budget": {
                 "label": "Riadenie rozpočtu"
             },
+            "b2b_components_document_portal": {
+                "label": "Portál dokumentov"
+            },
             "b2b_components_organization": {
                 "label": "Organizačné jednotky"
             },
@@ -2666,6 +3194,9 @@
             },
             "quote": {
                 "label": "Správa cenových ponúk"
+            },
+            "return_management_settings": {
+                "label": "Vrátenie"
             },
             "spatial_scene": {
                 "label": "Editor scén"
@@ -2833,6 +3364,13 @@
                 "order": {
                     "returnNumber": "Návratné číslo"
                 },
+                "order_return": {
+                    "customerNumber": "Číslo zákazníka",
+                    "email": "E-mailová adresa",
+                    "orderNumber": "Číslo objednávky",
+                    "returnNumber": "Návratné číslo",
+                    "trackingCode": "Číslo sledovania"
+                },
                 "quote": {
                     "company": "Spoločnosť",
                     "customerNumber": "Zákaznícke číslo",
@@ -2971,6 +3509,7 @@
             "messageEmptyDocument": "Zatiaľ neboli pridané žiadne dokumenty",
             "messageEmptyItem": "Zatiaľ nie sú pridané žiadne položky",
             "messageNoFoundItem": "Žiadne položky nenájdené",
+            "messageQuoteDeleted": "Tento citát bol vymazaný iným používateľom. Neuložené zmeny sa nedajú uložiť.",
             "messageQuoteOutdated": "Túto ponuku práve poslal iný používateľ. Ak chcete vidieť najnovšiu verziu, načítajte stránku znova.",
             "messageReopenSuccess": "Citácia #{quoteNumber} úspešne znovu otvorená",
             "messageResolved": "Správa vyriešená",
@@ -3274,6 +3813,12 @@
             "errorSpatialSceneDuplicated": "Scéna \"{name}\" už bola pridaná.",
             "spatialSceneLabel": "scéna"
         },
+        "serviceBanner": {
+            "askAdministrator": "Požiadajte správcu o udelenie povolení v nastaveniach Shopware Services.",
+            "description": "Editor scén je teraz k dispozícii ako služba Shopware. Ak chcete prejsť na novú verziu, udelte Službám požadované povolenia. Vaše scény, nastavenia a konfigurácie sa prenášajú automaticky.",
+            "linkLabel": "Udeľovanie povolení v Shopware Services",
+            "title": "Prepnite na nový editor scén"
+        },
         "sidebar": {
             "base": {
                 "position": {
@@ -3567,6 +4112,11 @@
             "aisearchTab": "AI Copilot"
         }
     },
+    "sw-settings-b2b-components": {
+        "documentPortal": {
+            "tabLabel": "Portál dokumentov"
+        }
+    },
     "sw-settings-basic-information": {
         "captcha": {
             "label": {
@@ -3590,6 +4140,7 @@
         "registration": {
             "activateCheckbox": {
                 "budget_management_activate_feature": "Povoliť správu rozpočtu komponentov B2B",
+                "document_portal_activate_feature": "Povoliť portál dokumentov komponentov B2B",
                 "employee_management_activate_feature": "Povoliť správu zamestnancov B2B komponentov",
                 "order_approval_activate_feature": "Povoliť schvaľovanie objednávky komponentov B2B",
                 "organization_units_activate_feature": "Povoliť jednotky organizácie komponentov B2B",
@@ -3600,6 +4151,7 @@
             "activateHelptext": {
                 "features": {
                     "budget_management_activate_feature": "Riadenie rozpočtu",
+                    "document_portal_activate_feature": "Portál dokumentov",
                     "employee_management_activate_feature": "Riadenie zamestnancov",
                     "order_approval_activate_feature": "Schválenie objednávky",
                     "organization_units_activate_feature": "Organizačné jednotky",
@@ -3632,6 +4184,85 @@
         "typeHelpText": "Nie každý poskytovateľ SSO podporuje všetky dostupné protokoly.\nVopred skontrolujte, či je vybraný protokol kompatibilný s požadovaným poskytovateľom SSO.",
         "typeLabel": "Protokol",
         "typePlaceholder": "Vyberte protokol..."
+    },
+    "sw-settings-return-management": {
+        "general": {
+            "title": "Vrátenie"
+        },
+        "notification": {
+            "eligibilityRuleNotFound": "Vybrané pravidlo spôsobilosti vrátenia už neexistuje. Vyberte pravidlo pre každý predajný kanál s povolenými samoobslužnými návratmi.",
+            "eligibilityRuleNotFoundForSalesChannel": "Pravidlo spôsobilosti vrátenia vybrané pre predajný kanál \"{salesChannel}\" už neexistuje. Vyberte iné pravidlo.",
+            "eligibilityRuleRequired": "Vyberte pravidlo spôsobilosti vrátenia pre každý predajný kanál s povoleným samoobslužným vrátením.",
+            "eligibilityRuleRequiredForSalesChannel": "Samoobslužné vrátenia sú povolené pre predajný kanál \"{salesChannel}„, ale nie je vybraté žiadne pravidlo spôsobilosti vrátenia.",
+            "saveSuccess": "Nastavenia návratu boli uložené."
+        },
+        "reasonsCard": {
+            "buttonAddReason": "Pridať dôvod návratu",
+            "buttonRestoreInheritance": "Obnoviť dedičstvo",
+            "columnActive": "Aktívny",
+            "columnPosition": "Pozícia",
+            "columnReason": "dôvod",
+            "deleteModalText": "Ste si istí, že chcete odstrániť dôvod vrátenia „{reason}“? Už nebude k dispozícii pre nové vrátenie tovaru. Existujúce výnosy, ktoré už používajú tento dôvod, nie sú ovplyvnené.",
+            "deleteModalTitle": "Odstrániť dôvod vrátenia",
+            "errorDuplicateReason": "Dôvod návratu s týmto menom už existuje.",
+            "helpTextActive": "Aktívne dôvody vrátenia sa zobrazujú zákazníkom a môžu byť vybrané pre nové vrátenie tovaru. Zakázanie dôvodu nemá vplyv na existujúce výnosy.",
+            "messageDeleteError": "Dôvod vrátenia sa nepodarilo vymazať.",
+            "messageRestoreError": "Dôvody dedičného návratu nebolo možné obnoviť.",
+            "messageSaveError": "Dôvody návratu sa nedali uložiť.",
+            "placeholderReason": "Zadajte dôvod...",
+            "restoreModalText": "Ste si istí, že chcete obnoviť dedičstvo? Všetky vlastné zmeny dôvodov vrátenia tohto predajného kanála budú vyradené a nahradené zdedenými nastaveniami.",
+            "restoreModalTitle": "Obnovenie dedičných dôvodov návratu",
+            "subtitle": "Definujte dôvody, prečo si zákazníci môžu vybrať pre jednotlivé produkty pri žiadosti o vrátenie tovaru.",
+            "title": "Dôvody návratu",
+            "tooltipAddReasonSystemLanguage": "Nové dôvody návratu je možné pridať iba v predvolenom jazyku systému."
+        },
+        "returnableProductsCard": {
+            "addModalTitle": "Pridať obmedzenie návratu",
+            "buttonAddRestriction": "Pridať obmedzenie",
+            "buttonRestoreInheritance": "Obnoviť dedičstvo",
+            "columnPosition": "Pozícia",
+            "columnPriority": "Priorita",
+            "columnProductStream": "Dynamická produktová skupina",
+            "columnReason": "Dôvod obmedzenia",
+            "deleteModalText": "Ste si istí, že chcete odstrániť obmedzenie návratu pre {productStream}? Ak sú výrobky z tejto skupiny zaradené do vyššie uvedených vratných výrobkov, budú opäť vrátené. Existujúce výnosy nie sú ovplyvnené.",
+            "deleteModalTitle": "Odstrániť obmedzenie návratu",
+            "editModalTitle": "Upraviť obmedzenie pre {productStream}",
+            "emptyStateRestrictions": "Zatiaľ žiadne obmedzenia vrátenia",
+            "helpTextMode": "Vyberte si, ktoré produkty môžu zákazníci vrátiť prostredníctvom samoobsluhy. Správcovia môžu stále vrátiť akýkoľvek produkt manuálne.",
+            "helpTextReason": "Ak nie je uvedený žiadny dôvod, zákazníkom sa zobrazí všeobecná správa: „Táto položka nie je oprávnená na vrátenie.“",
+            "helpTextRestrictions": "Obmedzenia prevažujú vyššie uvedený výber vrátiteľného produktu. Ak sa produkt zhoduje s viacerými skupinami, dôvod uvádza skupina s vyššou prioritou.",
+            "hintReason": "Zobrazuje sa zákazníkom, keď produkt nie je oprávnený na vrátenie.",
+            "labelMode": "Ktoré produkty môžu zákazníci vrátiť?",
+            "labelModeAll": "Všetky produkty",
+            "labelModeProductStreams": "Iba produkty vo vybraných dynamických skupinách produktov",
+            "labelProductStreams": "Dynamické skupiny produktov",
+            "labelReason": "Dôvod obmedzenia",
+            "labelRestrictionProductStream": "Dynamické skupiny produktov",
+            "messageDeleteError": "Obmedzenie návratu sa nedalo vymazať.",
+            "messageRestoreError": "Zdedené vrátiteľné výrobky sa nedali obnoviť.",
+            "messageSaveAllSalesChannelsFirst": "Pred odstránením dedičstva uložte zmeny pre všetky predajné kanály.",
+            "messageSaveError": "Vrátené výrobky sa nepodarilo uložiť.",
+            "placeholderProductStreams": "Výber dynamických skupín produktov",
+            "placeholderReason": "napr. Hygienické výrobky nemožno vrátiť zo zdravotných dôvodov",
+            "placeholderRestrictionProductStream": "Vyberte dynamickú skupinu produktov",
+            "restoreModalText": "Ste si istí, že chcete obnoviť dedičstvo? Všetky vlastné zmeny vrátiteľných produktov pre tento predajný kanál budú vyradené a nahradené zdedenými nastaveniami.",
+            "restoreModalTitle": "Obnovenie dedičných vrátiteľných produktov",
+            "subtitleRestrictions": "Definujte skupiny produktov, ktoré nie je možné vrátiť, a uveďte dôvod uvedený zákazníkom.",
+            "textNoReason": "Žiadny dôvod, zobrazí sa všeobecná správa",
+            "title": "Vrátiteľné výrobky",
+            "titleRestrictions": "Obmedzenia vrátenia",
+            "tooltipAddRestrictionInherited": "Obmedzenia sú zdedené zo všetkých predajných kanálov. Ak chcete pridať obmedzenia pre tento predajný kanál, odstráňte dedičstvo.",
+            "tooltipAddRestrictionSystemLanguage": "Nové obmedzenia návratu je možné pridať iba v predvolenom jazyku systému.",
+            "tooltipAlreadyRestricted": "Už pridané ako obmedzenie"
+        },
+        "settingsCard": {
+            "helpTextEnabled": "Keď je povolená, zákazníci môžu požadovať vrátenie tovaru v obchode. Návratky je možné vždy vytvoriť manuálne v administratíve.",
+            "hintEligibilityRule": "Vybrané pravidlo určuje, kedy môžu zákazníci požiadať o návrat v obchode.",
+            "labelEligibilityRule": "Pravidlo oprávnenosti vrátenia",
+            "labelEnabled": "Umožniť zákazníkom požadovať vrátenie tovaru",
+            "placeholderEligibilityRule": "Vyberte pravidlo...",
+            "title": "Samoobslužné vrátenie"
+        }
     },
     "sw-settings-search": {
         "notification": {
@@ -3848,6 +4479,8 @@
     "swag-b2b-features": {
         "budgetManagementDescription": "Vaši zákazníci môžu definovať a spravovať rozpočtové limity, aby lepšie kontrolovali výdavky svojich organizačných jednotiek.",
         "budgetManagementName": "Rozpočty",
+        "documentPortalDescription": "Vaši zákazníci majú prístup k firemným dokumentom, nahrávať, sťahovať a spolupracovať na nich na jednom samoobslužnom portáli.",
+        "documentPortalName": "Portál dokumentov",
         "employeeManagementDescription": "Vaši zákazníci môžu vytvárať zamestnanecké účty s rolami a povoleniami na realizáciu jednotlivých procesov objednávok.",
         "employeeManagementName": "Riadenie zamestnancov",
         "globalDefaults": {
@@ -3855,7 +4488,8 @@
             "description": "Vyberte komponenty B2B, ktoré by mali byť predvolene povolené pre novovytvorených komerčných zákazníkov. Zmeny vykonané po vytvorení zákazníka musia byť spravované v príslušných nastaveniach spoločnosti.",
             "emptyStateTitle": "K dispozícii nie sú žiadne komponenty B2B",
             "loadErrorTitle": "B2B Components sa nepodarilo načítať",
-            "saveSuccess": "Predvolené komponenty B2B boli úspešne uložené."
+            "saveSuccess": "Predvolené komponenty B2B boli úspešne uložené.",
+            "tabLabel": "Predvolené komponenty B2B"
         },
         "individualPricingDescription": "Spravujte individuálne cenové pravidlá pre B2B zákazníkov.",
         "individualPricingName": "Individuálne ceny",
@@ -3873,6 +4507,7 @@
             "activateHelpText": {
                 "features": {
                     "BUDGET_MANAGEMENT": "Riadenie rozpočtu",
+                    "DOCUMENT_PORTAL": "Portál dokumentov",
                     "EMPLOYEE_MANAGEMENT": "Riadenie zamestnancov",
                     "ORDER_APPROVAL": "Schválenie objednávky",
                     "ORGANIZATION_UNITS": "Organizačné jednotky",
@@ -3968,50 +4603,183 @@
     "swag-return-management": {
         "changeStateModal": {
             "buttonUpdateStatus": "Aktualizovať",
+            "cancel": {
+                "button": "Zrušiť vrátenie",
+                "description": "Ste si istí, že chcete zrušiť vrátenie tovaru {returnNumber}? Všetky ceny vrátenia peňazí budú automaticky nastavené na hodnotu {price}. Všetky položky v tomto návrate budú nastavené na „Zrušené“ a stavy pôvodných položiek objednávky budú obnovené do predchádzajúceho stavu.",
+                "descriptionWithoutRestore": "Ste si istí, že chcete zrušiť vrátenie tovaru {returnNumber}? Všetky ceny vrátenia peňazí budú automaticky nastavené na hodnotu {price}. Všetky položky v tomto návrate budú nastavené na „Zrušené“.",
+                "title": "Zrušiť vrátenie"
+            },
+            "decline": {
+                "button": "Pokles",
+                "description": "Ste si istí, že chcete odmietnuť návratnosť {returnNumber}? Všetky ceny vrátenia peňazí budú automaticky nastavené na hodnotu {price}. Všetky položky v tomto návrate budú nastavené na „Odmietnuté“ a stavy pôvodných položiek objednávky sa obnovia do predchádzajúceho stavu.",
+                "descriptionWithoutRestore": "Ste si istí, že chcete odmietnuť návratnosť {returnNumber}? Všetky ceny vrátenia peňazí budú automaticky nastavené na hodnotu {price}. Všetky položky v tomto návrate budú nastavené na „Odmietnuté“.",
+                "title": "Odmietnuť návratnosť"
+            },
             "description": "Ste si istí, že chcete zmeniť stav tohto návratu na {state}?",
+            "finalize": {
+                "button": "Dokončiť",
+                "description": "Dokončenie návrhu sprístupní zákazníkovi vrátenie tovaru v obchode.",
+                "title": "Dokončiť návrh a odoslať zákazníkovi"
+            },
+            "restoreHint": {
+                "action": "Po potvrdení otvorte kartu Všeobecné objednávky a pomocou položky „Nastaviť stav položky“ nastavte položky späť na položku Otvorené alebo Odoslané.",
+                "reason": "Predchádzajúci stav položiek v tomto návrate nebol uložený, takže ho nemožno automaticky obnoviť."
+            },
+            "restoreQuantities": "Obnovenie vrátených množstiev pre budúce návraty",
             "title": "Zmeniť stav"
         },
+        "condition": {
+            "daysSinceStatus": {
+                "statePlaceholder": "Stav návratu"
+            }
+        },
         "deleteLineItemModal": {
-            "description": "Táto položka je už pridaná na vrátenie. Naozaj ho chcete odstrániť z objednávky a vrátiť? | Tieto položky sú už pridané na vrátenie. Naozaj ich chcete odstrániť z objednávky a vrátiť?"
+            "buttonDelete": "Odstrániť položku | Odstrániť položky",
+            "description": "Táto položka je už pridaná na vrátenie. Naozaj ho chcete odstrániť z objednávky a vrátiť? | Tieto položky sú už pridané na vrátenie. Naozaj ich chcete odstrániť z objednávky a vrátiť?",
+            "title": "Odstrániť položku | Odstrániť položky"
         },
         "deleteReturnItemModal": {
-            "description": "Naozaj chcete odstrániť túto položku z vrátenia? | Naozaj chcete odstrániť tieto položky z vrátenia?"
+            "description": "Naozaj chcete odstrániť túto položku z vrátenia? | Naozaj chcete odstrániť tieto položky z vrátenia?",
+            "quantitiesRestored": "Stav položiek v pôvodnej objednávke bude obnovený a vrátené množstvá sa môžu použiť na budúce vrátenie tovaru.",
+            "title": "Odstrániť vrátenú položku | Odstrániť vrátené položky"
         },
         "deleteReturnModal": {
             "confirmation": "Naozaj chcete odstrániť tento návrat (#{returnNumber})?",
-            "warning": "Stav položiek nebude aktualizovaný.<br>Toto je potrebné vykonať manuálne."
+            "quantitiesRestored": "Vrátené množstvá sa automaticky obnovia a môžu sa použiť na budúce vrátenie tovaru.",
+            "title": "Odstrániť návrat"
         },
         "detail": {
-            "buttonReturnItems": "Vráťte položky",
+            "buttonCreateReturn": "Vytvoriť návrat",
             "buttonSetStatus": "Nastavenie stavu",
             "contextMenuSetStatus": "Nastavenie stavu",
             "messageErrorCreateReturnModal": "K vráteniu je možné pridať iba fyzický produkt a vlastné položky, ktoré nie sú súčasťou vrátenia alebo stavu, ktoré nie sú čiastočne zrušené, vrátené alebo vrátené.",
             "messageErrorSetStatusModal": "Stav je možné nastaviť iba položku produktu alebo vlastnú položku",
-            "tooltipChangeItemStatusManually": "Táto položka neexistuje v aktuálnom vrátení objednávky alebo už bola odstránená z vrátenia objednávky, aktualizujte jej stav (Otvorené alebo odoslané) manuálne"
+            "tooltipChangeItemStatusManually": "Táto položka neexistuje v aktuálnom vrátení objednávky alebo už bola odstránená z vrátenia objednávky, aktualizujte jej stav (Otvorené alebo odoslané) manuálne",
+            "tooltipDeleteLineItemInReturn": "Táto položka je súčasťou návratu a nie je možné ju odstrániť. Najskôr ho odstráňte z návratu.",
+            "tooltipDeleteSelectedItemsInReturn": "Niektoré vybraté položky sú súčasťou návratu a nemožno ich odstrániť. Najskôr ich odstráňte z návratu.",
+            "tooltipReturnInProgress": "Návrat tejto objednávky už prebieha."
         },
         "documentConfig": {
             "helpTextPartialCancellation": "Faktúru za čiastočné zrušenie nie je možné vytvoriť bez faktúry."
         },
+        "filters": {
+            "amountTotalFilter": {
+                "label": "Celková náhrada"
+            },
+            "customerNumberFilter": {
+                "label": "Číslo zákazníka",
+                "placeholder": "Zadajte číslo zákazníka..."
+            },
+            "returnCreatedAtFilter": {
+                "label": "Vytvorené v"
+            },
+            "returnNumberFilter": {
+                "label": "Návratné číslo",
+                "placeholder": "Zadajte vrátené číslo..."
+            },
+            "salesChannelFilter": {
+                "label": "Predajné kanály",
+                "placeholder": "Vyberte predajné kanály..."
+            },
+            "stateFilter": {
+                "label": "Stav návratu",
+                "placeholder": "Vyberte stav návratu..."
+            }
+        },
+        "general": {
+            "mainMenuItemGeneral": "Vrátenie",
+            "placeholderSearchBar": "Hľadať všetky vrátené údaje..."
+        },
+        "itemDetailModal": {
+            "discountScope": {
+                "cart": "Zľava na nákupný košík",
+                "delivery": "Zľava na náklady na dopravu",
+                "set": "Zľava na súpravu",
+                "setgroup": "Zľava na nastavenú skupinu"
+            },
+            "errorItemNotAvailable": "Táto položka už nie je k dispozícii na vrátenie. Odstráňte ho z návratu.",
+            "errorQuantityExceeded": "Znížte vrátené množstvo na {quantity} alebo menej.",
+            "hintAvailableQuantity": "K dispozícii na vrátenie: {quantity}",
+            "hintReasonDeleted": "Tento dôvod bol odstránený a už ho nemožno vybrať.",
+            "hintRefundAmountExceeded": "Výška náhrady presahuje vypočítanú sumu náhrady.",
+            "labelCalculatedRefundAmount": "Vypočítaná výška náhrady",
+            "labelDiscount": "Zľava \"{name}\" {value}",
+            "labelDiscountWithoutValue": "Zľava \"{name}“",
+            "labelDiscountsFromOrder": "Zľavy z pôvodnej objednávky",
+            "labelReason": "Dôvod návratu",
+            "labelRefundAmount": "Výška vrátenia peňazí",
+            "placeholderReason": "Vyberte dôvod návratu",
+            "title": "Upraviť vrátenú položku {name}"
+        },
+        "list": {
+            "columnCustomerCompany": "Spoločnosť",
+            "columnCustomerName": "Meno zákazníka",
+            "columnReturnAmountTotal": "Celková náhrada",
+            "columnReturnCreatedAt": "Vytvorené v",
+            "columnReturnNumber": "Návratné číslo",
+            "columnReturnOrder": "Číslo objednávky",
+            "columnReturnStatus": "Stav návratu",
+            "columnSalesChannel": "Predajný kanál",
+            "messageEmpty": {
+                "description": "Tu sa zobrazia návratky vytvorené zákazníkmi alebo správcami.",
+                "title": "Zatiaľ žiadne návraty"
+            },
+            "textBulkDeleteConfirm": "Ste si istí, že chcete tento návrat odstrániť? Odstránením tohto návratu sa neaktualizujú stavy položiek v pôvodnom poradí. Možno ich budete musieť upraviť manuálne. | Ste si istí, že chcete tieto návraty {count} odstrániť? Odstránením týchto výnosov sa neaktualizujú stavy položiek v pôvodných objednávkach. Možno ich budete musieť upraviť manuálne.",
+            "textDeleteConfirm": "Ste si istý, že chcete odstrániť return {orderReturnNumber}? Odstránením tohto návratu sa neaktualizujú stavy položiek v pôvodnom poradí. Možno ich budete musieť upraviť manuálne.",
+            "textReturns": "Vrátenie",
+            "titleSidebarItemRefresh": "Obnoviť"
+        },
         "notification": {
+            "labelErrorItemStateChange": "Položka bola uložená, ale jej stav sa nepodarilo zmeniť: {message}",
+            "labelErrorItemStateChangeWithoutReason": "Položka bola uložená, ale jej stav sa nedal zmeniť.",
             "labelErrorNoAction": "Stav nezmenený.",
+            "labelErrorRestoreCheck": "Pri kontrole, či je možné obnoviť stavy položky, sa vyskytla chyba: {message}",
+            "labelErrorRestoreCheckWithoutReason": "Pri kontrole, či je možné obnoviť stavy položiek, sa vyskytla chyba.",
             "labelErrorStateChange": "Pri aktualizácii stavu sa vyskytla chyba: ",
+            "labelErrorStateChangeWithoutReason": "Pri aktualizácii stavu sa vyskytla chyba.",
+            "labelErrorUpdateItem": "Položku sa nepodarilo uložiť: {message}",
+            "labelErrorUpdateItemWithoutReason": "Položku nebolo možné uložiť.",
             "labelErrorUpdateRefund": "Pri aktualizácii výšky vrátenia sa vyskytla chyba",
             "messageErrorLineItemQuantity": "Množstvo objednanej položky musí byť väčšie alebo rovné vrátenému množstvu: {returnQuantity}",
-            "requiredFields": "Prosím, vyplňte všetky povinné polia."
+            "messageErrorLoadReturnQuantities": "Vrátené množstvá sa nedali naložiť.",
+            "messageErrorLoadReturnReasons": "Dôvody návratu nebolo možné načítať.",
+            "messageErrorLoadReturnStates": "Spätné stavy sa nedali načítať."
         },
         "openReturnDetails": {
             "fieldComment": "Komentár",
-            "fieldTotalAmount": "Celková suma"
+            "fieldStatus": "Stav"
+        },
+        "orderList": {
+            "columnLatestReturn": "Najnovší návrat",
+            "filterLatestReturn": "Dátum návratu"
         },
         "returnCard": {
+            "buttonFinalizeDraft": "Dokončiť návrh",
             "excludedTax": "Bez DPH:",
             "generalTab": {
+                "headlineNotes": "Poznámky a informácie o zákazníkoch",
                 "headlineOrderState": "Stav návratu",
-                "items": "(Žiadne položky) | ({total} položky) | ({total} položky)",
-                "labelComment": "Komentár",
+                "headlineShipping": "Doprava",
+                "hintCustomerComment": "Zobrazené zákazníkovi v obchode.",
+                "hintInternalComment": "Viditeľné iba v administratíve.",
+                "labelCreatedAt": "Vytvorené v",
+                "labelCreatedBy": "Vytvoril",
+                "labelCustomerComment": "Ďalšie informácie",
                 "labelGeneralInformation": "Všeobecné informácie",
-                "numberOfProducts": "Počet produktov",
-                "placeholderComment": "Zadajte komentár..."
+                "labelInternalComment": "Interný komentár",
+                "labelLabelFormat": "Formát prepravného štítku",
+                "labelReturnLabel": "Prepravný štítok",
+                "labelTotalItems": "Celkový počet vrátených položiek",
+                "labelTotalRefund": "Celková náhrada",
+                "labelTrackingCode": "Číslo sledovania návratu",
+                "optionLabelFormatFile": "Súbor",
+                "optionLabelFormatUrl": "URL",
+                "placeholderComment": "Zadajte komentár...",
+                "placeholderCustomerComment": "Pridajte informácie pre zákazníka...",
+                "placeholderInternalComment": "Pridať interný komentár...",
+                "placeholderLabelUrl": "Zadajte URL...",
+                "placeholderTrackingCode": "Zadajte číslo sledovania...",
+                "tooltipStateSelectBlocked": "Ďalší návrat je už otvorený. Pred opätovným otvorením tohto návratu ho zatvorte."
             },
             "labelReturnCreated": "Návrat vytvorený na {time} používateľom {user}",
             "labelTitle": "Návrat #{returnNumber}",
@@ -4028,29 +4796,32 @@
             "summaryLabelAmount": "Celkom",
             "summaryLabelAmountTotal": "Celková refundácia vrátane DPH",
             "summaryLabelAmountWithoutTaxes": "Celková refundácia bez DPH",
-            "summaryLabelShippingCosts": "plus náklady na dopravu",
-            "summaryLabelTaxes": "plus {taxRate}% DPH"
+            "summaryLabelItemsSubtotal": "Medzisúčet položiek",
+            "summaryLabelRefundShippingCosts": "Vrátenie nákladov na dopravu",
+            "summaryLabelTaxes": "plus {taxRate}% DPH",
+            "tooltipFinalizeBlocked": "Ďalší návrat je už otvorený. Tento návrh nie je možné dokončiť, kým nebude uzavretý druhý návrh.",
+            "tooltipFinalizeQuantitiesUnavailable": "Niektoré položky už nie sú k dispozícii na vrátenie. Pred dokončením návrhu upravte vrátené množstvá."
         },
         "returnFilter": {
             "label": "Stav návratu",
             "placeholder": "Vyberte stav návratu..."
         },
         "returnItemGrid": {
-            "buttonSetStatus": "Nastavenie stavu",
-            "buttonUpdateRefund": "Aktualizujte refundáciu",
+            "buttonAddItems": "Pridanie položiek",
+            "buttonRemoveFromReturn": "Odstrániť z návratu",
+            "columnDiscounted": "Zľavnené",
             "columnPriceGross": "Cena (hrubá)",
             "columnPriceNet": "Cena (čistá)",
             "columnPriceTaxFree": "Cena (bez dane)",
             "columnProductName": "Názov produktu",
             "columnQuantity": "Množstvo",
+            "columnReason": "dôvod",
             "columnRefund": "Vrátenie peňazí",
             "columnStatus": "Stav",
             "columnSubTotal": "Medzisúčet",
             "columnTax": "DPH",
             "contextMenuDelete": "Odstrániť z návratu",
             "contextMenuOpenReturnDetails": "Otvoriť detail položky",
-            "contextMenuReturn": "Vrátiť položku",
-            "contextMenuSetStatus": "Nastavenie stavu",
             "contextMenuShowProduct": "Zobraziť produkt",
             "discountWarning": {
                 "textCheckRefundAmount": "Skontrolujte a aktualizujte výšku vrátenia peňazí",
@@ -4058,7 +4829,9 @@
                 "textOrderHasDiscount": "Táto objednávka obsahuje propagačné alebo úverové položky:"
             },
             "placeholderSearchBarItem": "Hľadať položku...",
-            "textNoItemFound": "Žiadne položky nenájdené",
+            "tooltipItemProcessed": "Vrátené alebo odmietnuté položky nie je možné odstrániť.",
+            "tooltipRemoveAllItems": "Na vrátenie tovaru je potrebná aspoň jedna položka. Namiesto toho odstráňte návrat.",
+            "tooltipReturnClosed": "Uzavreté výnosy už nie je možné meniť.",
             "tooltipSuggestedPrice": "Cena vrátenia produktu je ovplyvnená propagačnými akciami.<br>Navrhovaná cena: {price}"
         },
         "returnModal": {
@@ -4070,15 +4843,33 @@
             "columnReturnQuantity": "Vrátenie množstva",
             "includesShippingCosts": "Vrátane nákladov na dopravu",
             "messageErrorNoItemHasQuantity": "Mal by mať aspoň 1 riadok položka má množstvo viac ako 0 na vytvorenie návratu",
+            "messageErrorReturnQuantity": "Vyberte celé vrátené množstvo medzi 1 a dostupným množstvom pre každú vybranú položku.",
             "messagePreventAddItem": "Táto položka je už súčasťou vrátenia alebo jej stav je zrušený, vrátený alebo čiastočne vrátený.",
             "placeholderComment": "Zadajte komentár...",
-            "subtitle": "Návrat #{returnNumber} ({state}) vytvorený na {time} používateľom {user}",
             "title": "Vráťte položky",
-            "titleEmptyState": "Nepridané žiadne prijateľné položky"
+            "titleAddItems": "Pridanie položiek"
+        },
+        "selectReturnItemsModal": {
+            "columnAmount": "Množstvo",
+            "columnAvailable": "K dispozícii na návrat",
+            "columnProduct": "Produkt",
+            "columnUnitPrice": "Jednotková cena",
+            "labelReturnReason": "Dôvod návratu",
+            "labelSelectAll": "Vyberte všetky oprávnené položky",
+            "placeholderReturnReason": "Vyberte dôvod návratu",
+            "title": "Vyberte položky na vrátenie z objednávky {orderNumber}",
+            "tooltipAlreadyInReturn": "Táto položka už bola pridaná. Upravte alebo odstráňte ho z návratu v prehľade návratu.",
+            "tooltipAlreadyReturned": "Pre túto položku nezostáva žiadne množstvo na vrátenie.",
+            "tooltipCancelled": "Táto položka bola zrušená a nie je možné ju vrátiť."
+        },
+        "selfServiceAnnouncement": {
+            "buttonReviewSettings": "Skontrolujte nastavenia",
+            "text": "Skontrolujte dôvody vrátenia a nastavenia oprávnenosti, aby ste sa uistili, že vrátenie tovaru funguje podľa očakávania vašich zákazníkov.",
+            "title": "K dispozícii sú nové nastavenia návratu"
         },
         "setStatusModal": {
+            "buttonUpdateStatus": "Aktualizácia stavu",
             "labelStatus": "Stav",
-            "positions": "{quantity} pozície",
             "title": "Nastaviť stav - Nie sú vybraté žiadne položky | Nastaviť stav - {content} | Nastaviť stav - {content} pozície"
         },
         "tabReturns": "Vrátenie"

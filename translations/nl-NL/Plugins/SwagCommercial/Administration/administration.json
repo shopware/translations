@@ -11,6 +11,9 @@
         }
     },
     "commercial": {
+        "b2b": {
+            "backToCustomerDetails": "Gegevens van de klant"
+        },
         "checkout-sweetener": {
             "activateAiCopilot": "Activeer door AI Copilot gegenereerde checkoutberichten",
             "availabilityRule": "Beschikbaarheidsregel",
@@ -61,7 +64,8 @@
                     "labelPlans": "Abonnementsplannen",
                     "placeholderPlans": "Selecteer abonnementsplannen...",
                     "title": "Abonnementen"
-                }
+                },
+                "deleteWarning": "Als je het {count} -abonnement verwijdert, wordt het abonnement voor de volgende keer geannuleerd en ontvangt de klant de annuleringsmail. | Door te verwijderen, worden {count} -abonnementen geannuleerd wanneer ze de volgende vervaldatum hebben, en elke klant ontvangt de annulerings-e-mail."
             },
             "settings": {
                 "activeLabel": "Actief",
@@ -302,7 +306,9 @@
         "businessEvents": {
             "budget_management_budget_notification": "Budgetmelding",
             "checkout_order_return_created": "Retourzending van de bestelling aangemaakt",
+            "checkout_order_return_label_available": "Verzendlabel voor retourzending beschikbaar",
             "checkout_subscription_placed": "Abonnement aangemaakt",
+            "order_approval_pending_order_line_items_changed": "Items die in behandeling zijn, gewijzigd",
             "order_approval_pending_order_requested": "Bestelling in behandeling aangevraagd",
             "quote_admin_requested": "Offerte admin aangevraagd",
             "quote_change_request": "Aanvraag tot wijziging van offerte",
@@ -312,9 +318,11 @@
             "state_enter_b2b_components_pending_order_state_declined": "Bestelling in behandeling afgewezen",
             "state_enter_b2b_components_pending_order_state_ordered": "Bestelling in behandeling",
             "state_enter_order_return_state_cancelled": "De retourzending van de bestelling voert de status geannuleerd in",
+            "state_enter_order_return_state_declined": "Retourzending voert status geweigerd in",
             "state_enter_order_return_state_done": "Retourzending van de bestelling voert status in als voltooid",
             "state_enter_order_return_state_in_progress": "De retourzending van de bestelling voert de status in behandeling in",
             "state_enter_order_return_state_open": "De retourzending van de bestelling voert de status open in",
+            "state_enter_order_return_state_requested": "Retourzending voert de status in die is aangevraagd",
             "state_enter_quote_state_accepted": "Offerte geeft status geaccepteerd in",
             "state_enter_quote_state_declined": "Offerte wordt ingevoerd in status afgewezen",
             "state_enter_quote_state_draft": "Offerte voert statusconcept in",
@@ -328,9 +336,11 @@
             "state_enter_subscription_state_flagged_cancelled": "Abonnement voert de status in die is gemarkeerd voor annulering",
             "state_enter_subscription_state_paused": "Abonnement voert de status gepauzeerd in",
             "state_leave_order_return_state_cancelled": "De status van de retourzending van de bestelling is geannuleerd",
+            "state_leave_order_return_state_declined": "De status van de retourzending is afgewezen",
             "state_leave_order_return_state_done": "Bestelling retourneren laat status klaar",
             "state_leave_order_return_state_in_progress": "De status van de retourzending van de bestelling is in behandeling",
             "state_leave_order_return_state_open": "De retourzending van de bestelling laat de status open",
+            "state_leave_order_return_state_requested": "De status van de retourzending is aangevraagd",
             "state_leave_quote_state_accepted": "Offerte laat status geaccepteerd achter",
             "state_leave_quote_state_declined": "Offerte verlaat status afgewezen",
             "state_leave_quote_state_draft": "Offerte verlaat statusconcept",
@@ -353,13 +363,15 @@
             "bundle": "Bundle | Bundels",
             "bundle_item": "Bundelitem | Bundelitems",
             "export_assistant": "Exportassistent",
+            "order_return": "Retourneren | Retourzendingen",
             "quote": "Citaat | Citaten",
             "quote_line_item": "Item citeren | Regelitems citeren",
             "search_assistant": "AI-copiloot",
             "spatial_scene": "Scènes",
             "subscription": "Abonnement",
             "subscription_interval": "Interval van het abonnement",
-            "subscription_plan": "Abonnementsplan"
+            "subscription_plan": "Abonnementsplan",
+            "system_config": "Systeemconfiguratie | Systeemconfiguratie"
         },
         "error-codes": {
             "ADVANCED_SEARCH_ACTION_NAME_DUPLICATED": "Deze naam is al in een andere actie gebruikt",
@@ -374,8 +386,27 @@
             "BUDGET_REVIEWER_ROLE_REQUIRED": "Dit veld is vereist wanneer ordergoedkeuring is ingeschakeld.",
             "BUDGET_TRIGGER_VALUE_INVALID": "Voer een geldige waarde in voor dit triggertype.",
             "BUDGET_TRIGGER_VALUE_REQUIRED": "Dit veld is vereist als meldingen zijn ingeschakeld.",
+            "CANNOT_AGGREGATION_ORDER_RETURN": "De omzet van de klant kon niet worden berekend.",
+            "INVALID_RETURN_ITEM_STATES": "De status van de geselecteerde items kan niet worden gewijzigd.",
+            "ORDER_RETURN_NOT_FOUND": "De retourzending kon niet worden gevonden.",
+            "ORDER_RETURN__CUSTOMER_NOT_FOUND": "De klant kon niet worden gevonden.",
+            "ORDER_RETURN__LINE_ITEM_IN_RETURN": "Dit artikel maakt deel uit van een retourzending en kan niet worden gewijzigd.",
+            "ORDER_RETURN__LINE_ITEM_NOT_RETURNABLE": "Een van de artikelen kan niet worden geretourneerd.",
+            "ORDER_RETURN__ORDER_LINE_ITEM_NOT_FOUND": "Een van de bestellingsitems kon niet worden gevonden.",
+            "ORDER_RETURN__ORDER_NOT_FOUND": "De bestelling kon niet worden gevonden.",
+            "ORDER_RETURN__RETURN_ALREADY_ACTIVE": "Er is al een open retourzending voor deze bestelling.",
+            "ORDER_RETURN__RETURN_ALREADY_PROCESSED": "Deze retourzending wordt al verwerkt en de artikelen kunnen niet langer worden vrijgegeven.",
+            "ORDER_RETURN__RETURN_ITEMS_REQUIRED": "Voor een retourzending is minstens één artikel nodig.",
+            "ORDER_RETURN__RETURN_ITEM_ALREADY_PROCESSED": "Verwerkte artikelen kunnen niet langer uit de retourzending worden verwijderd.",
+            "ORDER_RETURN__RETURN_LINE_ITEM_NOT_FOUND": "Een van de retourartikelen kon niet worden gevonden.",
+            "ORDER_RETURN__RETURN_NOT_EDITABLE": "Gesloten retouren kunnen niet meer worden bewerkt.",
+            "ORDER_RETURN__RETURN_QUANTITY_EXCEEDED": "De retourhoeveelheid is groter dan de hoeveelheid die beschikbaar is voor retournering.",
+            "ORDER_RETURN__RETURN_REASON_NOT_FOUND": "De geselecteerde reden voor de retourzending bestaat niet meer.",
+            "ORDER_RETURN__RETURN_SNAPSHOTS_MISSING": "Deze retourzending is gemaakt voordat de status van het item werd opgeslagen, dus de items kunnen niet automatisch worden vrijgegeven.",
+            "ORDER_RETURN__RETURN_TERMINAL": "Deze retourzending is al gesloten.",
             "ORGANIZATION_UNIT_FIELD_REQUIRED": "Dit veld mag niet leeg zijn.",
             "ORGANIZATION_UNIT_INVALID_EMAIL": "Voer een geldig e-mailadres in.",
+            "PARTIAL_CANCELLATION_NO_RETURNED_ITEMS": "De retourzending bevat geen geretourneerde artikelen voor een gedeeltelijke annulering.",
             "SHOPPING_LIST_FIELD_REQUIRED": "Dit veld mag niet leeg zijn."
         },
         "sw-condition": {
@@ -383,11 +414,14 @@
                 "cartHasSubscriptionLineItemRule": "Line-item is een abonnement",
                 "lineItemIsBundleItemRule": "Artikel is een bundelitem",
                 "lineItemOfBundleRule": "Artikel van de geselecteerde bundel",
+                "orderReturnDaysSinceStatusRule": "Tijd sinds de retourstatus",
+                "orderReturnStatusRule": "Retourstatus",
                 "subscriptionCartRule": "Winkelwagentje met abonnement",
                 "subscriptionIntervalRule": "Interval van het abonnement",
                 "subscriptionPlanRule": "Abonnementsplan"
             },
             "group": {
+                "return": "Terugkeer",
                 "subscription": "Abonnement"
             }
         },
@@ -888,6 +922,107 @@
             }
         }
     },
+    "sw-b2b-categories-management-card": {
+        "addPlaceholder": "Een categorie toevoegen...",
+        "assignmentDocumentType": "Documenttype: {type}",
+        "assignmentHelpText": "Systeemcategorieën worden automatisch toegewezen op basis van het documenttype en zijn van toepassing op alle documentportalen. Lokale categorieën worden handmatig toegewezen.",
+        "assignmentManual": "Handmatig",
+        "assignmentsWarningDelete": "Deze categorie is momenteel toegewezen aan het bestand {count} . Je kunt deze opnieuw toewijzen voordat je de categorie verwijdert. Anders wordt deze opdracht verwijderd. | Deze categorie is momenteel toegewezen aan {count} -bestanden. Je kunt ze opnieuw toewijzen voordat je de categorie verwijdert. Anders worden die opdrachten verwijderd.",
+        "assignmentsWarningDisable": "Deze categorie is momenteel toegewezen aan het bestand {count} . Je kunt het opnieuw toewijzen voordat je de categorie uitschakelt. Anders wordt deze opdracht verwijderd. | Deze categorie is momenteel toegewezen aan {count} -bestanden. Je kunt ze opnieuw toewijzen voordat je de categorie uitschakelt. Anders worden die opdrachten verwijderd.",
+        "autoRenamedTooltip": "Het achtervoegsel „(1)” werd automatisch toegevoegd nadat een globale categorie met dezelfde naam werd aangemaakt. U kunt de lokale categorie handmatig hernoemen.",
+        "cardSubtitle": "Beschikbaar voor alle klanten met Document Portal ingeschakeld.",
+        "cardTitle": "Wereldwijde categorieën beheren",
+        "columnAssignment": "Opdracht",
+        "columnCategory": "Categorie",
+        "columnCreatedAt": "Gemaakt op",
+        "columnCreatedBy": "Gemaakt door",
+        "columnFileAssignments": "Bestandstoewijzingen",
+        "columnSource": "Bron",
+        "columnUpdatedAt": "Laatst bijgewerkt",
+        "createSuccess": "Categorie aangemaakt",
+        "createdByCustomer": "Klant",
+        "createdBySystem": "Systeem",
+        "createdByUnknown": "Onbekend",
+        "deleteError": "Categorie kon niet worden verwijderd",
+        "deletePromptGlobal": "Weet je zeker dat je de globale categorie '{name}' wilt verwijderen? Deze categorie is momenteel beschikbaar voor alle klanten die Document Portal hebben ingeschakeld. Als u de categorie verwijdert, wordt de categorie verwijderd uit alle documentportalen en worden ook alle bestandstoewijzingen verwijderd.",
+        "deletePromptLocal": "Weet je zeker dat je de categorie „{name}” wilt verwijderen?",
+        "deleteSuccess": "Categorie verwijderd",
+        "deleteTitle": "Categorie verwijderen",
+        "disable": "Uitschakelen",
+        "disablePromptGlobal": "Weet je zeker dat je de globale categorie „{name}” wilt uitschakelen? Deze categorie is momenteel beschikbaar voor alle klanten die Document Portal hebben ingeschakeld. Het wordt verborgen voor alle klantenportalen en alle bestandstoewijzingen worden verwijderd.",
+        "disablePromptLocal": "Weet je zeker dat je de categorie „{name}” wilt uitschakelen? Het wordt verborgen voor deze klant en kan niet langer aan bestanden worden toegewezen.",
+        "disableSuccess": "Categorie uitgeschakeld",
+        "disableTitle": "Categorie uitschakelen",
+        "documentTypes": {
+            "credit_note": "kredietnota's",
+            "delivery_note": "leveringsbonnen",
+            "invoice": "factuur",
+            "partial_cancellation": "gedeeltelijke annulering",
+            "quotes": "citaat",
+            "storno": "annuleringsfactuur"
+        },
+        "enableLabel": "Categorie inschakelen",
+        "enableSuccess": "Categorie ingeschakeld",
+        "globalDeleteTooltip": "Globale categorieën kunnen alleen worden verwijderd in de algemene instellingen",
+        "hiddenTooltipGlobal": "Deze categorie is verborgen voor alle klanten. Maak het zichtbaar in het contextmenu om het weer zichtbaar te maken.",
+        "hiddenTooltipLocal": "Deze categorie is verborgen voor deze klant. Maak het zichtbaar in het contextmenu om het weer zichtbaar te maken.",
+        "loadError": "Categorieën konden niet worden geladen",
+        "nameExistsError": "Er bestaat al een categorie met deze naam. Kies een andere naam.",
+        "nameLabel": "Naam van de categorie",
+        "namePlaceholder": "Voer een categorienaam in",
+        "reassignCategoryLabel": "Categorie",
+        "reassignCategoryPlaceholder": "Selecteer een categorie",
+        "reassignFiles": "Bestanden opnieuw toewijzen",
+        "rename": "Hernoemen",
+        "renameSuccess": "Categorie hernoemd",
+        "renameTitle": "Categorie \"{name}\" hernoemen",
+        "saveError": "Categorie kon niet worden opgeslagen",
+        "sourceGlobal": "Globaal",
+        "sourceLocal": "Lokaal",
+        "sourceSystem": "Systeem",
+        "systemDeleteTooltip": "Systeemcategorieën kunnen niet worden verwijderd",
+        "systemDisableTooltip": "Systeemcategorieën kunnen niet worden uitgeschakeld"
+    },
+    "sw-b2b-folders-management-card": {
+        "cardSubtitle": "Beheer mappen voor alle documentportalen. Wijzigingen worden automatisch toegepast op bestaande en nieuwe portalen.",
+        "cardTitle": "Wereldwijde mappen beheren",
+        "columnCreatedAt": "Gemaakt op",
+        "columnCreatedBy": "Gemaakt door",
+        "columnName": "Naam van de map",
+        "columnUpdatedAt": "Laatst bijgewerkt",
+        "create": "Creëren",
+        "createButton": "Nieuwe map aanmaken",
+        "createDescription": "Deze map wordt toegevoegd aan alle bestaande en nieuwe documentportalen.",
+        "createSubfolder": "Nieuwe submap aanmaken",
+        "createSubfolderDescription": "Deze submap wordt toegevoegd aan alle bestaande en nieuwe documentportalen.",
+        "createSubfolderTitle": "Maak een nieuwe globale submap",
+        "createSuccess": "Map aangemaakt",
+        "createTitle": "Maak een nieuwe globale map",
+        "deleteChildrenTooltip": "Verwijder alle submappen voordat u de bovenliggende map verwijdert.",
+        "deleteError": "De map kon niet worden verwijderd",
+        "deletePrompt": "Weet je zeker dat je deze globale map wilt verwijderen? Het wordt verwijderd uit alle bestaande documentportalen. Mappen die lokale bestanden of submappen bevatten, worden lokale mappen en worden niet verwijderd.",
+        "deleteRestrictedError": "Deze map kan niet worden verwijderd als deze submappen bevat",
+        "deleteSuccess": "Map verwijderd",
+        "deleteTitle": "De globale map „{name}” verwijderen?",
+        "emptyStateDescription": "Beheer hier je globale mappen.",
+        "emptyStateTitle": "Nog geen globale mappen",
+        "loadError": "Globale mappen konden niet worden geladen",
+        "nameLabel": "Naam van de map",
+        "namePlaceholder": "Voer een mapnaam in...",
+        "nameReservedError": "Een map met de naam „{name}” kan niet worden aangemaakt op het eerste hiërarchische niveau.",
+        "nameTakenByFoldersError": "Op dit niveau bestaat al een map met de naam „{name}” in bestaande documentportalen.",
+        "nameTakenError": "Er bestaat al een map met deze naam op hetzelfde hiërarchische niveau.",
+        "noResultsDescription": "Probeer een andere zoekterm.",
+        "noResultsTitle": "Geen mappen gevonden",
+        "rename": "Hernoemen",
+        "renameDescription": "De bijgewerkte mapnaam wordt gebruikt in alle bestaande en nieuwe documentportalen.",
+        "renameSuccess": "De map is hernoemd",
+        "renameTitle": "Hernoem de globale map „{name}”",
+        "renameWarning": "Hiermee wordt de mapnaam in alle bestaande documentportalen overschreven.",
+        "saveError": "De map kon niet worden opgeslagen",
+        "searchPlaceholder": "Globale mappen doorzoeken",
+        "toggleFolder": "De map '{name}' uitvouwen of samenvouwen"
+    },
     "sw-budget": {
         "detail": {
             "generalInformation": {
@@ -1175,10 +1310,15 @@
             },
             "toPlaceholder": "Voer de eindwaarde in..."
         },
-        "bundlePriceModal": {
+        "currencyDependentPricingModal": {
+            "columnDiscountedPrice": "Gereduceerde prijzen (bruto/netto)",
+            "columnPrice": "Prijzen (bruto/netto)",
+            "title": "Valuta-afhankelijke prijzen"
+        },
+        "currencyDependentValuesModal": {
             "currency": "Valuta",
-            "price": "Waarde",
-            "title": "Geavanceerde prijzen"
+            "title": "Geavanceerde prijzen",
+            "value": "Waarde"
         },
         "detail": {
             "bundleItems": {
@@ -1224,7 +1364,7 @@
                 "absoluteDiscountHint": "Absolute kortingen zijn beperkt tot de bundelwaarde, zodat de artikelprijzen niet lager kunnen zijn dan {currency}0.",
                 "addDiscount": "Korting toevoegen",
                 "conditionsTitle": "Voorwaarden",
-                "currencyDependingPrices": "Valuta-afhankelijke prijzen",
+                "currencyDependentPricing": "Valuta-afhankelijke prijzen",
                 "discount": "Korting",
                 "discountHigherThanBundleValue": "De geconfigureerde korting is hoger dan de huidige bundelwaarde. Alleen {value} kan worden toegepast.",
                 "discountRules": "Regels voor kortingen",
@@ -1484,6 +1624,7 @@
                 "error": {
                     "download": "Er is een fout opgetreden tijdens het aanmaken van het downloadbestand.",
                     "fetch-data": "Er is een fout opgetreden tijdens het ophalen van de entiteitsgegevens.",
+                    "missing-privileges": "Ontbrekende machtigingen: {privileges}",
                     "read-data": "Er is een fout opgetreden tijdens het lezen van de entiteitsgegevens: {error}",
                     "upload": "Er is een fout opgetreden tijdens het uploaden van het bestand: {error}"
                 },
@@ -1580,6 +1721,352 @@
             "columnOrganizationUnit": "Organisatie-eenheden",
             "columnOrganizationUnitEmpty": "Geen eenheid"
         },
+        "documentPortal": {
+            "activityList": {
+                "loadingLabel": "Activiteiten aan het laden…"
+            },
+            "archive": {
+                "cancel": "Download annuleren",
+                "cancelMessage": "Weet je zeker dat je de voorbereiding van dit ZIP-bestand wilt annuleren?",
+                "cancelTitle": "ZIP-voorbereiding annuleren?",
+                "download": "Downloaden",
+                "preparing": "ZIP-bestand voorbereiden",
+                "ready": "ZIP-bestand is klaar"
+            },
+            "autoRenamedTooltip": "Het achtervoegsel „(1)” werd automatisch toegevoegd nadat een globale map met dezelfde naam werd aangemaakt. U kunt de lokale map handmatig hernoemen.",
+            "breadcrumb": {
+                "ariaLabel": "Navigatie met mappen",
+                "rootLabel": "Overzicht"
+            },
+            "bulkDownloadError": "De geselecteerde documenten konden niet worden gedownload.",
+            "categoryColumn": "Categorie",
+            "categoryDeassignSuccess": "Categorieopdracht verwijderd",
+            "categoryFilter": "Categorie",
+            "categoryFilterPlaceholder": "Categorie",
+            "categoryManagementSubtitle": "Wijzigingen worden automatisch opgeslagen en worden onmiddellijk van kracht.",
+            "categoryManagementTitle": "Categorieën voor documentportalen",
+            "categoryReassignSuccess": "Bestandscategorie bijgewerkt",
+            "contextMenu": {
+                "createSubfolder": "Nieuwe submap aanmaken",
+                "download": "Downloaden",
+                "jumpToSource": "Spring naar de bron",
+                "manageCategory": "Categorie beheren",
+                "preview": "voorsmaak",
+                "rename": "Hernoemen",
+                "showHistory": "Geschiedenis tonen"
+            },
+            "createFolder": "Een map aanmaken",
+            "createFolderError": "De map kon niet worden aangemaakt",
+            "createFolderSuccess": "Map aangemaakt",
+            "createFolderTitle": "Nieuwe map aanmaken",
+            "createNewFolder": "Nieuwe map aanmaken",
+            "createSubfolder": "Creëren",
+            "createSubfolderSuccess": "Submap aangemaakt",
+            "createSubfolderTitle": "Maak een nieuwe submap aan in „{name}”",
+            "createdAtColumn": "Gemaakt op",
+            "createdByColumn": "Gemaakt door",
+            "dateFilter": {
+                "currentMonth": "Huidige maand",
+                "currentYear": "Huidig jaar",
+                "last12Months": "Afgelopen 12 maanden",
+                "last3Months": "Afgelopen 3 maanden",
+                "last6Months": "Afgelopen 6 maanden",
+                "last7Days": "Afgelopen 7 dagen",
+                "lastYear": "Vorig jaar",
+                "placeholder": "Selecteer een datumbereik",
+                "previousMonth": "Vorige maand",
+                "today": "Vandaag",
+                "yesterday": "Gisteren"
+            },
+            "deleteDocumentSuccess": "Bestand verwijderd",
+            "deleteError": "„{name}” kon niet worden verwijderd",
+            "deleteFolderSuccess": "Map verwijderd",
+            "deleteModal": {
+                "fileDescription": "Weet je zeker dat je „{name}” wilt verwijderen?",
+                "fileTitle": "Document verwijderen",
+                "folderDescription": "Weet je zeker dat je de map „{name}” wilt verwijderen? Hiermee worden ook alle submappen en documenten verwijderd.",
+                "folderTitle": "Map verwijderen"
+            },
+            "deselectItem": "Schakel {name} uit",
+            "deselectingItems": "Items deselecteren",
+            "downloadError": "„{name}” kon niet worden gedownload",
+            "downloadSelected": "Geselecteerde download",
+            "duplicateError": "„{name}” kon niet worden gedupliceerd",
+            "duplicateSuccess": "Bestand gedupliceerd",
+            "editModal": {
+                "categoryLabel": "Categorie",
+                "categoryPlaceholder": "Selecteer een categorie...",
+                "fileFormatHelpText": "De bestandsindeling wordt gedetecteerd op basis van de extensie van het geüploade bestand. Als het gedetecteerde formaat onjuist is, kunt u dit nog steeds handmatig wijzigen.",
+                "fileFormatLabel": "Bestandsformaat",
+                "fileFormatPlaceholder": "Selecteer een bestandsformaat...",
+                "fileNameCheckError": "De bestandsnaam kon niet worden gecontroleerd. Probeer het opnieuw.",
+                "fileNameDuplicate": "Er bestaat al een bestand met deze naam op hetzelfde hiërarchische niveau.",
+                "fileNameLabel": "Bestandsnaam",
+                "fileSaveSuccess": "Bestandswijzigingen opgeslagen",
+                "fileTitle": "Bestand bewerken",
+                "folderNameLabel": "Naam van de map",
+                "folderSaveSuccess": "Mapwijzigingen opgeslagen",
+                "folderTitle": "Map bewerken",
+                "invalidCategoryReference": "De geselecteerde categorie is niet langer beschikbaar. Selecteer een andere categorie.",
+                "notifications": {
+                    "adminRecipientsLabel": "Ontvangers van beheerdersgebruikers",
+                    "customerRecipientsLabel": "Ontvangers van klantgebruikers",
+                    "enableHelpText": "De gebruiker die het document uploadt, ontvangt altijd een e-mailmelding.",
+                    "enableLabel": "Meldingen inschakelen",
+                    "recipientsLoadError": "Ontvangers van klanten konden niet worden geladen. Probeer het later nog eens.",
+                    "recipientsPlaceholder": "Gebruikers selecteren"
+                },
+                "relatedToLabel": "Gerelateerd aan",
+                "relatedToPlaceholder": "Selecteer een bestelling, offerte of retourzending…",
+                "saveError": "Wijzigingen konden niet worden opgeslagen"
+            },
+            "emptyState": {
+                "noResultsDescription": "Bewerk je filters of je zoektermen om resultaten te vinden.",
+                "noResultsHeadline": "Geen items gevonden",
+                "searchInAllFolders": "Zoek in alle mappen"
+            },
+            "fileFormatColumn": "Bestandsformaat",
+            "fileFormatFilter": "Bestandsformaat",
+            "fileNameExistsError": "Er bestaat al een bestand met deze naam op hiërarchisch niveau.",
+            "fileSizeColumn": "Bestandsgrootte",
+            "filterButtonLabel": "Meer filters",
+            "filterCreatedAt": "Gemaakt op",
+            "filterCreatedBy": "Gemaakt door",
+            "filterCreatedByPlaceholder": "Selecteer een maker",
+            "filterCurrency": "Valuta",
+            "filterCurrencyPlaceholder": "Selecteer een valuta",
+            "filterValue": "Waarde",
+            "filterValueEndClearLabel": "Duidelijke eindwaarde",
+            "filterValueEndPlaceholder": "Eindwaarde",
+            "filterValueStartClearLabel": "Duidelijke startwaarde",
+            "filterValueStartPlaceholder": "Startwaarde",
+            "filtersTitle": "Filters",
+            "folderFileFormat": "Folder",
+            "folderNameDuplicate": "Er bestaat al een map met deze naam op hetzelfde hiërarchische niveau.",
+            "folderNameExistsError": "Er bestaat al een map met deze naam op hiërarchisch niveau",
+            "folderNameLabel": "Naam van de map",
+            "folderNameRequired": "Voer een mapnaam in.",
+            "globalFolderCannotMove": "Globale mappen kunnen niet worden verplaatst",
+            "globalFolderDeleteTooltip": "Globale mappen kunnen niet worden verwijderd",
+            "globalFolderTooltip": "Globale mappen kunnen niet worden hernoemd",
+            "invalidValueRange": "De beginwaarde moet kleiner zijn dan of gelijk zijn aan de eindwaarde.",
+            "itemsSelected": "{count} artikel geselecteerd | {count} artikelen geselecteerd",
+            "lastUpdatedColumn": "Laatst bijgewerkt",
+            "leaveModal": {
+                "leave": "Het portaal verlaten",
+                "message": "Als u weggaat, wordt de voorbereiding van het ZIP-bestand geannuleerd. Je download start niet.",
+                "stay": "Blijf in het portaal",
+                "title": "Documentenportaal verlaten?"
+            },
+            "loadError": "Document Portal-gegevens konden niet worden geladen",
+            "loadMore": "Meer laden",
+            "loadingMore": "Meer items aan het laden…",
+            "manageCategoryError": "De categorie „{name}” kon niet worden gewijzigd",
+            "manageCategoryModal": {
+                "assignOption": "Categorie aan het geselecteerde item toewijzen",
+                "assignSelectedItemsOption": "Categorie toewijzen aan geselecteerde items",
+                "bulkTitle": "Bestandscategorie beheren - {count} item | Bestandscategorie beheren - {count} items",
+                "categoryLabel": "Categorie",
+                "categoryPlaceholder": "Selecteer een categorie",
+                "fileTitle": "Beheer de categorie van het bestand „{name}”",
+                "noCategoryTooltip": "Dit bestand heeft geen categorie om te verwijderen.",
+                "removeOption": "Categorie verwijderen uit geselecteerd item",
+                "removeSelectedItemsOption": "Categorie verwijderen uit geselecteerde items"
+            },
+            "manageFileCategories": "Bestandscategorieën beheren",
+            "moveError": "„{name}” kon niet worden verplaatst",
+            "moveSuccess": "„{name}” is verplaatst naar „{folder}”",
+            "nameColumn": "Naam",
+            "navigationHistory": {
+                "backHistoryLabel": "Klik om terug te gaan",
+                "forwardHistoryLabel": "Klik om verder te gaan"
+            },
+            "noAssignment": "Geen opdracht",
+            "organizationUnitColumn": "Organisatie-eenheid",
+            "previewError": "„{name}” kon niet worden geopend",
+            "relatedFolderHelpText": "Koppel deze map aan een bestaande bestelling, offerte, retourzending of andere referentie om extra context te bieden.",
+            "relatedFolderLabel": "Gerelateerd aan",
+            "relatedFolderPlaceholder": "Selecteer een bestaande map",
+            "relatedToColumn": "Gerelateerd aan",
+            "relatedToFilter": "Gerelateerd aan",
+            "renameError": "„{name}” kon niet worden hernoemd",
+            "renameModal": {
+                "fileNameLabel": "Bestandsnaam",
+                "fileNameTakenError": "Er bestaat al een bestand met deze naam op hetzelfde hiërarchische niveau.",
+                "fileTitle": "Hernoem het bestand „{name}”",
+                "folderNameLabel": "Naam van de map",
+                "folderNameTakenError": "Er bestaat al een map met deze naam op hetzelfde hiërarchische niveau.",
+                "folderTitle": "De map „{name}” hernoemen"
+            },
+            "renameSuccess": "„{name}” is hernoemd naar „{newName}”",
+            "resetAllFilters": "Alle filters opnieuw instellen",
+            "searchPlaceholder": "Zoek",
+            "selectItem": "Selecteer {name}",
+            "selectedFiles": "{count} geselecteerd bestand | {count} geselecteerde bestanden",
+            "selectingItems": "Items selecteren",
+            "settingsButtonLabel": "Document Portal-instellingen",
+            "sidebar": {
+                "closeLabel": "Details sluiten",
+                "history": {
+                    "actions": {
+                        "document_create": "Bestand aangemaakt",
+                        "document_delete": "Bestand verwijderd",
+                        "document_download": "Gedownload bestand",
+                        "document_duplicate": "Aangemaakt via duplicaat",
+                        "document_update": "Bijgewerkt bestand",
+                        "document_upload": "Geüpload bestand",
+                        "folder_create": "Folder aangemaakt",
+                        "folder_delete": "Map verwijderd",
+                        "folder_update": "Bijgewerkte map"
+                    },
+                    "afterLabel": "Nieuwe waarde:",
+                    "beforeLabel": "Vorige waarde:",
+                    "changesLabel": "Veranderingen",
+                    "emptyStateDescription": "Acties voor dit item worden hier weergegeven.",
+                    "emptyStateHeadline": "Nog geen geschiedenis",
+                    "fields": {
+                        "categoryId": "Categorie:",
+                        "createdBy": "Gemaakt door:",
+                        "documentFormat": "Formaat van het bestand:",
+                        "fileExtension": "Bestandsextensie:",
+                        "fileName": "Bestandsnaam:",
+                        "folderId": "Bestand verplaatst:",
+                        "name": "Naam van de map:",
+                        "parentId": "Map verplaatst:",
+                        "relatedFolderId": "Gerelateerd aan:"
+                    },
+                    "reasonLabel": "Reden",
+                    "reasons": {
+                        "category_auto_assigned": "Toegewezen door global automation",
+                        "category_deactivated_global": "Categorie gedeactiveerd in globale instellingen",
+                        "category_deactivated_local": "Categorie gedeactiveerd in lokale instellingen",
+                        "category_deactivated_reassigned_global": "Categorie gedeactiveerd en opnieuw toegewezen in globale instellingen",
+                        "category_deactivated_reassigned_local": "Categorie gedeactiveerd en opnieuw toegewezen in lokale instellingen",
+                        "category_deleted_global": "Categorie verwijderd in globale instellingen",
+                        "category_deleted_local": "Categorie verwijderd in lokale instellingen",
+                        "category_deleted_reassigned_global": "Categorie verwijderd en opnieuw toegewezen in globale instellingen",
+                        "category_deleted_reassigned_local": "Categorie verwijderd en opnieuw toegewezen in lokale instellingen",
+                        "category_name_conflict": "Categorie hernoemd vanwege een wereldwijd conflict met de naamgeving van categorieën",
+                        "category_renamed_global": "Categorie hernoemd in globale instellingen",
+                        "category_renamed_local": "Categorie hernoemd in lokale instellingen",
+                        "file_name_conflict": "De naam van het bestand is gewijzigd vanwege een conflict met de naamgeving van systeembestanden",
+                        "folder_created_global": "Map aangemaakt in globale instellingen",
+                        "folder_name_conflict": "De map is hernoemd vanwege een algemeen conflict met de naamgeving van mappen",
+                        "folder_released_global": "Globale map verwijderd in B2B-instellingen. Wordt bewaard in dit documentportaal omdat het aangepaste bestanden of submappen bevat.",
+                        "folder_renamed_global": "De naam van de map is gewijzigd in de algemene instellingen"
+                    },
+                    "rootFolderLabel": "Overzicht",
+                    "unassignedLabel": "Geen opdracht",
+                    "unknownActorLabel": "Onbekend",
+                    "unknownReferenceLabel": "Verwijzing niet beschikbaar"
+                },
+                "messageComposer": {
+                    "deliveryNotice": "Berichten worden onmiddellijk naar de klant gestuurd",
+                    "inputLabel": "Bericht",
+                    "label": "Componist van het bericht",
+                    "placeholder": "Schrijf een bericht...",
+                    "sendError": "Je bericht kon niet worden verzonden. Probeer het nog eens.",
+                    "sendLabel": "Bericht verzenden"
+                },
+                "messages": {
+                    "emptyDescription": "Berichten voor dit item verschijnen hier.",
+                    "emptyHeadline": "Nog geen berichten",
+                    "listLabel": "Berichten",
+                    "seenError": "Berichten konden niet als gelezen worden gemarkeerd. Open ze opnieuw om het opnieuw te proberen.",
+                    "unreadLabel": "Ongelezen bericht"
+                },
+                "metadata": {
+                    "additionalInformation": "Aanvullende informatie",
+                    "adminUserRecipients": "Ontvangers van beheerdersgebruikers",
+                    "customerUserRecipients": "Ontvangers van klantgebruikers",
+                    "fileInformation": "Informatie over het bestand",
+                    "folderInformation": "Informatie over mappen",
+                    "notificationRecipients": "Ontvangers van meldingen",
+                    "opensInNewTab": "Opent in een nieuw tabblad",
+                    "order": "Bestellen",
+                    "permissionDenied": "Je hebt geen toestemming om deze informatie te bekijken.",
+                    "quote": "Citaat",
+                    "referenceUnavailable": "Het gekoppelde record is niet langer beschikbaar",
+                    "source": "Bron"
+                },
+                "preview": {
+                    "openLabel": "Open {name} (opent in een nieuw tabblad of downloadt het bestand)",
+                    "unavailableLabel": "Geen bestandsvoorbeeld beschikbaar"
+                },
+                "tabListLabel": "Details van het item",
+                "tabs": {
+                    "common": "Informatie",
+                    "history": "Historie",
+                    "messages": "Berichten"
+                }
+            },
+            "sync": {
+                "available": "Er zijn nieuwe of bijgewerkte documenten beschikbaar.",
+                "backToOverview": "Terug naar het overzicht",
+                "checking": "Controleren op updates...",
+                "current": "Alle documenten zijn up-to-date.",
+                "error": "Updates konden niet worden gecontroleerd. Probeer het nog eens.",
+                "folder-gone": "Deze map is verwijderd.",
+                "refresh": "Vernieuwen",
+                "refreshing": "Documenten bijwerken...",
+                "retry": "Probeer het opnieuw",
+                "success": "Documenten succesvol bijgewerkt."
+            },
+            "systemDocumentCannotMove": "Systeembestanden kunnen niet worden verplaatst",
+            "systemFileDeleteTooltip": "Systeembestanden kunnen niet worden verwijderd",
+            "systemFileDuplicateTooltip": "Systeembestanden kunnen niet worden gedupliceerd",
+            "systemFileRenameTooltip": "Systeembestanden kunnen niet worden hernoemd",
+            "systemFolderCannotMove": "Systeemmappen kunnen niet worden verplaatst",
+            "systemFolderDeleteTooltip": "Systeemmappen kunnen niet worden verwijderd",
+            "systemFolderTooltip": "Systeemmappen kunnen niet worden hernoemd",
+            "tabLabel": "Portaal voor documenten",
+            "toggleItem": "{name} Uitvouwen of samenvouwen",
+            "treeTable": {
+                "general": {
+                    "treeHeadline": "Documenten"
+                }
+            },
+            "uploadDocument": "Bestand uploaden",
+            "uploadModal": {
+                "categoryLabel": "Categorie",
+                "categoryPlaceholder": "Selecteer een categorie...",
+                "createError": "„{name}” is geüpload maar kon niet worden toegevoegd aan het documentportaal",
+                "documentUploadLabel": "Uploaden van documenten",
+                "duplicateCheckError": "De bestandsnaam kon niet worden gecontroleerd. Probeer het opnieuw.",
+                "duplicateNameError": "Er bestaat al een bestand met de naam „{name}”. Hernoem het bestand en probeer het opnieuw.",
+                "fileExtensionPlaceholder": "jpg",
+                "fileFormatHelpText": "De bestandsindeling wordt gedetecteerd op basis van de extensie van het geüploade bestand. Als het gedetecteerde formaat onjuist is, kunt u dit nog steeds handmatig wijzigen.",
+                "fileFormatLabel": "Bestandsformaat",
+                "fileFormatPlaceholder": "Selecteer een bestandsformaat...",
+                "fileNameDuplicate": "Er bestaat al een bestand met de naam „{name}” in deze map.",
+                "fileNameLabel": "Bestandsnaam",
+                "fileSizeError": "De bestandsgrootte mag niet groter zijn dan {limit}.",
+                "fileTypeError": "Niet ondersteunde bestandsindeling. Upload een van de volgende bestandstypen: {types}.",
+                "maxFileSizeHint": "De maximale bestandsgrootte is {limit}.",
+                "notifications": {
+                    "adminRecipientsLabel": "Ontvangers van beheerdersgebruikers",
+                    "customerRecipientsLabel": "Ontvangers van klantgebruikers",
+                    "enableHelpText": "De gebruiker die het document uploadt, ontvangt altijd een e-mailmelding.",
+                    "enableLabel": "Meldingen inschakelen",
+                    "recipientsLoadError": "Ontvangers van klanten konden niet worden geladen. Schakel meldingen uit en weer in om het opnieuw te proberen.",
+                    "recipientsPlaceholder": "Gebruikers selecteren"
+                },
+                "relatedToHelpText": "Koppelt het document aan de map van een bestelling of offerte. Het blijft opgeslagen in de map die je momenteel bekijkt.",
+                "relatedToLabel": "Gerelateerd aan",
+                "relatedToPlaceholder": "Selecteer een bestelling, offerte of retourzending…",
+                "submit": "Uploaden",
+                "title": "Uploaden van bestanden",
+                "uploadError": "Het uploaden van bestanden kon niet worden gestart",
+                "uploadFailedError": "„{name}” kon niet worden geüpload",
+                "urlLabel": "URL"
+            },
+            "uploadOptionsLabel": "Uploadopties tonen",
+            "uploadRefreshError": "Het bestand is geüpload, maar de gegevens of de lijst konden niet worden vernieuwd. Vernieuw de pagina om het opnieuw te proberen.",
+            "uploadSuccess": "Geüpload bestand",
+            "valueColumn": "Waarde",
+            "zugferdEmbeddedPdf": "ZugFerd PDF",
+            "zugferdXml": "ZUGFeRD XML"
+        },
         "employee": {
             "assign": {
                 "clearSearch": "Zoekopdracht wissen",
@@ -1648,6 +2135,7 @@
             "labelSalesChannelInvitation": "Verkoopkanaal dat wordt gebruikt voor de uitnodiging",
             "labelStatus": "Status",
             "notification": {
+                "companyLoadFailed": "De bedrijven konden niet worden geladen.",
                 "existingEmployeeEmail": "Het e-mailadres is al in gebruik.",
                 "inviteFailedMessage": "De uitnodiging kon niet worden verzonden.",
                 "inviteSuccessMessage": "De uitnodiging is verstuurd.",
@@ -1749,9 +2237,13 @@
                     "title": "Rechten",
                     "tooltipDependenciesTitle": "De toestemming is afhankelijk van:",
                     "tree": {
+                        "groupHelpTexts": {
+                            "document_portal": "Gebruikers met deze rol kunnen alleen informatie zien over werknemers en hun organisatie-eenheden, bestellingen, aangiften en offertes in het documentportaal."
+                        },
                         "groups": {
                             "approval_rule": "Beheer van goedkeuringsregels",
                             "budget": "Beheer van begroting",
+                            "document_portal": "Portaal voor documenten",
                             "employee": "Personeelsbeheer",
                             "order": "Bestellingen",
                             "organization_unit": "Organisatie-eenheden",
@@ -1784,6 +2276,11 @@
                                 "read": {
                                     "all": "Bekijk alle budgetten"
                                 }
+                            },
+                            "document_portal": {
+                                "create": "Items uploaden en aanmaken",
+                                "delete": "Items verwijderen",
+                                "update": "Items bewerken"
                             },
                             "employee": {
                                 "create": "Kan werknemers aanmaken",
@@ -1827,6 +2324,7 @@
                             "pending_order": {
                                 "approve_decline": "Kan lopende bestellingen goedkeuren of weigeren",
                                 "approve_decline_all": "Kan alle openstaande bestellingen goedkeuren of weigeren",
+                                "edit_items": "Items van openstaande bestellingen bewerken",
                                 "read_all": "Kan alle openstaande bestellingen bekijken"
                             },
                             "quote": {
@@ -1841,6 +2339,9 @@
                                 "request": "Kan een offerte aanvragen",
                                 "request_change": "Kan een wijziging van de offerte aanvragen",
                                 "request_line_item_price": "Wijziging van de prijs van het offerteartikel aanvragen"
+                            },
+                            "return": {
+                                "manage": "Retourzendingen beheren"
                             },
                             "role": {
                                 "create": "Kan rollen aanmaken",
@@ -1949,11 +2450,13 @@
             "accepted": "Geaccepteerd",
             "adminRequested": "Admin aangevraagd",
             "approved": "Goedgekeurd",
+            "available": "Beschikbaar",
             "budgetManagement": "Beheer van begroting",
             "budgetNotification": "Budgetmelding",
             "changeRequest": "Aanvraag wijzigen",
             "created": "Aangemaakt",
             "declined": "Geweigerd",
+            "documentPortal": "Portaal voor documenten",
             "done": "Gereed",
             "draft": "Ontwerp",
             "draftCreated": "Concept gemaakt",
@@ -1961,6 +2464,9 @@
             "expired": "Verlopen",
             "inReview": "In recensie",
             "invite": "Nodig uit",
+            "label": "Verzendlabel",
+            "lineItemsChanged": "Gewijzigde items",
+            "notification": "Melding",
             "open": "Openen",
             "orderApproval": "Goedkeuring van de bestelling",
             "orderReturn": "Bestelling retourneren",
@@ -2048,6 +2554,7 @@
     },
     "sw-flow-custom-event": {
         "flow-list": {
+            "document_portal_notification": "Documentenportaal: melding",
             "employee_invite": "Er werd een nieuwe B2B-medewerker uitgenodigd",
             "employee_recovery_request": "Werknemer vraagt nieuw wachtwoord aan",
             "employee_status_changed": "De status van B2B-werknemers is gewijzigd",
@@ -2267,6 +2774,7 @@
             "emptyStateTiersTitle": "Geen volumprijsniveaus geconfigureerd",
             "errorActionAmountRequired": "Het veld voor het actiebedrag is verplicht.",
             "errorCompanyAssignmentsRequired": "Er is ten minste één bedrijfsopdracht vereist wanneer „Zakelijke klanten” is geselecteerd.",
+            "errorCustomerGroupsRequired": "Als „\" Klantgroepen \"” is geselecteerd, is ten minste één klantgroep vereist.”",
             "errorDiscountTypeRequired": "Het veld voor het kortingstype is verplicht.",
             "errorLoadingEntity": "Er is een fout opgetreden tijdens het laden van de individuele prijsregel.",
             "errorNameRequired": "Het naamveld is verplicht.",
@@ -2277,6 +2785,7 @@
             "errorValidFromRequired": "De datum „Geldig vanaf” is vereist wanneer het geldigheidsbereik is ingeschakeld.",
             "errorValidUntilRequired": "De datum „Geldig tot” is vereist wanneer het geldigheidsbereik is ingeschakeld.",
             "helpTextApplyToAllProducts": "Indien ingeschakeld, wordt deze prijsregel toegepast op alle producten. Anders worden de geconfigureerde productfilters toegepast.",
+            "helpTextAssignedCustomerGroups": "Alleen klanten in de geselecteerde klantgroepen ontvangen de aangepaste prijzen.",
             "helpTextAssignedCustomers": "Alleen gebruikers van de geselecteerde doelwitten ontvangen de aangepaste prijzen.",
             "helpTextAssignedTags": "Alleen gebruikers met de geselecteerde tags ontvangen de aangepaste prijzen.",
             "helpTextCanBeCombined": "Indien ingeschakeld, kan deze prijsregel samen met andere individuele prijsregels worden toegepast",
@@ -2292,6 +2801,7 @@
             "labelApplyToAllProducts": "Op alle producten van toepassing",
             "labelCanBeCombined": "Kan worden gecombineerd met alle andere individuele prijsregels",
             "labelCombinationMode": "Combinatiemodus",
+            "labelCustomerGroups": "Klantgroepen",
             "labelCustomers": "Klanten",
             "labelDescription": "Beschrijving",
             "labelDiscountType": "Soort korting",
@@ -2308,10 +2818,12 @@
             "messageSaveSuccess": "Individuele prijzen zijn opgeslagen.",
             "messageValidationError": "Gelieve alle verplichte velden correct in te vullen.",
             "optionBusinessCustomers": "Bedrijven en organisatie-eenheden",
+            "optionCustomerGroups": "Klantgroepen",
             "optionCustomerTags": "Tags",
             "placeholderActionAmount": "Voer het bedrag in...",
             "placeholderActionValue": "Voer de actiewaarde in...",
             "placeholderCombinationMode": "Selecteer de combinatiemodus...",
+            "placeholderCustomerGroups": "Selecteer een klantengroep...",
             "placeholderCustomers": "Selecteer klanten...",
             "placeholderDescription": "Beschrijving invoeren …",
             "placeholderDiscountType": "Selecteer het kortingstype...",
@@ -2323,6 +2835,7 @@
             "placeholderValidUntil": "Selecteer een datum...",
             "scopeAllOrgUnits": "Alle organisatie-eenheden geselecteerd",
             "scopeWholeCompany": "Het hele bedrijf is geselecteerd",
+            "sectionTitleAssignedCustomerGroups": "Toegewezen klantengroepen",
             "sectionTitleAssignedCustomers": "Toegewezen bedrijven en organisatie-eenheden",
             "sectionTitleAssignedTags": "Toegewezen tags",
             "tabConditions": "Voorwaarden",
@@ -2338,6 +2851,10 @@
             "companyFilter": {
                 "label": "Bedrijf met doelklant",
                 "placeholder": "Selecteer het bedrijf van de klant..."
+            },
+            "customerGroupFilter": {
+                "label": "Doelgroepen van klanten",
+                "placeholder": "Selecteer klantgroepen..."
             },
             "nameFilter": {
                 "label": "Naam",
@@ -2370,6 +2887,7 @@
             "gridHeaderName": "Naam",
             "gridHeaderPriority": "Prioriteit",
             "gridHeaderTargetCompany": "Bedrijf met doelklant",
+            "gridHeaderTargetCustomerGroup": "Doelgroep van de klant",
             "gridHeaderTargetTag": "Tag voor doelklant",
             "gridHeaderValidFrom": "Geldig vanaf",
             "gridHeaderValidUntil": "Geldig tot",
@@ -2434,6 +2952,13 @@
                 "documentTypes": {
                     "partial_cancellation": "Gedeeltelijke annulering"
                 }
+            }
+        },
+        "documentModal": {
+            "partialCancellation": {
+                "helpTextReturn": "De gedeeltelijke annulering omvat alleen de artikelen en de terugbetaalde verzendkosten van deze retourzending. Bij alle annuleringen bevat het elke voltooide of geaccepteerde retourzending en de artikelen die in de bestelling zijn geannuleerd.",
+                "labelReturn": "Terugkeer",
+                "optionAllCancellations": "Alle annuleringen van de bestelling"
             }
         }
     },
@@ -2633,6 +3158,9 @@
             "b2b_components_budget": {
                 "label": "Beheer van begroting"
             },
+            "b2b_components_document_portal": {
+                "label": "Portaal voor documenten"
+            },
             "b2b_components_organization": {
                 "label": "Organisatie-eenheden"
             },
@@ -2666,6 +3194,9 @@
             },
             "quote": {
                 "label": "Offertebeheer"
+            },
+            "return_management_settings": {
+                "label": "Retourneert"
             },
             "spatial_scene": {
                 "label": "Scène-editor"
@@ -2833,6 +3364,13 @@
                 "order": {
                     "returnNumber": "Nummer van de retourzending"
                 },
+                "order_return": {
+                    "customerNumber": "Klantnummer",
+                    "email": "E-mailadres",
+                    "orderNumber": "Bestelnummer",
+                    "returnNumber": "Retournummer",
+                    "trackingCode": "Trackingnummer"
+                },
                 "quote": {
                     "company": "Bedrijfsnaam",
                     "customerNumber": "Klantnummer",
@@ -2971,6 +3509,7 @@
             "messageEmptyDocument": "Nog geen documenten toegevoegd",
             "messageEmptyItem": "Nog geen posities beschikbaar",
             "messageNoFoundItem": "Geen items gevonden",
+            "messageQuoteDeleted": "Deze quote is verwijderd door een andere gebruiker. Je niet-opgeslagen wijzigingen kunnen niet worden opgeslagen.",
             "messageQuoteOutdated": "Deze offerte is zojuist verzonden door een andere gebruiker. Laad de pagina opnieuw om de laatste versie te zien.",
             "messageReopenSuccess": "Quote #{quoteNumber} is succesvol heropend",
             "messageResolved": "Bericht opgelost",
@@ -3274,6 +3813,12 @@
             "errorSpatialSceneDuplicated": "De scène \"{name}\" is al toegevoegd.",
             "spatialSceneLabel": "Scène"
         },
+        "serviceBanner": {
+            "askAdministrator": "Vraag een beheerder om de machtigingen te verlenen in de Shopware Services-instellingen.",
+            "description": "De Scene Editor is nu beschikbaar als Shopware-service. Om over te schakelen naar de nieuwe versie moet u de Services de vereiste machtigingen verlenen. Je scènes, instellingen en configuraties worden automatisch overgedragen.",
+            "linkLabel": "Machtigingen verlenen in Shopware Services",
+            "title": "Schakel over naar de nieuwe Scene Editor"
+        },
         "sidebar": {
             "base": {
                 "position": {
@@ -3567,6 +4112,11 @@
             "aisearchTab": "AI-copiloot"
         }
     },
+    "sw-settings-b2b-components": {
+        "documentPortal": {
+            "tabLabel": "Portaal voor documenten"
+        }
+    },
     "sw-settings-basic-information": {
         "captcha": {
             "label": {
@@ -3590,6 +4140,7 @@
         "registration": {
             "activateCheckbox": {
                 "budget_management_activate_feature": "Budgetbeheer van B2B-componenten inschakelen",
+                "document_portal_activate_feature": "Documentportaal voor B2B-componenten inschakelen",
                 "employee_management_activate_feature": "Personeelsbeheer voor B2B-componenten inschakelen",
                 "order_approval_activate_feature": "Goedkeuring van bestellingen van B2B-componenten inschakelen",
                 "organization_units_activate_feature": "Organisatie-eenheden voor B2B-componenten inschakelen",
@@ -3600,6 +4151,7 @@
             "activateHelptext": {
                 "features": {
                     "budget_management_activate_feature": "Budgetbeheer",
+                    "document_portal_activate_feature": "Portaal voor documenten",
                     "employee_management_activate_feature": "Personeelsbeheer",
                     "order_approval_activate_feature": "Goedkeuring van de bestelling",
                     "organization_units_activate_feature": "Organisatie-eenheden",
@@ -3632,6 +4184,85 @@
         "typeHelpText": "Niet elke SSO-provider ondersteunt alle beschikbare protocollen.\nControleer vooraf of het geselecteerde protocol compatibel is met de gewenste SSO-provider.",
         "typeLabel": "Protocol",
         "typePlaceholder": "Selecteer het protocol..."
+    },
+    "sw-settings-return-management": {
+        "general": {
+            "title": "Retourneert"
+        },
+        "notification": {
+            "eligibilityRuleNotFound": "De geselecteerde regel om in aanmerking te komen voor terugkeer bestaat niet meer. Selecteer een regel voor elk verkoopkanaal waarvoor zelfbedieningsretouren zijn ingeschakeld.",
+            "eligibilityRuleNotFoundForSalesChannel": "De regel voor het in aanmerking komen voor retourzendingen die is geselecteerd voor het verkoopkanaal \"{salesChannel}\" bestaat niet meer. Selecteer een andere regel.",
+            "eligibilityRuleRequired": "Selecteer een regel om in aanmerking te komen voor retourzendingen voor elk verkoopkanaal waarvoor zelfbedieningsretouren zijn ingeschakeld.",
+            "eligibilityRuleRequiredForSalesChannel": "Zelfbedieningsretouren zijn ingeschakeld voor het verkoopkanaal \"{salesChannel}„, maar er is geen regel geselecteerd om in aanmerking te komen voor een retourzending.",
+            "saveSuccess": "De retourinstellingen zijn opgeslagen."
+        },
+        "reasonsCard": {
+            "buttonAddReason": "Reden voor retourzending toevoegen",
+            "buttonRestoreInheritance": "Overerving herstellen",
+            "columnActive": "Actief",
+            "columnPosition": "Positie",
+            "columnReason": "Reden",
+            "deleteModalText": "Weet je zeker dat je de retourreden „{reason}” wilt verwijderen? Het is niet langer beschikbaar voor nieuwe retouren. Bestaande retouren die deze reden al gebruiken, worden niet beïnvloed.",
+            "deleteModalTitle": "Reden voor retourzending verwijderen",
+            "errorDuplicateReason": "Er bestaat al een retourreden met deze naam.",
+            "helpTextActive": "Actieve retouretidenen worden aan klanten getoond en kunnen worden geselecteerd voor nieuwe retourzendingen. Het uitschakelen van een reden heeft geen invloed op bestaande aangiften.",
+            "messageDeleteError": "De reden voor de retourzending kon niet worden verwijderd.",
+            "messageRestoreError": "De redenen voor de overgeërfde terugkeer konden niet worden hersteld.",
+            "messageSaveError": "De redenen voor de retourzending konden niet worden opgeslagen.",
+            "placeholderReason": "Voer een reden in...",
+            "restoreModalText": "Weet je zeker dat je de erfenis wilt herstellen? Alle aangepaste wijzigingen in de retourredenen voor dit verkoopkanaal worden verwijderd en vervangen door de overgenomen instellingen.",
+            "restoreModalTitle": "Herstellen van erfelijke redenen voor retournering",
+            "subtitle": "Definieer de redenen waarom klanten voor individuele producten kunnen kiezen wanneer ze een retourzending aanvragen.",
+            "title": "Redenen voor retourzending",
+            "tooltipAddReasonSystemLanguage": "Nieuwe retouretidenen kunnen alleen worden toegevoegd in de standaardtaal van het systeem."
+        },
+        "returnableProductsCard": {
+            "addModalTitle": "Retourbeperking toevoegen",
+            "buttonAddRestriction": "Beperking toevoegen",
+            "buttonRestoreInheritance": "Overerving herstellen",
+            "columnPosition": "Positie",
+            "columnPriority": "Prioriteit",
+            "columnProductStream": "Dynamische productgroep",
+            "columnReason": "Reden van de beperking",
+            "deleteModalText": "Weet je zeker dat je de retourbeperking voor {productStream}wilt verwijderen? Als producten in deze groep zijn opgenomen in de retourneerbare producten hierboven, worden ze opnieuw retourneerbaar. Bestaande retouren worden niet beïnvloed.",
+            "deleteModalTitle": "Retourbeperking verwijderen",
+            "editModalTitle": "Beperking bewerken voor {productStream}",
+            "emptyStateRestrictions": "Nog geen retourbeperkingen",
+            "helpTextMode": "Kies welke producten klanten via zelfbediening kunnen retourneren. Beheerders kunnen nog steeds elk product handmatig retourneren.",
+            "helpTextReason": "Als er geen reden wordt opgegeven, zien klanten het algemene bericht: „Dit artikel komt niet in aanmerking voor retournering.”",
+            "helpTextRestrictions": "Beperkingen hebben voorrang op de bovenstaande selectie van producten die kunnen worden geretourneerd. Als een product overeenkomt met meerdere groepen, geeft de groep met de hogere prioriteit de reden op.",
+            "hintReason": "Wordt aan klanten getoond wanneer het product niet in aanmerking komt voor retournering.",
+            "labelMode": "Welke producten kunnen klanten retourneren?",
+            "labelModeAll": "Alle producten",
+            "labelModeProductStreams": "Alleen producten in geselecteerde dynamische productgroepen",
+            "labelProductStreams": "Dynamische productgroepen",
+            "labelReason": "Reden van de beperking",
+            "labelRestrictionProductStream": "Dynamische productgroepen",
+            "messageDeleteError": "De retourbeperking kon niet worden verwijderd.",
+            "messageRestoreError": "De geërfde retourneerbare producten konden niet worden hersteld.",
+            "messageSaveAllSalesChannelsFirst": "Sla de wijzigingen voor alle verkoopkanalen op voordat je de overerving verwijdert.",
+            "messageSaveError": "De producten die kunnen worden geretourneerd, konden niet worden opgeslagen.",
+            "placeholderProductStreams": "Selecteer dynamische productgroepen",
+            "placeholderReason": "bijv. Hygiëneproducten kunnen om gezondheidsredenen niet worden geretourneerd",
+            "placeholderRestrictionProductStream": "Selecteer een dynamische productgroep",
+            "restoreModalText": "Weet je zeker dat je de erfenis wilt herstellen? Alle aangepaste wijzigingen in de retourneerbare producten voor dit verkoopkanaal worden verwijderd en vervangen door de overgenomen instellingen.",
+            "restoreModalTitle": "Herstellen van geërfde, retourneerbare producten",
+            "subtitleRestrictions": "Definieer productgroepen die niet kunnen worden geretourneerd en geef een reden aan klanten.",
+            "textNoReason": "Geen reden, het algemene bericht wordt getoond",
+            "title": "Producten die kunnen worden geretourneerd",
+            "titleRestrictions": "Terugkeerbeperkingen",
+            "tooltipAddRestrictionInherited": "Beperkingen worden overgenomen van alle verkoopkanalen. Verwijder de overerving om beperkingen toe te voegen voor dit verkoopkanaal.",
+            "tooltipAddRestrictionSystemLanguage": "Nieuwe retourbeperkingen kunnen alleen worden toegevoegd in de standaardtaal van het systeem.",
+            "tooltipAlreadyRestricted": "Reeds toegevoegd als beperking"
+        },
+        "settingsCard": {
+            "helpTextEnabled": "Indien ingeschakeld, kunnen klanten retouren aanvragen in de Storefront. Retourzendingen kunnen altijd handmatig worden aangemaakt in de Administratie.",
+            "hintEligibilityRule": "De geselecteerde regel bepaalt wanneer klanten een retourzending kunnen aanvragen in de Storefront.",
+            "labelEligibilityRule": "Regel om in aanmerking te komen",
+            "labelEnabled": "Klanten de mogelijkheid geven om retouren aan te vragen",
+            "placeholderEligibilityRule": "Selecteer een regel...",
+            "title": "Retourzendingen met zelfbediening"
+        }
     },
     "sw-settings-search": {
         "notification": {
@@ -3848,6 +4479,8 @@
     "swag-b2b-features": {
         "budgetManagementDescription": "Uw klanten kunnen budgetlimieten definiëren en beheren om de uitgaven van hun organisatie-eenheden beter te beheersen.",
         "budgetManagementName": "Budgetten",
+        "documentPortalDescription": "Uw klanten kunnen bedrijfsdocumenten openen, uploaden, downloaden en eraan samenwerken in één zelfbedieningsportaal.",
+        "documentPortalName": "Portaal voor documenten",
         "employeeManagementDescription": "Uw klanten kunnen werknemersaccounts aanmaken met rollen en machtigingen om individuele bestelprocessen te realiseren.",
         "employeeManagementName": "Personeelsbeheer",
         "globalDefaults": {
@@ -3855,7 +4488,8 @@
             "description": "Selecteer de B2B-componenten die standaard moeten worden ingeschakeld voor nieuw aangemaakte commerciële klanten. Wijzigingen die worden aangebracht nadat de klant is aangemaakt, moeten worden beheerd in de respectieve bedrijfsinstellingen.",
             "emptyStateTitle": "Geen B2B-componenten beschikbaar",
             "loadErrorTitle": "B2B-componenten konden niet worden geladen",
-            "saveSuccess": "De standaard B2B-componenten zijn succesvol opgeslagen."
+            "saveSuccess": "De standaard B2B-componenten zijn succesvol opgeslagen.",
+            "tabLabel": "Standaard B2B-componenten"
         },
         "individualPricingDescription": "Beheer individuele prijsregels voor B2B-klanten.",
         "individualPricingName": "Individuele prijzen",
@@ -3873,6 +4507,7 @@
             "activateHelpText": {
                 "features": {
                     "BUDGET_MANAGEMENT": "Beheer van begroting",
+                    "DOCUMENT_PORTAL": "Portaal voor documenten",
                     "EMPLOYEE_MANAGEMENT": "Personeelsbeheer",
                     "ORDER_APPROVAL": "Goedkeuring van de bestelling",
                     "ORGANIZATION_UNITS": "Organisatie-eenheden",
@@ -3968,50 +4603,183 @@
     "swag-return-management": {
         "changeStateModal": {
             "buttonUpdateStatus": "Bijwerken",
+            "cancel": {
+                "button": "Retourzending annuleren",
+                "description": "Weet je zeker dat je retour {returnNumber}wilt annuleren? Alle terugbetalingsprijzen worden automatisch ingesteld op {price}. Alle artikelen in deze retourzending worden op „Geannuleerd” gezet en de oorspronkelijke status van het bestellingsitem wordt hersteld naar de vorige staat.",
+                "descriptionWithoutRestore": "Weet je zeker dat je retour {returnNumber}wilt annuleren? Alle terugbetalingsprijzen worden automatisch ingesteld op {price}. Alle artikelen in deze retourzending worden op „Geannuleerd” gezet.",
+                "title": "Retourzending annuleren"
+            },
+            "decline": {
+                "button": "Afname",
+                "description": "Weet je zeker dat je return {returnNumber}wilt weigeren? Alle terugbetalingsprijzen worden automatisch ingesteld op {price}. Alle artikelen in deze retourzending worden op „Afgewezen” gezet en de oorspronkelijke status van het bestellingsitem wordt hersteld naar de vorige staat.",
+                "descriptionWithoutRestore": "Weet je zeker dat je return {returnNumber}wilt weigeren? Alle terugbetalingsprijzen worden automatisch ingesteld op {price}. Alle artikelen in deze retourzending worden op „Afgewezen” gezet.",
+                "title": "Teruggave weigeren"
+            },
             "description": "Weet je zeker dat je de status van deze retourzending wilt wijzigen naar {state}?",
+            "finalize": {
+                "button": "Voltooien",
+                "description": "Als het concept definitief is, is de retourzending beschikbaar voor de klant in de Storefront.",
+                "title": "Conceptontwerp afronden en naar de klant sturen"
+            },
+            "restoreHint": {
+                "action": "Open na bevestiging het algemene tabblad van de bestelling en gebruik „Itemstatus instellen” om de artikelen weer op Open of Verzonden te zetten.",
+                "reason": "De vorige status van de artikelen in deze retourzending is niet opgeslagen en kan dus niet automatisch worden hersteld."
+            },
+            "restoreQuantities": "Teruggestuurde hoeveelheden herstellen voor toekomstige retouren",
             "title": "Status wijzigen"
         },
+        "condition": {
+            "daysSinceStatus": {
+                "statePlaceholder": "Retourstatus"
+            }
+        },
         "deleteLineItemModal": {
-            "description": "Dit item is al toegevoegd om te retourneren. Wil je het echt uit de bestelling verwijderen en retourneren? | Deze artikelen zijn al toegevoegd om te retourneren. Wil je ze echt uit de bestelling verwijderen en retourneren?"
+            "buttonDelete": "Item verwijderen | Items verwijderen",
+            "description": "Dit item is al toegevoegd om te retourneren. Wil je het echt uit de bestelling verwijderen en retourneren? | Deze artikelen zijn al toegevoegd om te retourneren. Wil je ze echt uit de bestelling verwijderen en retourneren?",
+            "title": "Item verwijderen | Items verwijderen"
         },
         "deleteReturnItemModal": {
-            "description": "Wil je dit artikel echt van de retourzending verwijderen? | Wil je deze artikelen echt van de retourzending verwijderen?"
+            "description": "Wil je dit artikel echt van de retourzending verwijderen? | Wil je deze artikelen echt van de retourzending verwijderen?",
+            "quantitiesRestored": "De artikelstatussen in de oorspronkelijke bestelling worden hersteld en de retourhoeveelheden kunnen worden gebruikt voor toekomstige retourzendingen.",
+            "title": "Retourartikel verwijderen | Retourartikelen verwijderen"
         },
         "deleteReturnModal": {
             "confirmation": "Wil je deze return (#{returnNumber}) echt verwijderen?",
-            "warning": "De status van de items wordt niet bijgewerkt.<br>Dit moet handmatig worden gedaan."
+            "quantitiesRestored": "De retourhoeveelheden worden automatisch hersteld en kunnen worden gebruikt voor toekomstige retouren.",
+            "title": "Retourzending verwijderen"
         },
         "detail": {
-            "buttonReturnItems": "Artikelen retourneren",
+            "buttonCreateReturn": "Retourzending aanmaken",
             "buttonSetStatus": "Status instellen",
             "contextMenuSetStatus": "Status instellen",
             "messageErrorCreateReturnModal": "Alleen fysieke producten en aangepaste artikelen die geen deel uitmaken van de retourzending of de status Niet Geannuleerd, Geretourneerd of Gedeeltelijk geretourneerd, kunnen aan een retourzending worden toegevoegd.",
             "messageErrorSetStatusModal": "Alleen een productitem of een aangepast item kan de status instellen",
-            "tooltipChangeItemStatusManually": "Dit artikel bestaat niet in de retourzending van de huidige bestelling of is al verwijderd uit de retourzending van de bestelling. Werk de status (Open of Verzonden) handmatig bij"
+            "tooltipChangeItemStatusManually": "Dit artikel bestaat niet in de retourzending van de huidige bestelling of is al verwijderd uit de retourzending van de bestelling. Werk de status (Open of Verzonden) handmatig bij",
+            "tooltipDeleteLineItemInReturn": "Dit item maakt deel uit van een retourzending en kan niet worden verwijderd. Verwijder deze eerst uit de retourzending.",
+            "tooltipDeleteSelectedItemsInReturn": "Sommige geselecteerde items maken deel uit van een retourzending en kunnen niet worden verwijderd. Haal ze eerst uit de retourzending.",
+            "tooltipReturnInProgress": "Er wordt al een retourzending uitgevoerd voor deze bestelling."
         },
         "documentConfig": {
             "helpTextPartialCancellation": "Een factuur voor gedeeltelijke annulering kan niet worden aangemaakt zonder een factuur."
         },
+        "filters": {
+            "amountTotalFilter": {
+                "label": "Totale terugbetaling"
+            },
+            "customerNumberFilter": {
+                "label": "Klantnummer",
+                "placeholder": "Voer het klantnummer in..."
+            },
+            "returnCreatedAtFilter": {
+                "label": "Gemaakt op"
+            },
+            "returnNumberFilter": {
+                "label": "Retournummer",
+                "placeholder": "Voer het retournummer in..."
+            },
+            "salesChannelFilter": {
+                "label": "Verkoopkanalen",
+                "placeholder": "Verkoopkanalen selecteren..."
+            },
+            "stateFilter": {
+                "label": "Retourstatus",
+                "placeholder": "Selecteer de retourstatus..."
+            }
+        },
+        "general": {
+            "mainMenuItemGeneral": "Retourneert",
+            "placeholderSearchBar": "Alle retouren doorzoeken..."
+        },
+        "itemDetailModal": {
+            "discountScope": {
+                "cart": "Korting op winkelwagentje",
+                "delivery": "Korting op de verzendkosten",
+                "set": "Korting op een set",
+                "setgroup": "Korting op een vaste groep"
+            },
+            "errorItemNotAvailable": "Dit artikel is niet langer beschikbaar voor retournering. Haal het uit de retourzending.",
+            "errorQuantityExceeded": "Verlaag de retourhoeveelheid naar {quantity} of minder.",
+            "hintAvailableQuantity": "Beschikbaar om te retourneren: {quantity}",
+            "hintReasonDeleted": "Deze reden is verwijderd en kan niet meer worden geselecteerd.",
+            "hintRefundAmountExceeded": "Het terugbetalingsbedrag is hoger dan het berekende terugbetalingsbedrag.",
+            "labelCalculatedRefundAmount": "Berekend restitutiebedrag",
+            "labelDiscount": "Korting \"{name}\" {value}",
+            "labelDiscountWithoutValue": "Korting \"{name}”",
+            "labelDiscountsFromOrder": "Kortingen vanaf de oorspronkelijke bestelling",
+            "labelReason": "Reden voor retourzending",
+            "labelRefundAmount": "Restitutiebedrag",
+            "placeholderReason": "Selecteer een reden voor de retourzending",
+            "title": "Retourartikel {name} bewerken"
+        },
+        "list": {
+            "columnCustomerCompany": "Bedrijf",
+            "columnCustomerName": "Naam van de klant",
+            "columnReturnAmountTotal": "Totale terugbetaling",
+            "columnReturnCreatedAt": "Gemaakt op",
+            "columnReturnNumber": "Retournummer",
+            "columnReturnOrder": "Bestelnummer",
+            "columnReturnStatus": "Retourstatus",
+            "columnSalesChannel": "Verkoopkanaal",
+            "messageEmpty": {
+                "description": "Retourzendingen die door klanten of beheerders zijn gemaakt, worden hier weergegeven.",
+                "title": "Nog geen retouren"
+            },
+            "textBulkDeleteConfirm": "Weet je zeker dat je deze retourzending wilt verwijderen? Als u deze retourzending verwijdert, wordt de status van het item in de oorspronkelijke bestelling niet bijgewerkt. Mogelijk moet u ze handmatig aanpassen. | Weet u zeker dat u deze {count} -returns wilt verwijderen? Als je deze retouren verwijdert, wordt de status van het item in de oorspronkelijke bestellingen niet bijgewerkt. Mogelijk moet u ze handmatig aanpassen.",
+            "textDeleteConfirm": "Weet je zeker dat je retourzending {orderReturnNumber}wilt verwijderen? Als u deze retourzending verwijdert, wordt de status van het item in de oorspronkelijke bestelling niet bijgewerkt. Mogelijk moet u ze handmatig aanpassen.",
+            "textReturns": "Retourneert",
+            "titleSidebarItemRefresh": "Vernieuwen"
+        },
         "notification": {
+            "labelErrorItemStateChange": "Het item is opgeslagen, maar de status kon niet worden gewijzigd: {message}",
+            "labelErrorItemStateChangeWithoutReason": "Het item is opgeslagen, maar de status kon niet worden gewijzigd.",
             "labelErrorNoAction": "Status ongewijzigd.",
+            "labelErrorRestoreCheck": "Er is een fout opgetreden tijdens het controleren of de status van het item kan worden hersteld: {message}",
+            "labelErrorRestoreCheckWithoutReason": "Er is een fout opgetreden tijdens het controleren of de status van het item kan worden hersteld.",
             "labelErrorStateChange": "Er is een fout opgetreden bij het updaten van de status: ",
+            "labelErrorStateChangeWithoutReason": "Er is een fout opgetreden tijdens het updaten van de status.",
+            "labelErrorUpdateItem": "Het item kon niet worden opgeslagen: {message}",
+            "labelErrorUpdateItemWithoutReason": "Het item kon niet worden opgeslagen.",
             "labelErrorUpdateRefund": "Er is een fout opgetreden bij het bijwerken van het restitutiebedrag",
             "messageErrorLineItemQuantity": "De hoeveelheid van het bestelde artikel moet groter zijn dan of gelijk zijn aan de retourhoeveelheid: {returnQuantity}",
-            "requiredFields": "Vul alle verplichte velden in."
+            "messageErrorLoadReturnQuantities": "De retourhoeveelheden konden niet worden geladen.",
+            "messageErrorLoadReturnReasons": "De redenen voor de retourzending konden niet worden geladen.",
+            "messageErrorLoadReturnStates": "De retourstaten konden niet worden geladen."
         },
         "openReturnDetails": {
             "fieldComment": "Commentaar",
-            "fieldTotalAmount": "Totaalbedrag"
+            "fieldStatus": "Status"
+        },
+        "orderList": {
+            "columnLatestReturn": "Laatste retourzending",
+            "filterLatestReturn": "Datum van terugkomst"
         },
         "returnCard": {
+            "buttonFinalizeDraft": "Het ontwerp afronden",
             "excludedTax": "Exclusief btw:",
             "generalTab": {
+                "headlineNotes": "Notities en klantinformatie",
                 "headlineOrderState": "Status van retourzending",
-                "items": "(Geen artikelen) | ({total} artikel) | ({total} artikelen)",
-                "labelComment": "Commentaar",
+                "headlineShipping": "Verzenden",
+                "hintCustomerComment": "Aan de klant getoond in de Storefront.",
+                "hintInternalComment": "Alleen zichtbaar in de administratie.",
+                "labelCreatedAt": "Gemaakt op",
+                "labelCreatedBy": "Gemaakt door",
+                "labelCustomerComment": "Aanvullende informatie",
                 "labelGeneralInformation": "Algemene informatie",
-                "numberOfProducts": "Aantal producten",
-                "placeholderComment": "Voer een opmerking in..."
+                "labelInternalComment": "Intern commentaar",
+                "labelLabelFormat": "Formaat van het verzendlabel",
+                "labelReturnLabel": "Verzendlabel",
+                "labelTotalItems": "Totaal aantal geretourneerde artikelen",
+                "labelTotalRefund": "Totale terugbetaling",
+                "labelTrackingCode": "Trackingnummer voor retourzending",
+                "optionLabelFormatFile": "bestand",
+                "optionLabelFormatUrl": "URL",
+                "placeholderComment": "Voer een opmerking in...",
+                "placeholderCustomerComment": "Voeg informatie toe voor de klant...",
+                "placeholderInternalComment": "Voeg een interne opmerking toe...",
+                "placeholderLabelUrl": "Voer de URL in...",
+                "placeholderTrackingCode": "Voer het trackingnummer in...",
+                "tooltipStateSelectBlocked": "Er is al een andere retourzending geopend. Sluit deze voordat u deze return opnieuw opent."
             },
             "labelReturnCreated": "Return aangemaakt op {time} door {user}",
             "labelTitle": "Retourneer #{returnNumber}",
@@ -4028,29 +4796,32 @@
             "summaryLabelAmount": "Totaal",
             "summaryLabelAmountTotal": "Totale terugbetaling inclusief btw",
             "summaryLabelAmountWithoutTaxes": "Totale terugbetaling exclusief btw",
-            "summaryLabelShippingCosts": "Verzendkosten",
-            "summaryLabelTaxes": "excl. {taxRate}% btw"
+            "summaryLabelItemsSubtotal": "Subtotaal van artikelen",
+            "summaryLabelRefundShippingCosts": "Verzendkosten terugbetalen",
+            "summaryLabelTaxes": "excl. {taxRate}% btw",
+            "tooltipFinalizeBlocked": "Er is al een andere retourzending geopend. Dit ontwerp kan pas definitief worden gemaakt als de andere aangifte is gesloten.",
+            "tooltipFinalizeQuantitiesUnavailable": "Sommige artikelen zijn niet langer beschikbaar voor retournering. Pas de retourhoeveelheden aan voordat u het concept definitief maakt."
         },
         "returnFilter": {
             "label": "Status van retourzending",
             "placeholder": "Selecteer de retourstatus..."
         },
         "returnItemGrid": {
-            "buttonSetStatus": "Status instellen",
-            "buttonUpdateRefund": "Restitutie bijwerken",
+            "buttonAddItems": "Items toevoegen",
+            "buttonRemoveFromReturn": "Uit de retourzending verwijderen",
+            "columnDiscounted": "Met korting",
             "columnPriceGross": "Brutoprijs",
             "columnPriceNet": "Nettoprijs",
             "columnPriceTaxFree": "Prijs (belastingvrij)",
             "columnProductName": "Product Naam",
             "columnQuantity": "Hoeveelheid",
+            "columnReason": "Reden",
             "columnRefund": "Restitutie",
             "columnStatus": "Status",
             "columnSubTotal": "Totaal",
             "columnTax": "Belastingtarief",
             "contextMenuDelete": "Uit de retourzending verwijderen",
             "contextMenuOpenReturnDetails": "Detail van het item openen",
-            "contextMenuReturn": "Item retourneren",
-            "contextMenuSetStatus": "Status instellen",
             "contextMenuShowProduct": "Product tonen",
             "discountWarning": {
                 "textCheckRefundAmount": "Controleer het restitutiebedrag en werk het bij",
@@ -4058,7 +4829,9 @@
                 "textOrderHasDiscount": "Deze bestelling bevat promotie- of kredietartikelen:"
             },
             "placeholderSearchBarItem": "Object zoeken...",
-            "textNoItemFound": "Geen items gevonden",
+            "tooltipItemProcessed": "Geretourneerde of geweigerde artikelen kunnen niet worden verwijderd.",
+            "tooltipRemoveAllItems": "Voor een retourzending is minstens één artikel nodig. Verwijder in plaats daarvan de retourzending.",
+            "tooltipReturnClosed": "Gesloten retouren kunnen niet meer worden gewijzigd.",
             "tooltipSuggestedPrice": "De restitutieprijs van het product wordt beïnvloed door promoties.<br>Aanbevolen prijs: {price}"
         },
         "returnModal": {
@@ -4070,15 +4843,33 @@
             "columnReturnQuantity": "Hoeveelheid retourneren",
             "includesShippingCosts": "Inclusief verzendkosten",
             "messageErrorNoItemHasQuantity": "Moet ten minste 1 regelitem een hoeveelheid van meer dan 0 hebben om een retourzending te maken",
+            "messageErrorReturnQuantity": "Selecteer een volledige retourhoeveelheid tussen 1 en de beschikbare hoeveelheid voor elk geselecteerd artikel.",
             "messagePreventAddItem": "Dit item maakt al deel uit van de retourzending of de status is Geannuleerd, Geretourneerd of Gedeeltelijk geretourneerd.",
             "placeholderComment": "Commentaar invoeren...",
-            "subtitle": "Return #{returnNumber} ({state}) aangemaakt op {time} door {user}",
             "title": "Artikelen retourneren",
-            "titleEmptyState": "Geen acceptabele items toegevoegd"
+            "titleAddItems": "Items toevoegen"
+        },
+        "selectReturnItemsModal": {
+            "columnAmount": "Bedrag",
+            "columnAvailable": "Beschikbaar om te retourneren",
+            "columnProduct": "Product",
+            "columnUnitPrice": "Prijs per eenheid",
+            "labelReturnReason": "Reden voor retourzending",
+            "labelSelectAll": "Selecteer alle in aanmerking komende objecten",
+            "placeholderReturnReason": "Selecteer een reden voor de retourzending",
+            "title": "Selecteer artikelen uit bestelling {orderNumber} om te retourneren",
+            "tooltipAlreadyInReturn": "Dit item is al toegevoegd. Bewerk of verwijder deze uit de retourzending in het retouroverzicht.",
+            "tooltipAlreadyReturned": "Er is geen hoeveelheid meer over om te retourneren voor dit artikel.",
+            "tooltipCancelled": "Dit item is geannuleerd en kan niet worden geretourneerd."
+        },
+        "selfServiceAnnouncement": {
+            "buttonReviewSettings": "Instellingen bekijken",
+            "text": "Controleer je retourredenen en geschiktheidsinstellingen om er zeker van te zijn dat de retouren naar verwachting werken voor je klanten.",
+            "title": "Nieuwe retourinstellingen beschikbaar"
         },
         "setStatusModal": {
+            "buttonUpdateStatus": "Status bijwerken",
             "labelStatus": "Status",
-            "positions": "{quantity} -posities",
             "title": "Status instellen - Geen items geselecteerd | Status instellen - {content} | Status instellen - {content} posities"
         },
         "tabReturns": "Retourzendingen"
