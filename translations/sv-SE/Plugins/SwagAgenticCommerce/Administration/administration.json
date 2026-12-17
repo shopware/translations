@@ -7,6 +7,13 @@
             "mainMenuItemGeneral": "Exportera kanalspårning"
         }
     },
+    "sw-privileges": {
+        "permissions": {
+            "ucp": {
+                "label": "UCP (Universal Commerce Protocol)"
+            }
+        }
+    },
     "sw-sales-channel": {
         "agenticCommerceTracking": {
             "affiliateCodeLabel": "Affiliate-kod",
@@ -32,6 +39,14 @@
                             },
                             "stepByStep": "<li>Skapa ett Merchant Center-konto på <a href=\"https://merchants.google.com\" target=\"_blank\" rel=\"noopener noreferrer\">merchants.google.com</a> och verifiera webbutikens URL</li><li>Öppna <em>Inställningar &rsaquo; Datakällor</em> och klicka på <em>Lägg till produktkälla</em></li><li>Välj <em>Arkiv</em>, sedan <em>Lägg till en schemalagd hämtning från en URL</em>och klistra in exportwebbadressen (nedan) som filens URL</li><li>Kontrollera att exportwebbadressen är offentligt tillgänglig (ingen autentisering krävs)</li><li>Granska <a href=\"https://support.google.com/merchants/answer/7052112\" target=\"_blank\" rel=\"noopener noreferrer\">Googla produktdataspecifikation</a> och justera attribut vid behov</li>"
                         },
+                        "meta": {
+                            "cardTitle": "Metakataloganslutning",
+                            "introduction": {
+                                "description": "Denna försäljningskanal genererar ett XML-katalogflöde för Meta Commerce Manager. Lägg till exportadressen nedan i din Meta-katalog som ett schemalagt dataflöde. Utsålda produkter förblir i flödet eftersom de är slut i lager, och produkter som lämnar flödet tas bort från katalogen.",
+                                "title": "Så här gör du: Inställning och anslutning"
+                            },
+                            "stepByStep": "<li>Öppna <a href=\"https://business.facebook.com/commerce\" target=\"_blank\" rel=\"noopener noreferrer\">Meta Commerce Manager</a> och skapa eller välj en katalog</li><li>Lägg till en datakälla av typen <em>Dataflöde</em> och välj ett schemalagt flöde från en URL</li><li>Klistra in exportwebbadressen (nedan) som flödesURL; använd en Metaexport per katalog</li><li>Se till att exportwebbadressen är offentligt tillgänglig (ingen autentisering krävs)</li><li>Granska fältspecifikationen <a href=\"https://developers.facebook.com/docs/commerce-platform/catalog/fields\" target=\"_blank\" rel=\"noopener noreferrer\">Metakatalogen</a> och kontrollera katalogdiagnostiken efter den första importen</li>"
+                        },
                         "open-ai": {
                             "cardTitle": "OpenAI-anslutning",
                             "introduction": {
@@ -43,6 +58,9 @@
                     },
                     "stepByStepTitle": "Steg för steg"
                 },
+                "messageRequiredSettingsMissing": "En nödvändig matningsinställning saknas. Fyll i det markerade fältet och spara sedan igen.",
+                "messageRequiredSettingsMissingOnGeneralTab": "En nödvändig matningsinställning saknas. Fyll i det markerade fältet på fliken Allmänt och spara sedan igen.",
+                "metaSettingsTitle": "Metainställningar",
                 "openAiSettingsTitle": "OpenAI-inställningar",
                 "resetTemplateSuccess": "Mallen har återställts till standard. Spara för att behålla ändringarna.",
                 "tabAgenticCommerce": "Agentisk handel",
@@ -50,6 +68,7 @@
                 "templates": {
                     "template-label": {
                         "google": "Google Shopping (XML)",
+                        "meta": "Metakatalog (XML)",
                         "open-ai": "OpenAI (JSONL)"
                     }
                 },
@@ -70,9 +89,21 @@
                     "docsLinkLabel": "Läs mer om UCP-inställningarna i dokumentationen",
                     "docsUrl": "https://docs.shopware.com/en/shopware-6-en/extensions/agentic-commerce#ucp-universal-commerce-protocol",
                     "exposeLabel": "Exponera via UCP",
+                    "platformAllowlistHelpText": "Ange värd för plattformens profil-URL. Underdomäner räknas också: platform.example täcker också api.platform.example.",
+                    "platformAllowlistHintAll": "Varje plattform med en giltig profil kan använda denna försäljningskanal. Plattformar som listas här är undantagna från gränsen för hur ofta butiken letar upp okända plattformar. Om utvecklaren har angett en agenttillståndslista för den här kanalen gäller den fortfarande.",
+                    "platformAllowlistHintListed": "Endast de listade plattformarna kan använda denna försäljningskanal. Utan anmälningar accepteras endast agenter vars profil är värd på denna butiks egen domän. Om utvecklaren ställer in andra tillståndslistor för den här kanalen har de företräde.",
+                    "platformAllowlistInvalid": "Ange ett värdnamn, till exempel platform.example, eller klistra in plattformens profil-URL.",
+                    "platformAllowlistLabel": "Tillåtna agentplattformar",
+                    "platformAllowlistLabelAll": "Förgodkända agentplattformar",
+                    "platformAllowlistPlaceholder": "t.ex. platform.example",
+                    "platformPolicyAll": "Alla plattformar",
+                    "platformPolicyHelpText": "Agenter identifierar sig med en profil-URL. ”Alla plattformar” accepterar varje plattform med en giltig profil, som UCP-specifikationen beskriver. ”Endast listade plattformar” accepterar endast de plattformar du anger nedan.",
+                    "platformPolicyLabel": "Vem kan köpa via UCP",
+                    "platformPolicyListed": "Endast listade plattformar",
                     "previewLabel": "Profilförhandsvisning",
                     "profileDomainLabel": "Profildomän",
                     "profileDomainSingle": "Kanalens enda domän används automatiskt.",
+                    "readOnlyMessage": "Du kan visa den här konfigurationen, men endast användare med UCP-redigeringsbehörighet kan ändra och spara den.",
                     "subTabExposure": "Exponering",
                     "subTabPreview": "Förhandsvisning",
                     "transportA2aDescription": "A2A — agent-till-agentprotokoll.",
@@ -81,9 +112,11 @@
                     "transportRestDescription": "REST — standard HTTP API.",
                     "transportsLabel": "Transporter",
                     "unsavedMessage": "Du har osparade ändringar. Markera fliken Förhandsgranska och spara sedan försäljningskanalen för att tillämpa dem.",
-                    "unsavedTitle": "Ändringar som inte sparats"
+                    "unsavedTitle": "Ändringar som inte sparats",
+                    "webhookHostNotListed": "Orderuppdateringar för denna försäljningskanal skickas till {host}. Din utvecklare har ställt in den här webhook-webbadressen. Lägg till {host} i listan också, eller be utvecklaren att ta bort webhook-webbadressen."
                 }
             },
+            "contentDenied": "Du har inte behörighet att se detta innehåll.",
             "productExport": {
                 "insights": {
                     "customerCardHeadline": "Hänvisade kunder",
