@@ -634,6 +634,7 @@
             "installmentBannerFooterEnabled": "If this option is active, the 'Pay Later' banner will be shown on the footer.",
             "installmentBannerLoginPageEnabled": "If this option is active, the 'Pay Later' banner will be shown on the login and register page.",
             "installmentBannerOffCanvasCartEnabled": "If this option is active, the 'Pay Later' banner will be shown on the off-canvas cart.",
+            "logLevel": "Applies to all Sales Channels. Debug also stores every request to PayPal; set it only while analysing a problem.",
             "merchantPayerId": "The PayPal Merchant ID assigned to your PayPal account (see Business Information in PayPal account settings).",
             "merchantPayerIdSandbox": "The PayPal Merchant ID assigned to your PayPal sandbox account (see Business Information in PayPal account settings).",
             "orderNumberPrefix": "This text is placed before the original order number (e.g MyShop_SW20001). This helps to identify the shop where the payment was made. You can find it as invoice ID in your PayPal dashboard.",
@@ -642,9 +643,10 @@
             "sandbox": "Enable, if you want to test the PayPal integration.",
             "sendOrderNumber": "If this option is active, the order number will be submitted to PayPal as invoice ID at checkout.",
             "spbAlternativePaymentMethodsEnabled": "Alternative payment methods are credit- and debit cards and more.",
-            "spbAppSwitchEnabled": "Allows eligible mobile PayPal checkouts to continue in the PayPal app and return to the storefront. Requires PayPal App Switch support for the buyer's device and browser.",
+            "spbAppSwitchEnabled": "Allows suitable mobile PayPal checkouts to continue in the PayPal app and return to the storefront. Requires PayPal App Switch support for the buyer's device and browser.",
             "spbButtonLanguageIso": "If not set, the sales channel language will be used.",
-            "submitCart": "If this option is active, cart data will be submitted to PayPal at checkout."
+            "submitCart": "If this option is active, cart data will be submitted to PayPal at checkout.",
+            "webhookUrlSource": "Applies to all Sales Channels. PayPal sends the webhook events to this host. Saving a change updates the registered webhooks."
         },
         "hintText": {
             "landingPage": {
@@ -686,6 +688,7 @@
             "intent": "Payment acquisition",
             "isLocalEnvironment": "Local development environment",
             "landingPage": "PayPal landing page",
+            "logLevel": "Log level",
             "merchantPayerId": "PayPal Merchant ID",
             "merchantPayerIdSandbox": "Sandbox PayPal Merchant ID",
             "orderNumberPrefix": "Order number prefix",
@@ -729,6 +732,318 @@
             "title": "Pay Later cross-border messaging",
             "warning": "Please contact your PayPal representative to enable this feature for your account."
         },
+        "diagnostics": {
+            "advancedTab": "Advanced tab",
+            "expressCallback": {
+                "buttonCheck": "Check again",
+                "failed": "The callback couldn't be checked: {message}",
+                "findings": {
+                    "sandbox": {
+                        "summary": "PayPal's sandbox is unreliable with callbacks. If Express Checkout fails, try live credentials.",
+                        "title": "Sandbox is active"
+                    },
+                    "untrusted_proxy": {
+                        "description": "This request came through an HTTPS proxy that Shopware doesn't trust, and PayPal doesn't follow the redirect to HTTPS. If the storefront runs behind the same proxy, add it to TRUSTED_PROXIES.",
+                        "summary": "Callback URLs start with http://, so PayPal's calls end at the redirect to HTTPS.",
+                        "title": "HTTPS proxy isn't trusted"
+                    }
+                },
+                "lastCallback": {
+                    "buttonShowInLog": "Show in the log",
+                    "subtitle": "At {origin}. If the shop couldn't answer it, the log shows why.",
+                    "title": "Last callback received: {date}"
+                },
+                "noCallback": {
+                    "description": "To try it, start an Express Checkout in your storefront, change the shipping method in the PayPal dialog, then check again. Callbacks from before the update to this version aren't recorded.",
+                    "summary": "PayPal only calls when a buyer changes the shipping method in its dialog.",
+                    "title": "No callback received yet"
+                },
+                "selectSalesChannel": "Select a Sales Channel to check its callback.",
+                "status": {
+                    "disabled": {
+                        "summary": "Buyers can't change the shipping method in PayPal, so PayPal doesn't call this shop. You can turn it on in the {storefrontTab}.",
+                        "title": "\"Shipping method choice in PayPal dialog\" is off"
+                    },
+                    "inactive": {
+                        "summary": "The Sales Channel is inactive or PayPal isn't active in it, so PayPal doesn't call it.",
+                        "title": "Express Checkout isn't active"
+                    },
+                    "local_environment": {
+                        "summary": "PayPal doesn't call this shop. Turn it off in the {advancedTab} of a live shop.",
+                        "title": "Local development environment is on"
+                    }
+                },
+                "subtitle": "PayPal calls this shop to update the shipping costs when a buyer changes the shipping method in the PayPal dialog.",
+                "title": "Express Checkout callback"
+            },
+            "log": {
+                "columnCode": "Code",
+                "columnLevel": "Level",
+                "columnMessage": "Message",
+                "columnTime": "Time",
+                "detail": {
+                    "close": "Close",
+                    "context": "Context",
+                    "extra": "Extra",
+                    "title": "Log entry"
+                },
+                "empty": "There are no log entries yet.",
+                "emptyDisabledByEnvironment": "The log is turned off on the server, so no log entries are stored.",
+                "emptyFiltered": "No log entries match your search or filters.",
+                "emptyOff": "The log level is Off, so no log entries are stored.",
+                "errorMessage": "The log couldn't be loaded: {message}",
+                "filter": {
+                    "level": "Level"
+                },
+                "reload": "Reload",
+                "searchPlaceholder": "Search message, code, context and extra",
+                "subtitle": "Log level: {level}. You can change it in the {advanced} tab.",
+                "subtitleDisabledByEnvironment": "The log is turned off on the server (PAYPAL_DB_LOGGER).",
+                "title": "Log"
+            },
+            "reachability": {
+                "counts": {
+                    "errors": {
+                        "certificate_invalid": "{count} invalid certificate | {count} invalid certificates",
+                        "connection_failed": "{count} failed connection | {count} failed connections",
+                        "denied": "{count} endpoint with denied access | {count} endpoints with denied access",
+                        "host_local": "{count} endpoint not publicly reachable | {count} endpoints not publicly reachable",
+                        "host_private": "{count} private address | {count} private addresses",
+                        "host_unresolved": "{count} unresolved domain | {count} unresolved domains",
+                        "not_found": "{count} endpoint not found | {count} endpoints not found",
+                        "not_https": "{count} URL without HTTPS | {count} URLs without HTTPS",
+                        "redirected": "{count} redirected endpoint | {count} redirected endpoints",
+                        "server_error": "{count} server error | {count} server errors",
+                        "unexpected_answer": "{count} unexpected answer | {count} unexpected answers"
+                    },
+                    "reachable": "{count} reachable endpoint | {count} reachable endpoints"
+                },
+                "description": "Sends a test request to the URLs PayPal calls, like PayPal does. It runs from this server, so a pass means the URL answers here, not that PayPal gets through.",
+                "errors": {
+                    "certificate_invalid": {
+                        "description": "The URL's TLS certificate isn't valid, for example self-signed, expired or issued for another domain. PayPal only calls URLs with a valid certificate.",
+                        "title": "Certificate not accepted"
+                    },
+                    "connection_failed": {
+                        "description": "The connection to the URL failed or didn't answer within 5 seconds, PayPal's limit, for example because a firewall drops it. Servers often can't reach their own public URL, so PayPal may still get through.",
+                        "title": "Connection failed"
+                    },
+                    "denied": {
+                        "description": "The URL asks for a login or blocks the request, for example through basic auth or a firewall. Allow PayPal's requests to this path.",
+                        "title": "Access denied"
+                    },
+                    "host_local": {
+                        "description": "The domain resolves to an address of this server itself, like 127.0.0.1. PayPal can't reach it, even if the test request from this server gets through.",
+                        "title": "Not publicly reachable"
+                    },
+                    "host_private": {
+                        "description": "The domain resolves to an address of a private network, which PayPal can't reach. Some servers resolve their own domain to their private address on purpose (split DNS). The internet then sees another address, and this is no problem. The URL isn't tested.",
+                        "title": "Resolves to a private address"
+                    },
+                    "host_unresolved": {
+                        "description": "DNS has no address for the domain, so PayPal can't reach it. Check the domain's DNS records.",
+                        "title": "Domain doesn't resolve"
+                    },
+                    "not_found": {
+                        "description": "The URL doesn't reach the PayPal extension, for example because rewrite rules block the path.",
+                        "title": "Not found"
+                    },
+                    "not_https": {
+                        "description": "The URL doesn't start with https://, and PayPal only calls HTTPS URLs. Use an HTTPS URL for the shop.",
+                        "title": "Not an HTTPS URL"
+                    },
+                    "redirected": {
+                        "description": "The URL redirects, and PayPal doesn't follow redirects. Common causes are a redirect to another domain or to the maintenance page.",
+                        "title": "Redirected"
+                    },
+                    "server_error": {
+                        "description": "The shop answered with a server error. The log has the details.",
+                        "title": "Server error"
+                    },
+                    "unexpected_answer": {
+                        "description": "Something other than the PayPal extension answered, for example because the domain isn't assigned to this Sales Channel.",
+                        "title": "Unexpected answer"
+                    }
+                },
+                "failed": "The reachability couldn't be tested",
+                "labelAddresses": "Addresses",
+                "labelDetail": "Details",
+                "labelLocation": "Redirects to",
+                "labelStatusCode": "Status code",
+                "noAddresses": "None found",
+                "reachable": {
+                    "title": "Reached"
+                },
+                "summary": {
+                    "action": {
+                        "error": "Configure a publicly reachable HTTPS domain and verify DNS.",
+                        "warning": "Check that PayPal can reach the URLs from the internet, not only this server."
+                    },
+                    "actionLabel": "Recommended action:",
+                    "callback": {
+                        "description": "Shipping cost updates may fail when PayPal can't reach the callback URL.",
+                        "error": "Callback URL isn't publicly reachable | Callback URLs aren't publicly reachable",
+                        "passed": "Callback URL answers | Callback URLs answer",
+                        "warning": "Callback URL may not be publicly reachable | Callback URLs may not be publicly reachable"
+                    },
+                    "webhook": {
+                        "description": "Payment updates may not arrive when PayPal can't reach the webhook URL.",
+                        "error": "Webhook URL isn't publicly reachable | Webhook URLs aren't publicly reachable",
+                        "passed": "Webhook URL answers | Webhook URLs answer",
+                        "warning": "Webhook URL may not be publicly reachable | Webhook URLs may not be publicly reachable"
+                    }
+                },
+                "title": "Reachability",
+                "viewResults": "View {count} endpoint result | View {count} endpoint results"
+            },
+            "sectionActivity": "Configuration & activity",
+            "status": {
+                "error": "Error",
+                "info": "Info",
+                "not-observed": "Not observed",
+                "passed": "Passed",
+                "warning": "Warning"
+            },
+            "storefrontTab": "Storefront presentation tab",
+            "twig": {
+                "areas": {
+                    "documents": {
+                        "noOverrides": "No template keeps PayPal details from showing on documents.",
+                        "notApplicable": "Not checked for this Sales Channel.",
+                        "title": "Documents"
+                    },
+                    "storefront": {
+                        "noOverrides": "No template keeps PayPal elements from showing in the storefront.",
+                        "notApplicable": "Not checked, as this Sales Channel has no storefront.",
+                        "title": "Storefront"
+                    }
+                },
+                "buttonCheck": "Check again",
+                "failed": "The templates couldn't be checked: {message}",
+                "features": {
+                    "card_fields": "Card payment fields",
+                    "checkout_buttons": "Payment buttons in the checkout",
+                    "express_checkout_button": "Express Checkout button",
+                    "express_checkout_parameter": "Express Checkout after a change in the checkout",
+                    "funding_eligibility": "Availability check of payment methods",
+                    "pay_later_banner": "'Pay Later' banner",
+                    "pui_bank_details": "Pay upon invoice bank details",
+                    "pui_disclaimer": "Pay upon invoice legal notice",
+                    "pui_fields": "Pay upon invoice customer fields",
+                    "pui_instructions": "Pay upon invoice payment instructions",
+                    "pui_payment_method": "Pay upon invoice payment method",
+                    "sdk_configuration": "PayPal script configuration",
+                    "vault": "Saved payment methods",
+                    "wallet_scripts": "Apple Pay and Google Pay scripts"
+                },
+                "labelContainedBlocks": "Contains PayPal block | Contains PayPal blocks",
+                "labelOverriddenBlock": "Overridden block",
+                "labelPayPalBlocks": "PayPal block | PayPal blocks",
+                "labelTemplate": "Template",
+                "selectSalesChannel": "Select a Sales Channel to check its templates.",
+                "subtitle": "Checks whether templates of themes, extensions and apps keep PayPal elements from showing in this Sales Channel.",
+                "title": "Template overrides",
+                "types": {
+                    "conditional_block": {
+                        "description": "This template overrides a block around a PayPal block and keeps the PayPal block only inside an if or for, so the PayPal elements may not show.",
+                        "title": "Possible override in {namespace}"
+                    },
+                    "conditional_parent": {
+                        "description": "This template overrides a PayPal block, or a block around one, and calls parent() only inside an if or for, so the PayPal elements may not show.",
+                        "title": "Possible override in {namespace}"
+                    },
+                    "dynamic_extends": {
+                        "description": "This template extends a template named in a variable, so the check can't tell whether PayPal elements show.",
+                        "title": "Can't check a template of {namespace}"
+                    },
+                    "missing_parent": {
+                        "description": "This template overrides a PayPal block, or a block around one, without calling parent(), so the PayPal elements don't show.",
+                        "title": "{namespace} replaces PayPal elements"
+                    },
+                    "plugin_template_skipped": {
+                        "description": "This template uses extends instead of sw_extends, so it skips the PayPal template.",
+                        "title": "{namespace} skips a PayPal template"
+                    },
+                    "template_replaced": {
+                        "description": "This template doesn't extend the template it overrides, so it replaces it completely, including the PayPal elements.",
+                        "title": "{namespace} replaces a PayPal template"
+                    },
+                    "unreadable": {
+                        "description": "The template couldn't be parsed, for example because it extends a template that doesn't exist. This doesn't necessarily affect what's shown.",
+                        "title": "Can't read a template of {namespace}"
+                    }
+                }
+            },
+            "webhook": {
+                "buttonCheck": "Check again",
+                "buttonTest": "Send test webhook",
+                "disabled": {
+                    "summary": "Payment changes only arrive with the hourly status sync. Turn it off in the {advancedTab} of a live shop.",
+                    "title": "Local development environment is on"
+                },
+                "failed": "The webhook couldn't be checked: {message}",
+                "findings": {
+                    "last_webhook_failed": {
+                        "summary": "The shop couldn't process the webhook from {date}. The log below has the details.",
+                        "title": "Last webhook failed"
+                    },
+                    "missed_events": {
+                        "summary": "{count} event since the last webhook: {eventType} on {date}. PayPal retries for 3 days. | {count} events since the last webhook, the newest {eventType} on {date}. PayPal retries for 3 days.",
+                        "title": "Webhooks didn't arrive"
+                    },
+                    "registration_app_url_missing": {
+                        "summary": "The webhook URL is set to the shop URL (APP_URL), but the environment variable APP_URL is empty or has no host.",
+                        "title": "Webhook URL can't be built"
+                    },
+                    "registration_invalid": {
+                        "description": "Send a test webhook first, then register the right URL in the {advancedTab}.",
+                        "summary": "PayPal sends the webhooks elsewhere, for example to a staging system or an old shop URL.",
+                        "title": "Webhook registered for a different URL"
+                    },
+                    "registration_missing": {
+                        "summary": "Payment changes only arrive with the hourly status sync. Register the webhook in the {advancedTab}.",
+                        "title": "No webhook registered"
+                    },
+                    "registration_outdated": {
+                        "description": "Refresh the webhook in the {advancedTab} to register the current token.",
+                        "summary": "PayPal has the right URL, but not the current token.",
+                        "title": "Webhook registered with an outdated token"
+                    },
+                    "unknown_transaction": {
+                        "summary": "Usually another shop or a staging system uses the same PayPal credentials. Give each system its own credentials.",
+                        "title": "Webhook for an unknown payment"
+                    }
+                },
+                "labelExpectedUrl": "Expected URL",
+                "labelRegisteredUrl": "Registered URL",
+                "lastWebhook": {
+                    "title": "Last webhook received: {date}"
+                },
+                "noWebhook": {
+                    "summary": "PayPal sends one when a payment changes. Webhooks from before the update to this version aren't recorded.",
+                    "title": "No webhook received yet"
+                },
+                "registered": {
+                    "title": "Webhook registered for this shop"
+                },
+                "selectSalesChannel": "Select a Sales Channel to check its webhook.",
+                "subtitle": "PayPal tells this shop about payment changes, for example completed captures or refunds.",
+                "test": {
+                    "arrived": {
+                        "subtitle": "{url}, after {seconds} s",
+                        "title": "Test webhook arrived"
+                    },
+                    "failed": "PayPal couldn't send a test webhook",
+                    "missing": {
+                        "description": "PayPal sent a test webhook to the registered URL, but it didn't arrive within a minute. PayPal only sends test webhooks to HTTPS URLs on port 443, and the shop rejects webhooks with an outdated token. The reachability test below shows whether the URL answers.",
+                        "descriptionExpected": "PayPal sent a test webhook to the expected URL, but it didn't arrive within a minute. Webhooks won't arrive there either. PayPal only sends webhooks to HTTPS URLs on port 443.",
+                        "title": "Test webhook didn't arrive"
+                    },
+                    "waiting": "Waiting for PayPal's test webhook…"
+                },
+                "title": "Webhooks"
+            }
+        },
         "environment": {
             "info": "PayPal will send order status updates to the shop via webhooks, and will also request cart recalculations when customers make changes in the PayPal Express Checkout UI. If the shop is not publicly accessible (e.g. if it is in a development/staging environment, or if it requires authentication), you can mark this instance as a \"local environment\" to prevent connection errors.\nPlease note that any webhook listener will be deregistered when saving.",
             "title": "Environment"
@@ -752,6 +1067,19 @@
             "previewSdkError": "Could not initialize the PayPal SDK. Please verify your client ID.",
             "subtitle": "Banners increase the conversion rate in your shop and pose no financial risk to you as a merchant. It is recommended to keep them activated.",
             "title": "'Pay Later' banner"
+        },
+        "logs": {
+            "info": "Stores the PayPal log entries from the selected level up in the database of this shop. You can view them in the {diagnostics} tab. Turn it off if you collect your logs elsewhere, e.g. in Datadog or Loki.",
+            "level": {
+                "critical": "Critical",
+                "debug": "Debug",
+                "error": "Error",
+                "info": "Info",
+                "notice": "Notice",
+                "off": "Off",
+                "warning": "Warning"
+            },
+            "title": "Logs"
         },
         "module": {
             "description": "PayPal settings",
@@ -808,6 +1136,7 @@
         },
         "tabs": {
             "advanced": "Advanced",
+            "diagnostics": "Diagnostics",
             "general": "General",
             "storefront": "Storefront presentation"
         },
@@ -819,21 +1148,26 @@
         },
         "webhook": {
             "buttonRefresh": "Refresh webhook",
-            "fetchFailed": "Failed to fetch webhook status",
             "honey": {
                 "info": "The webhook is used for registration. It transmits all the data required to activate and use the sales channel."
             },
             "info": "The webhook is used for updating the status of a transaction asynchronously. Incorrectly registered webhooks, e.g. on a different or not publicly available server, may result in unconfirmed transactions, regardless whether the transaction has been processed by PayPal.",
-            "refreshFailed": "Failed to refresh webhook",
+            "labelUrlSource": "Webhook URL",
             "status": {
                 "disabled": "Disabled",
-                "invalid": "Registered, but possible domain mismatch",
+                "invalid": "Registered for a different URL",
+                "loading": "Loading...",
                 "missing": "Not registered",
-                "unknown": "Loading...",
+                "unknown": "Couldn't be checked",
                 "valid": "Registered"
             },
             "title": "Webhook",
-            "tooltipDisabled": "Webhook can not be refreshed as \"Local development environment\" is active"
+            "tooltipDisabled": "Webhook can not be refreshed as \"Local development environment\" is active",
+            "urlSource": {
+                "administration": "Administration URL: {host}",
+                "app_url": "Shop URL (APP_URL): {host}",
+                "app_url_missing": "Shop URL (APP_URL): not set"
+            }
         }
     },
     "swag-paypal-settings-locale-select": {
