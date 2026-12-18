@@ -634,6 +634,7 @@
             "installmentBannerFooterEnabled": "Ja šī opcija ir aktīva, kājenē tiks parādīts reklāmkarogs “Maksāt vēlāk”.",
             "installmentBannerLoginPageEnabled": "Ja šī opcija ir aktīva, pieteikšanās un reģistrēšanās lapā tiks parādīts reklāmkarogs “Maksāt vēlāk”.",
             "installmentBannerOffCanvasCartEnabled": "Ja šī opcija ir aktīva, reklāmkarogs “Maksāt vēlāk” tiks parādīts uz audekla groza.",
+            "logLevel": "Attiecas uz visiem pārdošanas kanāliem. Atkļūdošana arī saglabā katru pieprasījumu PayPal; iestatiet to tikai, analizējot problēmu.",
             "merchantPayerId": "PayPal tirgotāja ID, kas piešķirts jūsu PayPal kontam (skatiet Biznesa informāciju PayPal konta iestatījumos).",
             "merchantPayerIdSandbox": "PayPal tirgotāja ID, kas piešķirts jūsu PayPal smilškastes kontam (skatiet Biznesa informāciju PayPal konta iestatījumos).",
             "orderNumberPrefix": "Šis teksts tiek ievietots pirms sākotnējā pasūtījuma numura (piem., MyShop_SW20001). Tas palīdz identificēt veikalu, kurā tika veikts maksājums. Jūs varat atrast to kā rēķina ID savā PayPal informācijas panelī.",
@@ -644,7 +645,8 @@
             "spbAlternativePaymentMethodsEnabled": "Alternatīvas maksājumu metodes ir kredīts- un debetkartes un vairāk.",
             "spbAppSwitchEnabled": "Ļauj atbilstošajām mobilajām PayPal izrakstīšanām turpināt PayPal lietotnē un atgriezties veikalā. Nepieciešams PayPal App Switch atbalsts pircēja ierīcei un pārlūkprogrammai.",
             "spbButtonLanguageIso": "Ja tas nav iestatīts, tiks izmantota pārdošanas kanāla valoda.",
-            "submitCart": "Ja šī opcija ir aktīva, grozs dati tiks iesniegti PayPal pie kases."
+            "submitCart": "Ja šī opcija ir aktīva, grozs dati tiks iesniegti PayPal pie kases.",
+            "webhookUrlSource": "Attiecas uz visiem pārdošanas kanāliem. PayPal nosūta webhook notikumus šim resursdatoram. Saglabājot izmaiņu, tiek atjaunināti reģistrētie tīmekļa āķi."
         },
         "hintText": {
             "landingPage": {
@@ -686,6 +688,7 @@
             "intent": "Maksājumu iegāde",
             "isLocalEnvironment": "Vietējās attīstības vide",
             "landingPage": "PayPal galvenā lapa",
+            "logLevel": "Žurnāla līmenis",
             "merchantPayerId": "PayPal tirgotāja ID",
             "merchantPayerIdSandbox": "Smilškastes PayPal tirgotāja ID",
             "orderNumberPrefix": "Pasūtījuma numura prefikss",
@@ -729,6 +732,318 @@
             "title": "Maksājiet vēlāk pārrobežu ziņojumap",
             "warning": "Lūdzu, sazinieties ar savu PayPal pārstāvi, lai iespējotu šo funkciju savā kontā."
         },
+        "diagnostics": {
+            "advancedTab": "Papildu cilne",
+            "expressCallback": {
+                "buttonCheck": "Pārbaudiet vēlreiz",
+                "failed": "Atzvanīšanu nevarēja pārbaudīt: {message}",
+                "findings": {
+                    "sandbox": {
+                        "summary": "PayPal smilšu kaste ir neuzticama ar atpakaļzvaniem. Ja Express Checkout neizdodas, izmēģiniet tiešo akreditācijas datus.",
+                        "title": "Smilšu kaste ir aktīva"
+                    },
+                    "untrusted_proxy": {
+                        "description": "Šis pieprasījums tika nosūtīts caur HTTPS starpniekserveri, kuram Shopware neuzticas, un PayPal neseko novirzīšanai uz HTTPS. Ja veikala skats darbojas aiz tā paša starpniekservera, pievienojiet to TRUSTED_PROXIES.",
+                        "summary": "Atzvanīšanas URL sākas ar http://, tāpēc PayPal zvani beidzas ar novirzīšanu uz HTTPS.",
+                        "title": "HTTPS starpniekserveris nav uzticams"
+                    }
+                },
+                "lastCallback": {
+                    "buttonShowInLog": "Rādīt žurnālā",
+                    "subtitle": "Pie {origin}. Ja veikals nevarēja uz to atbildēt, žurnālā parādīts, kāpēc.",
+                    "title": "Pēdējais saņemtais atzvans: {date}"
+                },
+                "noCallback": {
+                    "description": "Lai to izmēģinātu, sāciet ātrās norēķināšanās veikalā, mainīt piegādes metodi PayPal dialoglodziņā un pēc tam vēlreiz pārbaudiet. Atpakaļzvanījumi pirms šīs versijas atjaunināšanas netiek ierakstīti.",
+                    "summary": "PayPal zvana tikai tad, ja pircējs dialoglodziņā maina piegādes metodi.",
+                    "title": "Pagaidām nav saņemts atpakaļzvans"
+                },
+                "selectSalesChannel": "Atlasiet pārdošanas kanālu, lai pārbaudītu tā atzvanīšanu.",
+                "status": {
+                    "disabled": {
+                        "summary": "Pircēji nevar mainīt piegādes veidu PayPal, tāpēc PayPal neizsauc šo veikalu. To var ieslēgt sadaļā {storefrontTab}.",
+                        "title": "“Piegādes metodes izvēle PayPal dialoglodziņā” ir izslēgta"
+                    },
+                    "inactive": {
+                        "summary": "Pārdošanas kanāls ir neaktīvs vai PayPal tajā nav aktīvs, tāpēc PayPal to neizsauc.",
+                        "title": "Express Checkout nav aktīva"
+                    },
+                    "local_environment": {
+                        "summary": "PayPal nesauc šo veikalu. Izslēdziet to tiešraides veikala {advancedTab}.",
+                        "title": "Vietējās attīstības vide ir ieslēgta"
+                    }
+                },
+                "subtitle": "PayPal izsauc šo veikalu, lai atjauninātu piegādes izmaksas, kad pircējs PayPal dialoglodziņā maina piegādes metodi.",
+                "title": "Express Checkout atpakaļzvans"
+            },
+            "log": {
+                "columnCode": "Kods",
+                "columnLevel": "Līmenis",
+                "columnMessage": "Ziņojums",
+                "columnTime": "Laiks",
+                "detail": {
+                    "close": "Aizvērt",
+                    "context": "Konteksts",
+                    "extra": "Papildu",
+                    "title": "Žurnāla ieraksts"
+                },
+                "empty": "Pagaidām nav žurnāla ierakstu.",
+                "emptyDisabledByEnvironment": "Žurnāls serverī ir izslēgts, tāpēc žurnāla ieraksti netiek saglabāti.",
+                "emptyFiltered": "Neviens žurnāla ieraksts neatbilst jūsu meklēšanai vai filtriem.",
+                "emptyOff": "Žurnāla līmenis ir izslēgts, tāpēc žurnāla ieraksti netiek saglabāti.",
+                "errorMessage": "Žurnālu nevarēja ielādēt: {message}",
+                "filter": {
+                    "level": "Līmenis"
+                },
+                "reload": "Pārlādēt",
+                "searchPlaceholder": "Meklējiet ziņojumu, kodu, kontekstu un papildus",
+                "subtitle": "Žurnāla līmenis: {level}. To var mainīt cilnē {advanced}.",
+                "subtitleDisabledByEnvironment": "Žurnāls ir izslēgts serverī (PAYPAL_DB_LOGGER).",
+                "title": "žurnāls"
+            },
+            "reachability": {
+                "counts": {
+                    "errors": {
+                        "certificate_invalid": "{count} nederīgs sertifikāts | {count} nederīgi sertifikāti",
+                        "connection_failed": "{count} neizdevās savienojums | {count} neizdevīgi savienojumi",
+                        "denied": "{count} galapunts ar liegtu piekļuvi | {count} galapunkti ar liegtu piekļuvi",
+                        "host_local": "{count} galapunts nav publiski sasniedzams | {count} galapunkti nav publiski sasniedzami",
+                        "host_private": "{count} privātā adrese | {count} privātās adreses",
+                        "host_unresolved": "{count} neatrisināts domēns | {count} neatrisināti domēni",
+                        "not_found": "{count} gala punkts nav atrasts | {count} gala punkti nav atrasti",
+                        "not_https": "{count} URL bez HTTPS | {count} URL bez HTTPS",
+                        "redirected": "{count} novirzīts galapunts | {count} novirzīti galapunkti",
+                        "server_error": "{count} servera kļūda | {count} servera kļūdas",
+                        "unexpected_answer": "{count} negaidīta atbilde | {count} negaidītas atbildes"
+                    },
+                    "reachable": "{count} sasniedzamais galapunts | {count} sasniedzamie galapunkti"
+                },
+                "description": "Nosūta testa pieprasījumu uz URL PayPal zvaniem, tāpat kā PayPal. Tas darbojas no šī servera, tāpēc caurlaide nozīmē URL atbildes šeit, nevis to, ka PayPal nokļūst cauri.",
+                "errors": {
+                    "certificate_invalid": {
+                        "description": "URL TLS sertifikāts nav derīgs, piemēram, pašparakstīts, beidzies derīguma termiņš vai izdots citam domēnam. PayPal zvana tikai uz URL ar derīgu sertifikātu.",
+                        "title": "Sertifikāts nav pieņemts"
+                    },
+                    "connection_failed": {
+                        "description": "Savienojums ar URL neizdevās vai neatbildēja 5 sekunžu laikā, PayPal ierobežojums, piemēram, tāpēc, ka ugunsmūris to nomet. Serveri bieži vien nevar sasniegt savu publisko URL, tāpēc PayPal joprojām var tikt cauri.",
+                        "title": "Savienojums neizdevās"
+                    },
+                    "denied": {
+                        "description": "URL prasa pieteikšanos vai bloķē pieprasījumu, piemēram, izmantojot pamata autentifikāciju vai ugunsmūri. Atļaujiet PayPal pieprasījumus uz šo ceļu.",
+                        "title": "Piekļuve liegta"
+                    },
+                    "host_local": {
+                        "description": "Domēns tiek atrisināts uz paša servera adresi, piemēram, 127.0.0.1. PayPal to nevar sasniegt, pat ja šī servera testa pieprasījums tiek izpildīts.",
+                        "title": "Nav publiski sasniedzams"
+                    },
+                    "host_private": {
+                        "description": "Domēns tiek atrisināts uz privāta tīkla adresi, kuru PayPal nevar sasniegt. Daži serveri mērķtiecīgi atrisina savu domēnu uz privāto adresi (sadalīts DNS). Pēc tam internets redz citu adresi, un tā nav problēma. URL nav pārbaudīts.",
+                        "title": "Pieņem lēmumu uz privātu adresi"
+                    },
+                    "host_unresolved": {
+                        "description": "DNS domēnam nav adreses, tāpēc PayPal to nevar sasniegt. Pārbaudiet domēna DNS ierakstus.",
+                        "title": "Domēns neatrisinās"
+                    },
+                    "not_found": {
+                        "description": "URL nesasniedz PayPal paplašinājumu, piemēram, tāpēc, ka pārrakstīšanas noteikumi bloķē ceļu.",
+                        "title": "Nav atrasts"
+                    },
+                    "not_https": {
+                        "description": "URL nesākas ar https://, un PayPal izsauc tikai HTTPS URL. Izmantojiet veikala HTTPS URL.",
+                        "title": "Nav HTTPS URL"
+                    },
+                    "redirected": {
+                        "description": "URL novirza, un PayPal neseko novirzījumiem. Bieži sastopamie cēloņi ir novirzīšana uz citu domēnu vai uz uzturēšanas lapu.",
+                        "title": "Pārvirzīts"
+                    },
+                    "server_error": {
+                        "description": "Veikals atbildēja ar servera kļūdu. Žurnālam ir informācija.",
+                        "title": "Servera kļūda"
+                    },
+                    "unexpected_answer": {
+                        "description": "Atbildēja kaut kas cits, nevis PayPal paplašinājums, piemēram, tāpēc, ka domēns nav piešķirts šim pārdošanas kanālam.",
+                        "title": "Negaidīta atbilde"
+                    }
+                },
+                "failed": "Sasniedzamību nevarēja pārbaudīt",
+                "labelAddresses": "Adreses",
+                "labelDetail": "Sīkāka informācija",
+                "labelLocation": "Novirzīšana uz",
+                "labelStatusCode": "Statusa kods",
+                "noAddresses": "Neviens nav atrasts",
+                "reachable": {
+                    "title": "Sasniegts"
+                },
+                "summary": {
+                    "action": {
+                        "error": "Konfigurējiet publiski pieejamu HTTPS domēnu un pārbaudiet DNS.",
+                        "warning": "Pārbaudiet, vai PayPal var sasniegt URL no interneta, ne tikai šī servera."
+                    },
+                    "actionLabel": "Ieteicamā darbība:",
+                    "callback": {
+                        "description": "Piegādes izmaksu atjauninājumi var neizdoties, ja PayPal nevar sasniegt atzvanīšanas URL.",
+                        "error": "Atzvanīšanas URL nav publiski sasniedzams | Atzvanīšanas URL nav publiski sasniedzami",
+                        "passed": "Atbildes uz atzvanīšanas URL | Atbilde uz atzvanīšanas URL",
+                        "warning": "Atzvanīšanas URL var nebūt publiski sasniedzams | Atzvanīšanas URL var nebūt publiski sasniedzami"
+                    },
+                    "webhook": {
+                        "description": "Maksājumu atjauninājumi var nenonākt, ja PayPal nevar sasniegt webhook URL.",
+                        "error": "Webhook URL nav publiski sasniedzams | Webhook URL nav publiski sasniedzami",
+                        "passed": "Webhook URL atbildes | Webhook URL atbilde",
+                        "warning": "Webhook URL var nebūt publiski sasniedzams | Webhook URL var nebūt publiski sasniedzami"
+                    }
+                },
+                "title": "Sasniedzamība",
+                "viewResults": "Skatīt {count} galapunktu rezultātu | Skatīt {count} galapunktu rezultātus"
+            },
+            "sectionActivity": "Konfigurācija un darbība",
+            "status": {
+                "error": "Kļūda",
+                "info": "Informācija",
+                "not-observed": "Nav novērots",
+                "passed": "Pagājis",
+                "warning": "Brīdinājums"
+            },
+            "storefrontTab": "Veikala prezentācijas cilne",
+            "twig": {
+                "areas": {
+                    "documents": {
+                        "noOverrides": "Neviena veidne neliedz PayPal informāciju parādīt dokumentos.",
+                        "notApplicable": "Šis pārdošanas kanāls nav pārbaudīts.",
+                        "title": "Dokumenti"
+                    },
+                    "storefront": {
+                        "noOverrides": "Neviena veidne neliedz PayPal elementiem parādīties veikalā.",
+                        "notApplicable": "Nav pārbaudīts, jo šim pārdošanas kanālam nav veikala.",
+                        "title": "Veikala priekšnams"
+                    }
+                },
+                "buttonCheck": "Pārbaudiet vēlreiz",
+                "failed": "Veidnes nevarēja pārbaudīt: {message}",
+                "features": {
+                    "card_fields": "Kartes maksājumu lauki",
+                    "checkout_buttons": "Maksājumu pogas kasē",
+                    "express_checkout_button": "Ekspress izrakstīšanās poga",
+                    "express_checkout_parameter": "Ekspresā izrakstīšanās pēc izmaiņām izrakstīšanā",
+                    "funding_eligibility": "Maksājuma veidu pieejamības pārbaude",
+                    "pay_later_banner": "Reklāmkarogs “Maksājiet vēlāk”",
+                    "pui_bank_details": "Maksājiet pēc rēķina bankas rekvizīti",
+                    "pui_disclaimer": "Maksājiet pēc rēķina juridiskais paziņojums",
+                    "pui_fields": "Maksājiet pēc rēķina klienta laukiem",
+                    "pui_instructions": "Maksājiet pēc rēķina maksājuma norādījumiem",
+                    "pui_payment_method": "Maksājiet pēc rēķina apmaksas veids",
+                    "sdk_configuration": "PayPal skripta konfigurācija",
+                    "vault": "Saglabātie maksājuma veidi",
+                    "wallet_scripts": "Apple Pay un Google Pay skripti"
+                },
+                "labelContainedBlocks": "Satur PayPal bloku | Satur PayPal blokus",
+                "labelOverriddenBlock": "Atcelts bloks",
+                "labelPayPalBlocks": "PayPal bloks | PayPal bloki",
+                "labelTemplate": "veidne",
+                "selectSalesChannel": "Atlasiet pārdošanas kanālu, lai pārbaudītu tā veidnes.",
+                "subtitle": "Pārbauda, vai motīvu, paplašinājumu un lietotņu veidnes neļauj PayPal elementiem parādīties šajā pārdošanas kanālā.",
+                "title": "Veidnes aizstāšana",
+                "types": {
+                    "conditional_block": {
+                        "description": "Šī veidne ignorē bloku ap PayPal bloku un saglabā PayPal bloku tikai gadījumā vai par, tāpēc PayPal elementi var neparādīties.",
+                        "title": "Iespējama aizstāšana {namespace}"
+                    },
+                    "conditional_parent": {
+                        "description": "Šī veidne aizstāj PayPal bloku vai bloku ap vienu un izsauc vecāku () tikai ja vai par, tāpēc PayPal elementi var netikt rādīti.",
+                        "title": "Iespējama aizstāšana {namespace}"
+                    },
+                    "dynamic_extends": {
+                        "description": "Šī veidne paplašina veidni, kas nosaukta mainīgajā, tāpēc pārbaude nevar noteikt, vai tiek rādīti PayPal elementi.",
+                        "title": "Nevar pārbaudīt {namespace} veidni"
+                    },
+                    "missing_parent": {
+                        "description": "Šī veidne ignorē PayPal bloku vai bloku ap vienu, neizsaucot vecāku (), tāpēc PayPal elementi netiek rādīti.",
+                        "title": "{namespace} aizstāj PayPal elementus"
+                    },
+                    "plugin_template_skipped": {
+                        "description": "Šī veidne izmanto paplašinājumus, nevis sw_extensions, tāpēc tā izlaiž PayPal veidni.",
+                        "title": "{namespace} izlaiž PayPal veidni"
+                    },
+                    "template_replaced": {
+                        "description": "Šī veidne nepaplašina veidni, kuru tā ignorē, tāpēc tā pilnībā aizstāj to, ieskaitot PayPal elementus.",
+                        "title": "{namespace} aizstāj PayPal veidni"
+                    },
+                    "unreadable": {
+                        "description": "Veidni nevarēja parsēt, piemēram, tāpēc, ka tā paplašina veidni, kas neeksistē. Tas ne vienmēr ietekmē to, kas tiek parādīts.",
+                        "title": "Nevar izlasīt veidni {namespace}"
+                    }
+                }
+            },
+            "webhook": {
+                "buttonCheck": "Pārbaudiet vēlreiz",
+                "buttonTest": "Nosūtīt testa tīmekļa āķi",
+                "disabled": {
+                    "summary": "Maksājuma izmaiņas notiek tikai ar stundas statusa sinhronizāciju. Izslēdziet to tiešraides veikala {advancedTab}.",
+                    "title": "Vietējās attīstības vide ir ieslēgta"
+                },
+                "failed": "Tīmekļa āķi nevarēja pārbaudīt: {message}",
+                "findings": {
+                    "last_webhook_failed": {
+                        "summary": "Veikals nevarēja apstrādāt tīmekļa āķi no {date}. Zemāk esošajā žurnālā ir sīkāka informācija.",
+                        "title": "Pēdējais webhook neizdevās"
+                    },
+                    "missed_events": {
+                        "summary": "{count} notikums kopš pēdējā tīmekļa āķa: {eventType} vietnē {date}. PayPal mēģina atkārtoti 3 dienas. | {count} notikumi kopš pēdējās tīmekļa pieslēguma, jaunākais {eventType} vietnē {date}. PayPal mēģina atkārtoti 3 dienas.",
+                        "title": "Webhook neieradās"
+                    },
+                    "registration_app_url_missing": {
+                        "summary": "Webhook URL ir iestatīts uz veikala URL (APP_URL), bet vides mainīgais APP_URL ir tukšs vai tam nav resursdatora.",
+                        "title": "Webhook URL nevar izveidot"
+                    },
+                    "registration_invalid": {
+                        "description": "Vispirms nosūtiet testa tīmekļa savienojumu, pēc tam reģistrējiet pareizo URL sadaļā {advancedTab}.",
+                        "summary": "PayPal nosūta tīmekļa āķus citur, piemēram, uz iestudēšanas sistēmu vai vecu veikala URL.",
+                        "title": "Webhook reģistrēts citam URL"
+                    },
+                    "registration_missing": {
+                        "summary": "Maksājuma izmaiņas notiek tikai ar stundas statusa sinhronizāciju. Reģistrējiet tīmekļa āķi vietnē {advancedTab}.",
+                        "title": "Nav reģistrēts tīmekļa āķis"
+                    },
+                    "registration_outdated": {
+                        "description": "Atsvaidziniet tīmekļa āķi {advancedTab} , lai reģistrētu pašreizējo marķieri.",
+                        "summary": "PayPal ir pareizais URL, bet ne pašreizējais marķieris.",
+                        "title": "Webhook reģistrēts ar novecojušu marķieri"
+                    },
+                    "unknown_transaction": {
+                        "summary": "Parasti cits veikals vai iestudējuma sistēma izmanto tos pašus PayPal akreditācijas datus. Piešķiriet katrai sistēmai savus akreditācijas datus.",
+                        "title": "Webhook par nezināmu maksājumu"
+                    }
+                },
+                "labelExpectedUrl": "Paredzamais URL",
+                "labelRegisteredUrl": "Reģistrētais URL",
+                "lastWebhook": {
+                    "title": "Pēdējo reizi saņemtais webhook: {date}"
+                },
+                "noWebhook": {
+                    "summary": "PayPal nosūta vienu, kad mainās maksājums. Tīmekļa āķi pirms šīs versijas atjaunināšanas netiek ierakstīti.",
+                    "title": "Pagaidām nav saņemts tīmekļa āķis"
+                },
+                "registered": {
+                    "title": "Webhook reģistrēts šim veikalam"
+                },
+                "selectSalesChannel": "Atlasiet pārdošanas kanālu, lai pārbaudītu tā tīmekļa tīmekļa savienojumu.",
+                "subtitle": "PayPal informē šo veikalu par maksājumu izmaiņām, piemēram, par pabeigtiem ierakstiem vai atmaksām.",
+                "test": {
+                    "arrived": {
+                        "subtitle": "{url}, pēc {seconds} s",
+                        "title": "Ieradās testa tīmekļa āķis"
+                    },
+                    "failed": "PayPal nevarēja nosūtīt testa tīmekļa tīmekļa savienojumu",
+                    "missing": {
+                        "description": "PayPal nosūtīja testa webhook uz reģistrēto URL, taču tas neieradās minūtes laikā. PayPal sūta testa tīmekļa āķus tikai uz HTTPS URL 443. ostā, un veikals noraida tīmekļa āķus ar novecojušu marķieri. Tālāk redzamais sasniedzamības tests parāda, vai URL atbild.",
+                        "descriptionExpected": "PayPal nosūtīja testa webhook uz paredzamo URL, taču tas neieradās minūtes laikā. Arī tīmekļa āķi tur neieradīsies. PayPal nosūta tīmekļa āķus tikai uz HTTPS URL 443. ostā.",
+                        "title": "Testa tīmekļa āķis neieradās"
+                    },
+                    "waiting": "Gaida PayPal testa tīmekļa āķi…"
+                },
+                "title": "Tīmekļa āķi"
+            }
+        },
         "environment": {
             "info": "PayPal nosūtīs veikalam pasūtījuma statusa atjauninājumus, izmantojot tīmekļa āķus, kā arī pieprasīs groza pārrēķinus, kad klienti veic izmaiņas PayPal Express Checkout lietotāja saskarnē. Ja veikals nav publiski pieejams (piemēram, ja tas atrodas izstrādes/iestudējuma vidē vai ja tam nepieciešama autentifikācija), varat atzīmēt šo instanci kā “lokālo vidi”, lai novērstu savienojuma kļūdas.\nLūdzu, ņemiet vērā, ka jebkurš webhook klausītājs tiks dereģistrēts, saglabājot.",
             "title": "Vide"
@@ -752,6 +1067,19 @@
             "previewSdkError": "Nevarēja inicializēt PayPal SDK. Lūdzu, pārbaudiet savu klienta ID.",
             "subtitle": "Baneri palielina reklāmguvumu līmeni jūsu veikalā un nerada finansiālu risku jums kā tirgotājam. Ieteicams tos turēt aktivizētus.",
             "title": "'Maksāt vēlāk' reklāmkarogs"
+        },
+        "logs": {
+            "info": "Saglabā PayPal žurnāla ierakstus no izvēlētā līmeņa augšup šī veikala datu bāzē. Jūs varat tos apskatīt cilnē {diagnostics} . Izslēdziet to, ja žurnālus savācat citur, piemēram, Datadog vai Loki.",
+            "level": {
+                "critical": "Kritisks",
+                "debug": "Atkļūdošana",
+                "error": "Kļūda",
+                "info": "Informācija",
+                "notice": "Paziņojums",
+                "off": "Izslēgts",
+                "warning": "Brīdinājums"
+            },
+            "title": "Baļķi"
         },
         "module": {
             "description": "PayPal iestatījumi",
@@ -808,6 +1136,7 @@
         },
         "tabs": {
             "advanced": "Advanced",
+            "diagnostics": "Diagnostika",
             "general": "Vispārīgi",
             "storefront": "Veikala prezentācija"
         },
@@ -819,21 +1148,26 @@
         },
         "webhook": {
             "buttonRefresh": "Atsvaidzināt tīmekļa āķi",
-            "fetchFailed": "Neizdevās iegūt webhook statusu",
             "honey": {
                 "info": "Reģistrācijai tiek izmantots tīmekļa āķis. Tas pārraida visus datus, kas nepieciešami pārdošanas kanāla aktivizēšanai un izmantošanai."
             },
             "info": "Tīmekļa āķis tiek izmantots darījuma statusa atjaunināšanai asinhronā veidā. Nepareizi reģistrēti tīmekļa āķi, piemēram, citā vai publiski nepieejamā serverī, var izraisīt neapstiprinātus darījumus neatkarīgi no tā, vai darījumu ir apstrādājis PayPal.",
-            "refreshFailed": "Neizdevās atsvaidzināt",
+            "labelUrlSource": "Webhook URL",
             "status": {
                 "disabled": "Atspējots",
                 "invalid": "Reģistrēts, bet iespējama domēna neatbilstība",
+                "loading": "Ielādē...",
                 "missing": "Nav reģistrēts",
                 "unknown": "Ielādē...",
                 "valid": "Reģistrēts"
             },
             "title": "Tīmekļa āķis",
-            "tooltipDisabled": "Webhook nevar atsvaidzināt, jo ir aktīva “Vietējās attīstības vide”"
+            "tooltipDisabled": "Webhook nevar atsvaidzināt, jo ir aktīva “Vietējās attīstības vide”",
+            "urlSource": {
+                "administration": "Administrācijas URL: {host}",
+                "app_url": "Veikala URL (APP_URL): {host}",
+                "app_url_missing": "Veikala URL (APP_URL): nav iestatīts"
+            }
         }
     },
     "swag-paypal-settings-locale-select": {

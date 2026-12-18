@@ -634,6 +634,7 @@
             "installmentBannerFooterEnabled": "このオプションが有効な場合、フッターに「後払い」バナーが表示されます。",
             "installmentBannerLoginPageEnabled": "このオプションが有効な場合、ログインおよび登録ページに「後払い」バナーが表示されます。",
             "installmentBannerOffCanvasCartEnabled": "このオプションが有効な場合、オフカンバスのカートに「後払い」バナーが表示されます。",
+            "logLevel": "すべての販売チャネルに適用されます。Debug には PayPal へのすべてのリクエストも保存され、問題の分析中にのみ設定されます。",
             "merchantPayerId": "PayPalアカウントに割り当てられたPayPalマーチャントID（PayPalアカウント設定の「ビジネス情報」を参照）。",
             "merchantPayerIdSandbox": "PayPal サンドボックスアカウントに割り当てられた PayPal マーチャント ID (PayPal アカウント設定の「ビジネス情報」を参照)。",
             "orderNumberPrefix": "このテキストは元の注文番号 (MyShop_SW20001 など) の前に表示されます。これは、支払いが行われたショップを特定するのに役立ちます。PayPal ダッシュボードで請求書 ID として確認できます。",
@@ -644,7 +645,8 @@
             "spbAlternativePaymentMethodsEnabled": "代替の支払い方法には、クレジットカードやデビットカードなどがあります。",
             "spbAppSwitchEnabled": "対象となるモバイルPayPalチェックアウトをPayPalアプリで継続してストアフロントに戻ることができます。購入者のデバイスとブラウザの PayPal App Switch サポートが必要です。",
             "spbButtonLanguageIso": "設定されていない場合は、販売チャネルの言語が使用されます。",
-            "submitCart": "このオプションが有効な場合、カートデータはチェックアウト時に PayPal に送信されます。"
+            "submitCart": "このオプションが有効な場合、カートデータはチェックアウト時に PayPal に送信されます。",
+            "webhookUrlSource": "すべての販売チャネルに適用されます。PayPal はウェブフックイベントをこのホストに送信します。変更を保存すると、登録されているウェブフックが更新されます。"
         },
         "hintText": {
             "landingPage": {
@@ -686,6 +688,7 @@
             "intent": "支払い取得",
             "isLocalEnvironment": "ローカル開発環境",
             "landingPage": "PayPal ランディングページ",
+            "logLevel": "ログレベル",
             "merchantPayerId": "PayPalマーチャントID",
             "merchantPayerIdSandbox": "Sandbox PayPal Merchant ID",
             "orderNumberPrefix": "注文番号プレフィックス",
@@ -729,6 +732,318 @@
             "title": "後払いのクロスボーダーメッセージング",
             "warning": "PayPalの担当者に連絡して、アカウントでこの機能を有効にしてください。"
         },
+        "diagnostics": {
+            "advancedTab": "「詳細設定」タブ",
+            "expressCallback": {
+                "buttonCheck": "もう一度確認する",
+                "failed": "コールバックを確認できませんでした: {message}",
+                "findings": {
+                    "sandbox": {
+                        "summary": "PayPalのサンドボックスはコールバックでは信頼できません。エクスプレスチェックアウトが失敗した場合は、有効な認証情報を試してください。",
+                        "title": "サンドボックスはアクティブです"
+                    },
+                    "untrusted_proxy": {
+                        "description": "このリクエストは、Shopwareが信頼していないHTTPSプロキシを介して送信されたため、PayPalはHTTPSへのリダイレクトに従いません。ストアフロントが同じプロキシの背後で稼働している場合は、それを TRUSTED_PROXIES に追加してください。",
+                        "summary": "コールバックURLはhttp: //で始まるため、PayPalの呼び出しはHTTPSへのリダイレクトで終了します。",
+                        "title": "HTTPS プロキシは信頼されていません"
+                    }
+                },
+                "lastCallback": {
+                    "buttonShowInLog": "ログに表示",
+                    "subtitle": "{origin}で。ショップが回答できなかった場合は、ログにその理由が表示されます。",
+                    "title": "最後に受信したコールバック: {date}"
+                },
+                "noCallback": {
+                    "description": "試すには、ストアフロントでエクスプレスチェックアウトを開始し、PayPalダイアログで配送方法を変更してから、もう一度確認してください。このバージョンへの更新前のコールバックは記録されません。",
+                    "summary": "PayPalは、購入者がダイアログで配送方法を変更した場合にのみ電話をかけます。",
+                    "title": "コールバックはまだ受信されていません"
+                },
+                "selectSalesChannel": "コールバックを確認するには、販売チャネルを選択してください。",
+                "status": {
+                    "disabled": {
+                        "summary": "購入者はPayPalで配送方法を変更できないため、PayPalはこのショップに電話をかけません。 {storefrontTab} で有効にできます。",
+                        "title": "「PayPal ダイアログでの配送方法の選択」がオフになっています"
+                    },
+                    "inactive": {
+                        "summary": "販売チャネルが非アクティブであるか、PayPalがアクティブでないため、PayPalから呼び出されることはありません。",
+                        "title": "エクスプレスチェックアウトは有効ではありません"
+                    },
+                    "local_environment": {
+                        "summary": "PayPalはこのショップに電話しません。ライブショップの {advancedTab} でオフにしてください。",
+                        "title": "ローカル開発環境がオンになっています"
+                    }
+                },
+                "subtitle": "購入者がPayPalダイアログで配送方法を変更すると、PayPalはこのショップに電話して配送料を更新します。",
+                "title": "エクスプレスチェックアウトコールバック"
+            },
+            "log": {
+                "columnCode": "コード",
+                "columnLevel": "レベル",
+                "columnMessage": "メッセージ",
+                "columnTime": "時間",
+                "detail": {
+                    "close": "閉じる",
+                    "context": "コンテキスト",
+                    "extra": "エキストラ",
+                    "title": "ログエントリ"
+                },
+                "empty": "ログエントリはまだありません。",
+                "emptyDisabledByEnvironment": "ログはサーバーでオフになっているため、ログエントリは保存されません。",
+                "emptyFiltered": "検索またはフィルターに一致するログエントリはありません。",
+                "emptyOff": "ログレベルは Off なので、ログエントリは保存されません。",
+                "errorMessage": "ログを読み込めませんでした: {message}",
+                "filter": {
+                    "level": "レベル"
+                },
+                "reload": "[リロード]",
+                "searchPlaceholder": "メッセージ、コード、コンテキスト、その他を検索する",
+                "subtitle": "ログレベル: {level} {advanced} タブで変更できます。",
+                "subtitleDisabledByEnvironment": "サーバー (PAYPAL_DB_LOGGER) ではログがオフになっています。",
+                "title": "ログ"
+            },
+            "reachability": {
+                "counts": {
+                    "errors": {
+                        "certificate_invalid": "{count} 無効な証明書 | {count} 無効な証明書",
+                        "connection_failed": "{count} 接続失敗 | {count} 接続失敗",
+                        "denied": "{count} アクセスが拒否されたエンドポイント | {count} アクセスが拒否されたエンドポイント",
+                        "host_local": "{count} エンドポイントはパブリックにアクセスできません | {count} エンドポイントはパブリックにアクセスできません",
+                        "host_private": "{count} プライベートアドレス | {count} プライベートアドレス",
+                        "host_unresolved": "{count} 未解決ドメイン | {count} 未解決ドメイン",
+                        "not_found": "{count} エンドポイントが見つかりません | {count} エンドポイントが見つかりません",
+                        "not_https": "{count} HTTPS なしの URL | {count} HTTPS なしの URL",
+                        "redirected": "{count} リダイレクトされたエンドポイント | {count} リダイレクトされたエンドポイント",
+                        "server_error": "{count} サーバーエラー | {count} サーバーエラー",
+                        "unexpected_answer": "{count} 予想外の答え | {count} 予想外の答え"
+                    },
+                    "reachable": "{count} 到達可能なエンドポイント | {count} 到達可能なエンドポイント"
+                },
+                "description": "PayPalと同様に、PayPalが呼び出すURLにテストリクエストを送信します。このサーバーから実行されるため、パスとは URL がここで応答することを意味し、PayPal が通過することを意味するのではありません。",
+                "errors": {
+                    "certificate_invalid": {
+                        "description": "URL の TLS 証明書が無効です。たとえば、自己署名、有効期限切れ、別のドメイン用に発行された証明書などです。PayPal は有効な証明書を含む URL のみを呼び出します。",
+                        "title": "証明書は受け付けられません"
+                    },
+                    "connection_failed": {
+                        "description": "ファイアウォールによってドロップされたなどの理由で、URL への接続が失敗したか、5 秒以内に応答しませんでした。これは PayPal の制限です。サーバーは自身の公開 URL にアクセスできないことが多いため、PayPal は引き続きアクセスする可能性があります。",
+                        "title": "接続失敗"
+                    },
+                    "denied": {
+                        "description": "URL はログインを要求したり、基本認証やファイアウォールなどでリクエストをブロックしたりします。PayPal のリクエストをこのパスで許可します。",
+                        "title": "アクセス拒否"
+                    },
+                    "host_local": {
+                        "description": "ドメインは、127.0.0.1などのこのサーバー自体のアドレスに解決されます。このサーバーからのテストリクエストが通過しても、PayPal はアクセスできません。",
+                        "title": "一般にはアクセスできない"
+                    },
+                    "host_private": {
+                        "description": "ドメインは、PayPalがアクセスできないプライベートネットワークのアドレスに解決されます。サーバーによっては、自分のドメインをわざとプライベートアドレスに解決する (スプリット DNS)。その後、インターネットは別のアドレスを見ますが、これは問題ありません。URL はテストされません。",
+                        "title": "プライベートアドレスに解決する"
+                    },
+                    "host_unresolved": {
+                        "description": "DNSにはドメインのアドレスがないため、PayPalはドメインにアクセスできません。ドメインの DNS レコードを確認してください。",
+                        "title": "ドメインが解決されない"
+                    },
+                    "not_found": {
+                        "description": "たとえば、リライトルールによってパスがブロックされるため、URL が PayPal 拡張機能に到達しません。",
+                        "title": "見つかりません"
+                    },
+                    "not_https": {
+                        "description": "URL は https://で始まっておらず、PayPal は HTTPS URL のみを呼び出します。ショップには HTTPS URL を使用してください。",
+                        "title": "HTTPS の URL ではありません"
+                    },
+                    "redirected": {
+                        "description": "URLはリダイレクトされ、PayPalはリダイレクトに従いません。よくある原因として、別のドメインへのリダイレクトやメンテナンスページへのリダイレクトがあります。",
+                        "title": "リダイレクト"
+                    },
+                    "server_error": {
+                        "description": "ショップがサーバーエラーで応答しました。ログには詳細が記録されています。",
+                        "title": "サーバーエラー"
+                    },
+                    "unexpected_answer": {
+                        "description": "PayPal拡張機能以外が回答しました。たとえば、ドメインがこの販売チャネルに割り当てられていないためです。",
+                        "title": "予想外の答え"
+                    }
+                },
+                "failed": "到達可能性をテストできませんでした",
+                "labelAddresses": "住所",
+                "labelDetail": "[詳細]",
+                "labelLocation": "にリダイレクト",
+                "labelStatusCode": "ステータスコード",
+                "noAddresses": "何も見つかりませんでした",
+                "reachable": {
+                    "title": "届きました"
+                },
+                "summary": {
+                    "action": {
+                        "error": "パブリックにアクセス可能な HTTPS ドメインを設定し、DNS を確認します。",
+                        "warning": "PayPalがこのサーバーだけでなく、インターネットからURLにアクセスできることを確認してください。"
+                    },
+                    "actionLabel": "推奨処置:",
+                    "callback": {
+                        "description": "PayPalがコールバックURLにアクセスできない場合、配送費の更新が失敗することがあります。",
+                        "error": "コールバック URL はパブリックにアクセスできない | コールバック URL はパブリックにアクセスできない",
+                        "passed": "コールバック URL の回答 | コールバック URL の応答",
+                        "warning": "コールバック URL はパブリックにアクセスできない場合があります | コールバック URL はパブリックにアクセスできない場合があります"
+                    },
+                    "webhook": {
+                        "description": "PayPalがWebhook URLにアクセスできない場合、支払いの更新が届かない場合があります。",
+                        "error": "ウェブフック URL はパブリックにアクセスできない | ウェブフック URL はパブリックにアクセスできない",
+                        "passed": "ウェブフック URL の回答 | ウェブフック URL の回答",
+                        "warning": "Webhook URL はパブリックにアクセスできない場合があります | Webhook URL はパブリックにアクセスできない場合があります"
+                    }
+                },
+                "title": "到達可能性",
+                "viewResults": "{count} エンドポイントの結果を表示 | {count} エンドポイントの結果を表示"
+            },
+            "sectionActivity": "設定とアクティビティ",
+            "status": {
+                "error": "[エラー]",
+                "info": "情報",
+                "not-observed": "観察なし",
+                "passed": "合格",
+                "warning": "警告"
+            },
+            "storefrontTab": "「ストアフロントプレゼンテーション」タブ",
+            "twig": {
+                "areas": {
+                    "documents": {
+                        "noOverrides": "PayPalの詳細がドキュメントに表示されないようにするテンプレートはありません。",
+                        "notApplicable": "この販売チャネルではチェックされていません。",
+                        "title": "文書"
+                    },
+                    "storefront": {
+                        "noOverrides": "PayPal要素がストアフロントに表示されないようにするテンプレートはありません。",
+                        "notApplicable": "この販売チャネルにはストアフロントがないため、オフになっています。",
+                        "title": "ストアフロント"
+                    }
+                },
+                "buttonCheck": "もう一度確認する",
+                "failed": "テンプレートを確認できませんでした: {message}",
+                "features": {
+                    "card_fields": "カード決済フィールド",
+                    "checkout_buttons": "チェックアウト時の支払いボタン",
+                    "express_checkout_button": "「エクスプレスチェックアウト」ボタン",
+                    "express_checkout_parameter": "チェックアウト変更後のエクスプレスチェックアウト",
+                    "funding_eligibility": "支払い方法の可用性チェック",
+                    "pay_later_banner": "「後払い」バナー",
+                    "pui_bank_details": "請求書払いの銀行情報",
+                    "pui_disclaimer": "請求書の法的通知時に支払う",
+                    "pui_fields": "請求書払いの顧客フィールド",
+                    "pui_instructions": "請求書の支払い指示に従って支払う",
+                    "pui_payment_method": "請求書払いの支払い方法",
+                    "sdk_configuration": "ペイパルスクリプトコンフィギュレーション",
+                    "vault": "保存済みの支払い方法",
+                    "wallet_scripts": "アップルペイとグーグルペイのスクリプト"
+                },
+                "labelContainedBlocks": "ペイパルブロックを含む | ペイパルブロックを含む",
+                "labelOverriddenBlock": "オーバーライドされたブロック",
+                "labelPayPalBlocks": "ペイパルブロック | ペイパルブロック",
+                "labelTemplate": "[テンプレート]",
+                "selectSalesChannel": "販売チャネルを選択してテンプレートを確認してください。",
+                "subtitle": "テーマ、拡張機能、アプリのテンプレートによって PayPal 要素がこの販売チャネルに表示されないかどうかを確認します。",
+                "title": "テンプレートオーバーライド",
+                "types": {
+                    "conditional_block": {
+                        "description": "このテンプレートは PayPal ブロックを囲むブロックをオーバーライドし、PayPal ブロックを if または for の内側だけに保持するので、PayPal 要素が表示されない場合があります。",
+                        "title": "{namespace} でオーバーライド可能"
+                    },
+                    "conditional_parent": {
+                        "description": "このテンプレートは PayPal ブロックまたはその周りのブロックをオーバーライドし、if または for の内部でのみparent () を呼び出すため、PayPal 要素が表示されない場合があります。",
+                        "title": "{namespace} でオーバーライド可能"
+                    },
+                    "dynamic_extends": {
+                        "description": "このテンプレートは変数で指定されたテンプレートを拡張するため、チェックではPayPal要素が表示されるかどうかはわかりません。",
+                        "title": "{namespace} のテンプレートを確認できません"
+                    },
+                    "missing_parent": {
+                        "description": "このテンプレートは parent () を呼び出さずにPayPalブロックまたはその周りのブロックをオーバーライドするので、PayPal要素は表示されません。",
+                        "title": "{namespace} がペイパルの要素に取って代わります"
+                    },
+                    "plugin_template_skipped": {
+                        "description": "このテンプレートでは sw_extends の代わりに extends を使用するため、PayPal テンプレートは省略されます。",
+                        "title": "{namespace} ペイパルテンプレートをスキップします"
+                    },
+                    "template_replaced": {
+                        "description": "このテンプレートは、オーバーライドするテンプレートを拡張しないため、PayPal 要素を含めて完全に置き換えます。",
+                        "title": "{namespace} は PayPal テンプレートに取って代わります"
+                    },
+                    "unreadable": {
+                        "description": "存在しないテンプレートを拡張しているなどの理由で、テンプレートを解析できませんでした。これは必ずしも表示内容に影響するわけではありません。",
+                        "title": "{namespace} のテンプレートが読めません"
+                    }
+                }
+            },
+            "webhook": {
+                "buttonCheck": "もう一度確認する",
+                "buttonTest": "テスト用ウェブフックを送信",
+                "disabled": {
+                    "summary": "支払いの変更は、時間単位のステータス同期でのみ反映されます。ライブショップの {advancedTab} でオフにしてください。",
+                    "title": "ローカル開発環境がオンになっています"
+                },
+                "failed": "ウェブフックを確認できませんでした: {message}",
+                "findings": {
+                    "last_webhook_failed": {
+                        "summary": "ショップは {date}からのウェブフックを処理できませんでした。以下のログに詳細が記載されています。",
+                        "title": "最後のウェブフックが失敗しました"
+                    },
+                    "missed_events": {
+                        "summary": "前回のウェブフック以降の {count} イベント: {date}の {eventType} PayPal は 3 日間再試行します。前回の Web フック以降の | {count} イベント、 {date}の最新の {eventType} イベント。PayPal は 3 日間再試行します。",
+                        "title": "ウェブフックが届かなかった"
+                    },
+                    "registration_app_url_missing": {
+                        "summary": "ウェブフック URL はショップ URL (APP_URL) に設定されていますが、環境変数 APP_URL が空であるか、ホストがありません。",
+                        "title": "ウェブフック URL を作成できません"
+                    },
+                    "registration_invalid": {
+                        "description": "最初にテスト用ウェブフックを送信し、次に正しい URL を {advancedTab} に登録します。",
+                        "summary": "PayPalは、Webhookを他の場所、たとえばステージングシステムや古いショップURLに送信します。",
+                        "title": "別の URL に登録されたウェブフック"
+                    },
+                    "registration_missing": {
+                        "summary": "支払いの変更は、時間単位のステータス同期でのみ反映されます。 {advancedTab} にウェブフックを登録します。",
+                        "title": "ウェブフックが登録されていません"
+                    },
+                    "registration_outdated": {
+                        "description": "{advancedTab} の Webhook を更新して、現在のトークンを登録します。",
+                        "summary": "PayPalには正しいURLがありますが、現在のトークンはありません。",
+                        "title": "Webhook が古いトークンで登録されました"
+                    },
+                    "unknown_transaction": {
+                        "summary": "通常、別のショップまたはステージングシステムが同じPayPal認証情報を使用します。各システムに独自の認証情報を割り当てます。",
+                        "title": "不明な支払いのためのウェブフック"
+                    }
+                },
+                "labelExpectedUrl": "予想される URL",
+                "labelRegisteredUrl": "登録済みの URL",
+                "lastWebhook": {
+                    "title": "最後に受信したウェブフック: {date}"
+                },
+                "noWebhook": {
+                    "summary": "PayPalは、支払いが変更されたときにそれを送信します。このバージョンへの更新前の Webhook は記録されません。",
+                    "title": "ウェブフックはまだ受信されていません"
+                },
+                "registered": {
+                    "title": "このショップに登録されているウェブフック"
+                },
+                "selectSalesChannel": "販売チャネルを選択して、そのWebhookを確認してください。",
+                "subtitle": "PayPalは、決済の完了や返金など、支払いの変更についてこのショップに通知します。",
+                "test": {
+                    "arrived": {
+                        "subtitle": "{url}, {seconds} 秒後",
+                        "title": "テスト用ウェブフックが届きました"
+                    },
+                    "failed": "PayPal はテスト用ウェブフックを送信できませんでした",
+                    "missing": {
+                        "description": "PayPalは登録されたURLにテスト用のWebhookを送信しましたが、1分以内に届きませんでした。PayPal はポート 443 の HTTPS URL にのみテストウェブフックを送信し、ショップは古いトークンを含むウェブフックを拒否します。以下のリーチビリティテストでは、URL が応答するかどうかがわかります。",
+                        "descriptionExpected": "PayPalは期待したURLにテスト用のWebhookを送信しましたが、1分以内に届きませんでした。ウェブフックもそこに届きません。PayPal はポート 443 の HTTPS URL にのみウェブフックを送信します。",
+                        "title": "テスト用ウェブフックが届きませんでした"
+                    },
+                    "waiting": "PayPalのテスト用ウェブフックを待っています…"
+                },
+                "title": "ウェブフック"
+            }
+        },
         "environment": {
             "info": "PayPalは、Webhookを介して注文ステータスの更新をショップに送信します。また、顧客がPayPalエクスプレスチェックアウトUIを変更した場合はカートの再計算を要求します。ショップが一般公開されていない場合 (開発/ステージング環境にある場合や、認証が必要な場合など) は、接続エラーを防ぐためにこのインスタンスを「ローカル環境」としてマークできます。\n保存時に Webhook リスナーの登録が解除されることに注意してください。",
             "title": "環境"
@@ -752,6 +1067,19 @@
             "previewSdkError": "PayPal SDK を初期化できませんでした。クライアント ID を確認してください。",
             "subtitle": "バナーはショップのコンバージョン率を高め、マーチャントに金銭的なリスクをもたらすことはありません。バナーは有効のままにしておくことをおすすめします。",
             "title": "'後で支払う' バナー"
+        },
+        "logs": {
+            "info": "選択したレベル上のPayPalログエントリをこのショップのデータベースに保存します。 {diagnostics} タブで確認できます。Datadog や Loki など、他の場所でログを収集する場合はオフにしてください。",
+            "level": {
+                "critical": "クリティカル",
+                "debug": "デバッグ",
+                "error": "[エラー]",
+                "info": "情報",
+                "notice": "通知",
+                "off": "[オフ]",
+                "warning": "警告"
+            },
+            "title": "ログ"
         },
         "module": {
             "description": "PayPal設定",
@@ -808,6 +1136,7 @@
         },
         "tabs": {
             "advanced": "アドバンスド",
+            "diagnostics": "診断",
             "general": "一般設定",
             "storefront": "ストアフロントプレゼンテーション"
         },
@@ -819,21 +1148,26 @@
         },
         "webhook": {
             "buttonRefresh": "ウェブフックを更新",
-            "fetchFailed": "Webhook のステータスを取得できませんでした",
             "honey": {
                 "info": "ウェブフックは登録に使用されます。販売チャネルの有効化と利用に必要なすべてのデータが送信されます。"
             },
             "info": "Webhook は、トランザクションのステータスを非同期で更新するために使用されます。別のサーバーや公開されていないサーバーなどに Webhook を誤って登録すると、PayPal が取引を処理したかどうかにかかわらず、未確認の取引が発生する可能性があります。",
-            "refreshFailed": "更新できませんでした",
+            "labelUrlSource": "ウェブフック URL",
             "status": {
                 "disabled": "無効",
                 "invalid": "登録済みですが、ドメインが一致しない可能性があります",
+                "loading": "読み込み中...",
                 "missing": "未登録",
                 "unknown": "読み込み中...",
                 "valid": "登録済み"
             },
             "title": "ウェブフック",
-            "tooltipDisabled": "「ローカル開発環境」がアクティブなためWebhookを更新できない"
+            "tooltipDisabled": "「ローカル開発環境」がアクティブなためWebhookを更新できない",
+            "urlSource": {
+                "administration": "管理 URL: {host}",
+                "app_url": "ショップURL (アプリ_URL): {host}",
+                "app_url_missing": "ショップURL (アプリ_URL): 設定されていません"
+            }
         }
     },
     "swag-paypal-settings-locale-select": {

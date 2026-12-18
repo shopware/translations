@@ -634,6 +634,7 @@
             "installmentBannerFooterEnabled": "Se essa opção estiver ativa, o banner “Pague depois” será exibido no rodapé.",
             "installmentBannerLoginPageEnabled": "Se essa opção estiver ativa, o banner “Pague depois” será exibido na página de login e registro.",
             "installmentBannerOffCanvasCartEnabled": "Se essa opção estiver ativa, o banner “Pague depois” será exibido no carrinho fora da tela.",
+            "logLevel": "Aplica-se a todos os canais de venda. Debug também armazena todos os pedidos ao PayPal; defina-o apenas enquanto analisa um problema.",
             "merchantPayerId": "O ID de comerciante do PayPal atribuído à sua conta do PayPal (consulte Informações comerciais nas configurações da conta do PayPal).",
             "merchantPayerIdSandbox": "O ID de comerciante do PayPal atribuído à sua conta sandbox do PayPal (consulte Informações comerciais nas configurações da conta do PayPal).",
             "orderNumberPrefix": "Este texto é colocado antes do número do pedido original (por exemplo, MyShop_SW20001). Isso ajuda a identificar a loja onde o pagamento foi feito. Você pode encontrá-lo como ID da fatura no painel do PayPal.",
@@ -644,7 +645,8 @@
             "spbAlternativePaymentMethodsEnabled": "Métodos de pagamento alternativos são cartões de crédito e débito e muito mais.",
             "spbAppSwitchEnabled": "Permite que os checkouts móveis elegíveis do PayPal continuem na aplicação PayPal e retornem à vitrina. Requer suporte do PayPal App Switch para o dispositivo e navegador do comprador.",
             "spbButtonLanguageIso": "Se não estiver definido, o idioma do canal de vendas será usado.",
-            "submitCart": "Se esta opção estiver ativa, os dados do carrinho serão enviados ao PayPal no momento da finalização da compra."
+            "submitCart": "Se esta opção estiver ativa, os dados do carrinho serão enviados ao PayPal no momento da finalização da compra.",
+            "webhookUrlSource": "Aplica-se a todos os canais de venda. O PayPal envia os eventos de webhook para este anfitrião. Guardar uma alteração actualiza os webhooks registados."
         },
         "hintText": {
             "landingPage": {
@@ -686,6 +688,7 @@
             "intent": "Aquisição de pagamentos",
             "isLocalEnvironment": "Ambiente de desenvolvimento local",
             "landingPage": "Página inicial do PayPal",
+            "logLevel": "Nível de registo",
             "merchantPayerId": "ID de comerciante do PayPal",
             "merchantPayerIdSandbox": "ID de comerciante do Sandbox PayPal",
             "orderNumberPrefix": "Prefixo do número do pedido",
@@ -729,6 +732,318 @@
             "title": "Mensagens transfronteiriças Pay Later",
             "warning": "Entre em contato com seu representante do PayPal para ativar esse recurso em sua conta."
         },
+        "diagnostics": {
+            "advancedTab": "Aba Avançado",
+            "expressCallback": {
+                "buttonCheck": "Verificar novamente",
+                "failed": "Não foi possível verificar o retorno de chamada: {message}",
+                "findings": {
+                    "sandbox": {
+                        "summary": "O sandbox do PayPal não é confiável com retornos de chamada. Se o Expresso Checkout falhar, experimente credenciais em tempo real.",
+                        "title": "A Sandbox está ativa"
+                    },
+                    "untrusted_proxy": {
+                        "description": "Este pedido veio através de um proxy HTTPS em que a Shopware não confia e o PayPal não segue o redirecionamento para HTTPS. Se a loja for executada atrás do mesmo proxy, adicione-a a TRUSTED_PROXIES.",
+                        "summary": "Os URLs de retorno de chamada começam com http://, portanto, as chamadas do PayPal terminam no redirecionamento para HTTPS.",
+                        "title": "O proxy HTTPS não é fidedigno"
+                    }
+                },
+                "lastCallback": {
+                    "buttonShowInLog": "Mostrar no registo",
+                    "subtitle": "Em {origin}. Se a loja não conseguiu responder, o diário mostra o porquê.",
+                    "title": "Última chamada recebida: {date}"
+                },
+                "noCallback": {
+                    "description": "Para experimentar, inicie um Express Checkout na sua loja, altere o método de envio na caixa de diálogo PayPal e verifique novamente. Os retornos de chamada anteriores à actualização para esta versão não são registados.",
+                    "summary": "O PayPal só liga quando um comprador altera o método de envio na sua caixa de diálogo.",
+                    "title": "Ainda não foi recebida qualquer chamada de retorno"
+                },
+                "selectSalesChannel": "Seleccione um Canal de Vendas para verificar o seu retorno de chamada.",
+                "status": {
+                    "disabled": {
+                        "summary": "Os compradores não podem alterar o método de envio no PayPal, pelo que o PayPal não liga para esta loja. Pode ativá-lo no {storefrontTab}.",
+                        "title": "“Escolha do método de envio na caixa de diálogo PayPal” está desativada"
+                    },
+                    "inactive": {
+                        "summary": "O Canal de Vendas está inativo ou o PayPal não está ativo nele, por isso o PayPal não o chama.",
+                        "title": "O Express Checkout não está activo"
+                    },
+                    "local_environment": {
+                        "summary": "O PayPal não chama esta loja. Desliga-o no {advancedTab} de uma loja ao vivo.",
+                        "title": "Ambiente de desenvolvimento local está em curso"
+                    }
+                },
+                "subtitle": "O PayPal liga para esta loja para atualizar os custos de envio quando um comprador altera o método de envio na caixa de diálogo do PayPal.",
+                "title": "Retorna de chamada Express Checkout"
+            },
+            "log": {
+                "columnCode": "Código",
+                "columnLevel": "Nível",
+                "columnMessage": "Mensagem",
+                "columnTime": "Tempo",
+                "detail": {
+                    "close": "Fechar",
+                    "context": "Contexto",
+                    "extra": "Extra",
+                    "title": "Entrada de registo"
+                },
+                "empty": "Ainda não existem entradas de registo.",
+                "emptyDisabledByEnvironment": "O registo está desligado no servidor, pelo que não são armazenadas entradas de registo.",
+                "emptyFiltered": "Nenhuma entrada de registo corresponde à sua pesquisa ou filtros.",
+                "emptyOff": "O nível do registo está Desligado, pelo que não são armazenadas entradas de registo.",
+                "errorMessage": "Não foi possível carregar o registo: {message}",
+                "filter": {
+                    "level": "Nível"
+                },
+                "reload": "Recarregar",
+                "searchPlaceholder": "Pesquisar mensagem, código, contexto e extra",
+                "subtitle": "Nível de registo: {level}. Pode alterá-lo no separador {advanced}.",
+                "subtitleDisabledByEnvironment": "O registo está desligado no servidor (PAYPAL_DB_LOGGER).",
+                "title": "Registo"
+            },
+            "reachability": {
+                "counts": {
+                    "errors": {
+                        "certificate_invalid": "{count} certificado inválido | {count} certificados inválidos",
+                        "connection_failed": "{count} Falha na ligação | {count} ligações falhadas",
+                        "denied": "{count} ponto final com acesso negado | {count} pontos finais com acesso negado",
+                        "host_local": "{count} ponto final não acessível publicamente | {count} endpoints não acessíveis publicamente",
+                        "host_private": "{count} endereço privado | {count} endereços privados",
+                        "host_unresolved": "{count} domínio não resolvido | {count} domínios não resolvidos",
+                        "not_found": "{count} ponto final não encontrado | {count} pontos finais não encontrados",
+                        "not_https": "{count} URL sem HTTPS | {count} URLs sem HTTPS",
+                        "redirected": "{count} ponto final redirecionado | {count} pontos finais redirecionados",
+                        "server_error": "{count} erro de servidor | {count} erros de servidor",
+                        "unexpected_answer": "{count} resposta inesperada | {count} respostas inesperadas"
+                    },
+                    "reachable": "{count} ponto final alcançável | {count} pontos finais alcançáveis"
+                },
+                "description": "Envia um pedido de teste para as URLs chamadas do PayPal, tal como o PayPal faz. Funciona a partir deste servidor, então um passe significa que o URL responde aqui, não que o PayPal passe.",
+                "errors": {
+                    "certificate_invalid": {
+                        "description": "O certificado TLS do URL não é válido, por exemplo, auto-assinado, expirado ou emitido para outro domínio. O PayPal apenas chama URLs com um certificado válido.",
+                        "title": "Certificado não aceite"
+                    },
+                    "connection_failed": {
+                        "description": "A ligação ao URL falhou ou não respondeu dentro de 5 segundos, o limite do PayPal, por exemplo porque uma firewall a deixa cair. Os servidores muitas vezes não conseguem aceder ao seu próprio URL público, pelo que o PayPal pode continuar a aceder.",
+                        "title": "Falha na ligação"
+                    },
+                    "denied": {
+                        "description": "O URL pede um início de sessão ou bloqueia o pedido, por exemplo através de autenticação básica ou de uma firewall. Permitir que os pedidos do PayPal entrem neste caminho.",
+                        "title": "Acesso negado"
+                    },
+                    "host_local": {
+                        "description": "O domínio resolve para um endereço do próprio servidor, como 127.0.0.1. O PayPal não consegue chegar a ele, mesmo que o pedido de teste deste servidor seja aceito.",
+                        "title": "Não acessível ao público"
+                    },
+                    "host_private": {
+                        "description": "O domínio resolve para um endereço de uma rede privada, que o PayPal não consegue alcançar. Alguns servidores resolvem o seu próprio domínio para o seu endereço privado propositalmente (DNS dividido). A internet vê depois outra morada, e isso não é problema. O URL não foi testado.",
+                        "title": "Resolve para um endereço privado"
+                    },
+                    "host_unresolved": {
+                        "description": "O DNS não tem endereço para o domínio, pelo que o PayPal não consegue aceder ao mesmo. Verifique os registos DNS do domínio.",
+                        "title": "O domínio não resolve"
+                    },
+                    "not_found": {
+                        "description": "O URL não chega à extensão do PayPal, por exemplo porque as regras de reescrita bloqueiam o caminho.",
+                        "title": "Não encontrado"
+                    },
+                    "not_https": {
+                        "description": "O URL não começa com https://e o PayPal apenas chama URLs HTTPS. Utilize um URL HTTPS para a loja.",
+                        "title": "Não é um URL HTTPS"
+                    },
+                    "redirected": {
+                        "description": "O URL redireciona e o PayPal não segue os redirecionamentos. As causas comuns são um redirecionamento para outro domínio ou para a página de manutenção.",
+                        "title": "Redirecionado"
+                    },
+                    "server_error": {
+                        "description": "A loja respondeu com um erro de servidor. O registo tem os detalhes.",
+                        "title": "Erro no servidor"
+                    },
+                    "unexpected_answer": {
+                        "description": "Algo diferente da extensão do PayPal respondeu, por exemplo, porque o domínio não está atribuído a este Canal de Vendas.",
+                        "title": "Resposta inesperada"
+                    }
+                },
+                "failed": "A acessibilidade não pôde ser testada",
+                "labelAddresses": "Endereços",
+                "labelDetail": "Detalhes",
+                "labelLocation": "Redireciona para",
+                "labelStatusCode": "Código de estado",
+                "noAddresses": "Nenhum encontrado",
+                "reachable": {
+                    "title": "Atingido"
+                },
+                "summary": {
+                    "action": {
+                        "error": "Configure um domínio HTTPS acessível publicamente e verifique o DNS.",
+                        "warning": "Verifique se o PayPal consegue aceder às URLs a partir da internet, não só este servidor."
+                    },
+                    "actionLabel": "Acção recomendada:",
+                    "callback": {
+                        "description": "As atualizações dos custos de envio podem falhar quando o PayPal não consegue aceder ao URL de retorno de chamada.",
+                        "error": "URL de retorno de chamada não pode ser alcançado publicamente | URLs de retorno de chamada não são acessíveis publicamente",
+                        "passed": "Respostas de URL de retorno de chamada | Resposta de URLs de retorno de chamada",
+                        "warning": "URL de retorno de chamada pode não ser acessível publicamente | URLs de retorno de chamada podem não ser acessíveis publicamente"
+                    },
+                    "webhook": {
+                        "description": "As atualizações de pagamento podem não chegar quando o PayPal não consegue alcançar o URL do webhook.",
+                        "error": "URL do webhook não é acessível publicamente | URLs de Webhook não são acessíveis publicamente",
+                        "passed": "Respostas de URL de webhook | Resposta de URLs de Webhook",
+                        "warning": "O URL do Webhook pode não ser acessível publicamente | URLs do Webhook podem não ser acessíveis publicamente"
+                    }
+                },
+                "title": "Achabilidade",
+                "viewResults": "Ver resultado do ponto final {count} | Ver resultados do ponto final {count}"
+            },
+            "sectionActivity": "Configuração e actividade",
+            "status": {
+                "error": "Erro",
+                "info": "Info",
+                "not-observed": "Não observado",
+                "passed": "Passado",
+                "warning": "Aviso"
+            },
+            "storefrontTab": "Guia de apresentação da loja",
+            "twig": {
+                "areas": {
+                    "documents": {
+                        "noOverrides": "Nenhum modelo impede que os detalhes do PayPal sejam exibidos nos documentos.",
+                        "notApplicable": "Não verificado para este Canal de Vendas.",
+                        "title": "Documentos"
+                    },
+                    "storefront": {
+                        "noOverrides": "Nenhum modelo impede que os elementos do PayPal mostrem na vitrina.",
+                        "notApplicable": "Não verificado, uma vez que este Canal de Vendas não tem vitrina.",
+                        "title": "Montra"
+                    }
+                },
+                "buttonCheck": "Verificar novamente",
+                "failed": "Não foi possível verificar os modelos: {message}",
+                "features": {
+                    "card_fields": "Campos de pagamento com cartão",
+                    "checkout_buttons": "Botões de pagamento no checkout",
+                    "express_checkout_button": "Botão Expresso Checkout",
+                    "express_checkout_parameter": "Expresso Checkout após uma alteração no checkout",
+                    "funding_eligibility": "Verificação de disponibilidade dos métodos de pagamento",
+                    "pay_later_banner": "Banner 'Pagar mais tarde'",
+                    "pui_bank_details": "Pagar na fatura dados bancários",
+                    "pui_disclaimer": "Aviso legal de pagamento na fatura",
+                    "pui_fields": "Campos de cliente de pagamento na fatura",
+                    "pui_instructions": "Pagar na fatura instruções de pagamento",
+                    "pui_payment_method": "Método de pagamento mediante fatura",
+                    "sdk_configuration": "Configuração de script do PayPal",
+                    "vault": "Formas de pagamento guardadas",
+                    "wallet_scripts": "Scripts do Apple Pay e Google Pay"
+                },
+                "labelContainedBlocks": "Contém bloco PayPal | Contém blocos PayPal",
+                "labelOverriddenBlock": "Bloco anulado",
+                "labelPayPalBlocks": "Bloqueio PayPal | Blocos PayPal",
+                "labelTemplate": "Template",
+                "selectSalesChannel": "Seleccione um Canal de Vendas para verificar os respetivos modelos.",
+                "subtitle": "Verifica se modelos de temas, extensões e apps não permitem que elementos do PayPal sejam exibidos neste Canal de Vendas.",
+                "title": "Sobreposições de modelo",
+                "types": {
+                    "conditional_block": {
+                        "description": "Este modelo substitui um bloco em torno de um bloco do PayPal e mantém o bloco do PayPal apenas dentro de um if ou para, portanto, os elementos do PayPal podem não aparecer.",
+                        "title": "Possível sobreposição em {namespace}"
+                    },
+                    "conditional_parent": {
+                        "description": "Este modelo substitui um bloco do PayPal ou um bloco em torno de um e chama parent () apenas dentro de um if ou para, portanto, os elementos do PayPal podem não aparecer.",
+                        "title": "Possível sobreposição em {namespace}"
+                    },
+                    "dynamic_extends": {
+                        "description": "Este modelo estende um modelo nomeado numa variável, pelo que a verificação não pode dizer se os elementos do PayPal são mostrados.",
+                        "title": "Não é possível verificar um modelo de {namespace}"
+                    },
+                    "missing_parent": {
+                        "description": "Este modelo substitui um bloco do PayPal, ou um bloco em torno de um, sem chamar parent (), para que os elementos do PayPal não sejam mostrados.",
+                        "title": "{namespace} substitui elementos do PayPal"
+                    },
+                    "plugin_template_skipped": {
+                        "description": "Este modelo usa extensos em vez de sw_extenses, por isso ignera o modelo do PayPal.",
+                        "title": "{namespace} salta um modelo do PayPal"
+                    },
+                    "template_replaced": {
+                        "description": "Este modelo não estende o modelo que substitui, portanto, substitui-o completamente, incluindo os elementos do PayPal.",
+                        "title": "{namespace} substitui um modelo do PayPal"
+                    },
+                    "unreadable": {
+                        "description": "O modelo não pôde ser analisado, por exemplo porque estende um modelo que não existe. Isto não afeta necessariamente o que é mostrado.",
+                        "title": "Não consigo ler um modelo de {namespace}"
+                    }
+                }
+            },
+            "webhook": {
+                "buttonCheck": "Verificar novamente",
+                "buttonTest": "Enviar webhook de teste",
+                "disabled": {
+                    "summary": "As alterações de pagamento só chegam com a sincronização de estado por hora. Desligue-o no {advancedTab} de uma loja ao vivo.",
+                    "title": "Ambiente de desenvolvimento local está em curso"
+                },
+                "failed": "Não foi possível verificar o webhook: {message}",
+                "findings": {
+                    "last_webhook_failed": {
+                        "summary": "A loja não conseguiu processar o webhook do {date}. O registo abaixo tem os detalhes.",
+                        "title": "Falha no último webhook"
+                    },
+                    "missed_events": {
+                        "summary": "{count} evento desde o último webhook: {eventType} em {date}. O PayPal tenta novamente durante 3 dias. | {count} eventos desde o último webhook, o mais novo {eventType} em {date}. O PayPal tenta novamente durante 3 dias.",
+                        "title": "Webhooks não chegaram"
+                    },
+                    "registration_app_url_missing": {
+                        "summary": "O URL do webhook é definido como o URL da loja (APP_URL), mas a variável de ambiente APP_URL está vazia ou não tem host.",
+                        "title": "Não é possível construir o URL do webhook"
+                    },
+                    "registration_invalid": {
+                        "description": "Envie um webhook de teste primeiro e, em seguida, registre o URL correto no {advancedTab}.",
+                        "summary": "O PayPal envia os webhooks para outro lugar, por exemplo, para um sistema de staging ou um URL de loja antiga.",
+                        "title": "Webhook registado para um URL diferente"
+                    },
+                    "registration_missing": {
+                        "summary": "As alterações de pagamento só chegam com a sincronização de estado por hora. Registe o webhook no {advancedTab}.",
+                        "title": "Nenhum webhook registado"
+                    },
+                    "registration_outdated": {
+                        "description": "Atualize o webhook no {advancedTab} para registar o token actual.",
+                        "summary": "O PayPal tem o URL correto, mas não o token atual.",
+                        "title": "Webhook registado com um token desatualizado"
+                    },
+                    "unknown_transaction": {
+                        "summary": "Normalmente, outra loja ou sistema de staging usa as mesmas credenciais do PayPal. Dê a cada sistema as suas próprias credenciais.",
+                        "title": "Webhook para um pagamento desconhecido"
+                    }
+                },
+                "labelExpectedUrl": "URL esperada",
+                "labelRegisteredUrl": "URL registado",
+                "lastWebhook": {
+                    "title": "Último webhook recebido: {date}"
+                },
+                "noWebhook": {
+                    "summary": "O PayPal envia um quando um pagamento é alterado. Os webhooks anteriores à actualização para esta versão não são registados.",
+                    "title": "Ainda não foi recebido webhook"
+                },
+                "registered": {
+                    "title": "Webhook registado nesta loja"
+                },
+                "selectSalesChannel": "Seleccione um Canal de Vendas para verificar o respectivo webhook.",
+                "subtitle": "O PayPal informa esta loja sobre alterações de pagamento, por exemplo, capturas concluídas ou reembolsos.",
+                "test": {
+                    "arrived": {
+                        "subtitle": "{url}, depois de {seconds} s",
+                        "title": "Chegou o webhook de teste"
+                    },
+                    "failed": "PayPal não conseguiu enviar um webhook de teste",
+                    "missing": {
+                        "description": "O PayPal enviou um webhook de teste para o URL registado, mas não chegou num minuto. O PayPal só envia webhooks de teste para URLs HTTPS na porta 443, e a loja rejeita webhooks com um token desatualizado. O teste de acesabilidade abaixo mostra se o URL responde.",
+                        "descriptionExpected": "O PayPal enviou um webhook de teste para o URL esperado, mas não chegou dentro de um minuto. Os webhooks também não chegarão lá. O PayPal apenas envia webhooks para URLs HTTPS na porta 443.",
+                        "title": "O webhook de teste não chegou"
+                    },
+                    "waiting": "À espera do webhook de teste do PayPal…"
+                },
+                "title": "Webhooks"
+            }
+        },
         "environment": {
             "info": "O PayPal enviará atualizações de status do pedido para a loja via webhooks e também solicitará recálculos de carrinho quando os clientes fizerem alterações na IU do PayPal Express Checkout. Se a loja não estiver acessível ao público (por exemplo, se estiver num ambiente de desenvolvimento/teste ou se necessitar de autenticação), pode marcar esta instância como um “ambiente local” para evitar erros de ligação.\nPor favor, note que qualquer ouvinte de webhook será anulado ao salvar.",
             "title": "Ambiente"
@@ -752,6 +1067,19 @@
             "previewSdkError": "Não foi possível inicializar o SDK do PayPal. Por favor, verifique o seu ID de cliente.",
             "subtitle": "Os banners aumentam a taxa de conversão em sua loja e não representam nenhum risco financeiro para você como comerciante. É recomendável mantê-los ativados.",
             "title": "Banner “Pague depois”"
+        },
+        "logs": {
+            "info": "Armazena as entradas de registo do PayPal a partir do nível seleccionado acima na base de dados desta loja. Pode visualizá-los no separador {diagnostics} . Desligue-a se recolher os seus registos noutro local, por exemplo, no Datadog ou no Loki.",
+            "level": {
+                "critical": "Crítica",
+                "debug": "Depurar",
+                "error": "Erro",
+                "info": "Info",
+                "notice": "Aviso",
+                "off": "Desligado",
+                "warning": "Aviso"
+            },
+            "title": "Registros"
         },
         "module": {
             "description": "Configurações do PayPal",
@@ -808,6 +1136,7 @@
         },
         "tabs": {
             "advanced": "Avançado",
+            "diagnostics": "Diagnósticos",
             "general": "Geral",
             "storefront": "Apresentação da montra"
         },
@@ -819,21 +1148,26 @@
         },
         "webhook": {
             "buttonRefresh": "Atualizar webhook",
-            "fetchFailed": "Falha ao buscar o status do webhook",
             "honey": {
                 "info": "O webhook é utilizado para o registo. Transmite todos os dados necessários para ativar e utilizar o canal de vendas."
             },
             "info": "O webhook é usado para atualizar o status de uma transação de forma assíncrona. Webhooks registrados incorretamente, por exemplo, em um servidor diferente ou não disponível publicamente, podem resultar em transações não confirmadas, independentemente de a transação ter sido processada pelo PayPal.",
-            "refreshFailed": "Falha ao atualizar",
+            "labelUrlSource": "URL do Webhook",
             "status": {
                 "disabled": "Deficientes",
                 "invalid": "Registrado, mas possível incompatibilidade de domínio",
+                "loading": "A carregar...",
                 "missing": "Não registrado",
                 "unknown": "Carregando...",
                 "valid": "Registrado"
             },
             "title": "Webhook",
-            "tooltipDisabled": "O webhook não pode ser atualizado porque o “Ambiente de desenvolvimento local” está ativo"
+            "tooltipDisabled": "O webhook não pode ser atualizado porque o “Ambiente de desenvolvimento local” está ativo",
+            "urlSource": {
+                "administration": "URL de administração: {host}",
+                "app_url": "URL da loja (APP_URL): {host}",
+                "app_url_missing": "URL da loja (APP_URL): não definido"
+            }
         }
     },
     "swag-paypal-settings-locale-select": {

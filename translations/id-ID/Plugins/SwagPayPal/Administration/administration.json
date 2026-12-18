@@ -634,6 +634,7 @@
             "installmentBannerFooterEnabled": "Jika opsi ini aktif, spanduk 'Bayar Nanti' akan ditampilkan di footer.",
             "installmentBannerLoginPageEnabled": "Jika opsi ini aktif, spanduk 'Bayar Nanti' akan ditampilkan di halaman login dan pendaftaran.",
             "installmentBannerOffCanvasCartEnabled": "Jika opsi ini aktif, spanduk 'Bayar Nanti' akan ditampilkan di keranjang di luar kanvas.",
+            "logLevel": "Berlaku untuk semua Saluran Penjualan. Debug juga menyimpan setiap permintaan ke PayPal; atur hanya saat menganalisis masalah.",
             "merchantPayerId": "ID Merchant PayPal yang ditetapkan ke akun PayPal Anda (lihat Informasi Bisnis di pengaturan akun PayPal).",
             "merchantPayerIdSandbox": "ID Merchant PayPal yang ditetapkan ke akun sandbox PayPal Anda (lihat Informasi Bisnis di pengaturan akun PayPal).",
             "orderNumberPrefix": "Teks ini ditempatkan sebelum nomor pesanan asli (misalnya MyShop_SW20001). Hal ini membantu untuk mengidentifikasi toko di mana pembayaran dilakukan. Anda dapat menemukannya sebagai ID faktur di dasbor PayPal Anda.",
@@ -644,7 +645,8 @@
             "spbAlternativePaymentMethodsEnabled": "Metode pembayaran alternatif adalah kredit- dan kartu debit dan banyak lagi.",
             "spbAppSwitchEnabled": "Mengizinkan pembayaran PayPal seluler yang memenuhi syarat untuk dilanjutkan di aplikasi PayPal dan kembali ke etalase. Memerlukan dukungan PayPal App Switch untuk perangkat dan browser pembeli.",
             "spbButtonLanguageIso": "Jika tidak diatur, bahasa saluran penjualan akan digunakan.",
-            "submitCart": "Jika opsi ini aktif, data keranjang akan dikirimkan ke PayPal saat checkout."
+            "submitCart": "Jika opsi ini aktif, data keranjang akan dikirimkan ke PayPal saat checkout.",
+            "webhookUrlSource": "Berlaku untuk semua Saluran Penjualan. PayPal mengirimkan acara webhook ke host ini. Menyimpan perubahan memperbarui webhook terdaftar."
         },
         "hintText": {
             "landingPage": {
@@ -686,6 +688,7 @@
             "intent": "Akuisisi pembayaran",
             "isLocalEnvironment": "Lingkungan pembangunan lokal",
             "landingPage": "Halaman arahan PayPal",
+            "logLevel": "Tingkat log",
             "merchantPayerId": "ID Merchant PayPal",
             "merchantPayerIdSandbox": "ID Merchant PayPal Sandbox",
             "orderNumberPrefix": "Awalan nomor pesanan",
@@ -729,6 +732,318 @@
             "title": "Pesan lintas batas Bayar Nanti",
             "warning": "Hubungi perwakilan PayPal Anda untuk mengaktifkan fitur ini untuk akun Anda."
         },
+        "diagnostics": {
+            "advancedTab": "Tab lanjutan",
+            "expressCallback": {
+                "buttonCheck": "Periksa lagi",
+                "failed": "Panggilan balik tidak dapat diperiksa: {message}",
+                "findings": {
+                    "sandbox": {
+                        "summary": "Kotak pasir PayPal tidak dapat diandalkan dengan panggilan balik. Jika Pembayaran Ekspres gagal, coba kredensi langsung.",
+                        "title": "Sandbox aktif"
+                    },
+                    "untrusted_proxy": {
+                        "description": "Permintaan ini datang melalui proxy HTTPS yang tidak dipercaya Shopware, dan PayPal tidak mengikuti pengalihan ke HTTPS. Jika etalase berjalan di belakang proxy yang sama, tambahkan ke TRUSTED_PROXIES.",
+                        "summary": "URL panggilan balik dimulai dengan http://, jadi panggilan PayPal berakhir pada pengalihan ke HTTPS.",
+                        "title": "Proxy HTTPS tidak dipercaya"
+                    }
+                },
+                "lastCallback": {
+                    "buttonShowInLog": "Tampilkan di log",
+                    "subtitle": "Di {origin}. Jika toko tidak bisa menjawabnya, log menunjukkan alasannya.",
+                    "title": "Panggilan balik terakhir diterima: {date}"
+                },
+                "noCallback": {
+                    "description": "Untuk mencobanya, mulai Express Checkout di etalase Anda, ubah metode pengiriman di dialog PayPal, lalu periksa lagi. Panggilan balik dari sebelum pembaruan ke versi ini tidak direkam.",
+                    "summary": "PayPal hanya menelepon ketika pembeli mengubah metode pengiriman dalam dialognya.",
+                    "title": "Belum ada panggilan balik yang diterima"
+                },
+                "selectSalesChannel": "Pilih Saluran Penjualan untuk memeriksa panggilan balinya.",
+                "status": {
+                    "disabled": {
+                        "summary": "Pembeli tidak dapat mengubah metode pengiriman di PayPal, jadi PayPal tidak memanggil toko ini. Anda dapat menyalakannya di {storefrontTab}.",
+                        "title": "“Pilihan metode pengiriman dalam dialog PayPal” tidak aktif"
+                    },
+                    "inactive": {
+                        "summary": "Saluran Penjualan tidak aktif atau PayPal tidak aktif di dalamnya, jadi PayPal tidak menyebutnya.",
+                        "title": "Express Checkout tidak aktif"
+                    },
+                    "local_environment": {
+                        "summary": "PayPal tidak menyebut toko ini. Matikan di {advancedTab} toko langsung.",
+                        "title": "Lingkungan pembangunan lokal sedang aktif"
+                    }
+                },
+                "subtitle": "PayPal memanggil toko ini untuk memperbarui biaya pengiriman ketika pembeli mengubah metode pengiriman dalam dialog PayPal.",
+                "title": "Panggilan balik Checkout Ekspres"
+            },
+            "log": {
+                "columnCode": "Kode",
+                "columnLevel": "Tingkat",
+                "columnMessage": "Pesan",
+                "columnTime": "Waktu",
+                "detail": {
+                    "close": "Tutup",
+                    "context": "Konteks",
+                    "extra": "Ekstra",
+                    "title": "Entri log"
+                },
+                "empty": "Belum ada entri log.",
+                "emptyDisabledByEnvironment": "Log dimatikan di server, jadi tidak ada entri log yang disimpan.",
+                "emptyFiltered": "Tidak ada entri log yang cocok dengan pencarian atau filter Anda.",
+                "emptyOff": "Level log adalah Off, jadi tidak ada entri log yang disimpan.",
+                "errorMessage": "Log tidak dapat dimuat: {message}",
+                "filter": {
+                    "level": "Tingkat"
+                },
+                "reload": "Muat Ulang",
+                "searchPlaceholder": "Cari pesan, kode, konteks, dan tambahan",
+                "subtitle": "Tingkat log: {level}. Anda dapat mengubahnya di tab {advanced}.",
+                "subtitleDisabledByEnvironment": "Log dimatikan di server (PAYPAL_DB_LOGGER).",
+                "title": "Log"
+            },
+            "reachability": {
+                "counts": {
+                    "errors": {
+                        "certificate_invalid": "{count} sertifikat tidak valid | {count} sertifikat tidak valid",
+                        "connection_failed": "{count} koneksi gagal | {count} koneksi gagal",
+                        "denied": "Titik akhir {count} dengan akses ditolak | {count} titik akhir dengan akses yang ditolak",
+                        "host_local": "Titik akhir {count} tidak dapat dijangkau secara publik | {count} titik akhir tidak dapat dijangkau secara publik",
+                        "host_private": "{count} alamat pribadi | {count} alamat pribadi",
+                        "host_unresolved": "{count} domain yang belum terselesaikan | {count} domain yang belum terselesaikan",
+                        "not_found": "Titik akhir {count} tidak ditemukan | {count} titik akhir tidak ditemukan",
+                        "not_https": "{count} URL tanpa HTTPS | {count} URL tanpa HTTPS",
+                        "redirected": "{count} titik akhir dialihkan | {count} titik akhir dialihkan",
+                        "server_error": "{count} kesalahan server | {count} kesalahan server",
+                        "unexpected_answer": "{count} jawaban tak terduga | {count} jawaban tak terduga"
+                    },
+                    "reachable": "{count} titik akhir yang dapat dijangkau | {count} titik akhir yang dapat dijangkau"
+                },
+                "description": "Mengirim permintaan pengujian ke URL panggilan PayPal, seperti yang dilakukan PayPal. Ini berjalan dari server ini, jadi pass berarti URL menjawab di sini, bukan PayPal yang lolos.",
+                "errors": {
+                    "certificate_invalid": {
+                        "description": "Sertifikat TLS URL tidak valid, misalnya ditandatangani sendiri, kedaluwarsa, atau diterbitkan untuk domain lain. PayPal hanya memanggil URL dengan sertifikat yang valid.",
+                        "title": "Sertifikat tidak diterima"
+                    },
+                    "connection_failed": {
+                        "description": "Koneksi ke URL gagal atau tidak menjawab dalam waktu 5 detik, batas PayPal, misalnya karena firewall menjatuhkannya. Server sering tidak dapat mencapai URL publik mereka sendiri, jadi PayPal mungkin masih bisa melewatinya.",
+                        "title": "Koneksi gagal"
+                    },
+                    "denied": {
+                        "description": "URL meminta login atau memblokir permintaan, misalnya melalui autentikasi dasar atau firewall. Izinkan permintaan PayPal ke jalur ini.",
+                        "title": "Akses ditolak"
+                    },
+                    "host_local": {
+                        "description": "Domain diselesaikan ke alamat server ini sendiri, seperti 127.0.0.1. PayPal tidak dapat mencapainya, bahkan jika permintaan pengujian dari server ini berhasil.",
+                        "title": "Tidak dapat dijangkau secara publik"
+                    },
+                    "host_private": {
+                        "description": "Domain terselesaikan ke alamat jaringan pribadi, yang tidak dapat dijangkau PayPal. Beberapa server menyelesaikan domain mereka sendiri ke alamat pribadi mereka dengan sengaja (split DNS). Internet kemudian melihat alamat lain, dan ini tidak masalah. URL tidak diuji.",
+                        "title": "Menyelesaikan ke alamat pribadi"
+                    },
+                    "host_unresolved": {
+                        "description": "DNS tidak memiliki alamat untuk domain, jadi PayPal tidak dapat mencapainya. Periksa catatan DNS domain.",
+                        "title": "Domain tidak terselesaikan"
+                    },
+                    "not_found": {
+                        "description": "URL tidak mencapai ekstensi PayPal, misalnya karena aturan penulisan ulang memblokir jalur.",
+                        "title": "Tidak ditemukan"
+                    },
+                    "not_https": {
+                        "description": "URL tidak dimulai dengan https://, dan PayPal hanya memanggil URL HTTPS. Gunakan URL HTTPS untuk toko.",
+                        "title": "Bukan URL HTTPS"
+                    },
+                    "redirected": {
+                        "description": "URL dialihkan, dan PayPal tidak mengikuti pengalihan. Penyebab umum adalah pengalihan ke domain lain atau ke halaman pemeliharaan.",
+                        "title": "Dialihkan"
+                    },
+                    "server_error": {
+                        "description": "Toko menjawab dengan kesalahan server. Log memiliki detailnya.",
+                        "title": "Kesalahan server"
+                    },
+                    "unexpected_answer": {
+                        "description": "Sesuatu selain ekstensi PayPal dijawab, misalnya karena domain tidak ditetapkan ke Saluran Penjualan ini.",
+                        "title": "Jawaban tak terduga"
+                    }
+                },
+                "failed": "Jangkauan tidak dapat diuji",
+                "labelAddresses": "Alamat",
+                "labelDetail": "Rincian",
+                "labelLocation": "Mengalihkan ke",
+                "labelStatusCode": "Kode status",
+                "noAddresses": "Tidak ada yang ditemukan",
+                "reachable": {
+                    "title": "Mencapai"
+                },
+                "summary": {
+                    "action": {
+                        "error": "Konfigurasikan domain HTTPS yang dapat diakses publik dan verifikasi DNS.",
+                        "warning": "Pastikan PayPal dapat menjangkau URL dari internet, tidak hanya server ini."
+                    },
+                    "actionLabel": "Tindakan yang disarankan:",
+                    "callback": {
+                        "description": "Pembaruan biaya pengiriman mungkin gagal jika PayPal tidak dapat mencapai URL panggilan balik.",
+                        "error": "URL panggilan balik tidak dapat dijangkau secara publik | URL panggilan balik tidak dapat dijangkau secara publik",
+                        "passed": "Jawaban URL panggilan balik | Jawaban URL panggilan balik",
+                        "warning": "URL panggilan balik mungkin tidak dapat dijangkau secara publik | URL panggilan balik mungkin tidak dapat dijangkau secara publik"
+                    },
+                    "webhook": {
+                        "description": "Pembaruan pembayaran mungkin tidak tiba ketika PayPal tidak dapat mencapai URL webhook.",
+                        "error": "URL Webhook tidak dapat dijangkau secara publik | URL Webhook tidak dapat dijangkau secara publik",
+                        "passed": "Jawaban URL Webhook | Jawaban URL Webhook",
+                        "warning": "URL Webhook mungkin tidak dapat dijangkau secara publik | URL Webhook mungkin tidak dapat dijangkau secara publik"
+                    }
+                },
+                "title": "Jangkauan",
+                "viewResults": "Lihat hasil titik akhir {count} | Lihat hasil titik akhir {count}"
+            },
+            "sectionActivity": "Konfigurasi & aktivitas",
+            "status": {
+                "error": "Kesalahan",
+                "info": "Info",
+                "not-observed": "Tidak diamati",
+                "passed": "Lulus",
+                "warning": "Peringatan"
+            },
+            "storefrontTab": "Tab presentasi etalase",
+            "twig": {
+                "areas": {
+                    "documents": {
+                        "noOverrides": "Tidak ada template yang mencegah detail PayPal ditampilkan pada dokumen.",
+                        "notApplicable": "Tidak diperiksa untuk Saluran Penjualan ini.",
+                        "title": "Dokumen"
+                    },
+                    "storefront": {
+                        "noOverrides": "Tidak ada template yang mencegah elemen PayPal ditampilkan di etalase.",
+                        "notApplicable": "Tidak dicentang, karena Saluran Penjualan ini tidak memiliki etalase.",
+                        "title": "etalase"
+                    }
+                },
+                "buttonCheck": "Periksa lagi",
+                "failed": "Template tidak dapat diperiksa: {message}",
+                "features": {
+                    "card_fields": "Bidang pembayaran kartu",
+                    "checkout_buttons": "Tombol pembayaran di checkout",
+                    "express_checkout_button": "Tombol Checkout Ekspres",
+                    "express_checkout_parameter": "Express Checkout setelah perubahan di checkout",
+                    "funding_eligibility": "Pemeriksaan ketersediaan metode pembayaran",
+                    "pay_later_banner": "Spanduk 'Bayar Nanti'",
+                    "pui_bank_details": "Bayar berdasarkan rincian bank faktur",
+                    "pui_disclaimer": "Bayar berdasarkan pemberitahuan hukum faktur",
+                    "pui_fields": "Bidang pelanggan membayar berdasarkan faktur",
+                    "pui_instructions": "Bayar berdasarkan instruksi pembayaran faktur",
+                    "pui_payment_method": "Pembayaran berdasarkan metode pembayaran faktur",
+                    "sdk_configuration": "Konfigurasi skrip PayPal",
+                    "vault": "Metode pembayaran yang disimpan",
+                    "wallet_scripts": "Skrip Apple Pay dan Google Pay"
+                },
+                "labelContainedBlocks": "Berisi blok PayPal | Berisi blok PayPal",
+                "labelOverriddenBlock": "Blok yang diganti",
+                "labelPayPalBlocks": "Blok PayPal | Blok PayPal",
+                "labelTemplate": "Template",
+                "selectSalesChannel": "Pilih Saluran Penjualan untuk memeriksa templatnya.",
+                "subtitle": "Memeriksa apakah template tema, ekstensi, dan aplikasi mencegah elemen PayPal ditampilkan di Saluran Penjualan ini.",
+                "title": "Penggantian templat",
+                "types": {
+                    "conditional_block": {
+                        "description": "Template ini mengganti blok di sekitar blok PayPal dan menyimpan blok PayPal hanya di dalam if atau for, sehingga elemen PayPal mungkin tidak ditampilkan.",
+                        "title": "Kemungkinan penggantian di {namespace}"
+                    },
+                    "conditional_parent": {
+                        "description": "Template ini mengganti blok PayPal, atau blok di sekitar satu, dan memanggil parent () hanya di dalam if atau for, sehingga elemen PayPal mungkin tidak ditampilkan.",
+                        "title": "Kemungkinan penggantian di {namespace}"
+                    },
+                    "dynamic_extends": {
+                        "description": "Template ini memperluas template yang diberi nama dalam variabel, sehingga cek tidak dapat mengetahui apakah elemen PayPal ditampilkan.",
+                        "title": "Tidak dapat memeriksa template {namespace}"
+                    },
+                    "missing_parent": {
+                        "description": "Template ini mengganti blok PayPal, atau blok di sekitar satu, tanpa memanggil parent (), sehingga elemen PayPal tidak ditampilkan.",
+                        "title": "{namespace} menggantikan elemen PayPal"
+                    },
+                    "plugin_template_skipped": {
+                        "description": "Template ini menggunakan extensions alih-alih sw_extensions, sehingga melewatkan template PayPal.",
+                        "title": "{namespace} melewatkan template PayPal"
+                    },
+                    "template_replaced": {
+                        "description": "Template ini tidak memperluas template yang diganti, jadi itu menggantikannya sepenuhnya, termasuk elemen PayPal.",
+                        "title": "{namespace} menggantikan template PayPal"
+                    },
+                    "unreadable": {
+                        "description": "Template tidak dapat diurai, misalnya karena memperluas template yang tidak ada. Ini tidak selalu mempengaruhi apa yang ditampilkan.",
+                        "title": "Tidak dapat membaca template dari {namespace}"
+                    }
+                }
+            },
+            "webhook": {
+                "buttonCheck": "Periksa lagi",
+                "buttonTest": "Kirim webhook uji",
+                "disabled": {
+                    "summary": "Perubahan pembayaran hanya datang dengan sinkronisasi status per jam. Matikan di {advancedTab} toko langsung.",
+                    "title": "Lingkungan pembangunan lokal sedang aktif"
+                },
+                "failed": "Webhook tidak dapat diperiksa: {message}",
+                "findings": {
+                    "last_webhook_failed": {
+                        "summary": "Toko tidak dapat memproses webhook dari {date}. Log di bawah ini memiliki detailnya.",
+                        "title": "Webhook terakhir gagal"
+                    },
+                    "missed_events": {
+                        "summary": "Acara {count} sejak webhook terakhir: {eventType} di {date}. PayPal mencoba lagi selama 3 hari. | Acara {count} sejak webhook terakhir, {eventType} terbaru di {date}. PayPal mencoba lagi selama 3 hari.",
+                        "title": "Webhooks tidak datang"
+                    },
+                    "registration_app_url_missing": {
+                        "summary": "URL webhook diatur ke URL toko (APP_URL), tetapi variabel lingkungan APP_URL kosong atau tidak memiliki host.",
+                        "title": "URL Webhook tidak dapat dibuat"
+                    },
+                    "registration_invalid": {
+                        "description": "Kirim webhook uji terlebih dahulu, lalu daftarkan URL yang tepat di {advancedTab}.",
+                        "summary": "PayPal mengirimkan webhook di tempat lain, misalnya ke sistem pementasan atau URL toko lama.",
+                        "title": "Webhook terdaftar untuk URL yang berbeda"
+                    },
+                    "registration_missing": {
+                        "summary": "Perubahan pembayaran hanya datang dengan sinkronisasi status per jam. Daftarkan webhook di {advancedTab}.",
+                        "title": "Tidak ada webhook terdaftar"
+                    },
+                    "registration_outdated": {
+                        "description": "Segarkan webhook di {advancedTab} untuk mendaftarkan token saat ini.",
+                        "summary": "PayPal memiliki URL yang tepat, tetapi bukan token saat ini.",
+                        "title": "Webhook terdaftar dengan token usang"
+                    },
+                    "unknown_transaction": {
+                        "summary": "Biasanya toko lain atau sistem pementasan menggunakan kredenSIAL PayPal yang sama. Berikan setiap sistem kredensialnya sendiri.",
+                        "title": "Webhook untuk pembayaran yang tidak diketahui"
+                    }
+                },
+                "labelExpectedUrl": "URL yang diharapkan",
+                "labelRegisteredUrl": "URL terdaftar",
+                "lastWebhook": {
+                    "title": "Webhook terakhir diterima: {date}"
+                },
+                "noWebhook": {
+                    "summary": "PayPal mengirimkan satu ketika pembayaran berubah. Webhook dari sebelum pembaruan ke versi ini tidak direkam.",
+                    "title": "Belum ada webhook yang diterima"
+                },
+                "registered": {
+                    "title": "Webhook terdaftar untuk toko ini"
+                },
+                "selectSalesChannel": "Pilih Saluran Penjualan untuk memeriksa webhook-nya.",
+                "subtitle": "PayPal memberi tahu toko ini tentang perubahan pembayaran, misalnya tangkapan selesai atau pengembalian uang.",
+                "test": {
+                    "arrived": {
+                        "subtitle": "{url}, setelah {seconds} s",
+                        "title": "Tes webhook tiba"
+                    },
+                    "failed": "PayPal tidak dapat mengirim webhook uji",
+                    "missing": {
+                        "description": "PayPal mengirim webhook uji ke URL terdaftar, tetapi tidak tiba dalam satu menit. PayPal hanya mengirim webhook uji ke URL HTTPS di port 443, dan toko menolak webhook dengan token yang sudah ketinggalan zaman. Tes jangkauan di bawah ini menunjukkan apakah URL menjawab.",
+                        "descriptionExpected": "PayPal mengirim webhook uji ke URL yang diharapkan, tetapi tidak tiba dalam satu menit. Webhooks juga tidak akan tiba di sana. PayPal hanya mengirim webhook ke URL HTTPS di port 443.",
+                        "title": "Uji webhook tidak tiba"
+                    },
+                    "waiting": "Menunggu webhook uji PayPal…"
+                },
+                "title": "Webhook"
+            }
+        },
         "environment": {
             "info": "PayPal akan mengirimkan pembaruan status pesanan ke toko melalui webhook, dan juga akan meminta perhitungan ulang keranjang ketika pelanggan membuat perubahan di UI PayPal Express Checkout. Jika toko tidak dapat diakses publik (misalnya jika berada di lingkungan pengembangan/pementasan, atau jika memerlukan otentikasi), Anda dapat menandai instance ini sebagai “lingkungan lokal” untuk mencegah kesalahan koneksi.\nHarap dicatat bahwa pendengar webhook apa pun akan dideregistrasi saat menyimpan.",
             "title": "Lingkungan"
@@ -752,6 +1067,19 @@
             "previewSdkError": "Tidak dapat menginisialisasi PayPal SDK. Harap verifikasi ID klien Anda.",
             "subtitle": "Spanduk meningkatkan tingkat konversi di toko Anda dan tidak menimbulkan risiko finansial bagi Anda sebagai pedagang. Disarankan untuk tetap mengaktifkannya.",
             "title": "Spanduk 'Bayar Nanti'"
+        },
+        "logs": {
+            "info": "Menyimpan entri log PayPal dari level yang dipilih ke atas dalam database toko ini. Anda dapat melihatnya di tab {diagnostics} . Matikan jika Anda mengumpulkan log Anda di tempat lain, misalnya di Datadog atau Loki.",
+            "level": {
+                "critical": "Kritis",
+                "debug": "Men-debug",
+                "error": "Kesalahan",
+                "info": "Info",
+                "notice": "Pemberitahuan",
+                "off": "Mati",
+                "warning": "Peringatan"
+            },
+            "title": "Log"
         },
         "module": {
             "description": "Pengaturan PayPal",
@@ -808,6 +1136,7 @@
         },
         "tabs": {
             "advanced": "Lanjutan",
+            "diagnostics": "Diagnostik",
             "general": "Umum",
             "storefront": "Presentasi etalase"
         },
@@ -819,21 +1148,26 @@
         },
         "webhook": {
             "buttonRefresh": "Segarkan webhook",
-            "fetchFailed": "Gagal mengambil status webhook",
             "honey": {
                 "info": "Webhook digunakan untuk pendaftaran. Ini mentransmisikan semua data yang diperlukan untuk mengaktifkan dan menggunakan saluran penjualan."
             },
             "info": "Webhook digunakan untuk memperbarui status transaksi secara asinkron. Webhook yang terdaftar secara tidak benar, misalnya pada server yang berbeda atau tidak tersedia untuk umum, dapat mengakibatkan transaksi yang belum dikonfirmasi, terlepas dari apakah transaksi telah diproses oleh PayPal.",
-            "refreshFailed": "Gagal untuk menyegarkan",
+            "labelUrlSource": "Webhook URL",
             "status": {
                 "disabled": "Dinonaktifkan",
                 "invalid": "Terdaftar, tetapi kemungkinan ketidakcocokan domain",
+                "loading": "Memuat...",
                 "missing": "Tidak terdaftar",
                 "unknown": "Memuat...",
                 "valid": "Terdaftar"
             },
             "title": "Webhook",
-            "tooltipDisabled": "Webhook tidak dapat diperbarui karena “Lingkungan pengembangan lokal” aktif"
+            "tooltipDisabled": "Webhook tidak dapat diperbarui karena “Lingkungan pengembangan lokal” aktif",
+            "urlSource": {
+                "administration": "URL Administrasi: {host}",
+                "app_url": "URL Toko (APP_URL): {host}",
+                "app_url_missing": "URL toko (APP_URL): tidak disetel"
+            }
         }
     },
     "swag-paypal-settings-locale-select": {

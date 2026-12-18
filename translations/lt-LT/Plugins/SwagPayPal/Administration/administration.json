@@ -634,6 +634,7 @@
             "installmentBannerFooterEnabled": "Jei ši parinktis aktyvi, poraštėje bus rodoma reklamjuostė “Mokėti vėliau”.",
             "installmentBannerLoginPageEnabled": "Jei ši parinktis aktyvi, prisijungimo ir registracijos puslapyje bus rodoma reklamjuostė “Mokėti vėliau”.",
             "installmentBannerOffCanvasCartEnabled": "Jei ši parinktis aktyvi, reklamjuostė “Mokėti vėliau” bus rodoma ant drobės krepšelio.",
+            "logLevel": "Taikoma visiems pardavimo kanalams. “Debug” taip pat saugo kiekvieną užklausą “PayPal”; nustatykite jį tik analizuodami problemą.",
             "merchantPayerId": "“PayPal” prekybininko ID priskirtas jūsų “PayPal” paskyrai (žr. Verslo informaciją “PayPal” paskyros nustatymuose",
             "merchantPayerIdSandbox": "“PayPal” prekybininko ID, priskirtas jūsų “PayPal” smėlio dėžės sąskaitai (žr. Verslo informaciją PayPal paskyros nustatymuose).",
             "orderNumberPrefix": "Šis tekstas pateikiamas prieš originalų užsakymo numerį (pvz., MyShop_SW20001). Tai padeda nustatyti parduotuvę, kurioje buvo atliktas mokėjimas. Jį galite rasti kaip sąskaitos faktūros ID savo “PayPal” informacijos suvestinėje.",
@@ -644,7 +645,8 @@
             "spbAlternativePaymentMethodsEnabled": "Alternatyvūs mokėjimo būdai yra kredito ir debeto kortelės ir dar daugiau.",
             "spbAppSwitchEnabled": "Leidžia tinkamus mobiliuosius “PayPal” atsiskaitymus tęsti “PayPal” programoje ir grįžti į parduotuvę. Reikalingas “PayPal App Switch” palaikymas pirkėjo įrenginiui ir naršyklei.",
             "spbButtonLanguageIso": "Jei nenustatyti, bus naudojama pardavimo kanalo kalba.",
-            "submitCart": "Jei ši parinktis yra aktyvi, krepšelio duomenys bus pateikti “PayPal” kasoje."
+            "submitCart": "Jei ši parinktis yra aktyvi, krepšelio duomenys bus pateikti “PayPal” kasoje.",
+            "webhookUrlSource": "Taikoma visiems pardavimo kanalams. “PayPal” siunčia “webhook” įvykius šiam šeimininkui. Išsaugojus pakeitimą, atnaujinami registruoti žiniatinklio kabliai."
         },
         "hintText": {
             "landingPage": {
@@ -686,6 +688,7 @@
             "intent": "Mokėjimo įsigijimas",
             "isLocalEnvironment": "Vietos plėtros aplinka",
             "landingPage": "PayPal nukreipimo puslapis",
+            "logLevel": "Žurnalo lygis",
             "merchantPayerId": "PayPal Prekybininko ID",
             "merchantPayerIdSandbox": "Sandbox PayPal Prekybininko ID",
             "orderNumberPrefix": "Užsakymo numerio prefiksas",
@@ -729,6 +732,318 @@
             "title": "Mokėkite vėliau tarpvalstybiniai pranešimai",
             "warning": "Norėdami įjungti šią funkciją savo paskyroje, susisiekite su savo “PayPal” atstovu."
         },
+        "diagnostics": {
+            "advancedTab": "Išplėstinis skirtukas",
+            "expressCallback": {
+                "buttonCheck": "Patikrinkite dar kartą",
+                "failed": "Atgalinio skambučio nepavyko patikrinti: {message}",
+                "findings": {
+                    "sandbox": {
+                        "summary": "“PayPal” smėlio dėžė yra nepatikima naudojant atgalinius skambučius. Jei “Express Checkout” nepavyksta, išbandykite tiesioginius kredencialus.",
+                        "title": "Smėlio dėžė yra aktyvi"
+                    },
+                    "untrusted_proxy": {
+                        "description": "Ši užklausa atėjo per HTTPS tarpinį serverį, kuriuo “Shopware” nepasitiki, o “PayPal” nesilaiko nukreipimo į HTTPS. Jei parduotuvė veikia už to paties tarpinio serverio, pridėkite jį prie TRUSTED_PROXIES.",
+                        "summary": "Atgalinio ryšio URL prasideda http://, todėl “PayPal” skambučiai baigiasi nukreipimu į HTTPS.",
+                        "title": "HTTPS tarpinis serveris nėra patikimas"
+                    }
+                },
+                "lastCallback": {
+                    "buttonShowInLog": "Rodyti žurnale",
+                    "subtitle": "Tuo {origin}. Jei parduotuvė negalėjo atsakyti, žurnale parodyta, kodėl.",
+                    "title": "Paskutinis gautas atgalinis skambutis: {date}"
+                },
+                "noCallback": {
+                    "description": "Norėdami tai išbandyti, paleiskite “Express Checkout” savo parduotuvėje, pakeiskite pristatymo būdą “PayPal” dialoge, tada patikrinkite dar kartą. Atgaliniai skambučiai prieš šios versijos naujinimą neįrašomi.",
+                    "summary": "“PayPal” skambina tik tada, kai pirkėjas savo dialogo lange pakeičia siuntimo būdą.",
+                    "title": "Atgalinio skambučio dar negauta"
+                },
+                "selectSalesChannel": "Pasirinkite pardavimo kanalą, kad patikrintumėte jo atgalinį skambinimą.",
+                "status": {
+                    "disabled": {
+                        "summary": "Pirkėjai negali pakeisti siuntimo būdo “PayPal”, todėl “PayPal” neskambina į šią parduotuvę. Jį galite įjungti {storefrontTab}.",
+                        "title": "“Siuntimo būdo pasirinkimas PayPal dialoge” yra išjungtas"
+                    },
+                    "inactive": {
+                        "summary": "Pardavimų kanalas yra neaktyvus arba “PayPal” jame nėra aktyvus, todėl “PayPal” jo nevadina.",
+                        "title": "“Express Checkout” nėra aktyvus"
+                    },
+                    "local_environment": {
+                        "summary": "“PayPal” šios parduotuvės nevadina. Išjunkite jį tiesioginės parduotuvės {advancedTab}.",
+                        "title": "Vietos plėtros aplinka veikia"
+                    }
+                },
+                "subtitle": "“PayPal” ragina šią parduotuvę atnaujinti siuntimo išlaidas, kai pirkėjas keičia siuntimo būdą “PayPal” dialoge.",
+                "title": "“Express Checkout” atgalinis skambutis"
+            },
+            "log": {
+                "columnCode": "Kodas",
+                "columnLevel": "Lygis",
+                "columnMessage": "Pranešimas",
+                "columnTime": "Laikas",
+                "detail": {
+                    "close": "Uždaryti",
+                    "context": "Kontekstas",
+                    "extra": "Papildomas",
+                    "title": "Žurnalo įrašas"
+                },
+                "empty": "Žurnalo įrašų dar nėra.",
+                "emptyDisabledByEnvironment": "Žurnalas serveryje yra išjungtas, todėl jokie žurnalo įrašai nėra saugomi.",
+                "emptyFiltered": "Jokie žurnalo įrašai neatitinka jūsų paieškos ar filtrų.",
+                "emptyOff": "Žurnalo lygis yra Išjungtas, todėl žurnalo įrašai nėra saugomi.",
+                "errorMessage": "Žurnalo nepavyko įkelti: {message}",
+                "filter": {
+                    "level": "Lygis"
+                },
+                "reload": "Perkrauti",
+                "searchPlaceholder": "Paieškos pranešimas, kodas, kontekstas ir papildoma informacija",
+                "subtitle": "Žurnalo lygis: {level}. Jį galite pakeisti skirtuke {advanced}.",
+                "subtitleDisabledByEnvironment": "Žurnalas išjungiamas serveryje (PAYPAL_DB_LOGGER).",
+                "title": "Žurnalas"
+            },
+            "reachability": {
+                "counts": {
+                    "errors": {
+                        "certificate_invalid": "{count} negaliojantis sertifikatas | {count} negaliojantys sertifikatai",
+                        "connection_failed": "{count} nepavyko prisijungti | {count} nepavyko prisijungti",
+                        "denied": "{count} galutinis taškas su uždrausta prieiga | {count} galiniai taškai su uždrausta prieiga",
+                        "host_local": "{count} galutinis taškas nėra viešai pasiekiamas | {count} galutiniai taškai nėra viešai pasiekiami",
+                        "host_private": "{count} privatus adresas | {count} privatūs adresai",
+                        "host_unresolved": "{count} neišspręstas domenas | {count} neišspręsti domenai",
+                        "not_found": "{count} galinių taškų nerasta | {count} galinių taškų nerasta",
+                        "not_https": "{count} URL be HTTPS | {count} URL be HTTPS",
+                        "redirected": "{count} nukreiptas galutinis taškas | {count} nukreipti galutiniai taškai",
+                        "server_error": "{count} serverio klaida | {count} serverio klaidos",
+                        "unexpected_answer": "{count} netikėtas atsakymas | {count} netikėti atsakymai"
+                    },
+                    "reachable": "{count} pasiekiamas galutinis taškas | {count} pasiekiami galutiniai taškai"
+                },
+                "description": "Siunčia bandomąją užklausą į URL “PayPal” skambučius, kaip tai daro “PayPal”. Jis veikia iš šio serverio, todėl perdavimas reiškia URL atsakymus čia, o ne tai, kad PayPal gauna per.",
+                "errors": {
+                    "certificate_invalid": {
+                        "description": "URL TLS sertifikatas negalioja, pvz., savarankiškai pasirašytas, pasibaigęs arba išduotas kitam domenui. “PayPal” skambina tik URL su galiojančiu sertifikatu.",
+                        "title": "Sertifikatas nepriimtas"
+                    },
+                    "connection_failed": {
+                        "description": "Prisijungimas prie URL nepavyko arba neatsakė per 5 sekundes, “PayPal” limitas, pavyzdžiui, todėl, kad užkarda jį numeta. Serveriai dažnai negali pasiekti savo viešojo URL, todėl “PayPal” vis tiek gali gauti per.",
+                        "title": "Ryšys nepavyko"
+                    },
+                    "denied": {
+                        "description": "URL prašo prisijungimo arba užblokuoja užklausą, pavyzdžiui, naudodamas pagrindinį autorizaciją arba užkardą. Leiskite “PayPal” prašymams patekti į šį kelią.",
+                        "title": "Prieiga uždrausta"
+                    },
+                    "host_local": {
+                        "description": "Domenas išsprendžia paties serverio adresą, pvz., 127.0.0.1. “PayPal” negali pasiekti jo, net jei bandymo užklausa iš šio serverio gauna per.",
+                        "title": "Viešai nepasiekiamas"
+                    },
+                    "host_private": {
+                        "description": "Domenas perkeliamas į privataus tinklo adresą, kurio “PayPal” negali pasiekti. Kai kurie serveriai tikslingai išsprendžia savo domeną savo privačiu adresu (padalinti DNS). Tada internetas mato kitą adresą, ir tai nėra problema. URL nėra išbandytas.",
+                        "title": "Išsprendžiama privačiu adresu"
+                    },
+                    "host_unresolved": {
+                        "description": "DNS neturi domeno adreso, todėl “PayPal” negali jo pasiekti. Patikrinkite domeno DNS įrašus.",
+                        "title": "Domenas neišsprendžiamas"
+                    },
+                    "not_found": {
+                        "description": "URL nepasiekia “PayPal” plėtinio, pavyzdžiui, todėl, kad perrašymo taisyklės blokuoja kelią.",
+                        "title": "Nerasta"
+                    },
+                    "not_https": {
+                        "description": "URL neprasideda https://, o “PayPal” skambina tik HTTPS URL. Parduotuvėje naudokite HTTPS URL.",
+                        "title": "Ne HTTPS URL"
+                    },
+                    "redirected": {
+                        "description": "URL nukreipia, o “PayPal” neseka peradresavimų. Dažniausios priežastys yra nukreipimas į kitą domeną arba į priežiūros puslapį.",
+                        "title": "Nukreipta"
+                    },
+                    "server_error": {
+                        "description": "Parduotuvė atsakė serverio klaida. Žurnalas turi išsamią informaciją.",
+                        "title": "Serverio klaida"
+                    },
+                    "unexpected_answer": {
+                        "description": "Atsakyta kažkas kita nei “PayPal” plėtinys, pavyzdžiui, todėl, kad domenas nėra priskirtas šiam pardavimo kanalui.",
+                        "title": "Netikėtas atsakymas"
+                    }
+                },
+                "failed": "Pasiekiamumo nepavyko išbandyti",
+                "labelAddresses": "Adresai",
+                "labelDetail": "Išsami informacija",
+                "labelLocation": "Nukreipia į",
+                "labelStatusCode": "Būsenos kodas",
+                "noAddresses": "Nė vienas nerastas",
+                "reachable": {
+                    "title": "Pasiekė"
+                },
+                "summary": {
+                    "action": {
+                        "error": "Konfigūruokite viešai pasiekiamą HTTPS domeną ir patikrinkite DNS.",
+                        "warning": "Patikrinkite, ar “PayPal” gali pasiekti URL iš interneto, ne tik šio serverio."
+                    },
+                    "actionLabel": "Rekomenduojamas veiksmas:",
+                    "callback": {
+                        "description": "Siuntimo išlaidų atnaujinimai gali nepavykti, kai “PayPal” negali pasiekti atgalinio skambučio URL.",
+                        "error": "Atgalinio ryšio URL nėra viešai pasiekiamas | Atgalinio ryšio URL nėra viešai pasiekiami",
+                        "passed": "Atgalinio skambučio URL atsakymai | Atsakymas į atgalinio skambinimo URL",
+                        "warning": "Atgalinio ryšio URL gali būti viešai nepasiekiamas | Atgalinio ryšio URL gali būti viešai nepasiekiami"
+                    },
+                    "webhook": {
+                        "description": "Mokėjimo atnaujinimai gali neatvykti, kai “PayPal” negali pasiekti “webhook” URL.",
+                        "error": "“Webhook” URL nėra viešai pasiekiamas | “Webhook” URL nėra viešai pasiekiami",
+                        "passed": "“Webhook” URL atsakymai | “Webhook” URL atsakymai",
+                        "warning": "“Webhook” URL gali būti viešai nepasiekiamas | “Webhook” URL gali būti viešai nepasiekiami"
+                    }
+                },
+                "title": "Pasiekiamumas",
+                "viewResults": "Peržiūrėti {count} galutinio taško rezultatą | Peržiūrėti {count} galutinio taško rezultatus"
+            },
+            "sectionActivity": "Konfigūracija ir veikla",
+            "status": {
+                "error": "Klaida",
+                "info": "Informacija",
+                "not-observed": "Nepastebėta",
+                "passed": "Praėjo",
+                "warning": "Įspėjimas"
+            },
+            "storefrontTab": "Parduotuvės pristatymo skirtukas",
+            "twig": {
+                "areas": {
+                    "documents": {
+                        "noOverrides": "Nė vienas šablonas neleidžia “PayPal” informacijos rodyti dokumentuose.",
+                        "notApplicable": "Šis pardavimo kanalas nepažymėtas.",
+                        "title": "Dokumentai"
+                    },
+                    "storefront": {
+                        "noOverrides": "Nė vienas šablonas neleidžia “PayPal” elementams rodyti parduotuvės vitrinoje.",
+                        "notApplicable": "Nepažymėta, nes šiame pardavimo kanale nėra parduotuvės.",
+                        "title": "Parduotuvės"
+                    }
+                },
+                "buttonCheck": "Patikrinkite dar kartą",
+                "failed": "Nepavyko patikrinti šablonų: {message}",
+                "features": {
+                    "card_fields": "Mokėjimo kortele laukai",
+                    "checkout_buttons": "Mokėjimo mygtukai kasoje",
+                    "express_checkout_button": "“Express Checkout” mygtukas",
+                    "express_checkout_parameter": "Ekspresinis atsiskaitymas po kasos pakeitimo",
+                    "funding_eligibility": "Mokėjimo būdų prieinamumo patikrinimas",
+                    "pay_later_banner": "Reklaminis skydelis “Mokėti vėliau”",
+                    "pui_bank_details": "Apmokėkite pagal sąskaitą faktūrą banko duomenis",
+                    "pui_disclaimer": "Teisinis pranešimas apie apmokėjimą pagal sąskaitą faktūrą",
+                    "pui_fields": "Apmokėti pagal sąskaitos faktūros kliento laukus",
+                    "pui_instructions": "Apmokėkite pagal sąskaitos-faktūros mokėjimo nurodymus",
+                    "pui_payment_method": "Apmokėjimas pagal sąskaitą faktūrą mokėjimo būdas",
+                    "sdk_configuration": "“PayPal” scenarijaus konfigūracija",
+                    "vault": "Išsaugoti mokėjimo būdai",
+                    "wallet_scripts": "“Apple Pay” ir “Google Pay” scenarijai"
+                },
+                "labelContainedBlocks": "Sudėtyje yra PayPal blokas | Sudėtyje yra PayPal blokai",
+                "labelOverriddenBlock": "Panaikintas blokas",
+                "labelPayPalBlocks": "“PayPal” blokas | “PayPal” blokai",
+                "labelTemplate": "Šablonas",
+                "selectSalesChannel": "Pasirinkite pardavimo kanalą, kad patikrintumėte jo šablonus.",
+                "subtitle": "Tikrina, ar temų, plėtinių ir programų šablonai neleidžia “PayPal” elementams rodyti šiame pardavimo kanale.",
+                "title": "Šablono pakeitimai",
+                "types": {
+                    "conditional_block": {
+                        "description": "Šis šablonas nepaiso bloko aplink “PayPal” bloką ir išlaiko “PayPal” bloką tik “if” arba “už” viduje, todėl “PayPal” elementai gali nerodyti.",
+                        "title": "Galimas pakeitimas {namespace}"
+                    },
+                    "conditional_parent": {
+                        "description": "Šis šablonas nepaiso PayPal bloko, arba bloko aplink vieną, ir ragina parent () tik viduje jei arba už, todėl PayPal elementai gali nerodyti.",
+                        "title": "Galimas pakeitimas {namespace}"
+                    },
+                    "dynamic_extends": {
+                        "description": "Šis šablonas išplečia šabloną, pavadintą kintamuoju, todėl patikrinimas negali pasakyti, ar rodo PayPal elementus.",
+                        "title": "Negalima patikrinti {namespace} šablono"
+                    },
+                    "missing_parent": {
+                        "description": "Šis šablonas nepaiso “PayPal” bloko arba bloko aplink vieną, neskambinant parent (), todėl “PayPal” elementai nerodomi.",
+                        "title": "{namespace} pakeičia “PayPal” elementus"
+                    },
+                    "plugin_template_skipped": {
+                        "description": "Šis šablonas naudoja išplečia, o ne sw_extensions, todėl jis praleidžia PayPal šabloną.",
+                        "title": "{namespace} praleidžia “PayPal” šabloną"
+                    },
+                    "template_replaced": {
+                        "description": "Šis šablonas neišplečia šablono, kurį jis nepaiso, todėl jį visiškai pakeičia, įskaitant “PayPal” elementus.",
+                        "title": "{namespace} pakeičia “PayPal” šabloną"
+                    },
+                    "unreadable": {
+                        "description": "Šablono negalima analizuoti, pavyzdžiui, todėl, kad jis išplečia šabloną, kurio nėra. Tai nebūtinai turi įtakos tam, kas rodoma.",
+                        "title": "Negaliu perskaityti {namespace} šablono"
+                    }
+                }
+            },
+            "webhook": {
+                "buttonCheck": "Patikrinkite dar kartą",
+                "buttonTest": "Siųsti bandomąjį internetinį kabliuką",
+                "disabled": {
+                    "summary": "Mokėjimo pakeitimai pateikiami tik sinchronizuojant valandinį būseną. Išjunkite jį tiesioginės parduotuvės {advancedTab}.",
+                    "title": "Vietos plėtros aplinka veikia"
+                },
+                "failed": "Nepavyko patikrinti žiniatinklio kablio: {message}",
+                "findings": {
+                    "last_webhook_failed": {
+                        "summary": "Parduotuvė negalėjo apdoroti internetinio kablio iš {date}. Žemiau esančiame žurnale pateikiama išsami informacija.",
+                        "title": "Paskutinis “webhook” nepavyko"
+                    },
+                    "missed_events": {
+                        "summary": "{count} renginys nuo paskutinio webhook: {eventType} ant {date}. PayPal rebando 3 dienas. | {count} įvykiai nuo paskutinio webhook, naujausias {eventType} ant {date}. “PayPal” bando pakartotinai 3 dienas.",
+                        "title": "“Webhook” neatvyko"
+                    },
+                    "registration_app_url_missing": {
+                        "summary": "Webhook URL nustatytas parduotuvės URL (APP_URL), tačiau aplinkos kintamasis APP_URL yra tuščias arba neturi pagrindinio kompiuterio.",
+                        "title": "“Webhook” URL negalima sukurti"
+                    },
+                    "registration_invalid": {
+                        "description": "Pirmiausia nusiųskite bandomąjį webhook, tada užregistruokite tinkamą URL į {advancedTab}.",
+                        "summary": "“PayPal” siunčia žiniatinklio kabliukus kitur, pavyzdžiui, į pastatymo sistemą arba seną parduotuvės URL.",
+                        "title": "“Webhook” užregistruotas kitam URL"
+                    },
+                    "registration_missing": {
+                        "summary": "Mokėjimo pakeitimai pateikiami tik sinchronizuojant valandinį būseną. Užregistruokite internetinį kabliuką {advancedTab}.",
+                        "title": "Nėra užregistruotas internetinis kablys"
+                    },
+                    "registration_outdated": {
+                        "description": "Atnaujinkite žiniatinklio kabliuką {advancedTab} , kad užregistruotumėte dabartinį žetoną.",
+                        "summary": "“PayPal” turi tinkamą URL, bet ne dabartinį žetoną.",
+                        "title": "“Webhook” užregistruotas pasenusiu žetonu"
+                    },
+                    "unknown_transaction": {
+                        "summary": "Paprastai kita parduotuvė ar pastatymo sistema naudoja tuos pačius “PayPal” kredencialus. Suteikite kiekvienai sistemai savo įgaliojimus.",
+                        "title": "“Webhook” nežinomam mokėjimui"
+                    }
+                },
+                "labelExpectedUrl": "Numatomas URL",
+                "labelRegisteredUrl": "Registruotas URL",
+                "lastWebhook": {
+                    "title": "Paskutinį kartą gautas webhook: {date}"
+                },
+                "noWebhook": {
+                    "summary": "“PayPal” siunčia vieną, kai pasikeičia mokėjimas. Prieš atnaujinant šią versiją žiniatinklio kabliukai nėra įrašomi.",
+                    "title": "Dar negautas internetinis kablys"
+                },
+                "registered": {
+                    "title": "“Webhook” registruotas šioje parduotuvėje"
+                },
+                "selectSalesChannel": "Pasirinkite pardavimo kanalą, kad patikrintumėte jo žiniatinklio kablį.",
+                "subtitle": "“PayPal” praneša šiai parduotuvei apie mokėjimo pakeitimus, pavyzdžiui, užbaigtus fiksuojimus ar grąžinimus.",
+                "test": {
+                    "arrived": {
+                        "subtitle": "{url}, po {seconds} s",
+                        "title": "Atvyko bandomasis internetinis kablys"
+                    },
+                    "failed": "“PayPal” negalėjo išsiųsti bandomojo internetinio kablio",
+                    "missing": {
+                        "description": "“PayPal” išsiuntė bandomąjį webhook į registruotą URL, tačiau jis neatvyko per minutę. “PayPal” tik siunčia bandomuosius webhookus į HTTPS URL, esančius 443 uoste, o parduotuvė atmeta webhookus su pasenusiu žetonu. Žemiau pateiktas pasiekiamumo testas rodo, ar URL atsako.",
+                        "descriptionExpected": "“PayPal” išsiuntė bandomąjį webhook į numatomą URL, tačiau jis neatvyko per minutę. “Webhook” taip pat ten neatvyks. “PayPal” siunčia tik žiniatinklio kabliukus į HTTPS URL, esančius 443 prievade.",
+                        "title": "Bandomasis internetinis kablys neatvyko"
+                    },
+                    "waiting": "Laukiama “PayPal” bandomojo internetinio kablio…"
+                },
+                "title": "Internetiniai kabliukai"
+            }
+        },
         "environment": {
             "info": "“PayPal” siųs užsakymo būsenos atnaujinimus į parduotuvę per “webhook”, taip pat paprašys krepšelio perskaičiavimų, kai klientai atliks pakeitimus “PayPal Express Checkout” vartotojo sąsajoje. Jei parduotuvė nėra viešai prieinama (pvz., jei ji yra kūrimo/sustojimo aplinkoje arba jei jai reikia autentifikavimo), galite pažymėti šį egzempliorių kaip “vietinę aplinką”, kad išvengtumėte ryšio klaidų.\nAtkreipkite dėmesį, kad bet kuris “webhook” klausytojas bus išregistruotas taupant.",
             "title": "Aplinka"
@@ -752,6 +1067,19 @@
             "previewSdkError": "Nepavyko inicijuoti PayPal SDK. Patikrinkite savo kliento ID.",
             "subtitle": "Baneriai padidina konversijų rodiklį jūsų parduotuvėje ir nekelia jokios finansinės rizikos jums kaip prekybininkui. Rekomenduojama juos aktyvinti.",
             "title": "Reklaminis skydelis “Mokėti vėliau”"
+        },
+        "logs": {
+            "info": "Išsaugo “PayPal” žurnalo įrašus iš pasirinkto lygio aukštyn šios parduotuvės duomenų bazėje. Juos galite peržiūrėti skirtuke {diagnostics} . Išjunkite jį, jei savo žurnalus renkate kitur, pvz., Datadog arba Loki.",
+            "level": {
+                "critical": "Kritinis",
+                "debug": "Derinimas",
+                "error": "Klaida",
+                "info": "Informacija",
+                "notice": "Pranešimas",
+                "off": "Išjungta",
+                "warning": "Įspėjimas"
+            },
+            "title": "Rąstai"
         },
         "module": {
             "description": "PayPal parametrai",
@@ -808,6 +1136,7 @@
         },
         "tabs": {
             "advanced": "Išplėstinė",
+            "diagnostics": "Diagnostika",
             "general": "Generolas",
             "storefront": "Parduotuvės pristatymas"
         },
@@ -819,21 +1148,26 @@
         },
         "webhook": {
             "buttonRefresh": "Atnaujinkite “webhook”",
-            "fetchFailed": "Nepavyko gauti “webhook” būsenos",
             "honey": {
                 "info": "Internetinis kablys naudojamas registracijai. Jis perduoda visus duomenis, reikalingus pardavimo kanalui aktyvuoti ir naudoti."
             },
             "info": "Internetinis kabliukas naudojamas operacijos būsenai atnaujinti asinchroniškai. Neteisingai užregistruoti webhook'ai, pvz., kitame ar viešai neprieinamame serveryje, gali sukelti nepatvirtintus sandorius, nepriklausomai nuo to, ar operaciją apdorojo PayPal.",
-            "refreshFailed": "Nepavyko atnaujinti",
+            "labelUrlSource": "“Webhook” URL",
             "status": {
                 "disabled": "Neįgalus",
                 "invalid": "Registruotas, bet galimas domeno neatitikimas",
+                "loading": "Įkeliama...",
                 "missing": "Neregistruotas",
                 "unknown": "Įkeliama...",
                 "valid": "Registruotas"
             },
             "title": "“Webhook”",
-            "tooltipDisabled": "“Webhook” negalima atnaujinti, nes “Vietos plėtros aplinka” yra aktyvi"
+            "tooltipDisabled": "“Webhook” negalima atnaujinti, nes “Vietos plėtros aplinka” yra aktyvi",
+            "urlSource": {
+                "administration": "Administravimo adresas: {host}",
+                "app_url": "Parduotuvės adresas (APP_URL): {host}",
+                "app_url_missing": "Parduotuvės URL (APP_URL): nenustatytas"
+            }
         }
     },
     "swag-paypal-settings-locale-select": {

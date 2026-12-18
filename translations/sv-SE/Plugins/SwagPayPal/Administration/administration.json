@@ -634,6 +634,7 @@
             "installmentBannerFooterEnabled": "Om det här alternativet är aktivt visas bannern ”Betala senare” i sidfoten.",
             "installmentBannerLoginPageEnabled": "Om det här alternativet är aktivt visas bannern ”Betala senare” på inloggnings- och registreringssidan.",
             "installmentBannerOffCanvasCartEnabled": "Om det här alternativet är aktivt kommer bannern ”Betala senare” att visas i kundvagnen utanför duken.",
+            "logLevel": "Gäller alla försäljningskanaler. Debug lagrar också alla förfrågningar till PayPal; ställ in det bara när du analyserar ett problem.",
             "merchantPayerId": "PayPal Merchant ID som tilldelats ditt PayPal-konto (se Business Information i PayPal-kontoinställningar).",
             "merchantPayerIdSandbox": "PayPal Merchant ID tilldelad till din PayPal sandlåda konto (se Business Information i PayPal-kontoinställningar).",
             "orderNumberPrefix": "Denna text placeras före det ursprungliga beställningsnumret (t.ex. MyShop_SW20001). Detta hjälper till att identifiera butiken där betalningen gjordes. Du hittar det som faktura-ID i din PayPal-instrumentpanel.",
@@ -644,7 +645,8 @@
             "spbAlternativePaymentMethodsEnabled": "Alternativa betalningsmetoder är kredit- och betalkort och mer.",
             "spbAppSwitchEnabled": "Tillåter att kvalificerade mobila PayPal-kassor fortsätter i PayPal-appen och återgår till butiksfronten. Kräver stöd för PayPal App Switch för köparens enhet och webbläsare.",
             "spbButtonLanguageIso": "Om den inte är inställd används försäljningskanalens språk.",
-            "submitCart": "Om det här alternativet är aktivt skickas kundvagnsuppgifter till PayPal i kassan."
+            "submitCart": "Om det här alternativet är aktivt skickas kundvagnsuppgifter till PayPal i kassan.",
+            "webhookUrlSource": "Gäller alla försäljningskanaler. PayPal skickar webhook-händelserna till den här värden. Om du sparar en ändring uppdateras de registrerade webhooksna."
         },
         "hintText": {
             "landingPage": {
@@ -686,6 +688,7 @@
             "intent": "Inköp av betalning",
             "isLocalEnvironment": "Lokal utvecklingsmiljö",
             "landingPage": "PayPals landningssida",
+            "logLevel": "Loggnivå",
             "merchantPayerId": "PayPal-handels-ID",
             "merchantPayerIdSandbox": "PayPal-handels-ID i sandlåda",
             "orderNumberPrefix": "Prefix för ordernummer",
@@ -729,6 +732,318 @@
             "title": "Betala senare gränsöverskridande meddelanden",
             "warning": "Kontakta din PayPal-representant för att aktivera den här funktionen för ditt konto."
         },
+        "diagnostics": {
+            "advancedTab": "Fliken Avancerat",
+            "expressCallback": {
+                "buttonCheck": "Kontrollera igen",
+                "failed": "Återuppringningen kunde inte kontrolleras: {message}",
+                "findings": {
+                    "sandbox": {
+                        "summary": "PayPals sandlåda är opålitlig med återuppringningar. Om Express Checkout misslyckas kan du prova live-autentiseringsuppgifter.",
+                        "title": "Sandbox är aktiv"
+                    },
+                    "untrusted_proxy": {
+                        "description": "Denna begäran kom via en HTTPS-proxy som Shopware inte litar på, och PayPal följer inte omdirigeringen till HTTPS. Om skyltfönstret körs bakom samma proxy, lägg till det i TRUSTED_PROXIES.",
+                        "summary": "Återuppringningsadresser börjar med http://, så PayPals samtal slutar vid omdirigering till HTTPS.",
+                        "title": "HTTPS-proxy är inte betrodd"
+                    }
+                },
+                "lastCallback": {
+                    "buttonShowInLog": "Visa i loggen",
+                    "subtitle": "Vid {origin}. Om butiken inte kunde svara på det, loggen visar varför.",
+                    "title": "Senast mottagen återuppringning: {date}"
+                },
+                "noCallback": {
+                    "description": "För att prova det, starta en Express Checkout i din butik, ändra leveransmetod i PayPal-dialogrutan och kontrollera sedan igen. Återuppringningar från före uppdateringen till den här versionen spelas inte in.",
+                    "summary": "PayPal ringer bara när en köpare ändrar leveransmetoden i sin dialogruta.",
+                    "title": "Ingen återuppringning mottagen ännu"
+                },
+                "selectSalesChannel": "Välj en försäljningskanal för att kontrollera dess återuppringning.",
+                "status": {
+                    "disabled": {
+                        "summary": "Köpare kan inte ändra leveransmetoden i PayPal, så PayPal ringer inte den här butiken. Du kan slå på den i {storefrontTab}.",
+                        "title": "”Val av fraktmetod i PayPal-dialogrutan” är avstängt"
+                    },
+                    "inactive": {
+                        "summary": "Försäljningskanalen är inaktiv eller PayPal är inte aktiv i den, så PayPal kallar det inte.",
+                        "title": "Express Checkout är inte aktiv"
+                    },
+                    "local_environment": {
+                        "summary": "PayPal kallar inte den här butiken. Stäng av den i {advancedTab} i en live butik.",
+                        "title": "Den lokala utvecklingsmiljön är på"
+                    }
+                },
+                "subtitle": "PayPal ringer den här butiken för att uppdatera fraktkostnaderna när en köpare ändrar leveransmetod i PayPal-dialogrutan.",
+                "title": "Express Checkout återuppringning"
+            },
+            "log": {
+                "columnCode": "Koden",
+                "columnLevel": "Nivå",
+                "columnMessage": "Meddelande",
+                "columnTime": "Tid",
+                "detail": {
+                    "close": "Stäng",
+                    "context": "Sammanhang",
+                    "extra": "Extra",
+                    "title": "Loggpost"
+                },
+                "empty": "Det finns inga loggposter än.",
+                "emptyDisabledByEnvironment": "Loggen är avstängd på servern, så inga loggposter lagras.",
+                "emptyFiltered": "Inga loggposter matchar din sökning eller filter.",
+                "emptyOff": "Loggnivån är Av, så inga loggposter lagras.",
+                "errorMessage": "Loggen kunde inte laddas: {message}",
+                "filter": {
+                    "level": "Nivå"
+                },
+                "reload": "Ladda om",
+                "searchPlaceholder": "Sök meddelande, kod, sammanhang och extra",
+                "subtitle": "Loggnivå: {level}. Du kan ändra det på fliken {advanced}.",
+                "subtitleDisabledByEnvironment": "Loggen är avstängd på servern (PAYPAL_DB_LOGGER).",
+                "title": "Logga"
+            },
+            "reachability": {
+                "counts": {
+                    "errors": {
+                        "certificate_invalid": "{count} ogiltigt certifikat | {count} ogiltiga certifikat",
+                        "connection_failed": "{count} misslyckad anslutning | {count} misslyckade anslutningar",
+                        "denied": "{count} slutpunkt med nekad åtkomst | {count} slutpunkter med nekad åtkomst",
+                        "host_local": "{count} slutpunkt kan inte nås offentligt | {count} slutpunkter är inte offentligt åtkomliga",
+                        "host_private": "{count} privat adress | {count} privata adresser",
+                        "host_unresolved": "{count} olöst domän | {count} olösta domäner",
+                        "not_found": "{count} slutpunkt hittades inte | {count} slutpunkter hittades inte",
+                        "not_https": "{count} URL utan HTTPS | {count} webbadresser utan HTTPS",
+                        "redirected": "{count} omdirigerad slutpunkt | {count} omdirigerade slutpunkter",
+                        "server_error": "{count} serverfel | {count} serverfel",
+                        "unexpected_answer": "{count} oväntat svar | {count} oväntade svar"
+                    },
+                    "reachable": "{count} nåbar slutpunkt | {count} nåbara slutpunkter"
+                },
+                "description": "Skickar en testförfrågan till webbadresserna PayPal-samtal, som PayPal gör. Det körs från den här servern, så ett pass betyder att webbadressen svarar här, inte att PayPal kommer igenom.",
+                "errors": {
+                    "certificate_invalid": {
+                        "description": "URL-adressens TLS-certifikat är inte giltigt, till exempel självsignerat, har gått ut eller utfärdats för en annan domän. PayPal anropar bara webbadresser med ett giltigt certifikat.",
+                        "title": "Certifikat accepteras inte"
+                    },
+                    "connection_failed": {
+                        "description": "Anslutningen till webbadressen misslyckades eller svarade inte inom 5 sekunder, PayPals gräns, till exempel eftersom en brandvägg tappar den. Servrar kan ofta inte nå sin egen offentliga webbadress, så PayPal kan fortfarande komma igenom.",
+                        "title": "Anslutningen misslyckades"
+                    },
+                    "denied": {
+                        "description": "Webbadressen ber om en inloggning eller blockerar begäran, till exempel genom grundläggande autentisering eller en brandvägg. Tillåt PayPals förfrågningar till den här sökvägen.",
+                        "title": "Åtkomst nekad"
+                    },
+                    "host_local": {
+                        "description": "Domänen löser upp till en adress till den här servern själv, som 127.0.0.1. PayPal kan inte nå det, även om testförfrågan från den här servern kommer igenom.",
+                        "title": "Inte tillgänglig för allmänheten"
+                    },
+                    "host_private": {
+                        "description": "Domänen löser sig till en adress till ett privat nätverk som PayPal inte kan nå. Vissa servrar löser sin egen domän till sin privata adress avsiktligt (delad DNS). Internet ser sedan en annan adress, och det här är inga problem. Webbadressen är inte testad.",
+                        "title": "Löser till en privat adress"
+                    },
+                    "host_unresolved": {
+                        "description": "DNS har ingen adress för domänen, så PayPal kan inte nå den. Kontrollera domänens DNS-poster.",
+                        "title": "Domänen löser sig inte"
+                    },
+                    "not_found": {
+                        "description": "Webbadressen når inte PayPal-tillägget, till exempel eftersom omskrivningsregler blockerar sökvägen.",
+                        "title": "Hittades inte"
+                    },
+                    "not_https": {
+                        "description": "Webbadressen börjar inte med https://, och PayPal anropar bara HTTPS-webbadresser. Använd en HTTPS-URL för butiken.",
+                        "title": "Inte en HTTPS-URL"
+                    },
+                    "redirected": {
+                        "description": "Webbadressen omdirigerar, och PayPal följer inte omdirigeringar. Vanliga orsaker är en omdirigering till en annan domän eller till underhållssidan.",
+                        "title": "Omdirigerad"
+                    },
+                    "server_error": {
+                        "description": "Butiken svarade med ett serverfel. Loggen har detaljerna.",
+                        "title": "Serverfel"
+                    },
+                    "unexpected_answer": {
+                        "description": "Något annat än PayPal-tillägget besvarades, till exempel eftersom domänen inte är tilldelad den här försäljningskanalen.",
+                        "title": "Oväntat svar"
+                    }
+                },
+                "failed": "Tillgängligheten kunde inte testas",
+                "labelAddresses": "Adresser",
+                "labelDetail": "Detaljer",
+                "labelLocation": "Omdirigerar till",
+                "labelStatusCode": "Statuskod",
+                "noAddresses": "Ingen hittades",
+                "reachable": {
+                    "title": "Nått"
+                },
+                "summary": {
+                    "action": {
+                        "error": "Konfigurera en offentligt åtkomlig HTTPS-domän och verifiera DNS.",
+                        "warning": "Kontrollera att PayPal kan nå webbadresserna från internet, inte bara den här servern."
+                    },
+                    "actionLabel": "Rekommenderad åtgärd:",
+                    "callback": {
+                        "description": "Fraktkostnadsuppdateringar kan misslyckas när PayPal inte kan nå återuppringningsadressen.",
+                        "error": "Återuppringnings-URL är inte offentligt åtkomlig | Återuppringningswebbadresser är inte offentligt åtkomliga",
+                        "passed": "Återuppringnings-URL-svar | Svar på återuppringningsadresser",
+                        "warning": "Återuppringnings-URL kanske inte är offentligt åtkomlig | Återuppringningswebbadresser kanske inte är offentligt åtkomliga"
+                    },
+                    "webhook": {
+                        "description": "Betalningsuppdateringar kanske inte kommer när PayPal inte kan nå webhook-webbadressen.",
+                        "error": "Webhook-URL är inte offentligt åtkomlig | Webhook-webbadresser är inte offentligt åtkomliga",
+                        "passed": "Webhook URL-svar | Webhook-webbadresser svar",
+                        "warning": "Webhook-URL kanske inte är offentligt åtkomlig | Webhook-webbadresser kanske inte är offentligt åtkomliga"
+                    }
+                },
+                "title": "Åtkomlighet",
+                "viewResults": "Visa {count} slutpunktsresultat | Visa {count} slutpunktsresultat"
+            },
+            "sectionActivity": "Konfiguration och aktivitet",
+            "status": {
+                "error": "Fel",
+                "info": "Info",
+                "not-observed": "Ej observerad",
+                "passed": "Godkänd",
+                "warning": "Varning"
+            },
+            "storefrontTab": "Presentationsfliken för butiksfönster",
+            "twig": {
+                "areas": {
+                    "documents": {
+                        "noOverrides": "Ingen mall hindrar PayPal-detaljer från att visas på dokument.",
+                        "notApplicable": "Inte kontrollerad för den här försäljningskanalen.",
+                        "title": "Dokument"
+                    },
+                    "storefront": {
+                        "noOverrides": "Ingen mall hindrar PayPal-element från att visas i butiksfronten.",
+                        "notApplicable": "Inte markerad, eftersom den här försäljningskanalen inte har någon skyltfönster.",
+                        "title": "Förvaringsfönster"
+                    }
+                },
+                "buttonCheck": "Kontrollera igen",
+                "failed": "Mallarna kunde inte kontrolleras: {message}",
+                "features": {
+                    "card_fields": "Fält för kortbetalning",
+                    "checkout_buttons": "Betalningsknappar i kassan",
+                    "express_checkout_button": "Express Checkout-knapp",
+                    "express_checkout_parameter": "Express Checkout efter en ändring i kassan",
+                    "funding_eligibility": "Tillgänglighetskontroll av betalningsmetoder",
+                    "pay_later_banner": "Bannern ”Betala senare”",
+                    "pui_bank_details": "Betala på faktura bankuppgifter",
+                    "pui_disclaimer": "Betala på faktura juridiskt meddelande",
+                    "pui_fields": "Kundfält Betala på faktura",
+                    "pui_instructions": "Betala på faktura betalningsinstruktioner",
+                    "pui_payment_method": "Betala mot faktura betalningsmetod",
+                    "sdk_configuration": "PayPal-skriptkonfiguration",
+                    "vault": "Sparade betalningsmetoder",
+                    "wallet_scripts": "Skript för Apple Pay och Google Pay"
+                },
+                "labelContainedBlocks": "Innehåller PayPal-block | Innehåller PayPal-block",
+                "labelOverriddenBlock": "Åsidosatt block",
+                "labelPayPalBlocks": "PayPal-blockering | PayPal-blockerar",
+                "labelTemplate": "Mall",
+                "selectSalesChannel": "Välj en försäljningskanal för att kontrollera dess mallar.",
+                "subtitle": "Kontrollerar om mallar med teman, tillägg och appar hindrar PayPal-element från att visas i den här försäljningskanalen.",
+                "title": "Mallåsidosättningar",
+                "types": {
+                    "conditional_block": {
+                        "description": "Den här mallen åsidosätter ett block runt ett PayPal-block och håller PayPal-blocket endast inuti ett om eller för, så PayPal-elementen kanske inte visas.",
+                        "title": "Möjlig åsidosättning i {namespace}"
+                    },
+                    "conditional_parent": {
+                        "description": "Den här mallen åsidosätter ett PayPal-block, eller ett block runt ett, och anropar parent () endast inuti ett om eller för, så PayPal-elementen kanske inte visas.",
+                        "title": "Möjlig åsidosättning i {namespace}"
+                    },
+                    "dynamic_extends": {
+                        "description": "Den här mallen utökar en mall som namnges i en variabel, så kontrollen kan inte avgöra om PayPal-element visas.",
+                        "title": "Det går inte att kontrollera en mall för {namespace}"
+                    },
+                    "missing_parent": {
+                        "description": "Den här mallen åsidosätter ett PayPal-block, eller ett block runt ett, utan att anropa parent (), så PayPal-elementen visas inte.",
+                        "title": "{namespace} ersätter PayPal-element"
+                    },
+                    "plugin_template_skipped": {
+                        "description": "Den här mallen använder extensions istället för sw_extensions, så den hoppar över PayPal-mallen.",
+                        "title": "{namespace} hoppar över en PayPal-mall"
+                    },
+                    "template_replaced": {
+                        "description": "Den här mallen utökar inte mallen som den åsidosätter, så den ersätter den helt, inklusive PayPal-elementen.",
+                        "title": "{namespace} ersätter en PayPal-mall"
+                    },
+                    "unreadable": {
+                        "description": "Mallen kunde inte tolkas, till exempel eftersom den utökar en mall som inte finns. Detta påverkar inte nödvändigtvis vad som visas.",
+                        "title": "Kan inte läsa en mall för {namespace}"
+                    }
+                }
+            },
+            "webhook": {
+                "buttonCheck": "Kontrollera igen",
+                "buttonTest": "Skicka testwebhook",
+                "disabled": {
+                    "summary": "Betalningsändringar kommer endast med statussynkroniseringen per timme. Stäng av den i {advancedTab} i en live butik.",
+                    "title": "Den lokala utvecklingsmiljön är på"
+                },
+                "failed": "Webhooken kunde inte kontrolleras: {message}",
+                "findings": {
+                    "last_webhook_failed": {
+                        "summary": "Butiken kunde inte bearbeta webhooken från {date}. Loggen nedan har detaljerna.",
+                        "title": "Senaste webhook misslyckades"
+                    },
+                    "missed_events": {
+                        "summary": "{count} -händelse sedan den senaste webhooken: {eventType} på {date}. PayPal försöker igen i 3 dagar. | {count} händelser sedan den senaste webhooken, den senaste {eventType} på {date}. PayPal försöker igen i 3 dagar.",
+                        "title": "Webhooks kom inte"
+                    },
+                    "registration_app_url_missing": {
+                        "summary": "Webhook-webbadressen är inställd på butikens URL (APP_URL), men miljövariabeln APP_URL är tom eller har ingen värd.",
+                        "title": "Webhook URL kan inte byggas"
+                    },
+                    "registration_invalid": {
+                        "description": "Skicka först en testwebhook och registrera sedan rätt URL i {advancedTab}.",
+                        "summary": "PayPal skickar webhooks någon annanstans, till exempel till ett staging-system eller en gammal webbadress till butiken.",
+                        "title": "Webhook registrerad för en annan URL"
+                    },
+                    "registration_missing": {
+                        "summary": "Betalningsändringar kommer endast med statussynkroniseringen per timme. Registrera webhooken i {advancedTab}.",
+                        "title": "Ingen webhook registrerad"
+                    },
+                    "registration_outdated": {
+                        "description": "Uppdatera webhooken i {advancedTab} för att registrera den aktuella token.",
+                        "summary": "PayPal har rätt URL, men inte den aktuella token.",
+                        "title": "Webhook registrerad med en föråldrad token"
+                    },
+                    "unknown_transaction": {
+                        "summary": "Vanligtvis använder en annan butik eller ett iscenesystem samma PayPal-referenser. Ge varje system sina egna referenser.",
+                        "title": "Webhook för en okänd betalning"
+                    }
+                },
+                "labelExpectedUrl": "Förväntad URL",
+                "labelRegisteredUrl": "Registrerad URL",
+                "lastWebhook": {
+                    "title": "Senast mottagen webhook: {date}"
+                },
+                "noWebhook": {
+                    "summary": "PayPal skickar en när en betalning ändras. Webhooks från före uppdateringen till den här versionen registreras inte.",
+                    "title": "Ingen webhook mottagen ännu"
+                },
+                "registered": {
+                    "title": "Webhook registrerad för denna butik"
+                },
+                "selectSalesChannel": "Välj en försäljningskanal för att kontrollera dess webhook.",
+                "subtitle": "PayPal informerar den här butiken om betalningsändringar, till exempel slutförda tagningar eller återbetalningar.",
+                "test": {
+                    "arrived": {
+                        "subtitle": "{url}, efter {seconds} s",
+                        "title": "Testwebhook anlände"
+                    },
+                    "failed": "PayPal kunde inte skicka en testwebhook",
+                    "missing": {
+                        "description": "PayPal skickade en testwebhook till den registrerade webbadressen, men den kom inte inom en minut. PayPal skickar bara testwebhooks till HTTPS-webbadresser på port 443, och butiken avvisar webhooks med en föråldrad token. Tillgänglighetstestet nedan visar om webbadressen svarar.",
+                        "descriptionExpected": "PayPal skickade en testwebhook till den förväntade webbadressen, men den kom inte inom en minut. Webhooks kommer inte heller dit. PayPal skickar bara webhooks till HTTPS-webbadresser på port 443.",
+                        "title": "Testwebhook kom inte"
+                    },
+                    "waiting": "Väntar på PayPals testwebhook…"
+                },
+                "title": "Webhooks"
+            }
+        },
         "environment": {
             "info": "PayPal skickar uppdateringar av orderstatus till butiken via webhooks, och kommer också att begära omberäkningar av kundvagnen när kunder gör ändringar i PayPal Express Checkout UI. Om butiken inte är tillgänglig för allmänheten (t.ex. om den befinner sig i en utvecklings- eller iscensättningsmiljö, eller om den kräver autentisering) kan du markera den här instansen som en ”lokal miljö” för att förhindra anslutningsfel.\nObservera att alla webhook-lyssnare kommer att avregistreras när du sparar.",
             "title": "Miljö"
@@ -752,6 +1067,19 @@
             "previewSdkError": "Det gick inte att initiera PayPal SDK. Kontrollera ditt klient-ID.",
             "subtitle": "Banderoller ökar konverteringsfrekvensen i din butik och utgör ingen ekonomisk risk för dig som handlare. Det rekommenderas att hålla dem aktiverade.",
             "title": "”Betala senare” banner"
+        },
+        "logs": {
+            "info": "Lagrar PayPal-loggposterna från den valda nivån upp i databasen i den här butiken. Du kan se dem på fliken {diagnostics} . Stäng av den om du samlar in dina loggar någon annanstans, t.ex. i Datadog eller Loki.",
+            "level": {
+                "critical": "Kritisk",
+                "debug": "Felsöka",
+                "error": "Fel",
+                "info": "Info",
+                "notice": "Anmärkning",
+                "off": "Av",
+                "warning": "Varning"
+            },
+            "title": "Loggar"
         },
         "module": {
             "description": "PayPal-inställningar",
@@ -808,6 +1136,7 @@
         },
         "tabs": {
             "advanced": "Avancerad",
+            "diagnostics": "Diagnostik",
             "general": "General",
             "storefront": "Storefront-representation"
         },
@@ -819,21 +1148,26 @@
         },
         "webhook": {
             "buttonRefresh": "Uppdatera webhook",
-            "fetchFailed": "Det gick inte att hämta webhook-status",
             "honey": {
                 "info": "Webhook används för registrering. Den överför all data som krävs för att aktivera och använda försäljningskanalen."
             },
             "info": "Webhook används för att uppdatera statusen för en transaktion asynkront. Felaktigt registrerade webhooks, t.ex. på en annan eller inte allmänt tillgänglig server, kan resultera i obekräftade transaktioner, oavsett om transaktionen har behandlats av PayPal.",
-            "refreshFailed": "Misslyckades med att uppdatera",
+            "labelUrlSource": "Webhook-webbadress",
             "status": {
                 "disabled": "Funktionshindrade",
                 "invalid": "Registrerad, men möjlig domänfelaktig matchning",
+                "loading": "Laddar...",
                 "missing": "Ej registrerad",
                 "unknown": "Laddar...",
                 "valid": "Registrerad"
             },
             "title": "Webhook",
-            "tooltipDisabled": "Webhook kan inte uppdateras eftersom ”Lokal utvecklingsmiljö” är aktiv"
+            "tooltipDisabled": "Webhook kan inte uppdateras eftersom ”Lokal utvecklingsmiljö” är aktiv",
+            "urlSource": {
+                "administration": "Administrations-URL: {host}",
+                "app_url": "Butikens URL (APP_URL): {host}",
+                "app_url_missing": "Butikens URL (APP_URL): inte inställd"
+            }
         }
     },
     "swag-paypal-settings-locale-select": {
