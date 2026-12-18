@@ -634,6 +634,7 @@
             "installmentBannerFooterEnabled": "Nëse ky opsion është aktiv, flamuri 'Paguaj më vonë' do të shfaqet në fundfaqe.",
             "installmentBannerLoginPageEnabled": "Nëse ky opsion është aktiv, flamuri 'Paguaj më vonë' do të shfaqet në faqen e hyrjes dhe regjistrimit.",
             "installmentBannerOffCanvasCartEnabled": "Nëse ky opsion është aktiv, flamuri 'Paguaj më vonë' do të shfaqet në karrocën jashtë kanavacës.",
+            "logLevel": "Zbatohet për të gjitha kanalet e shitjes. Debug gjithashtu ruan çdo kërkesë në PayPal; vendoseni atë vetëm ndërsa analizoni një problem.",
             "merchantPayerId": "ID e tregtarit PayPal të caktuar në llogarinë tuaj PayPal (shih Informacionin e Biznesit në cilësimet e llogarisë PayPal).",
             "merchantPayerIdSandbox": "ID e tregtarit PayPal i caktuar llogarisë suaj në sandbox PayPal (shih Informacionin e Biznesit në cilësimet e llogarisë PayPal).",
             "orderNumberPrefix": "Ky tekst vendoset para numrit origjinal të porosisë (p.sh. MyShop_SW20001). Kjo ndihmon për të identifikuar dyqanin ku është bërë pagesa. Ju mund ta gjeni atë si ID e faturës në panelin tuaj PayPal.",
@@ -644,7 +645,8 @@
             "spbAlternativePaymentMethodsEnabled": "Metodat alternative të pagesës janë kartat e kreditit dhe debitit dhe më shumë.",
             "spbAppSwitchEnabled": "Lejon që blerjet e përshtatshme të PayPal të vazhdojnë në aplikacionin PayPal dhe të kthehen në dyqan. Kërkon mbështetje të PayPal App Switch për pajisjen dhe shfletuesin e blerësit.",
             "spbButtonLanguageIso": "Nëse nuk është vendosur, do të përdoret gjuha e kanalit të shitjes.",
-            "submitCart": "Nëse ky opsion është aktiv, të dhënat e karrocës do të dorëzohen në PayPal në arkë."
+            "submitCart": "Nëse ky opsion është aktiv, të dhënat e karrocës do të dorëzohen në PayPal në arkë.",
+            "webhookUrlSource": "Zbatohet për të gjitha kanalet e shitjes. PayPal dërgon ngjarjet e webhook tek ky host. Ruajtja e një ndryshimi përditëson webhooket e regjistruara."
         },
         "hintText": {
             "landingPage": {
@@ -686,6 +688,7 @@
             "intent": "Blerja e pagesave",
             "isLocalEnvironment": "Mjedisi i zhvillimit lokal",
             "landingPage": "Faqja e uljes PayPal",
+            "logLevel": "Niveli i regjistrit",
             "merchantPayerId": "ID e tregtarit PayPal",
             "merchantPayerIdSandbox": "Sandbox PayPal ID e tregtarit",
             "orderNumberPrefix": "Prefiksi numri i porosisë",
@@ -729,6 +732,318 @@
             "title": "Paguaj më vonë mesazhe ndërku",
             "warning": "Ju lutemi kontaktoni përfaqësuesin tuaj të PayPal për të aktivizuar këtë veçori për llogarinë tuaj."
         },
+        "diagnostics": {
+            "advancedTab": "Skeda e avancuar",
+            "expressCallback": {
+                "buttonCheck": "Kontrolloni përsëri",
+                "failed": "Thirrja nuk mund të kontrollohej: {message}",
+                "findings": {
+                    "sandbox": {
+                        "summary": "Sandbox i PayPal nuk është i besueshëm me thirrjet e kthimit. Nëse Express Checkout dështon, provoni kredencialet live.",
+                        "title": "Sandbox është aktiv"
+                    },
+                    "untrusted_proxy": {
+                        "description": "Kjo kërkesë erdhi përmes një proxy HTTPS të cilit Shopware nuk i beson dhe PayPal nuk ndjek ridrejtimin në HTTPS. Nëse dyqani shkon prapa të njëjtit proxy, shtoni atë në TRUSTED_PROXIES.",
+                        "summary": "URL-të e thirrjeve fillojnë me http://, kështu që thirrjet e PayPal përfundojnë në ridrejtimin në HTTPS.",
+                        "title": "Proxy HTTPS nuk besohet"
+                    }
+                },
+                "lastCallback": {
+                    "buttonShowInLog": "Shfaq në regjistër",
+                    "subtitle": "Në {origin}. Nëse dyqani nuk mund t'i përgjigjet, regjistri tregon pse.",
+                    "title": "Thirrja e fundit e marrë: {date}"
+                },
+                "noCallback": {
+                    "description": "Për ta provuar, filloni një Checkout Express në dyqanin tuaj, ndryshoni metodën e transportit në dialogun PayPal, pastaj kontrolloni përsëri. Thirrjet para përditësimit në këtë version nuk regjistrohen.",
+                    "summary": "PayPal thërret vetëm kur një blerës ndryshon metodën e transportit në dialogun e tij.",
+                    "title": "Asnjë thirrje nuk është marrë ende"
+                },
+                "selectSalesChannel": "Zgjidhni një kanal shitjeje për të kontrolluar thirrjen e tij.",
+                "status": {
+                    "disabled": {
+                        "summary": "Blerësit nuk mund të ndryshojnë mënyrën e transportit në PayPal, kështu që PayPal nuk e quan këtë dyqan. Ju mund ta aktivizoni atë në {storefrontTab}.",
+                        "title": "“Zgjedhja e metodës së transportit në dialogun PayPal” është i fikur"
+                    },
+                    "inactive": {
+                        "summary": "Kanali i shitjeve është joaktiv ose PayPal nuk është aktiv në të, kështu që PayPal nuk e quan atë.",
+                        "title": "Express Checkout nuk është aktiv"
+                    },
+                    "local_environment": {
+                        "summary": "PayPal nuk e quajti këtë dyqan. Fikeni atë në {advancedTab} të një dyqani të drejtpërdrejtë.",
+                        "title": "Mjedisi i zhvillimit lokal është në"
+                    }
+                },
+                "subtitle": "PayPal e thërret këtë dyqan për të përditësuar kostot e transportit kur një blerës ndryshon metodën e transportit në dialogun PayPal.",
+                "title": "Thirrje Express Checkout"
+            },
+            "log": {
+                "columnCode": "Kodi",
+                "columnLevel": "Niveli",
+                "columnMessage": "Mesazh",
+                "columnTime": "Koha",
+                "detail": {
+                    "close": "Mbyll",
+                    "context": "Konteksti",
+                    "extra": "shtesë",
+                    "title": "Regjistrimi i regjistrit"
+                },
+                "empty": "Ende nuk ka hyrje në log.",
+                "emptyDisabledByEnvironment": "Regjistri është i fikur në server, kështu që asnjë regjistër nuk ruhet.",
+                "emptyFiltered": "Asnjë regjistrim nuk përputhet me kërkimin ose filtrat tuaj.",
+                "emptyOff": "Niveli i regjistrit është i çaktivizuar, kështu që asnjë regjistër nuk ruhet.",
+                "errorMessage": "Regjistri nuk mund të ngarkohet: {message}",
+                "filter": {
+                    "level": "Niveli"
+                },
+                "reload": "Rimarko",
+                "searchPlaceholder": "Kërkoni mesazhin, kodin, kontekstin dhe shtesë",
+                "subtitle": "Niveli i regjistrit: {level}. Ju mund ta ndryshoni atë në skedën {advanced}.",
+                "subtitleDisabledByEnvironment": "Regjistri është i fikur në server (PAYPAL_DB_LOGGER).",
+                "title": "Regjistro"
+            },
+            "reachability": {
+                "counts": {
+                    "errors": {
+                        "certificate_invalid": "{count} certifikata e pavlefshme | {count} certifikata të pavlefshme",
+                        "connection_failed": "{count} lidhja e dështuar | {count} lidhjet e dështuara",
+                        "denied": "{count} pika përfundimtare me qasje të mohuar | {count} pika përfundimtare me qasje të refuzuar",
+                        "host_local": "{count} pika përfundimtare nuk është e arritshme publikisht | {count} pikat përfundimtare nuk janë të arritshme publikisht",
+                        "host_private": "{count} adresa private | {count} adresa private",
+                        "host_unresolved": "{count} domain i pazgjidhur | {count} domene të pazgjidhura",
+                        "not_found": "{count} pika përfundimtare nuk u gjet | {count} pikat përfundimtare nuk u gjetën",
+                        "not_https": "{count} URL pa HTTPS | {count} URL pa HTTPS",
+                        "redirected": "{count} pika përfundimtare e ridrejtuar | {count} pika përfundimtare të ridrejtuar",
+                        "server_error": "{count} gabim i serverit | {count} gabimet e serverit",
+                        "unexpected_answer": "{count} përgjigje e papritur | {count} përgjigje të papritura"
+                    },
+                    "reachable": "{count} pika përfundimtare e arritshme | {count} pikat përfundimtare të arritshme"
+                },
+                "description": "Dërgon një kërkesë testimi në URL-të e thirrjeve PayPal, siç bën PayPal. Ai funksionon nga ky server, kështu që një kalim do të thotë që URL përgjigjet këtu, jo që PayPal kalon.",
+                "errors": {
+                    "certificate_invalid": {
+                        "description": "Certifikata TLS e URL-së nuk është e vlefshme, për shembull vetë-nënshkruar, skaduar ose lëshuar për një domen tjetër. PayPal thërret vetëm URL-të me një certifikatë të vlefshme.",
+                        "title": "Certifikata nuk pranohet"
+                    },
+                    "connection_failed": {
+                        "description": "Lidhja me URL-në dështoi ose nuk u përgjigj brenda 5 sekondave, kufiri i PayPal, për shembull sepse një firewall e lë atë. Serverët shpesh nuk mund të arrijnë URL-në e tyre publike, kështu që PayPal mund të kalojë akoma.",
+                        "title": "Lidhja dështoi"
+                    },
+                    "denied": {
+                        "description": "URL kërkon një hyrje ose bllokon kërkesën, për shembull përmes auth bazë ose një firewall. Lejoni kërkesat e PayPal në këtë rrugë.",
+                        "title": "Qasja e mohuar"
+                    },
+                    "host_local": {
+                        "description": "Domain zgjidhet në një adresë të vetë serverit, si 127.0.0.1. PayPal nuk mund ta arrijë atë, edhe nëse kërkesa e provës nga ky server kalon.",
+                        "title": "Nuk është e arritshme publikisht"
+                    },
+                    "host_private": {
+                        "description": "Domaini zgjidhet në një adresë të një rrjeti privat, të cilën PayPal nuk mund ta arrijë. Disa serverë zgjidhin domenin e tyre në adresën e tyre private me qëllim (ndarë DNS). Interneti pastaj sheh një adresë tjetër dhe kjo nuk është problem. URL nuk është testuar.",
+                        "title": "Zgjidhet në një adresë private"
+                    },
+                    "host_unresolved": {
+                        "description": "DNS nuk ka adresë për domenin, kështu që PayPal nuk mund ta arrijë atë. Kontrolloni të dhënat DNS të domainit.",
+                        "title": "Domain nuk zgjidhet"
+                    },
+                    "not_found": {
+                        "description": "URL nuk arrin në shtesën PayPal, për shembull sepse rregullat e rishkrimit bllokojnë rrugën.",
+                        "title": "Nuk u gjet"
+                    },
+                    "not_https": {
+                        "description": "URL nuk fillon me https://, dhe PayPal thërret vetëm URL-të HTTPS. Përdorni një URL HTTPS për dyqanin.",
+                        "title": "Jo një URL HTTPS"
+                    },
+                    "redirected": {
+                        "description": "URL ridrejton dhe PayPal nuk ndjek ridrejtimet. Shkaqet e zakonshme janë një ridrejtim në një domen tjetër ose në faqen e mirëmbajtjes.",
+                        "title": "Përcjellë"
+                    },
+                    "server_error": {
+                        "description": "Dyqani u përgjigj me një gabim të serverit. Regjistri ka detajet.",
+                        "title": "Gabim i serverit"
+                    },
+                    "unexpected_answer": {
+                        "description": "Diçka tjetër përveç shtesës PayPal iu përgjigj, për shembull sepse domeni nuk i është caktuar këtij Kanali i Shitjes.",
+                        "title": "Përgjigja e papritur"
+                    }
+                },
+                "failed": "Arritshmëria nuk mund të testohet",
+                "labelAddresses": "Adresat",
+                "labelDetail": "Detajet",
+                "labelLocation": "Ridrejtohet në",
+                "labelStatusCode": "Kodi i statusit",
+                "noAddresses": "Asnjë nuk u gjet",
+                "reachable": {
+                    "title": "Arritur"
+                },
+                "summary": {
+                    "action": {
+                        "error": "Konfiguroni një domen HTTPS të arritshëm publikisht dhe verifikoni DNS.",
+                        "warning": "Kontrolloni që PayPal mund të arrijë URL-të nga interneti, jo vetëm ky server."
+                    },
+                    "actionLabel": "Veprimi i rekomanduar:",
+                    "callback": {
+                        "description": "Përditësimet e kostos së transportit mund të dështojnë kur PayPal nuk mund të arrijë URL-në e kthimit.",
+                        "error": "URL e thirrjes nuk është e arritshme publikisht | URL-të e thirrjes nuk janë të arritshme publikisht",
+                        "passed": "Përgjigjet e URL-së së thirrjes | Përgjigja e URL-ve të thirr",
+                        "warning": "URL e thirrjes mund të mos jetë e arritshme publikisht | URL-të e thirrjes mund të mos jenë të arritshme publikisht"
+                    },
+                    "webhook": {
+                        "description": "Përditësimet e pagesave mund të mos arrijnë kur PayPal nuk mund të arrijë URL-në e webhook.",
+                        "error": "URL Webhook nuk është e arritshme publikisht | URL-të e Webhook nuk janë të arritshme publikisht",
+                        "passed": "Përgjigjet e URL-së Webhook | URL-të e Webhook përgjigjen",
+                        "warning": "URL Webhook mund të mos jetë e arritshme publikisht | URL-të e Webhook mund të mos jenë të arritshme publikisht"
+                    }
+                },
+                "title": "Arritshmëria",
+                "viewResults": "Shikoni rezultatin e pikës përfundimtare {count} | Shikoni rezultatet e pikës përfundimtare {count}"
+            },
+            "sectionActivity": "Konfigurimi dhe aktiviteti",
+            "status": {
+                "error": "Gabim",
+                "info": "Informacion",
+                "not-observed": "Nuk është vërejtur",
+                "passed": "Kaloi",
+                "warning": "Paralajmërim"
+            },
+            "storefrontTab": "Skeda e prezantimit në dyqan",
+            "twig": {
+                "areas": {
+                    "documents": {
+                        "noOverrides": "Asnjë model nuk i mban detajet e PayPal të shfaqen në dokumente.",
+                        "notApplicable": "Nuk kontrollohet për këtë kanal shitjesh.",
+                        "title": "Dokumentet"
+                    },
+                    "storefront": {
+                        "noOverrides": "Asnjë model nuk i mban elementët e PayPal të shfaqen në dyqan.",
+                        "notApplicable": "Nuk kontrollohet, pasi ky Kanal i Shitjes nuk ka dyqan.",
+                        "title": "Paraqitje"
+                    }
+                },
+                "buttonCheck": "Kontrolloni përsëri",
+                "failed": "Modelet nuk mund të kontrollohen: {message}",
+                "features": {
+                    "card_fields": "Fushat e pagesës me karta",
+                    "checkout_buttons": "Butonat e pagesës në arkë",
+                    "express_checkout_button": "Butoni Express Checkout",
+                    "express_checkout_parameter": "Express Checkout pas një ndryshimi në arkë",
+                    "funding_eligibility": "Kontrollimi i disponueshmërisë së metodave të",
+                    "pay_later_banner": "Banerë 'Paguaj më vonë'",
+                    "pui_bank_details": "Paguani sipas detajeve bankare të faturës",
+                    "pui_disclaimer": "Paguani me njoftim ligjor të faturës",
+                    "pui_fields": "Paguani në fushat e klientit të fat",
+                    "pui_instructions": "Paguani sipas udhëzimeve të pagesës së fat",
+                    "pui_payment_method": "Pagesa sipas mënyrës së pagesës së faturës",
+                    "sdk_configuration": "Konfigurimi i skriptit PayPal",
+                    "vault": "Metodat e ruajtura pagese",
+                    "wallet_scripts": "Skriptet e Apple Pay dhe Google Pay"
+                },
+                "labelContainedBlocks": "Përmban blloqe PayPal | Përmban blloqe PayPal",
+                "labelOverriddenBlock": "Blloku i anashkaluar",
+                "labelPayPalBlocks": "Blloku PayPal | Blloqe PayPal",
+                "labelTemplate": "Modeli",
+                "selectSalesChannel": "Zgjidhni një kanal shitjesh për të kontrolluar modelet e tij.",
+                "subtitle": "Kontrollon nëse modelet e temave, zgjerimeve dhe aplikacioneve i mbajnë elementët e PayPal të shfaqen në këtë Kanal të Shitjes.",
+                "title": "Anashkalimet e modelit",
+                "types": {
+                    "conditional_block": {
+                        "description": "Ky model anashkalon një bllok rreth një blloku PayPal dhe e mban bllokun PayPal vetëm brenda një nëse ose për, kështu që elementët e PayPal mund të mos shfaqen.",
+                        "title": "Anashkalimi i mundshëm në {namespace}"
+                    },
+                    "conditional_parent": {
+                        "description": "Ky model anashkalon një bllok PayPal, ose një bllok rreth një, dhe thërret parent () vetëm brenda një if ose për, kështu që elementët e PayPal mund të mos shfaqen.",
+                        "title": "Anashkalimi i mundshëm në {namespace}"
+                    },
+                    "dynamic_extends": {
+                        "description": "Ky model zgjat një model të emëruar në një ndryshojë, kështu që kontrolli nuk mund të tregojë nëse shfaqen elementët e PayPal.",
+                        "title": "Nuk mund të kontrolloj një model të {namespace}"
+                    },
+                    "missing_parent": {
+                        "description": "Ky model anashkalon një bllok PayPal, ose një bllok rreth një, pa thirrur parent (), kështu që elementët e PayPal nuk shfaqen.",
+                        "title": "{namespace} zëvendëson elementet e PayPal"
+                    },
+                    "plugin_template_skipped": {
+                        "description": "Ky model përdor shtrirje në vend të sw_extensions, kështu që anashkalon modelin PayPal.",
+                        "title": "{namespace} anashkalon një model PayPal"
+                    },
+                    "template_replaced": {
+                        "description": "Ky model nuk e zgjeron modelin që e zëvendëson, kështu që e zëvendëson plotësisht, duke përfshirë elementët e PayPal.",
+                        "title": "{namespace} zëvendëson një model PayPal"
+                    },
+                    "unreadable": {
+                        "description": "Modeli nuk mund të analizohet, për shembull sepse zgjeron një model që nuk ekziston. Kjo nuk ndikon domosdoshmërisht në atë që tregohet.",
+                        "title": "Nuk mund të lexoj një model të {namespace}"
+                    }
+                }
+            },
+            "webhook": {
+                "buttonCheck": "Kontrolloni përsëri",
+                "buttonTest": "Dërgoni webhook provë",
+                "disabled": {
+                    "summary": "Ndryshimet e pagesës arrijnë vetëm me sinkronizimin e statusit në orë. Fikeni atë në {advancedTab} të një dyqani të drejtpërdrejtë.",
+                    "title": "Mjedisi i zhvillimit lokal është në"
+                },
+                "failed": "Webhook nuk mund të kontrollohej: {message}",
+                "findings": {
+                    "last_webhook_failed": {
+                        "summary": "Dyqani nuk mund të përpunojë webhook-in nga {date}. Regjistri më poshtë ka detajet.",
+                        "title": "Webhook i fundit dështoi"
+                    },
+                    "missed_events": {
+                        "summary": "Ngjarja {count} që nga webhook-i i fundit: {eventType} në {date}. PayPal përpiqet përsëri për 3 ditë. | Ngjarjet {count} që nga webhook-i i fundit, {eventType} më i ri në {date}. PayPal përpiqet përsëri për 3 ditë.",
+                        "title": "Webhook nuk mbërritën"
+                    },
+                    "registration_app_url_missing": {
+                        "summary": "URL webhook është vendosur në URL-në e dyqanit (APP_URL), por variabli i mjedisit APP_URL është bosh ose nuk ka host.",
+                        "title": "URL Webhook nuk mund të ndërtohet"
+                    },
+                    "registration_invalid": {
+                        "description": "Së pari dërgoni një webhook provë, pastaj regjistroni URL-në e duhur në {advancedTab}.",
+                        "summary": "PayPal dërgon webhook-et diku tjetër, për shembull në një sistem skenash ose një URL të vjetër të dyqanit.",
+                        "title": "Webhook regjistruar për një URL tjetër"
+                    },
+                    "registration_missing": {
+                        "summary": "Ndryshimet e pagesës arrijnë vetëm me sinkronizimin e statusit në orë. Regjistroni webhook-in në {advancedTab}.",
+                        "title": "Asnjë webhook i regjistruar"
+                    },
+                    "registration_outdated": {
+                        "description": "Rifreskoni webhook-in në {advancedTab} për të regjistruar shenjën aktuale.",
+                        "summary": "PayPal ka URL-në e duhur, por jo shenjën aktuale.",
+                        "title": "Webhook regjistruar me një shenjë të vjetëruar"
+                    },
+                    "unknown_transaction": {
+                        "summary": "Zakonisht një dyqan tjetër ose një sistem skenimi përdor të njëjtat kredenciale PayPal. Jepini secilit sistem kredencialet e veta.",
+                        "title": "Webhook për një pagesë të panjohur"
+                    }
+                },
+                "labelExpectedUrl": "URL e pritur",
+                "labelRegisteredUrl": "URL e regjistruar",
+                "lastWebhook": {
+                    "title": "Marri i fundit në webhook: {date}"
+                },
+                "noWebhook": {
+                    "summary": "PayPal dërgon një kur një pagesë ndryshon. Webhook nga para përditësimit në këtë version nuk regjistrohen.",
+                    "title": "Asnjë webhook nuk është marrë ende"
+                },
+                "registered": {
+                    "title": "Webhook i regjistruar për këtë dyqan"
+                },
+                "selectSalesChannel": "Zgjidhni një kanal shitjeje për të kontrolluar webhook-in e tij.",
+                "subtitle": "PayPal i tregon këtij dyqani për ndryshimet e pagesës, për shembull kapjet ose rimbursimet e përfunduara.",
+                "test": {
+                    "arrived": {
+                        "subtitle": "{url}, pas {seconds} s",
+                        "title": "Webhook i provës mbërriti"
+                    },
+                    "failed": "PayPal nuk mund të dërgonte një webhook provë",
+                    "missing": {
+                        "description": "PayPal dërgoi një webhook provë në URL-në e regjistruar, por nuk mbërriti brenda një minute. PayPal dërgon vetëm webhook provë në URL-të HTTPS në portin 443 dhe dyqani refuzon webhook me një shenjë të vjetëruar. Testi i arritshmërisë më poshtë tregon nëse URL përgjigjet.",
+                        "descriptionExpected": "PayPal dërgoi një webhook provë në URL-në e pritur, por nuk mbërriti brenda një minute. Edhe Webhook nuk do të mbërrijë atje. PayPal dërgon vetëm webhook në URL-të HTTPS në portin 443.",
+                        "title": "Webhook i provës nuk mbërriti"
+                    },
+                    "waiting": "Duke pritur për webhook provë të PayPal…"
+                },
+                "title": "WebHooks"
+            }
+        },
         "environment": {
             "info": "PayPal do të dërgojë përditësime të statusit të porosisë në dyqan përmes webhook dhe gjithashtu do të kërkojë rillogaritjet e karrocës kur klientët bëjnë ndryshime në UI PayPal Express Checkout. Nëse dyqani nuk është i arritshëm publikisht (p.sh. nëse është në një mjedis zhvillimi/inscenizimi, ose nëse kërkon vërtetim), mund ta shënoni këtë instancë si një “mjedis lokal” për të parandaluar gabimet e lidhjes.\nJu lutemi vini re se çdo dëgjues webhook do të çregjistrohet kur kursen.",
             "title": "Mjedisi"
@@ -752,6 +1067,19 @@
             "previewSdkError": "Nuk mund të inicializojë SDK-në PayPal. Ju lutemi verifikoni ID-në tuaj të klientit.",
             "subtitle": "Banderola rrisin normën e konvertimit në dyqanin tuaj dhe nuk paraqesin rrezik financiar për ju si tregtar. Rekomandohet t'i mbani ato të aktivizuara.",
             "title": "Banerë 'Paguaj më vonë'"
+        },
+        "logs": {
+            "info": "Ruan shënimet e regjistrit të PayPal nga niveli i zgjedhur lart në bazën e të dhënave të këtij dyqani. Ju mund t'i shikoni ato në skedën {diagnostics} . Fikeni nëse mbledhni regjistrat tuaja diku tjetër, p.sh. në Datadog ose Loki.",
+            "level": {
+                "critical": "Kritike",
+                "debug": "Korrigjimi i gabimit",
+                "error": "Gabim",
+                "info": "Informacion",
+                "notice": "Njoftim",
+                "off": "I fikur",
+                "warning": "Paralajmërim"
+            },
+            "title": "Regjistrat"
         },
         "module": {
             "description": "Cilësimet e PayPal",
@@ -808,6 +1136,7 @@
         },
         "tabs": {
             "advanced": "Avancuar",
+            "diagnostics": "Diagnostifikimi",
             "general": "i gjithanshëm",
             "storefront": "Prezantimi i dyqaneve"
         },
@@ -819,21 +1148,26 @@
         },
         "webhook": {
             "buttonRefresh": "Rifreskoni webhook",
-            "fetchFailed": "Dështoi për të marrë statusin e webhook",
             "honey": {
                 "info": "Webhook përdoret për regjistrim. Ai transmeton të gjitha të dhënat e kërkuara për të aktivizuar dhe përdorur kanalin e shitjeve."
             },
             "info": "Webhook përdoret për përditësimin e statusit të një transaksioni në mënyrë asinkrone. Webhooqet e regjistruara gabimisht, p.sh. në një server tjetër ose jo të disponueshëm publikisht, mund të rezultojnë në transaksione të pakonfirmuara, pavarësisht nëse transaksioni është përpunuar nga PayPal.",
-            "refreshFailed": "Dështoi për të rifreskuar webhook",
+            "labelUrlSource": "URL i faqes së internetit",
             "status": {
                 "disabled": "I paaftë",
                 "invalid": "Regjistruar, por mospërputhje e mundshme e domenit",
+                "loading": "Ngarkohet...",
                 "missing": "Nuk është regjistruar",
                 "unknown": "Ngarkohet...",
                 "valid": "Regjistruar"
             },
             "title": "Webhook",
-            "tooltipDisabled": "Webhook nuk mund të rifreskohet pasi “Mjedisi i zhvillimit lokal” është aktiv"
+            "tooltipDisabled": "Webhook nuk mund të rifreskohet pasi “Mjedisi i zhvillimit lokal” është aktiv",
+            "urlSource": {
+                "administration": "URL Administrimi: {host}",
+                "app_url": "URL e dyqanit (APP_URL): {host}",
+                "app_url_missing": "URL e dyqanit (APP_URL): nuk është vendosur"
+            }
         }
     },
     "swag-paypal-settings-locale-select": {
