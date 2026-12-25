@@ -634,6 +634,7 @@
             "installmentBannerFooterEnabled": "Ha ez az opció aktív, a láblécén megjelenik a „Később fizetés” banner.",
             "installmentBannerLoginPageEnabled": "Ha ez az opció aktív, akkor a „Fizetés később” banner jelenik meg a bejelentkezési és regisztrációs oldalon.",
             "installmentBannerOffCanvasCartEnabled": "Ha ez az opció aktív, a „Később fizetés” banner jelenik meg a vászonon kívüli kosáron.",
+            "logLevel": "Minden értékesítési csatornára vonatkozik. A hibakeresés minden kérelmet a PayPal-hoz is tárol; csak egy probléma elemzése közben állítsa be.",
             "merchantPayerId": "A PayPal-fiókjához rendelt PayPal kereskedői azonosító (lásd: Üzleti információk a PayPal-fiók beállításaiban).",
             "merchantPayerIdSandbox": "A PayPal homokozó fiókjához rendelt PayPal kereskedői azonosító (lásd: Üzleti információk a PayPal-fiók beállításaiban).",
             "orderNumberPrefix": "Ez a szöveg az eredeti rendelési szám elé kerül (pl. MyShop_SW20001). Ez segít azonosítani azt a boltot, ahol a fizetés történt. Számlaazonosítóként megtalálhatja a PayPal irányítópultján.",
@@ -644,7 +645,8 @@
             "spbAlternativePaymentMethodsEnabled": "Alternatív fizetési módok hitel- és bankkártyák és így tovább.",
             "spbAppSwitchEnabled": "Lehetővé teszi, hogy a jogosult mobil PayPal kifizetések folytatódjanak a PayPal alkalmazásban és visszatérjenek az áruházba. PayPal App Switch támogatást igényel a vevő eszközéhez és böngészőjéhez.",
             "spbButtonLanguageIso": "Ha nincs beállítva, az értékesítési csatorna nyelvét fogja használni.",
-            "submitCart": "Ha ez a lehetőség aktív, a kosár adatait a fizetéskor elküldjük a PayPal részére."
+            "submitCart": "Ha ez a lehetőség aktív, a kosár adatait a fizetéskor elküldjük a PayPal részére.",
+            "webhookUrlSource": "Minden értékesítési csatornára vonatkozik. A PayPal elküldi a webhook eseményeket ennek a házigazdának. A módosítás mentése frissíti a regisztrált webhookokat."
         },
         "hintText": {
             "landingPage": {
@@ -686,6 +688,7 @@
             "intent": "Fizetés beszerzése",
             "isLocalEnvironment": "Helyi fejlesztési környezet",
             "landingPage": "PayPal céloldal",
+            "logLevel": "Napló szint",
             "merchantPayerId": "PayPal kereskedői azonosító",
             "merchantPayerIdSandbox": "Sandbox PayPal kereskedői azonosító",
             "orderNumberPrefix": "Rendelési szám előtag",
@@ -729,6 +732,318 @@
             "title": "Fizetés később határokon átnyúló",
             "warning": "Kérjük, vegye fel a kapcsolatot a PayPal képviselőjével, hogy engedélyezze ezt a funkciót fiókjában."
         },
+        "diagnostics": {
+            "advancedTab": "Speciális lap",
+            "expressCallback": {
+                "buttonCheck": "Ellenőrizze újra",
+                "failed": "A visszahívást nem sikerült ellenőrizni: {message}",
+                "findings": {
+                    "sandbox": {
+                        "summary": "A PayPal homokozója megbízhatatlan a visszahívásokkal. Ha az Express Checkout nem sikerül, próbálja ki az élő hitelesítő adatokat.",
+                        "title": "A Sandbox aktív"
+                    },
+                    "untrusted_proxy": {
+                        "description": "Ez a kérés egy HTTPS proxyn keresztül érkezett, amelyben a Shopware nem bízik, és a PayPal nem követi a HTTPS-re történő átirányítást. Ha az áruház ugyanazon proxy mögött fut, adja hozzá a TRUSTED_PROXIES oldalhoz.",
+                        "summary": "A visszahívási URL-ek a http://betűvel kezdődnek, így a PayPal hívásai a HTTPS-re történő átirányítással végződnek.",
+                        "title": "A HTTPS proxy nem megbízható"
+                    }
+                },
+                "lastCallback": {
+                    "buttonShowInLog": "Megjelenítés a naplóban",
+                    "subtitle": "A {origin}-nál. Ha a bolt nem tudott válaszolni, a napló megmutatja, miért.",
+                    "title": "Utolsó visszahívás érkezett: {date}"
+                },
+                "noCallback": {
+                    "description": "Kipróbálásához indítson el egy Express Checkout szolgáltatást az áruházban, módosítsa a szállítási módot a PayPal párbeszédpanelen, majd ellenőrizze újra. Az erre a verzióra történő frissítés előtti visszahívások nem kerülnek rögzítésre.",
+                    "summary": "A PayPal csak akkor hív, ha a vevő megváltoztatja a szállítási módot a párbeszédablakban.",
+                    "title": "Még nem érkezett visszahívás"
+                },
+                "selectSalesChannel": "Válasszon ki egy értékesítési csatornát a visszahívás ellenőrzéséhez.",
+                "status": {
+                    "disabled": {
+                        "summary": "A vásárlók nem változtathatják meg a szállítási módot a PayPal-ban, így a PayPal nem hívja ezt a boltot. Bekapcsolhatja a {storefrontTab} -ban.",
+                        "title": "A „Szállítási mód kiválasztása a PayPal párbeszédablakban” ki van kapcsolva"
+                    },
+                    "inactive": {
+                        "summary": "Az Értékesítési csatorna inaktív, vagy a PayPal nem aktív benne, így a PayPal nem hívja.",
+                        "title": "Az Express Checkout nem aktív"
+                    },
+                    "local_environment": {
+                        "summary": "A PayPal nem hívja ezt az üzletet. Kapcsolja ki egy élő bolt {advancedTab} oldalán.",
+                        "title": "A helyi fejlesztési környezet bekapcsolódik"
+                    }
+                },
+                "subtitle": "A PayPal felhívja ezt a boltot, hogy frissítse a szállítási költségeket, amikor a vevő megváltoztatja a szállítási módot a PayPal párbeszédpanelen.",
+                "title": "Express Checkout visszahívás"
+            },
+            "log": {
+                "columnCode": "Kód",
+                "columnLevel": "Szint",
+                "columnMessage": "Üzenet",
+                "columnTime": "Idő",
+                "detail": {
+                    "close": "Bezárás",
+                    "context": "Kontextus",
+                    "extra": "Extra",
+                    "title": "Naplóbejegyzés"
+                },
+                "empty": "Még nincsenek naplóbejegyzések.",
+                "emptyDisabledByEnvironment": "A napló ki van kapcsolva a kiszolgálón, így nem tárolnak naplóbejegyzések.",
+                "emptyFiltered": "Nincs naplóbejegyzés, amely megfelel a keresésnek vagy a szűrőknek.",
+                "emptyOff": "A naplószint kikapcsolva van, így nem tárolnak naplóbejegyzések.",
+                "errorMessage": "A napló betöltése nem sikerült: {message}",
+                "filter": {
+                    "level": "Szint"
+                },
+                "reload": "Újratöltés",
+                "searchPlaceholder": "Keresési üzenet, kód, kontextus és extra",
+                "subtitle": "Napló szint: {level}. Módosíthatja a {advanced} lapon.",
+                "subtitleDisabledByEnvironment": "A napló ki van kapcsolva a kiszolgálón (PAYPAL_DB_LOGGER).",
+                "title": "Napló"
+            },
+            "reachability": {
+                "counts": {
+                    "errors": {
+                        "certificate_invalid": "{count} érvénytelen tanúsítvány | {count} érvénytelen tanúsítványok",
+                        "connection_failed": "{count} sikertelen kapcsolat | {count} sikertelen kapcsolatok",
+                        "denied": "{count} végpont megtagadt hozzáféréssel | {count} végpontok megtagadt hozzáféréssel",
+                        "host_local": "{count} végpont nem nyilvánosan elérhető | {count} végpontok nem nyilvánosan elérhetőek",
+                        "host_private": "{count} privát cím | {count} privát címek",
+                        "host_unresolved": "{count} megoldatlan domain | {count} megoldatlan domain",
+                        "not_found": "{count} végpont nem található | {count} végpontok nem találhatók",
+                        "not_https": "{count} URL HTTPS nélkül | {count} URL-ek HTTPS nélkül",
+                        "redirected": "{count} átirányított végpont | {count} átirányított végpontok",
+                        "server_error": "{count} szerver hiba | {count} szerver hibák",
+                        "unexpected_answer": "{count} váratlan válasz | {count} váratlan válaszok"
+                    },
+                    "reachable": "{count} elérhető végpont | {count} elérhető végpontok"
+                },
+                "description": "Tesztkérést küld a PayPal hívásainak URL-jére, akárcsak a PayPal. Ebből a szerverről fut, tehát a pass azt jelenti, hogy az URL itt válaszol, nem azt, hogy a PayPal átjut.",
+                "errors": {
+                    "certificate_invalid": {
+                        "description": "Az URL TLS-tanúsítványa nem érvényes, például önaláírt, lejárt vagy más tartományhoz kiadott. A PayPal csak érvényes tanúsítvánnyal rendelkező URL-eket hív.",
+                        "title": "A tanúsítvány nem fogadható el"
+                    },
+                    "connection_failed": {
+                        "description": "Az URL-hez való kapcsolat sikertelen vagy nem válaszolt 5 másodpercen belül, ami a PayPal korlátja volt, például azért, mert egy tűzfal leállítja azt. A szerverek gyakran nem tudják elérni a saját nyilvános URL-jét, így a PayPal továbbra is átjuthat.",
+                        "title": "A kapcsolat sikertelen"
+                    },
+                    "denied": {
+                        "description": "Az URL bejelentkezést kér, vagy blokkolja a kérést, például alaphitelesítéssel vagy tűzfalon keresztül. Engedélyezze a PayPal kéréseit erre az útvonalra.",
+                        "title": "A hozzáférés megtagadása"
+                    },
+                    "host_local": {
+                        "description": "A tartomány a kiszolgáló egy címére kerül feloldásra, például a 127.0.0.1-re. A PayPal nem tudja elérni, még akkor sem, ha a szerver tesztkérelme átkerül.",
+                        "title": "Nyilvánosan nem érhető el"
+                    },
+                    "host_private": {
+                        "description": "A domain egy magánhálózat címére kerül, amelyet a PayPal nem tud elérni. Egyes kiszolgálók szándékosan oldják meg saját domainüket a privát címükre (osztott DNS). Az internet ezután egy másik címet lát, és ez nem jelent problémát. Az URL-t nem tesztelték.",
+                        "title": "Meghatározza magáncímre"
+                    },
+                    "host_unresolved": {
+                        "description": "A DNS-nek nincs címe a domain számára, így a PayPal nem tudja elérni. Ellenőrizze a domain DNS-rekordjait.",
+                        "title": "A domain nem oldódik meg"
+                    },
+                    "not_found": {
+                        "description": "Az URL nem éri el a PayPal kiterjesztést, például azért, mert az átírási szabályok blokkolják az elérési utat.",
+                        "title": "Nem található"
+                    },
+                    "not_https": {
+                        "description": "Az URL nem https://betűvel kezdődik, és a PayPal csak HTTPS URL-eket hív. Használjon HTTPS URL-címet a bolthoz.",
+                        "title": "Nem HTTPS URL"
+                    },
+                    "redirected": {
+                        "description": "Az URL átirányítja, és a PayPal nem követi az átirányításokat. Gyakori okok az átirányítás egy másik tartományra vagy a karbantartási oldalra.",
+                        "title": "Átirányított"
+                    },
+                    "server_error": {
+                        "description": "A bolt szerverhibával válaszolt. A napló tartalmazza a részleteket.",
+                        "title": "Szerver hiba"
+                    },
+                    "unexpected_answer": {
+                        "description": "A PayPal-bővítményen kívül valami más választ adott, például azért, mert a domain nincs hozzárendelve ehhez az értékesítési csatornához.",
+                        "title": "Váratlan válasz"
+                    }
+                },
+                "failed": "Az elérhetőséget nem lehetett tesztelni",
+                "labelAddresses": "címek",
+                "labelDetail": "Részletek",
+                "labelLocation": "Átirányítások",
+                "labelStatusCode": "Állapotkód",
+                "noAddresses": "Egyik sem található",
+                "reachable": {
+                    "title": "Elérve"
+                },
+                "summary": {
+                    "action": {
+                        "error": "Konfiguráljon egy nyilvánosan elérhető HTTPS-tartományt, és ellenőrizze a DNS-t.",
+                        "warning": "Ellenőrizze, hogy a PayPal elérheti az URL-eket az internetről, nem csak erről a szerverről."
+                    },
+                    "actionLabel": "Ajánlott művelet:",
+                    "callback": {
+                        "description": "A szállítási költségek frissítése sikertelen lehet, ha a PayPal nem tudja elérni a visszahívási URL-t.",
+                        "error": "A visszahívási URL nem nyilvánosan elérhető | Visszahívási URL-ek nem elérhetők nyilvánosan",
+                        "passed": "Visszahívási URL-válaszok | Visszahívási URL-ek válaszolnak",
+                        "warning": "Előfordulhat, hogy a visszahívási URL nem nyilvánosan elérhető | Előfordulhat, hogy a visszahívási URL-ek nem érhetők el nyilvánosan"
+                    },
+                    "webhook": {
+                        "description": "Előfordulhat, hogy a fizetési frissítések nem érkeznek meg, ha a PayPal nem tudja elérni a webhook URL-jét.",
+                        "error": "A Webhook URL-je nem nyilvánosan elérhető | A Webhook URL-ek nem nyilvánosan elérhetőek",
+                        "passed": "Webhook URL válaszok | Webhook URL-ek válaszolnak",
+                        "warning": "Előfordulhat, hogy a Webhook URL-je nem nyilvánosan elérhető | Előfordulhat, hogy a Webhook URL-ek nem elérhetőek nyilvánosan"
+                    }
+                },
+                "title": "Elérhetőség",
+                "viewResults": "{count} végpont eredmény megtekintése | {count} végpont-eredmények megtekintése"
+            },
+            "sectionActivity": "Konfiguráció és tevékenység",
+            "status": {
+                "error": "Hiba",
+                "info": "Információ",
+                "not-observed": "Nem figyelték meg",
+                "passed": "Átfogadott",
+                "warning": "figyelmeztetés"
+            },
+            "storefrontTab": "Üzleti bemutató lap",
+            "twig": {
+                "areas": {
+                    "documents": {
+                        "noOverrides": "Egyetlen sablon sem akadályozza meg a PayPal adatainak megjelenítését a dokumentumokon.",
+                        "notApplicable": "Nincs ellenőrizve ezen értékesítési csatornán.",
+                        "title": "Dokumentumok"
+                    },
+                    "storefront": {
+                        "noOverrides": "Egyetlen sablon sem akadályozza meg, hogy a PayPal elemei megjelenjenek a boltban.",
+                        "notApplicable": "Nincs bejelölve, mivel ennek az értékesítési csatornának nincs kirakata.",
+                        "title": "Áruház"
+                    }
+                },
+                "buttonCheck": "Ellenőrizze újra",
+                "failed": "A sablonok nem ellenőrizhetők: {message}",
+                "features": {
+                    "card_fields": "Kártyás fizetési mezők",
+                    "checkout_buttons": "Fizetési gombok a pénztárban",
+                    "express_checkout_button": "Expressz fizetés gomb",
+                    "express_checkout_parameter": "Expressz fizetés a pénztárban bekövetkezett változás után",
+                    "funding_eligibility": "Fizetési módok elérhetőségének ellenőrzése",
+                    "pay_later_banner": "„Fizessen később” banner",
+                    "pui_bank_details": "Fizetés a számla banki adatai alapján",
+                    "pui_disclaimer": "Fizetés számla alapján jogi értesítés",
+                    "pui_fields": "Fizetés számlára számított ügyfélmezők",
+                    "pui_instructions": "Fizetés számla alapján fizetési utasítások",
+                    "pui_payment_method": "Fizetés számla alapján fizetési mód",
+                    "sdk_configuration": "PayPal szkript konfigurálása",
+                    "vault": "Mentett fizetési módok",
+                    "wallet_scripts": "Apple Pay és Google Pay szkriptek"
+                },
+                "labelContainedBlocks": "PayPal-blokkot tartalmaz | PayPal-blokkokat tartalmaz",
+                "labelOverriddenBlock": "Felülírt blokk",
+                "labelPayPalBlocks": "PayPal blokkok | PayPal blokkok",
+                "labelTemplate": "Sablon",
+                "selectSalesChannel": "Válasszon ki egy értékesítési csatornát a sablonok ellenőrzéséhez.",
+                "subtitle": "Ellenőrzi, hogy a témák, bővítmények és alkalmazások sablonjai megakadályozják-e a PayPal elemeinek megjelenítését ezen az értékesítési csatornán.",
+                "title": "Sablon felülírások",
+                "types": {
+                    "conditional_block": {
+                        "description": "Ez a sablon felülírja a PayPal-blokk körüli blokkot, és a PayPal-blokkot csak egy if vagy for belsejében tartja, így előfordulhat, hogy a PayPal elemek nem jelennek meg.",
+                        "title": "Lehetséges felülírás a {namespace} -ban"
+                    },
+                    "conditional_parent": {
+                        "description": "Ez a sablon felülírja a PayPal-blokkot vagy egy körüli blokkot, és csak if vagy for belsejében hívja a szülő () -t, így előfordulhat, hogy a PayPal elemek nem jelennek meg.",
+                        "title": "Lehetséges felülírás a {namespace} -ban"
+                    },
+                    "dynamic_extends": {
+                        "description": "Ez a sablon kiterjeszti a változóban elnevezett sablont, így az ellenőrzés nem tudja megmondani, hogy megjelenik-e a PayPal elemei.",
+                        "title": "Nem lehet ellenőrizni a {namespace} sablont"
+                    },
+                    "missing_parent": {
+                        "description": "Ez a sablon felülírja a PayPal-blokkot vagy egy körüli blokkot anélkül, hogy a parent () hívná fel, így a PayPal-elemek nem jelennek meg.",
+                        "title": "{namespace} helyettesíti a PayPal elemeket"
+                    },
+                    "plugin_template_skipped": {
+                        "description": "Ez a sablon sw_extensions helyett kiterjesztéseket használ, így kihagyja a PayPal sablont.",
+                        "title": "{namespace} kihagyja a PayPal sablont"
+                    },
+                    "template_replaced": {
+                        "description": "Ez a sablon nem bővíti az általa felülírt sablont, ezért teljesen helyettesíti azt, beleértve a PayPal elemeket is.",
+                        "title": "{namespace} helyettesíti a PayPal sablont"
+                    },
+                    "unreadable": {
+                        "description": "A sablont nem lehetett elemezni, például azért, mert kiterjeszti a nem létező sablont. Ez nem feltétlenül befolyásolja a bemutatottakat.",
+                        "title": "Nem tudok elolvasni a {namespace} sablonját"
+                    }
+                }
+            },
+            "webhook": {
+                "buttonCheck": "Ellenőrizze újra",
+                "buttonTest": "Teszt webhook küldése",
+                "disabled": {
+                    "summary": "A fizetési változások csak az óránkénti állapotszinkronizálással érkeznek meg. Kapcsolja ki egy élő bolt {advancedTab} oldalán.",
+                    "title": "A helyi fejlesztési környezet bekapcsolódik"
+                },
+                "failed": "A webhook-ot nem sikerült ellenőrizni: {message}",
+                "findings": {
+                    "last_webhook_failed": {
+                        "summary": "A bolt nem tudta feldolgozni a {date}webhook-ot. Az alábbi napló tartalmazza a részleteket.",
+                        "title": "Az utolsó webhook nem sikerült"
+                    },
+                    "missed_events": {
+                        "summary": "{count} esemény az utolsó webhook óta: {eventType} a {date}-on. A PayPal 3 napig próbálja újra. | {count} események az utolsó webhook óta, a legújabb {eventType} a {date}-on. A PayPal 3 napig próbálja újra.",
+                        "title": "A webhookok nem érkeztek"
+                    },
+                    "registration_app_url_missing": {
+                        "summary": "A webhook URL-je a shop URL-re (APP_URL) van beállítva, de az APP_URL környezeti változó üres vagy nincs gazdája.",
+                        "title": "A Webhook URL-t nem lehet felépíteni"
+                    },
+                    "registration_invalid": {
+                        "description": "Először küldjön egy tesztwebhookot, majd regisztrálja a megfelelő URL-t a {advancedTab} -ben.",
+                        "summary": "A PayPal máshol küldi a webhookokat, például egy színpadozási rendszerre vagy egy régi üzlet URL-jére.",
+                        "title": "Webhook egy másik URL-re regisztrált"
+                    },
+                    "registration_missing": {
+                        "summary": "A fizetési változások csak az óránkénti állapotszinkronizálással érkeznek meg. Regisztrálja a webhookot a {advancedTab} -ban.",
+                        "title": "Nincs regisztrált webhook"
+                    },
+                    "registration_outdated": {
+                        "description": "Az aktuális token regisztrálásához frissítse a webhookot a {advancedTab} -ban.",
+                        "summary": "A PayPalnak megfelelő URL-je van, de nem az aktuális token.",
+                        "title": "Webhook egy elavult tokennel regisztrált"
+                    },
+                    "unknown_transaction": {
+                        "summary": "Általában egy másik üzlet vagy egy színpadozó rendszer ugyanazokat a PayPal-hitelesítő adatokat használja. Adja meg minden rendszernek saját hitelesítő adatait.",
+                        "title": "Webhook ismeretlen fizetéshez"
+                    }
+                },
+                "labelExpectedUrl": "Várható URL",
+                "labelRegisteredUrl": "Regisztrált URL",
+                "lastWebhook": {
+                    "title": "Utoljára kapott webhook-ot: {date}"
+                },
+                "noWebhook": {
+                    "summary": "A PayPal küld egyet, ha a fizetés megváltozik. Az erre a verzióra való frissítés előtti webhokok nem kerülnek rögzítésre.",
+                    "title": "Még nem érkezett webhook-ot"
+                },
+                "registered": {
+                    "title": "Webhook regisztrált ebben az üzletben"
+                },
+                "selectSalesChannel": "Válasszon ki egy értékesítési csatornát a webhook-jának ellenőrzéséhez.",
+                "subtitle": "A PayPal tájékoztatja ezt a boltot a fizetési változásokról, például a befejezett rögzítésről vagy a visszatérítésről.",
+                "test": {
+                    "arrived": {
+                        "subtitle": "{url}, {seconds} s után",
+                        "title": "Megérkezett a teszt webhook"
+                    },
+                    "failed": "A PayPal nem tudott tesztwebhookot küldeni",
+                    "missing": {
+                        "description": "A PayPal tesztwebhookot küldött a regisztrált URL-re, de egy percen belül nem érkezett meg. A PayPal csak tesztwebhokokat küld a 443-as porton található HTTPS URL-ekre, és a bolt elutasítja a webhookokat egy elavult tokennel. Az alábbi elérhetőségi teszt megmutatja, hogy az URL válaszol-e.",
+                        "descriptionExpected": "A PayPal tesztwebhookot küldött a várt URL-re, de egy percen belül nem érkezett meg. A webhookok sem érkeznek oda. A PayPal csak webhookokat küld a 443-as porton található HTTPS URL-ekre.",
+                        "title": "A teszt webhook nem érkezett"
+                    },
+                    "waiting": "Várakozás a PayPal tesztwebhookjára…"
+                },
+                "title": "Webhorgok"
+            }
+        },
         "environment": {
             "info": "A PayPal webhookon keresztül küld a megrendelés állapotának frissítéseit a boltnak, és a kosár újraszámítását is kéri, amikor az ügyfelek módosítják a PayPal Express Checkout felhasználói felületét. Ha az üzlet nem nyilvánosan hozzáférhető (pl. ha fejlesztési/színpadozási környezetben van, vagy ha hitelesítést igényel), akkor ezt a példányt „helyi környezetként” jelölheti meg a csatlakozási hibák elkerülése érdekében.\nKérjük, vegye figyelembe, hogy a mentéskor minden webhook-hallgató törlésre kerül.",
             "title": "környezetvédelem"
@@ -752,6 +1067,19 @@
             "previewSdkError": "Nem sikerült inicializálni a PayPal SDK-t. Kérjük, ellenőrizze ügyfélazonosítóját.",
             "subtitle": "A bannerek növelik a konverziós arányt az üzletben, és nem jelentenek pénzügyi kockázatot Önnek, mint kereskedőnek. Javasoljuk, hogy aktiválják őket.",
             "title": "„Fizessen később” banner"
+        },
+        "logs": {
+            "info": "Tárolja a PayPal naplóbejegyzéseket a kiválasztott szintről a bolt adatbázisában. Megtekintheti őket a {diagnostics} lapon. Kapcsolja ki, ha máshol gyűjti naplóit, például a Datadog vagy a Loki-ban.",
+            "level": {
+                "critical": "Kritikus",
+                "debug": "Hibakeresés",
+                "error": "Hiba",
+                "info": "Információ",
+                "notice": "Értesítés",
+                "off": "Kikapcsolva",
+                "warning": "figyelmeztetés"
+            },
+            "title": "Naplók"
         },
         "module": {
             "description": "PayPal-beállítások",
@@ -808,6 +1136,7 @@
         },
         "tabs": {
             "advanced": "Haladó",
+            "diagnostics": "Diagnosztika",
             "general": "Általános",
             "storefront": "Storefront bemutató"
         },
@@ -819,21 +1148,26 @@
         },
         "webhook": {
             "buttonRefresh": "Webhook frissítése",
-            "fetchFailed": "Nem sikerült letölteni a webhook állapotát",
             "honey": {
                 "info": "A webhookot regisztrációhoz használják. Az értékesítési csatorna aktiválásához és használatához szükséges összes adatot továbbítja."
             },
             "info": "A webhook egy tranzakció állapotának aszinkron frissítésére szolgál. A helytelenül regisztrált webhookok, például egy másik vagy nem nyilvánosan elérhető szerveren, megerősítetlen tranzakciókat eredményezhetnek, függetlenül attól, hogy a tranzakciót a PayPal feldolgozta-e.",
-            "refreshFailed": "Nem sikerült frissíteni",
+            "labelUrlSource": "Webhook URL-címe",
             "status": {
                 "disabled": "Fogyatékos",
                 "invalid": "Regisztrált, de lehetséges domain eltérések",
+                "loading": "Betöltés...",
                 "missing": "Nem regisztrált",
                 "unknown": "Betöltés...",
                 "valid": "Regisztrált"
             },
             "title": "Webhorog",
-            "tooltipDisabled": "A Webhook nem frissíthető, mivel a „Helyi fejlesztési környezet” aktív"
+            "tooltipDisabled": "A Webhook nem frissíthető, mivel a „Helyi fejlesztési környezet” aktív",
+            "urlSource": {
+                "administration": "Adminisztráció URL-je: {host}",
+                "app_url": "Üzlet URL-je (APP_URL): {host}",
+                "app_url_missing": "Üzlet URL-je (APP_URL): nincs beállítva"
+            }
         }
     },
     "swag-paypal-settings-locale-select": {
