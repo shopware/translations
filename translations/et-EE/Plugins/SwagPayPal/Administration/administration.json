@@ -634,6 +634,7 @@
             "installmentBannerFooterEnabled": "Kui see suvand on aktiivne, kuvatakse jaluses bänner „Maksa hiljem”.",
             "installmentBannerLoginPageEnabled": "Kui see valik on aktiivne, kuvatakse sisselogimise ja registreerimise lehel bänner „Maksa hiljem”.",
             "installmentBannerOffCanvasCartEnabled": "Kui see valik on aktiivne, kuvatakse lõuendivälisel ostukorvil bänner „Maksa hiljem”.",
+            "logLevel": "Kehtib kõigile müügikanalitele. Debug salvestab ka kõik taotlused PayPalile; määrake see ainult probleemi analüüsimisel.",
             "merchantPayerId": "Teie PayPali kontole määratud PayPali kaupmehe ID (vt äriteave PayPali konto sätetes).",
             "merchantPayerIdSandbox": "Teie PayPali liivakasti kontole määratud PayPali kaupmehe ID (vt äriteave PayPali konto sätetes).",
             "orderNumberPrefix": "See tekst asetatakse enne algset tellimuse numbrit (nt MyShop_SW20001). See aitab tuvastada kaupluse, kus makse tehti. Selle leiate arve ID-na oma PayPali juhtpaneelilt.",
@@ -644,7 +645,8 @@
             "spbAlternativePaymentMethodsEnabled": "Alternatiivsed makseviisid on krediit- ja deebetkaardid ja palju muud.",
             "spbAppSwitchEnabled": "Võimaldab sobivatel mobiilsetel PayPali väljamaksetel jätkata PayPali rakenduses ja naasta kauplusele. Nõuab ostja seadme ja brauseri jaoks PayPali App Switchi tuge.",
             "spbButtonLanguageIso": "Kui see pole määratud, kasutatakse müügikanali keelt.",
-            "submitCart": "Kui see valik on aktiivne, saadetakse ostukorvi andmed PayPalile kassas."
+            "submitCart": "Kui see valik on aktiivne, saadetakse ostukorvi andmed PayPalile kassas.",
+            "webhookUrlSource": "Kehtib kõigile müügikanalitele. PayPal saadab veebisündmused sellele hostile. Muudatuse salvestamine värskendab registreeritud veebikonke."
         },
         "hintText": {
             "landingPage": {
@@ -686,6 +688,7 @@
             "intent": "Maksete omandamine",
             "isLocalEnvironment": "Kohaliku arengu keskkond",
             "landingPage": "PayPali sihtleht",
+            "logLevel": "Logi tase",
             "merchantPayerId": "PayPali kaupmehe ID",
             "merchantPayerIdSandbox": "Liivakasti PayPali kaupmehe ID",
             "orderNumberPrefix": "Tellimuse numbri eesliide",
@@ -729,6 +732,318 @@
             "title": "Maksa hiljem piiriülene sõnumid",
             "warning": "Selle funktsiooni lubamiseks oma konto jaoks võtke ühendust oma PayPali esindajaga."
         },
+        "diagnostics": {
+            "advancedTab": "Täpsem vahekaart",
+            "expressCallback": {
+                "buttonCheck": "Kontrollige uuesti",
+                "failed": "Tagasihelistamist ei õnnestunud kontrollida: {message}",
+                "findings": {
+                    "sandbox": {
+                        "summary": "PayPali liivakast on tagasihelistustega ebausaldusväärne. Kui Express Checkout ebaõnnestub, proovige reaalajas mandaate.",
+                        "title": "Liivakast on aktiivne"
+                    },
+                    "untrusted_proxy": {
+                        "description": "See taotlus tuli HTTPS-puhverserveri kaudu, mida Shopware ei usalda, ja PayPal ei järgi ümbersuunamist HTTPS-ile. Kui kaupluus töötab sama puhverserveri taga, lisage see TRUSTED_PROXIES.",
+                        "summary": "Tagasihelistamise URL-id algavad tähega http://, nii et PayPali kõned lõpevad ümbersuunamisega HTTPS-ile.",
+                        "title": "HTTPS-puhverserverit ei usaldata"
+                    }
+                },
+                "lastCallback": {
+                    "buttonShowInLog": "Näita logis",
+                    "subtitle": "Aadressil {origin}. Kui pood ei suutnud sellele vastata, näitab logi, miks.",
+                    "title": "Viimane tagasihelistamine saadud: {date}"
+                },
+                "noCallback": {
+                    "description": "Proovimiseks alustage oma kaupluses kiirkassa, muutke PayPali dialoogis saatmisviisi ja kontrollige uuesti. Enne selle versiooni värskendamist tehtud tagasihelistusi ei salvestata.",
+                    "summary": "PayPal helistab ainult siis, kui ostja muudab oma dialoogis saatmisviisi.",
+                    "title": "Tagasihelistamist veel ei saadud"
+                },
+                "selectSalesChannel": "Tagasihelistamise kontrollimiseks valige müügikanal.",
+                "status": {
+                    "disabled": {
+                        "summary": "Ostjad ei saa PayPali saatmisviisi muuta, nii et PayPal ei helista seda poodi. Saate selle sisse lülitada jaotises {storefrontTab}.",
+                        "title": "„Saatmisviisi valik PayPali dialoogis” on välja lülitatud"
+                    },
+                    "inactive": {
+                        "summary": "Müügikanal on passiivne või PayPal pole selles aktiivne, nii et PayPal ei helista seda.",
+                        "title": "Express Checkout pole aktiivne"
+                    },
+                    "local_environment": {
+                        "summary": "PayPal ei kutsu seda poodi. Lülitage see reaalajas kaupluses {advancedTab} välja.",
+                        "title": "Kohalik arengukeskkond on sisse lülitatud"
+                    }
+                },
+                "subtitle": "PayPal helistab sellesse poodi saatmiskulude värskendamiseks, kui ostja muudab PayPali dialoogis saatmisviisi.",
+                "title": "Express Checkout tagasihelistamine"
+            },
+            "log": {
+                "columnCode": "Kood",
+                "columnLevel": "Tase",
+                "columnMessage": "Sõnum",
+                "columnTime": "Aeg",
+                "detail": {
+                    "close": "Sulge",
+                    "context": "Kontekst",
+                    "extra": "Lisa",
+                    "title": "Logi sisestamine"
+                },
+                "empty": "Logikirjeid pole veel.",
+                "emptyDisabledByEnvironment": "Logi on serveris välja lülitatud, nii et logikirjeid ei salvestata.",
+                "emptyFiltered": "Ükski logikirje ei vasta teie otsingule ega filtritele.",
+                "emptyOff": "Logi tase on välja lülitatud, nii et logikirjeid ei salvestata.",
+                "errorMessage": "Logi ei õnnestunud laadida: {message}",
+                "filter": {
+                    "level": "Tase"
+                },
+                "reload": "Laadige uuesti",
+                "searchPlaceholder": "Otsingu sõnum, kood, kontekst ja lisad",
+                "subtitle": "Logi tase: {level}. Saate seda muuta vahekaardil {advanced}.",
+                "subtitleDisabledByEnvironment": "Logi on serveris välja lülitatud (PAYPAL_DB_LOGGER).",
+                "title": "Logi"
+            },
+            "reachability": {
+                "counts": {
+                    "errors": {
+                        "certificate_invalid": "{count} kehtetu sertifikaat | {count} kehtetud sertifikaadid",
+                        "connection_failed": "{count} ebaõnnestunud ühendus | {count} ebaõnnestunud ühendused",
+                        "denied": "{count} lõpppunkt, millel on keelatud juurdepääs | {count} lõpppunktid keelatud juurdepääsuga",
+                        "host_local": "{count} lõpppunkt pole avalikult kättesaadav | {count} lõpppunktid pole avalikult kättesaadavad",
+                        "host_private": "{count} privaatne aadress | {count} privaatsed aadressid",
+                        "host_unresolved": "{count} lahendamata domeen | {count} lahendamata domeenid",
+                        "not_found": "{count} lõpppunkti ei leitud | {count} tulemusnäitajaid ei leitud",
+                        "not_https": "{count} URL ilma HTTPS-ita | {count} URL-id ilma HTTPS-ita",
+                        "redirected": "{count} ümbersuunatud lõpppunkt | {count} ümbersuunatud lõpppunktid",
+                        "server_error": "{count} serveri viga | {count} serveri vead",
+                        "unexpected_answer": "{count} ootamatu vastus | {count} ootamatud vastused"
+                    },
+                    "reachable": "{count} ligipääsetav lõpppunkt | {count} kättesaadavad lõpppunktid"
+                },
+                "description": "Saadab testpäringu URL-idele PayPali kõned, nagu PayPal teeb. See töötab sellest serverist, nii et pass tähendab, et URL vastab siin, mitte seda, et PayPal pääseb läbi.",
+                "errors": {
+                    "certificate_invalid": {
+                        "description": "URL-i TLS-sertifikaat ei kehti, näiteks ise allkirjastatud, aegunud või väljastatud mõne muu domeeni jaoks. PayPal helistab ainult kehtiva sertifikaadiga URL-idele.",
+                        "title": "Tunnistust ei aktsepteerita"
+                    },
+                    "connection_failed": {
+                        "description": "Ühendus URL-iga ebaõnnestus või ei vastanud 5 sekundi jooksul, PayPali piirmäär, näiteks seetõttu, et tulemüür selle loobub. Serverid ei pääse sageli oma avalikule URL-ile, nii et PayPal võib ikkagi läbi pääseda.",
+                        "title": "Ühendus ebaõnnestus"
+                    },
+                    "denied": {
+                        "description": "URL küsib sisselogimist või blokeerib päringu, näiteks põhiauthi või tulemüüri kaudu. Luba PayPali taotlusi sellele teele.",
+                        "title": "Juurdepääs keelatud"
+                    },
+                    "host_local": {
+                        "description": "Domeen lahendatakse selle serveri enda aadressile, näiteks 127.0.0.1. PayPal ei jõua selleni, isegi kui selle serveri testtaotlus läheb läbi.",
+                        "title": "Ei ole avalikult kättesaadav"
+                    },
+                    "host_private": {
+                        "description": "Domeen lahendatakse privaatvõrgu aadressile, kuhu PayPal ei jõua. Mõned serverid lahendavad oma domeeni tahtlikult oma privaataadressile (jagatud DNS). Internet näeb siis teist aadressi, ja see pole probleem. URL-i ei testita.",
+                        "title": "Lahendab isiklikule aadressile"
+                    },
+                    "host_unresolved": {
+                        "description": "DNS-il pole domeeni aadressi, nii et PayPal ei jõua sellesse. Kontrollige domeeni DNS-kirjeid.",
+                        "title": "Domeen ei lahene"
+                    },
+                    "not_found": {
+                        "description": "URL ei jõua PayPali laiendusse, näiteks seetõttu, et ümberkirjutamisreeglid blokeerivad tee.",
+                        "title": "Ei leitud"
+                    },
+                    "not_https": {
+                        "description": "URL ei alga tähega https://ja PayPal helistab ainult HTTPS-URL-id. Kasutage poe jaoks HTTPS-URL-i.",
+                        "title": "Mitte HTTPS-URL"
+                    },
+                    "redirected": {
+                        "description": "URL suunab ümber ja PayPal ei järgi ümbersuunamisi. Levinumad põhjused on ümbersuunamine teisele domeenile või hoolduslehele.",
+                        "title": "Ümbersuunatud"
+                    },
+                    "server_error": {
+                        "description": "Kauplus vastas serveri veaga. Logil on üksikasjad.",
+                        "title": "Serveri viga"
+                    },
+                    "unexpected_answer": {
+                        "description": "Midagi muud peale PayPali laienduse vastas, näiteks seetõttu, et domeen pole sellele müügikanalile määratud.",
+                        "title": "Ootamatu vastus"
+                    }
+                },
+                "failed": "Kättesaadavust ei saanud testida",
+                "labelAddresses": "Aadressid",
+                "labelDetail": "Üksikasjad",
+                "labelLocation": "Suunab ümber aadressile",
+                "labelStatusCode": "Staatuskood",
+                "noAddresses": "Ühtegi ei leitud",
+                "reachable": {
+                    "title": "Jõudetud"
+                },
+                "summary": {
+                    "action": {
+                        "error": "Konfigureerige avalikult juurdepääsetav HTTPS-domeen ja kontrollige DNS-i.",
+                        "warning": "Kontrollige, kas PayPal pääseb URL-idesse Internetist, mitte ainult sellest serverist."
+                    },
+                    "actionLabel": "Soovitatav tegevus:",
+                    "callback": {
+                        "description": "Saatmiskulude värskendused võivad ebaõnnestuda, kui PayPal ei jõua tagasihelistamise URL-ile.",
+                        "error": "Tagasihelistamise URL pole avalikult kättesaadav | Tagasihelistamise URL-id pole avalikult kättesaadavad",
+                        "passed": "Tagasihelistamise URL-i vastused | Tagasihelistamise URL-ide vastused",
+                        "warning": "Tagasihelistamise URL ei pruugi olla avalikult kättesaadav | Tagasihelistamise URL-id ei pruugi olla avalikult kättesaadavad"
+                    },
+                    "webhook": {
+                        "description": "Maksevärskendused ei pruugi jõuda, kui PayPal ei jõua veebiku URL-i.",
+                        "error": "Webhooki URL pole avalikult kättesaadav | Webhooki URL-id pole avalikult kättesaadavad",
+                        "passed": "Webhooki URL-i vastused | Webhooki URL-id vastavad",
+                        "warning": "Webhooki URL ei pruugi olla avalikult kättesaadav | Webhooki URL-id ei pruugi olla avalikult kättesaadavad"
+                    }
+                },
+                "title": "Ligipääsetavus",
+                "viewResults": "Vaata lõpp-punkti tulemust {count} | Vaata {count} lõpp-punkti tulemusi"
+            },
+            "sectionActivity": "Konfiguratsioon ja tegevus",
+            "status": {
+                "error": "Viga",
+                "info": "Info",
+                "not-observed": "Ei täheldatud",
+                "passed": "Läbinud",
+                "warning": "Hoiatus"
+            },
+            "storefrontTab": "Kaupluse esitluse vahekaart",
+            "twig": {
+                "areas": {
+                    "documents": {
+                        "noOverrides": "Ükski mall ei takista PayPali üksikasju dokumentidel kuvamast.",
+                        "notApplicable": "Seda müügikanalit pole kontrollitud.",
+                        "title": "Dokumendid"
+                    },
+                    "storefront": {
+                        "noOverrides": "Ükski mall ei takista PayPali elemente kaupluses kuvamast.",
+                        "notApplicable": "Pole kontrollitud, kuna sellel müügikanalil pole kauplust.",
+                        "title": "Kaupluse esikoht"
+                    }
+                },
+                "buttonCheck": "Kontrollige uuesti",
+                "failed": "Mallid ei õnnestunud kontrollida: {message}",
+                "features": {
+                    "card_fields": "Kaardimakse väljad",
+                    "checkout_buttons": "Maksenupud kassas",
+                    "express_checkout_button": "Kiire kassa nupp",
+                    "express_checkout_parameter": "Ekspress Checkout pärast kassas tehtud muudatust",
+                    "funding_eligibility": "Makseviiside kättesaadavuse kontroll",
+                    "pay_later_banner": "Bänner „Maksa hiljem”",
+                    "pui_bank_details": "Makske arve pangaandmete alusel",
+                    "pui_disclaimer": "Arve alusel maksmise juriidiline teade",
+                    "pui_fields": "Maksa arve kliendiväljade alusel",
+                    "pui_instructions": "Maksa arve alusel maksejuhised",
+                    "pui_payment_method": "Maksmise arvel makseviis",
+                    "sdk_configuration": "PayPali skripti konfiguratsioon",
+                    "vault": "Salvestatud makseviisid",
+                    "wallet_scripts": "Apple Pay ja Google Pay skriptid"
+                },
+                "labelContainedBlocks": "Sisaldab PayPali plokki | Sisaldab PayPali plokke",
+                "labelOverriddenBlock": "Tühistatud plokk",
+                "labelPayPalBlocks": "PayPali plokk | PayPali plokid",
+                "labelTemplate": "Malli",
+                "selectSalesChannel": "Valige müügikanal selle mallide kontrollimiseks.",
+                "subtitle": "Kontrollib, kas teemade, laienduste ja rakenduste mallid takistavad PayPali elemente selles müügikanalis kuvamast.",
+                "title": "Malli tühistamine",
+                "types": {
+                    "conditional_block": {
+                        "description": "See mall tühistab PayPali ploki ümber oleva ploki ja hoiab PayPali plokki ainult if või for sees, nii et PayPali elemente ei pruugi kuvada.",
+                        "title": "Võimalik tühistamine rakenduses {namespace}"
+                    },
+                    "conditional_parent": {
+                        "description": "See mall tühistab PayPali ploki või selle ümber oleva ploki ja helistab vanemale () ainult if või for sees, nii et PayPali elemente ei pruugi kuvada.",
+                        "title": "Võimalik tühistamine rakenduses {namespace}"
+                    },
+                    "dynamic_extends": {
+                        "description": "See mall laiendab muutujana nimetatud malli, nii et tšekk ei saa öelda, kas PayPali elemente kuvatakse.",
+                        "title": "{namespace} malli ei saa kontrollida"
+                    },
+                    "missing_parent": {
+                        "description": "See mall tühistab PayPali ploki või selle ümber oleva ploki ilma vanemale () helistamata, nii et PayPali elemente ei kuvata.",
+                        "title": "{namespace} asendab PayPali elemente"
+                    },
+                    "plugin_template_skipped": {
+                        "description": "See mall kasutab sw_extensions asemel laiendusi, nii et see jätab PayPali malli vahele.",
+                        "title": "{namespace} jätab PayPali malli vahele"
+                    },
+                    "template_replaced": {
+                        "description": "See mall ei laienda selle tühistatavat malli, seega asendab see selle täielikult, sealhulgas PayPali elemendid.",
+                        "title": "{namespace} asendab PayPali malli"
+                    },
+                    "unreadable": {
+                        "description": "Malli ei saanud analüüsida, näiteks seetõttu, et see laiendab malli, mida pole olemas. See ei mõjuta tingimata näidatut.",
+                        "title": "Ei saa lugeda {namespace} malli"
+                    }
+                }
+            },
+            "webhook": {
+                "buttonCheck": "Kontrollige uuesti",
+                "buttonTest": "Saada test veebihaak",
+                "disabled": {
+                    "summary": "Maksemuudatused saabuvad ainult tunnise oleku sünkroonimisega. Lülitage see reaalajas kaupluses {advancedTab} välja.",
+                    "title": "Kohalik arengukeskkond on sisse lülitatud"
+                },
+                "failed": "Veebikonki ei õnnestunud kontrollida: {message}",
+                "findings": {
+                    "last_webhook_failed": {
+                        "summary": "Pood ei suutnud veebikonki töödelda saidilt {date}. Allpool olevas logis on üksikasjad.",
+                        "title": "Viimane veebihaak ebaõnnestus"
+                    },
+                    "missed_events": {
+                        "summary": "{count} sündmus alates viimasest veebikust: {eventType} saidil {date}. PayPal proovib uuesti 3 päeva. | {count} sündmused alates viimasest veebikust, uusim {eventType} saidil {date}. PayPal proovib uuesti 3 päeva.",
+                        "title": "Veebikonksud ei kohale jõudnud"
+                    },
+                    "registration_app_url_missing": {
+                        "summary": "Veebihooki URL on seatud poe URL-ile (APP_URL), kuid keskkonnamuutuja APP_URL on tühi või sellel pole hostit.",
+                        "title": "Webhooki URL-i ei saa luua"
+                    },
+                    "registration_invalid": {
+                        "description": "Saatke kõigepealt testveebikonk, seejärel registreerige õige URL lehel {advancedTab}.",
+                        "summary": "PayPal saadab veebikonksud mujale, näiteks lavastussüsteemile või vanale poe URL-ile.",
+                        "title": "Webhook registreeriti teise URL-i jaoks"
+                    },
+                    "registration_missing": {
+                        "summary": "Maksemuudatused saabuvad ainult tunnise oleku sünkroonimisega. Registreerige veebihook jaotises {advancedTab}.",
+                        "title": "Veebihooki pole registreeritud"
+                    },
+                    "registration_outdated": {
+                        "description": "Praeguse märgi registreerimiseks värskendage veebikonki {advancedTab}.",
+                        "summary": "PayPalil on õige URL, kuid mitte praegune märk.",
+                        "title": "Webhook on registreeritud vananenud märgiga"
+                    },
+                    "unknown_transaction": {
+                        "summary": "Tavaliselt kasutab mõni teine pood või lavastussüsteem samu PayPali mandaate. Andke igale süsteemile oma volitused.",
+                        "title": "Webhook tundmatu makse eest"
+                    }
+                },
+                "labelExpectedUrl": "Eeldatav URL",
+                "labelRegisteredUrl": "Registreeritud URL",
+                "lastWebhook": {
+                    "title": "Viimati saadud veebihook: {date}"
+                },
+                "noWebhook": {
+                    "summary": "PayPal saadab selle, kui makse muutub. Veebikonke enne selle versiooni värskendamist ei salvestata.",
+                    "title": "Veebikonki pole veel saadud"
+                },
+                "registered": {
+                    "title": "Selle poe jaoks registreeritud Webhook"
+                },
+                "selectSalesChannel": "Selle veebikonku kontrollimiseks valige müügikanal.",
+                "subtitle": "PayPal räägib sellele poele maksemuudatustest, näiteks lõpetatud jäädvustest või tagasimaksetest.",
+                "test": {
+                    "arrived": {
+                        "subtitle": "{url}, pärast {seconds} s",
+                        "title": "Testi veebikonk saabus"
+                    },
+                    "failed": "PayPal ei suutnud testveebiku saata",
+                    "missing": {
+                        "description": "PayPal saatis registreeritud URL-ile testveebiku, kuid see ei jõudnud minutiga. PayPal saadab testveebikonksud ainult portis 443 asuvatele HTTPS-URL-idele ja pood lükkab tagasi vananenud märgiga veebikonksud. Allpool olev kättesaadavuse test näitab, kas URL vastab.",
+                        "descriptionExpected": "PayPal saatis eeldatavale URL-ile testveebiku, kuid see ei jõudnud minutiga. Ka veebikonksud sinna ei jõua. PayPal saadab veebikonkse ainult portis 443 asuvatele HTTPS-URL-idele.",
+                        "title": "Testveebiku ei kohale jõudnud"
+                    },
+                    "waiting": "Ootan PayPali testveebiku…"
+                },
+                "title": "Veebikonksud"
+            }
+        },
         "environment": {
             "info": "PayPal saadab veebikonksude kaudu poodi tellimuse oleku värskendusi ning nõuab ka ostukorvi ümberarvutamist, kui kliendid teevad muudatusi PayPal Express Checkout kasutajaliideses. Kui pood ei ole avalikult kättesaadav (nt kui see asub arendus-/lavastuskeskkonnas või kui see nõuab autentimist), võite ühenduse vigade vältimiseks märkida selle eksemplari kohalikuks keskkonnaks.\nPange tähele, et salvestamisel kustutatakse kõik veebihooki kuulajad.",
             "title": "Keskkond"
@@ -752,6 +1067,19 @@
             "previewSdkError": "PayPali SDK-d ei õnnestunud initsialiseerida. Palun kontrollige oma kliendi ID.",
             "subtitle": "Bännerid suurendavad teie poes konversioonimäära ega kujuta endast teile kui kaupmehele rahalist riski. Soovitatav on hoida neid aktiveeritud.",
             "title": "Bänner „Maksa hiljem”"
+        },
+        "logs": {
+            "info": "Salvestab selle poe andmebaasi valitud tasemelt üles PayPali logikirjed. Saate neid vaadata vahekaardil {diagnostics} . Lülitage see välja, kui kogute oma logisid mujale, nt Datadogis või Lokis.",
+            "level": {
+                "critical": "Kriitiline",
+                "debug": "Silumine",
+                "error": "Viga",
+                "info": "Info",
+                "notice": "Teade",
+                "off": "Välja",
+                "warning": "Hoiatus"
+            },
+            "title": "Logid"
         },
         "module": {
             "description": "PayPali seaded",
@@ -808,6 +1136,7 @@
         },
         "tabs": {
             "advanced": "Täiustatud",
+            "diagnostics": "Diagnostika",
             "general": "Üldine",
             "storefront": "Kaupluse esitlus"
         },
@@ -819,21 +1148,26 @@
         },
         "webhook": {
             "buttonRefresh": "Värskenda veebiku",
-            "fetchFailed": "Webhooki olekut ei õnnestunud alla laadida",
             "honey": {
                 "info": "Registreerimiseks kasutatakse veebikonki. See edastab kõik andmed, mis on vajalikud müügikanali aktiveerimiseks ja kasutamiseks."
             },
             "info": "Veebikonki kasutatakse tehingu oleku asünkroonseks värskendamiseks. Valesti registreeritud veebikud (nt teises või mitte avalikult kättesaadavas serveris) võivad põhjustada kinnitamata tehinguid, olenemata sellest, kas PayPal on tehingut töödelnud.",
-            "refreshFailed": "Webhooki värskendamine ebaõnnestus",
+            "labelUrlSource": "Veebihooki URL",
             "status": {
                 "disabled": "Puudega",
                 "invalid": "Registreeritud, kuid võimalik domeeni mittevastavus",
+                "loading": "Laadimine...",
                 "missing": "Ei ole registreeritud",
                 "unknown": "Laadimine...",
                 "valid": "Registreeritud"
             },
             "title": "Veebikonks",
-            "tooltipDisabled": "Webhooki ei saa värskendada, kuna „Kohalik arengukeskkond” on aktiivne"
+            "tooltipDisabled": "Webhooki ei saa värskendada, kuna „Kohalik arengukeskkond” on aktiivne",
+            "urlSource": {
+                "administration": "Haldamise URL: {host}",
+                "app_url": "Poe URL (APP_URL): {host}",
+                "app_url_missing": "Poe URL (APP_URL): pole määratud"
+            }
         }
     },
     "swag-paypal-settings-locale-select": {

@@ -634,6 +634,7 @@
             "installmentBannerFooterEnabled": "Ako je ova opcija aktivna, u podnožju će se prikazati baner „Plaćaj kasnije“.",
             "installmentBannerLoginPageEnabled": "Ako je ova opcija aktivna, baner „Plaćaj kasnije“ biće prikazan na stranici za prijavu i registraciju.",
             "installmentBannerOffCanvasCartEnabled": "Ako je ova opcija aktivna, baner „Plaćaj kasnije“ biće prikazan na korpi van platna.",
+            "logLevel": "Odnosi se na sve prodajne kanale. Debug takođe čuva svaki zahtev PaiPal-u; podesite ga samo dok analizirate problem.",
             "merchantPayerId": "PaiPal Merchant ID dodeljen vašem PaiPal nalogu (pogledajte Poslovne informacije u podešavanjima PaiPal naloga).",
             "merchantPayerIdSandbox": "PaiPal Merchant ID dodeljen vašem PaiPal sandbok nalogu (pogledajte Poslovne informacije u podešavanjima PaiPal naloga).",
             "orderNumberPrefix": "Ovaj tekst se postavlja pre originalnog broja porudžbine (npr. MyShop_SV20001). Ovo pomaže da se identifikuje prodavnica u kojoj je izvršena uplata. Možete ga pronaći kao ID fakture na svojoj PaiPal kontrolnoj tabli.",
@@ -644,7 +645,8 @@
             "spbAlternativePaymentMethodsEnabled": "Alternativni načini plaćanja su kredit- i debitne kartice i više.",
             "spbAppSwitchEnabled": "Omogućava prilagođene mobilne PaiPal odjave da se nastave u aplikaciji PaiPal i vrate se u prodavnicu. Zahteva podršku za PaiPal App Svitch za uređaj i pregledač kupca.",
             "spbButtonLanguageIso": "Ako nije podešen, jezik prodajnog kanala će se koristiti.",
-            "submitCart": "Ako je ova opcija aktivna, podaci korpa će biti dostavljeni PaiPal na kasi."
+            "submitCart": "Ako je ova opcija aktivna, podaci korpa će biti dostavljeni PaiPal na kasi.",
+            "webhookUrlSource": "Odnosi se na sve prodajne kanale. PaiPal šalje vebhook događaje ovom domaćinu. Čuvanje promene ažurira registrovane veb stranice."
         },
         "hintText": {
             "landingPage": {
@@ -686,6 +688,7 @@
             "intent": "Sticanje plaćanja",
             "isLocalEnvironment": "Lokalno razvojno okruženje",
             "landingPage": "PaiPal odredišnu stranicu",
+            "logLevel": "Nivo dnevnika",
             "merchantPayerId": "PaiPal Merchant ID",
             "merchantPayerIdSandbox": "Sandbok PaiPal Merchant ID",
             "orderNumberPrefix": "Prefiks rednog broja",
@@ -729,6 +732,318 @@
             "title": "Plaćanje kasnije prekogranične poruke",
             "warning": "Molimo kontaktirajte svog PaiPal predstavnika da biste omogućili ovu funkciju za svoj nalog."
         },
+        "diagnostics": {
+            "advancedTab": "Napredna kartica",
+            "expressCallback": {
+                "buttonCheck": "Proverite ponovo",
+                "failed": "Povratni poziv nije mogao da se proveri: {message}",
+                "findings": {
+                    "sandbox": {
+                        "summary": "PaiPal-ov sandbok je nepouzdan sa povratnim pozivima. Ako Ekpress Checkout ne uspe, isprobajte akreditive uživo.",
+                        "title": "Sandbok je aktivan"
+                    },
+                    "untrusted_proxy": {
+                        "description": "Ovaj zahtev je stigao preko HTTPS proksija kojem Shopvare ne veruje, a PaiPal ne prati preusmeravanje na HTTPS. Ako prodavnica radi iza istog proksija, dodajte ga u TRUSTED_PROKIES.",
+                        "summary": "URL-ovi za povratni poziv počinju sa http://, tako da se PaiPal-ovi pozivi završavaju preusmeravanjem na HTTPS.",
+                        "title": "HTTPS proksiju nije pouzdan"
+                    }
+                },
+                "lastCallback": {
+                    "buttonShowInLog": "Prikaži u dnevniku",
+                    "subtitle": "Na {origin}. Ako prodavnica nije mogla da odgovori, dnevnik pokazuje zašto.",
+                    "title": "Poslednji primljeni povratni poziv: {date}"
+                },
+                "noCallback": {
+                    "description": "Da biste ga isprobali, pokrenite ekspresnu prijavu u prodavnici, promenite način isporuke u PaiPal dijalogu, a zatim ponovo proverite. Povratni pozivi pre ažuriranja na ovu verziju se ne snimaju.",
+                    "summary": "PaiPal poziva samo kada kupac promeni način isporuke u svom dijalogu.",
+                    "title": "Još nije primljen povratni poziv"
+                },
+                "selectSalesChannel": "Izaberite prodajni kanal da biste proverili njegov povratni poziv.",
+                "status": {
+                    "disabled": {
+                        "summary": "Kupci ne mogu da promene način isporuke u PaiPal-u, tako da PaiPal ne zove ovu prodavnicu. Možete ga uključiti u {storefrontTab}.",
+                        "title": "„Izbor načina isporuke u PaiPal dijalogu“ je isključen"
+                    },
+                    "inactive": {
+                        "summary": "Prodajni kanal je neaktivan ili PaiPal nije aktivan u njemu, pa ga PaiPal ne zove.",
+                        "title": "Ekpress Checkout nije aktivan"
+                    },
+                    "local_environment": {
+                        "summary": "PaiPal ne zove ovu prodavnicu. Isključite ga u {advancedTab} prodavnice uživo.",
+                        "title": "Lokalno razvojno okruženje je uključeno"
+                    }
+                },
+                "subtitle": "PaiPal poziva ovu prodavnicu da ažurira troškove isporuke kada kupac promeni način isporuke u PaiPal dijalogu.",
+                "title": "Ekspresni povratni poziv za plaćanje"
+            },
+            "log": {
+                "columnCode": "Kod",
+                "columnLevel": "Nivo",
+                "columnMessage": "Poruka",
+                "columnTime": "Vreme",
+                "detail": {
+                    "close": "Zatvori",
+                    "context": "Kontekst",
+                    "extra": "Ekstra",
+                    "title": "Unos dnevnika"
+                },
+                "empty": "Još nema unosa dnevnika.",
+                "emptyDisabledByEnvironment": "Dnevnik je isključen na serveru, tako da se ne čuvaju unosi dnevnika.",
+                "emptyFiltered": "Nijedan unos dnevnika ne odgovara vašoj pretrazi ili filterima.",
+                "emptyOff": "Nivo dnevnika je isključen, tako da se ne čuvaju unosi dnevnika.",
+                "errorMessage": "Dnevnik nije mogao da se učita: {message}",
+                "filter": {
+                    "level": "Nivo"
+                },
+                "reload": "Ponovo učitaj",
+                "searchPlaceholder": "Pretražite poruku, kod, kontekst i dodatno",
+                "subtitle": "Nivo dnevnika: {level}. Možete ga promeniti na kartici {advanced}.",
+                "subtitleDisabledByEnvironment": "Dnevnik je isključen na serveru (PAIPAL_DB_LOGGER).",
+                "title": "Dnevnik"
+            },
+            "reachability": {
+                "counts": {
+                    "errors": {
+                        "certificate_invalid": "{count} nevažeći sertifikat | {count} nevažeći sertifikati",
+                        "connection_failed": "{count} neuspešna veza | {count} neuspele veze",
+                        "denied": "{count} krajnja tačka sa odbijenim pristupom | {count} krajnje tačke sa odbijenim pristupom",
+                        "host_local": "{count} krajnja tačka nije javno dostupna | {count} krajnje tačke nisu javno dostupne",
+                        "host_private": "{count} privatna adresa | {count} privatne adrese",
+                        "host_unresolved": "{count} nerešeni domen | {count} nerešeni domeni",
+                        "not_found": "{count} krajnja tačka nije pronađena | {count} krajnje tačke nisu pronađene",
+                        "not_https": "{count} URL bez HTTPS-a | {count} URL-ovi bez HTTPS-a",
+                        "redirected": "{count} preusmerene krajnje tačke | {count} preusmerene krajnje tačke",
+                        "server_error": "{count} greška servera | {count} greške servera",
+                        "unexpected_answer": "{count} neočekivani odgovor | {count} neočekivani odgovori"
+                    },
+                    "reachable": "{count} dostižna krajnja tačka | {count} dostupne krajnje tačke"
+                },
+                "description": "Šalje testni zahtev na URL adrese PaiPal poziva, kao što to čini PaiPal. Pokreće se sa ovog servera, tako da propusnica znači da URL ovde odgovara, a ne da PaiPal prolazi.",
+                "errors": {
+                    "certificate_invalid": {
+                        "description": "TLS sertifikat URL-a nije važeći, na primer, samopotpisan, istekao ili izdat za drugi domen. PaiPal poziva samo URL-ove sa važećim sertifikatom.",
+                        "title": "Sertifikat nije prihvaćen"
+                    },
+                    "connection_failed": {
+                        "description": "Veza sa URL-om nije uspela ili nije odgovorila u roku od 5 sekundi, ograničenje PaiPal-a, na primer zato što ga zaštitni zid ispušta. Serveri često ne mogu da dođu do sopstvenog javnog URL-a, pa PaiPal i dalje može da prođe.",
+                        "title": "Veza nije uspela"
+                    },
+                    "denied": {
+                        "description": "URL traži prijavu ili blokira zahtev, na primer putem osnovnog autorizacije ili zaštitnog zida. Dozvolite PaiPal-ove zahteve na ovaj put.",
+                        "title": "Pristup odbijen"
+                    },
+                    "host_local": {
+                        "description": "Domen se rešava na adresu samog servera, kao što je 127.0.0.1. PaiPal ne može da ga stigne, čak i ako prođe zahtev za testiranje sa ovog servera.",
+                        "title": "Nije dostupno javno"
+                    },
+                    "host_private": {
+                        "description": "Domen se rešava na adresu privatne mreže, do koje PaiPal ne može da dođe. Neki serveri namerno rešavaju sopstveni domen na svoju privatnu adresu (split DNS). Internet tada vidi drugu adresu, i to nije problem. URL nije testiran.",
+                        "title": "Rešava se na privatnu adresu"
+                    },
+                    "host_unresolved": {
+                        "description": "DNS nema adresu za domen, tako da PaiPal ne može da ga dođe. Proverite DNS zapise domena.",
+                        "title": "Domen se ne rešava"
+                    },
+                    "not_found": {
+                        "description": "URL ne stiže do PaiPal ekstenzije, na primer zato što pravila za prepisivanje blokiraju putanju.",
+                        "title": "Nije pronađeno"
+                    },
+                    "not_https": {
+                        "description": "URL ne počinje sa https://, a PaiPal poziva samo HTTPS URL-ove. Koristite HTTPS URL za prodavnicu.",
+                        "title": "Nije HTTPS URL"
+                    },
+                    "redirected": {
+                        "description": "URL preusmerava, a PaiPal ne prati preusmeravanja. Uobičajeni uzroci su preusmeravanje na drugi domen ili na stranicu za održavanje.",
+                        "title": "Preusmereno"
+                    },
+                    "server_error": {
+                        "description": "Prodavnica je odgovorila greškom servera. Dnevnik sadrži detalje.",
+                        "title": "Greška servera"
+                    },
+                    "unexpected_answer": {
+                        "description": "Odgovorilo je nešto drugo osim PaiPal ekstenzije, na primer zato što domen nije dodeljen ovom prodajnom kanalu.",
+                        "title": "Neočekivani odgovor"
+                    }
+                },
+                "failed": "Dostižnost se nije mogla testirati",
+                "labelAddresses": "Adrese",
+                "labelDetail": "Detalji",
+                "labelLocation": "Preusmerava na",
+                "labelStatusCode": "Statusni kod",
+                "noAddresses": "Niko nije pronađen",
+                "reachable": {
+                    "title": "Dostignut"
+                },
+                "summary": {
+                    "action": {
+                        "error": "Konfigurišite javno dostupni HTTPS domen i proverite DNS.",
+                        "warning": "Proverite da li PaiPal može doći do URL-ova sa interneta, a ne samo sa ovog servera."
+                    },
+                    "actionLabel": "Preporučena akcija:",
+                    "callback": {
+                        "description": "Ažuriranja troškova isporuke mogu propasti kada PaiPal ne može da dođe do URL povratnog poziva.",
+                        "error": "URL za povratni poziv nije javno dostupan | URL-ovi za povratni poziv nisu javno dostupni",
+                        "passed": "Odgovori na URL za povratni poziv | Odgovor na URL adrese za povratni poziv",
+                        "warning": "URL za povratni poziv možda nije javno dostupan | URL-ovi za povratni poziv možda nisu javno dostupni"
+                    },
+                    "webhook": {
+                        "description": "Ažuriranja plaćanja možda neće stići kada PaiPal ne može da dođe do URL-a vebhook.",
+                        "error": "Vebhook URL nije javno dostupan | Vebhook URL-ovi nisu javno dostupni",
+                        "passed": "Odgovori na URL adrese Vebhook | Odgovore na URL-ove Vebhook",
+                        "warning": "Vebhook URL možda nije javno dostupan | Vebhook URL-ovi možda nisu javno dostupni"
+                    }
+                },
+                "title": "Dostižnost",
+                "viewResults": "Pogledajte rezultat krajnje tačke {count} | Pogledajte {count} rezultate krajnje tačke"
+            },
+            "sectionActivity": "Konfiguracija i aktivnost",
+            "status": {
+                "error": "Greška",
+                "info": "Info",
+                "not-observed": "Nije posmatrano",
+                "passed": "Prošao",
+                "warning": "Upozorenje"
+            },
+            "storefrontTab": "Kartica prezentacije u prodavnici",
+            "twig": {
+                "areas": {
+                    "documents": {
+                        "noOverrides": "Nijedan obrazac ne sprečava da se detalji PaiPala prikazuju na dokumentima.",
+                        "notApplicable": "Nije provereno za ovaj prodajni kanal.",
+                        "title": "Dokumenti"
+                    },
+                    "storefront": {
+                        "noOverrides": "Nijedan obrazac ne sprečava da se PaiPal elementi prikazuju u prodavnici.",
+                        "notApplicable": "Nije provereno, jer ovaj prodajni kanal nema izlog.",
+                        "title": "Izložnica"
+                    }
+                },
+                "buttonCheck": "Proverite ponovo",
+                "failed": "Šabloni nisu mogli da se proveri: {message}",
+                "features": {
+                    "card_fields": "Polja za plaćanje karticom",
+                    "checkout_buttons": "Dugmad za plaćanje na blagajni",
+                    "express_checkout_button": "Dugme za ekspresno plaćanje",
+                    "express_checkout_parameter": "Ekspresno plaćanje nakon promene na blagajni",
+                    "funding_eligibility": "Provera dostupnosti načina plaćanja",
+                    "pay_later_banner": "Baner „Plaćaj kasnije“",
+                    "pui_bank_details": "Platite po fakturi bankovne podatke",
+                    "pui_disclaimer": "Pravno obaveštenje o plaćanju po fakturi",
+                    "pui_fields": "Plaćanje po fakturi polja kupca",
+                    "pui_instructions": "Uputstva za plaćanje po fakturi",
+                    "pui_payment_method": "Način plaćanja po fakturi",
+                    "sdk_configuration": "Konfiguracija PaiPal skripte",
+                    "vault": "Sačuvani načini plaćanja",
+                    "wallet_scripts": "Apple Pai i Google Pai skripte"
+                },
+                "labelContainedBlocks": "Sadrži PaiPal blok | Sadrži PaiPal blokove",
+                "labelOverriddenBlock": "Poništen blok",
+                "labelPayPalBlocks": "PaiPal blok | PaiPal blokovi",
+                "labelTemplate": "Šablon",
+                "selectSalesChannel": "Izaberite prodajni kanal da biste proverili njegove predloške.",
+                "subtitle": "Proverava da li šabloni tema, proširenja i aplikacija sprečavaju da se PaiPal elementi prikazuju na ovom prodajnom kanalu.",
+                "title": "Poništavanje šablona",
+                "types": {
+                    "conditional_block": {
+                        "description": "Ovaj šablon nadjačava blok oko PaiPal bloka i zadržava PaiPal blok samo unutar ako ili za, tako da se PaiPal elementi možda neće prikazati.",
+                        "title": "Moguće poništavanje u {namespace}"
+                    },
+                    "conditional_parent": {
+                        "description": "Ovaj šablon nadjačava PaiPal blok, ili blok oko jednog, i poziva parent () samo unutar if ili za, tako da se PaiPal elementi možda neće prikazati.",
+                        "title": "Moguće poništavanje u {namespace}"
+                    },
+                    "dynamic_extends": {
+                        "description": "Ovaj šablon proširuje šablon nazvan u promenljivoj, tako da ček ne može da utvrdi da li se prikazuju PaiPal elementi.",
+                        "title": "Ne mogu da proverim predložak {namespace}"
+                    },
+                    "missing_parent": {
+                        "description": "Ovaj šablon nadjačava PaiPal blok, ili blok oko jednog, bez pozivanja roditelja (), tako da se PaiPal elementi ne prikazuju.",
+                        "title": "{namespace} zamenjuje PaiPal elemente"
+                    },
+                    "plugin_template_skipped": {
+                        "description": "Ovaj šablon koristi proširenja umesto sv_extends, tako da preskače PaiPal šablon.",
+                        "title": "{namespace} preskoči PaiPal šablon"
+                    },
+                    "template_replaced": {
+                        "description": "Ovaj šablon ne proširuje šablon koji zamenjuje, pa ga potpuno zamenjuje, uključujući i PaiPal elemente.",
+                        "title": "{namespace} zamenjuje PaiPal šablon"
+                    },
+                    "unreadable": {
+                        "description": "Šablon se ne može raščlaniti, na primer zato što proširuje šablon koji ne postoji. Ovo ne mora nužno uticati na ono što je prikazano.",
+                        "title": "Ne mogu da pročitam predložak {namespace}"
+                    }
+                }
+            },
+            "webhook": {
+                "buttonCheck": "Proverite ponovo",
+                "buttonTest": "Pošaljite testni vebhook",
+                "disabled": {
+                    "summary": "Promene plaćanja stižu samo sa sinhronizacijom statusa po satu. Isključite ga u {advancedTab} prodavnice uživo.",
+                    "title": "Lokalno razvojno okruženje je uključeno"
+                },
+                "failed": "Veb kuka nije mogla da se proveri: {message}",
+                "findings": {
+                    "last_webhook_failed": {
+                        "summary": "Prodavnica nije mogla da obradi vebhook sa {date}. Dnevnik ispod sadrži detalje.",
+                        "title": "Poslednji vebhook nije uspeo"
+                    },
+                    "missed_events": {
+                        "summary": "{count} događaj od poslednjeg vebhook-a: {eventType} na {date}. PaiPal ponovo pokušava 3 dana. | {count} događaji od poslednjeg vebhook-a, najnoviji {eventType} na {date}. PaiPal ponovo pokušava 3 dana.",
+                        "title": "Vebhokovi nisu stigli"
+                    },
+                    "registration_app_url_missing": {
+                        "summary": "URL veb hook-a je postavljen na URL prodavnice (APP_URL), ali promenljiva okruženja APP_URL je prazna ili nema host.",
+                        "title": "Vebhook URL se ne može izgraditi"
+                    },
+                    "registration_invalid": {
+                        "description": "Prvo pošaljite testni vebhook, a zatim registrujte pravi URL u {advancedTab}.",
+                        "summary": "PaiPal šalje vebkuke negde drugde, na primer na sistem za postavljanje ili stari URL prodavnice.",
+                        "title": "Vebhook je registrovan za drugi URL"
+                    },
+                    "registration_missing": {
+                        "summary": "Promene plaćanja stižu samo sa sinhronizacijom statusa po satu. Registrujte vebhook u {advancedTab}.",
+                        "title": "Nije registrovan veb hook"
+                    },
+                    "registration_outdated": {
+                        "description": "Osvežite vebhook u {advancedTab} da biste registrovali trenutni token.",
+                        "summary": "PaiPal ima pravi URL, ali ne i trenutni token.",
+                        "title": "Vebhook registrovan sa zastarelim tokenom"
+                    },
+                    "unknown_transaction": {
+                        "summary": "Obično druga prodavnica ili sistem za postavljanje koristi iste PaiPal akreditive. Dajte svakom sistemu svoje akreditive.",
+                        "title": "Vebhook za nepoznato plaćanje"
+                    }
+                },
+                "labelExpectedUrl": "Očekivani URL",
+                "labelRegisteredUrl": "Registrovani URL",
+                "lastWebhook": {
+                    "title": "Poslednji primljeni vebhook: {date}"
+                },
+                "noWebhook": {
+                    "summary": "PaiPal šalje jedan kada se uplata promeni. Vebhokovi pre ažuriranja na ovu verziju nisu snimljeni.",
+                    "title": "Još nije primljena veb kuka"
+                },
+                "registered": {
+                    "title": "Vebhook registrovan za ovu prodavnicu"
+                },
+                "selectSalesChannel": "Izaberite prodajni kanal da biste proverili njegov veb priključak.",
+                "subtitle": "PaiPal govori ovoj prodavnici o promenama plaćanja, na primer završenim snimanjima ili povraćajima novca.",
+                "test": {
+                    "arrived": {
+                        "subtitle": "{url}, posle {seconds} s",
+                        "title": "Stigao je test vebhook"
+                    },
+                    "failed": "PaiPal nije mogao da pošalje testni vebhook",
+                    "missing": {
+                        "description": "PaiPal je poslao testni vebhook na registrovani URL, ali nije stigao u roku od jednog minuta. PaiPal šalje samo testne vebkuke na HTTPS URL-ove na portu 443, a prodavnica odbacuje vebhooke sa zastarelim tokenom. Test dostupnosti ispod pokazuje da li URL odgovara.",
+                        "descriptionExpected": "PaiPal je poslao testni vebhook na očekivani URL, ali nije stigao u roku od jednog minuta. Ni Vebhokovi tamo neće stići. PaiPal šalje samo veb kuke na HTTPS URL-ove na portu 443.",
+                        "title": "Test vebhook nije stigao"
+                    },
+                    "waiting": "Čekajući PaiPal-ov testni vebhook…"
+                },
+                "title": "Vebhokovi"
+            }
+        },
         "environment": {
             "info": "PaiPal će poslati ažuriranja statusa porudžbine prodavnici putem vebhook-a, a takođe će zatražiti preračunavanje korpe kada kupci izvrše promene u korisničkom interfejsu PaiPal Ekpress Checkout. Ako prodavnica nije javno dostupna (npr. ako se nalazi u okruženju za razvoj/postavljanje ili ako zahteva autentifikaciju), ovu instancu možete označiti kao „lokalno okruženje“ da biste sprečili greške u vezi.\nImajte na umu da će svaki slušalac vebhook-a biti deregistrovan prilikom čuvanja.",
             "title": "Okruženje"
@@ -752,6 +1067,19 @@
             "previewSdkError": "Nisam mogao da inicijalizujem PaiPal SDK. Molimo vas da potvrdite svoj klijentski ID.",
             "subtitle": "Baneri povećavaju stopu konverzije u vašoj prodavnici i ne predstavljaju finansijski rizik za vas kao trgovca. Preporučuje se da ih aktivirate.",
             "title": "Baner 'Pai kasnije'"
+        },
+        "logs": {
+            "info": "Čuva unose PaiPal dnevnika sa izabranog nivoa gore u bazi podataka ove prodavnice. Možete ih pogledati na kartici {diagnostics} . Isključite ga ako svoje dnevnike sakupljate negde drugde, npr. u Datadogu ili Loki.",
+            "level": {
+                "critical": "Kritičan",
+                "debug": "Otklanjanje grešaka",
+                "error": "Greška",
+                "info": "Info",
+                "notice": "Obaveštenje",
+                "off": "Isključeno",
+                "warning": "Upozorenje"
+            },
+            "title": "Dnevnici"
         },
         "module": {
             "description": "PaiPal podešavanja",
@@ -808,6 +1136,7 @@
         },
         "tabs": {
             "advanced": "Napredna",
+            "diagnostics": "Dijagnostika",
             "general": "General",
             "storefront": "Prezentacija prodavnice"
         },
@@ -819,21 +1148,26 @@
         },
         "webhook": {
             "buttonRefresh": "Osvežite vebhook",
-            "fetchFailed": "Nije uspelo da se preuzme status vebhook-a",
             "honey": {
                 "info": "Vebhook se koristi za registraciju. Prenosi sve podatke potrebne za aktiviranje i korišćenje kanala prodaje."
             },
             "info": "Vebhook se koristi za asinhrono ažuriranje statusa transakcije. Nepravilno registrovani veb-kukovi, npr. na drugom serveru ili ne javno dostupnom serveru, mogu rezultirati nepotvrđenim transakcijama, bez obzira da li je transakciju obradio PaiPal.",
-            "refreshFailed": "Osvežavanje nije uspelo",
+            "labelUrlSource": "Vebhook URL",
             "status": {
                 "disabled": "Onemogućeno",
                 "invalid": "Registrovana, ali moguća neusklađenost domena",
+                "loading": "Učitavanje...",
                 "missing": "Nije registrovan",
                 "unknown": "Učitavanje...",
                 "valid": "Registrovan"
             },
             "title": "Vebhook",
-            "tooltipDisabled": "Vebhook se ne može osvežiti jer je aktivno „Lokalno razvojno okruženje“"
+            "tooltipDisabled": "Vebhook se ne može osvežiti jer je aktivno „Lokalno razvojno okruženje“",
+            "urlSource": {
+                "administration": "URL administracije: {host}",
+                "app_url": "URL prodavnice (APP_URL): {host}",
+                "app_url_missing": "URL prodavnice (APP_URL): nije postavljen"
+            }
         }
     },
     "swag-paypal-settings-locale-select": {

@@ -634,6 +634,7 @@
             "installmentBannerFooterEnabled": "Nếu tùy chọn này đang hoạt động, biểu ngữ 'Pay Later' sẽ được hiển thị ở chân trang.",
             "installmentBannerLoginPageEnabled": "Nếu tùy chọn này đang hoạt động, biểu ngữ 'Thanh toán sau 'sẽ được hiển thị trên trang đăng nhập và đăng ký.",
             "installmentBannerOffCanvasCartEnabled": "Nếu tùy chọn này đang hoạt động, biểu ngữ “Thanh toán sau” sẽ được hiển thị trên giỏ hàng ngoài khung vẽ.",
+            "logLevel": "Áp dụng cho tất cả các kênh bán hàng. Gỡ lỗi cũng lưu trữ mọi yêu cầu vào PayPal; chỉ đặt nó trong khi phân tích một vấn đề.",
             "merchantPayerId": "ID Merchant PayPal được gán cho tài khoản PayPal của bạn (xem Thông tin doanh nghiệp trong cài đặt tài khoản PayPal).",
             "merchantPayerIdSandbox": "ID Merchant PayPal được gán cho tài khoản sandbox PayPal của bạn (xem Thông tin doanh nghiệp trong cài đặt tài khoản PayPal).",
             "orderNumberPrefix": "Văn bản này được đặt trước số thứ tự ban đầu (ví dụ: MyShop_SW20001). Điều này giúp xác định cửa hàng nơi thanh toán được thực hiện. Bạn có thể tìm thấy nó dưới dạng ID hóa đơn trong bảng điều khiển PayPal của mình.",
@@ -644,7 +645,8 @@
             "spbAlternativePaymentMethodsEnabled": "phương thức thanh toán thay thế là tín dụng- và thẻ ghi nợ và nhiều hơn nữa.",
             "spbAppSwitchEnabled": "Cho phép thanh toán PayPal trên thiết bị di động đủ điều kiện tiếp tục trong ứng dụng PayPal và quay trở lại mặt tiền cửa hàng. Yêu cầu hỗ trợ PayPal App Switch cho thiết bị và trình duyệt của người mua.",
             "spbButtonLanguageIso": "Nếu không đặt, ngôn ngữ theo kênh bán hàng sẽ được sử dụng.",
-            "submitCart": "Nếu tùy chọn này đang kích hoạt, dữ liệu giỏ hàng sẽ được gửi đến PayPal khi thanh toán."
+            "submitCart": "Nếu tùy chọn này đang kích hoạt, dữ liệu giỏ hàng sẽ được gửi đến PayPal khi thanh toán.",
+            "webhookUrlSource": "Áp dụng cho tất cả các kênh bán hàng. PayPal gửi các sự kiện webhook đến máy chủ này. Lưu thay đổi cập nhật các webhook đã đăng ký."
         },
         "hintText": {
             "landingPage": {
@@ -686,6 +688,7 @@
             "intent": "Thu nhận thanh toán",
             "isLocalEnvironment": "Môi trường phát triển địa phương",
             "landingPage": "Trang landing của PayPal",
+            "logLevel": "Cấp nhật ký",
             "merchantPayerId": "ID người bán PayPal",
             "merchantPayerIdSandbox": "ID người bán PayPal Sandbox",
             "orderNumberPrefix": "Tiền tố của số đơn hàng",
@@ -729,6 +732,318 @@
             "title": "Tin nhắn xuyên biên giới Pay Later",
             "warning": "Vui lòng liên hệ với đại diện PayPal của bạn để kích hoạt tính năng này cho tài khoản của bạn."
         },
+        "diagnostics": {
+            "advancedTab": "Tab nâng cao",
+            "expressCallback": {
+                "buttonCheck": "Kiểm tra lại",
+                "failed": "Không thể kiểm tra cuộc gọi lại: {message}",
+                "findings": {
+                    "sandbox": {
+                        "summary": "Hộp cát của PayPal không đáng tin cậy với các cuộc gọi lại. Nếu Thanh toán nhanh không thành công, hãy thử thông tin đăng nhập trực tiếp.",
+                        "title": "Sandbox đang hoạt động"
+                    },
+                    "untrusted_proxy": {
+                        "description": "Yêu cầu này đến thông qua proxy HTTPS mà Shopware không tin tưởng và PayPal không tuân theo chuyển hướng đến HTTPS. Nếu cửa hàng chạy phía sau cùng một proxy, hãy thêm nó vào TRUSTED_PROXIES.",
+                        "summary": "URL gọi lại bắt đầu bằng http://, vì vậy các cuộc gọi của PayPal kết thúc khi chuyển hướng đến HTTPS.",
+                        "title": "Proxy HTTPS không đáng tin cậy"
+                    }
+                },
+                "lastCallback": {
+                    "buttonShowInLog": "Hiển thị trong nhật ký",
+                    "subtitle": "Tại {origin}. Nếu cửa hàng không thể trả lời, nhật ký cho thấy lý do tại sao.",
+                    "title": "Cuộc gọi lại lần cuối nhận được: {date}"
+                },
+                "noCallback": {
+                    "description": "Để thử, hãy bắt đầu Thanh toán nhanh trong cửa hàng của bạn, thay đổi phương thức vận chuyển trong hộp thoại PayPal, sau đó kiểm tra lại. Các cuộc gọi lại từ trước khi cập nhật lên phiên bản này không được ghi lại.",
+                    "summary": "PayPal chỉ gọi khi người mua thay đổi phương thức vận chuyển trong hộp thoại của mình.",
+                    "title": "Chưa nhận được cuộc gọi lại"
+                },
+                "selectSalesChannel": "Chọn một kênh bán hàng để kiểm tra cuộc gọi lại của kênh đó.",
+                "status": {
+                    "disabled": {
+                        "summary": "Người mua không thể thay đổi phương thức vận chuyển trong PayPal, vì vậy PayPal không gọi cửa hàng này. Bạn có thể bật nó trong {storefrontTab}.",
+                        "title": "“Lựa chọn phương thức vận chuyển trong hộp thoại PayPal” bị tắt"
+                    },
+                    "inactive": {
+                        "summary": "Kênh bán hàng không hoạt động hoặc PayPal không hoạt động trong đó, vì vậy PayPal không gọi nó.",
+                        "title": "Thanh toán nhanh không hoạt động"
+                    },
+                    "local_environment": {
+                        "summary": "PayPal không gọi cửa hàng này. Tắt nó trong {advancedTab} của một cửa hàng trực tiếp.",
+                        "title": "Môi trường phát triển địa phương đang hoạt động"
+                    }
+                },
+                "subtitle": "PayPal gọi cửa hàng này để cập nhật chi phí vận chuyển khi người mua thay đổi phương thức vận chuyển trong hộp thoại PayPal.",
+                "title": "Gọi lại Express Checkout"
+            },
+            "log": {
+                "columnCode": "Mã",
+                "columnLevel": "Cấp độ",
+                "columnMessage": "Tin nhắn",
+                "columnTime": "Thời gian",
+                "detail": {
+                    "close": "Đóng",
+                    "context": "Bối cảnh",
+                    "extra": "Thêm",
+                    "title": "Nhập nhật ký"
+                },
+                "empty": "Chưa có mục nhật ký nào.",
+                "emptyDisabledByEnvironment": "Nhật ký bị tắt trên máy chủ, vì vậy không có mục nhật ký nào được lưu trữ.",
+                "emptyFiltered": "Không có mục nhật ký nào phù hợp với tìm kiếm hoặc bộ lọc của bạn.",
+                "emptyOff": "Mức nhật ký là Tắt, vì vậy không có mục nhật ký nào được lưu trữ.",
+                "errorMessage": "Không thể tải nhật ký: {message}",
+                "filter": {
+                    "level": "Cấp độ"
+                },
+                "reload": "Nạp lại",
+                "searchPlaceholder": "Tìm kiếm tin nhắn, mã, ngữ cảnh và bổ sung",
+                "subtitle": "Cấp nhật ký: {level}. Bạn có thể thay đổi nó trong tab {advanced}.",
+                "subtitleDisabledByEnvironment": "Nhật ký bị tắt trên máy chủ (PAYPAL_DB_LOGGER).",
+                "title": "Nhật ký"
+            },
+            "reachability": {
+                "counts": {
+                    "errors": {
+                        "certificate_invalid": "{count} chứng chỉ không hợp lệ | {count} chứng chỉ không hợp lệ",
+                        "connection_failed": "{count} kết nối không thành công | {count} kết nối không thành công",
+                        "denied": "Điểm cuối {count} với quyền truy cập bị từ chối | {count} điểm cuối có quyền truy cập bị từ chối",
+                        "host_local": "Điểm cuối {count} không thể truy cập công khai | Điểm cuối {count} không thể truy cập công khai",
+                        "host_private": "{count} địa chỉ riêng tư | {count} địa chỉ riêng tư",
+                        "host_unresolved": "{count} miền chưa được giải quyết | {count} tên miền chưa được giải quyết",
+                        "not_found": "Không tìm thấy điểm cuối {count} | Không tìm thấy điểm cuối {count}",
+                        "not_https": "{count} URL không có HTTPS | {count} URL không có HTTPS",
+                        "redirected": "{count} điểm cuối được chuyển hướng | {count} điểm cuối được chuyển hướng",
+                        "server_error": "{count} lỗi máy chủ | {count} lỗi máy chủ",
+                        "unexpected_answer": "{count} câu trả lời bất ngờ | {count} câu trả lời bất ngờ"
+                    },
+                    "reachable": "{count} điểm cuối có thể tiếp cận | {count} điểm cuối có thể tiếp cận"
+                },
+                "description": "Gửi yêu cầu kiểm tra đến các URL cuộc gọi PayPal, giống như PayPal làm. Nó chạy từ máy chủ này, vì vậy một pass có nghĩa là URL trả lời ở đây, không phải PayPal đi qua.",
+                "errors": {
+                    "certificate_invalid": {
+                        "description": "Chứng chỉ TLS của URL không hợp lệ, ví dụ: tự ký, hết hạn hoặc cấp cho một miền khác. PayPal chỉ gọi các URL có chứng chỉ hợp lệ.",
+                        "title": "Giấy chứng nhận không được chấp nhận"
+                    },
+                    "connection_failed": {
+                        "description": "Kết nối với URL không thành công hoặc không trả lời trong vòng 5 giây, giới hạn của PayPal, ví dụ vì tường lửa làm hỏng nó. Các máy chủ thường không thể truy cập URL công khai của riêng họ, vì vậy PayPal vẫn có thể thông qua.",
+                        "title": "Kết nối không thành công"
+                    },
+                    "denied": {
+                        "description": "URL yêu cầu đăng nhập hoặc chặn yêu cầu, ví dụ thông qua xác thực cơ bản hoặc tường lửa. Cho phép các yêu cầu của PayPal đến đường dẫn này.",
+                        "title": "Truy cập bị từ chối"
+                    },
+                    "host_local": {
+                        "description": "Tên miền phân giải đến một địa chỉ của chính máy chủ này, như 127.0.0.1. PayPal không thể tiếp cận nó, ngay cả khi yêu cầu thử nghiệm từ máy chủ này được thông qua.",
+                        "title": "Không thể truy cập công khai"
+                    },
+                    "host_private": {
+                        "description": "Tên miền phân giải đến địa chỉ của mạng riêng mà PayPal không thể tiếp cận. Một số máy chủ giải quyết tên miền riêng của họ sang địa chỉ riêng của họ một cách có chủ đích (DNS tách). Internet sau đó nhìn thấy một địa chỉ khác, và điều này không có vấn đề gì. URL không được kiểm tra.",
+                        "title": "Giải quyết đến một địa chỉ riêng"
+                    },
+                    "host_unresolved": {
+                        "description": "DNS không có địa chỉ cho tên miền, vì vậy PayPal không thể tiếp cận nó. Kiểm tra các bản ghi DNS của miền.",
+                        "title": "Tên miền không giải quyết"
+                    },
+                    "not_found": {
+                        "description": "URL không đến được tiện ích mở rộng PayPal, ví dụ vì quy tắc viết lại chặn đường dẫn.",
+                        "title": "Không tìm thấy"
+                    },
+                    "not_https": {
+                        "description": "URL không bắt đầu bằng https://và PayPal chỉ gọi URL HTTPS. Sử dụng URL HTTPS cho cửa hàng.",
+                        "title": "Không phải là URL HTTPS"
+                    },
+                    "redirected": {
+                        "description": "URL chuyển hướng và PayPal không theo chuyển hướng. Nguyên nhân phổ biến là chuyển hướng đến một miền khác hoặc đến trang bảo trì.",
+                        "title": "Được chuyển hướng"
+                    },
+                    "server_error": {
+                        "description": "Cửa hàng trả lời với lỗi máy chủ. Nhật ký có các chi tiết.",
+                        "title": "Lỗi máy chủ"
+                    },
+                    "unexpected_answer": {
+                        "description": "Một cái gì đó khác ngoài tiện ích mở rộng PayPal đã trả lời, ví dụ vì tên miền không được gán cho Kênh bán hàng này.",
+                        "title": "Câu trả lời bất ngờ"
+                    }
+                },
+                "failed": "Khả năng tiếp cận không thể được kiểm tra",
+                "labelAddresses": "Địa chỉ",
+                "labelDetail": "Chi tiết",
+                "labelLocation": "Chuyển hướng đến",
+                "labelStatusCode": "Mã trạng thái",
+                "noAddresses": "Không tìm thấy",
+                "reachable": {
+                    "title": "Đã đạt"
+                },
+                "summary": {
+                    "action": {
+                        "error": "Định cấu hình miền HTTPS có thể truy cập công khai và xác minh DNS.",
+                        "warning": "Kiểm tra xem PayPal có thể truy cập các URL từ internet, không chỉ máy chủ này."
+                    },
+                    "actionLabel": "Hành động được đề xuất:",
+                    "callback": {
+                        "description": "Cập nhật chi phí vận chuyển có thể không thành công khi PayPal không thể truy cập URL gọi lại.",
+                        "error": "URL gọi lại không thể truy cập công khai | URL gọi lại không thể truy cập công khai",
+                        "passed": "Trả lời URL gọi lại | Trả lời URL gọi lại",
+                        "warning": "URL gọi lại có thể không truy cập công khai | URL gọi lại có thể không truy cập công khai"
+                    },
+                    "webhook": {
+                        "description": "Cập nhật thanh toán có thể không đến khi PayPal không thể truy cập URL webhook.",
+                        "error": "URL Webhook không thể truy cập công khai | URL Webhook không thể truy cập công khai",
+                        "passed": "Câu trả lời URL Webhook | Trả lời URL Webhook",
+                        "warning": "URL Webhook có thể không truy cập công khai | URL Webhook có thể không truy cập công khai"
+                    }
+                },
+                "title": "Khả năng tiếp cận",
+                "viewResults": "Xem kết quả điểm cuối {count} | Xem kết quả điểm cuối {count}"
+            },
+            "sectionActivity": "Cấu hình & hoạt động",
+            "status": {
+                "error": "Lỗi",
+                "info": "Thông tin",
+                "not-observed": "Không quan sát",
+                "passed": "Đã thông qua",
+                "warning": "Cảnh báo"
+            },
+            "storefrontTab": "Tab trình bày mặt tiền cửa hàng",
+            "twig": {
+                "areas": {
+                    "documents": {
+                        "noOverrides": "Không có mẫu nào ngăn chi tiết PayPal hiển thị trên tài liệu.",
+                        "notApplicable": "Chưa được kiểm tra cho kênh bán hàng này.",
+                        "title": "Tài liệu"
+                    },
+                    "storefront": {
+                        "noOverrides": "Không có mẫu nào ngăn các yếu tố PayPal hiển thị trong mặt tiền cửa hàng.",
+                        "notApplicable": "Chưa được kiểm tra, vì Kênh bán hàng này không có mặt tiền cửa hàng.",
+                        "title": "Mặt tiền cửa hàng"
+                    }
+                },
+                "buttonCheck": "Kiểm tra lại",
+                "failed": "Không thể kiểm tra các mẫu: {message}",
+                "features": {
+                    "card_fields": "Trường thanh toán thẻ",
+                    "checkout_buttons": "Các nút thanh toán trong thanh toán",
+                    "express_checkout_button": "Nút Thanh toán nhanh",
+                    "express_checkout_parameter": "Thanh toán nhanh sau khi thay đổi thanh toán",
+                    "funding_eligibility": "Kiểm tra tính khả dụng của các phương thức thanh toán",
+                    "pay_later_banner": "Biểu ngữ 'Thanh toán muốn'",
+                    "pui_bank_details": "Thanh toán theo chi tiết ngân hàng hóa đơn",
+                    "pui_disclaimer": "Thanh toán theo thông báo pháp lý hóa đơn",
+                    "pui_fields": "Thanh toán theo hóa đơn trường khách hàng",
+                    "pui_instructions": "Thanh toán theo hướng dẫn thanh toán hóa đơn",
+                    "pui_payment_method": "Thanh toán theo phương thức thanh toán hóa đơn",
+                    "sdk_configuration": "Cấu hình tập lệnh PayPal",
+                    "vault": "Phương thức thanh toán đã lưu",
+                    "wallet_scripts": "Tập lệnh Apple Pay và Google Pay"
+                },
+                "labelContainedBlocks": "Chứa khối PayPal | Chứa các khối PayPal",
+                "labelOverriddenBlock": "Khối bị ghi đè",
+                "labelPayPalBlocks": "Chặn PayPal | Chặn PayPal",
+                "labelTemplate": "Mẫu",
+                "selectSalesChannel": "Chọn một kênh bán hàng để kiểm tra các mẫu của nó.",
+                "subtitle": "Kiểm tra xem các mẫu chủ đề, tiện ích mở rộng và ứng dụng có ngăn các yếu tố PayPal hiển thị trong Kênh bán hàng này hay không.",
+                "title": "Ghi đè mẫu",
+                "types": {
+                    "conditional_block": {
+                        "description": "Mẫu này ghi đè một khối xung quanh khối PayPal và giữ khối PayPal chỉ bên trong if hoặc for, vì vậy các yếu tố PayPal có thể không hiển thị.",
+                        "title": "Có thể ghi đè trong {namespace}"
+                    },
+                    "conditional_parent": {
+                        "description": "Mẫu này ghi đè lên một khối PayPal hoặc một khối xung quanh một khối và chỉ gọi parent () bên trong if hoặc for, do đó các yếu tố PayPal có thể không hiển thị.",
+                        "title": "Có thể ghi đè trong {namespace}"
+                    },
+                    "dynamic_extends": {
+                        "description": "Mẫu này mở rộng một mẫu được đặt tên trong một biến, vì vậy kiểm tra không thể biết liệu các phần tử PayPal có hiển thị hay không.",
+                        "title": "Không thể kiểm tra mẫu {namespace}"
+                    },
+                    "missing_parent": {
+                        "description": "Mẫu này ghi đè một khối PayPal hoặc một khối xung quanh một khối mà không gọi parent (), vì vậy các yếu tố PayPal không hiển thị.",
+                        "title": "{namespace} thay thế các yếu tố PayPal"
+                    },
+                    "plugin_template_skipped": {
+                        "description": "Mẫu này sử dụng extensions thay vì sw_extensions, vì vậy nó bỏ qua mẫu PayPal.",
+                        "title": "{namespace} bỏ qua một mẫu PayPal"
+                    },
+                    "template_replaced": {
+                        "description": "Mẫu này không mở rộng mẫu mà nó ghi đè, vì vậy nó thay thế hoàn toàn, bao gồm các yếu tố PayPal.",
+                        "title": "{namespace} thay thế một mẫu PayPal"
+                    },
+                    "unreadable": {
+                        "description": "Không thể phân tích mẫu, ví dụ vì nó mở rộng một mẫu không tồn tại. Điều này không nhất thiết ảnh hưởng đến những gì được hiển thị.",
+                        "title": "Không thể đọc mẫu của {namespace}"
+                    }
+                }
+            },
+            "webhook": {
+                "buttonCheck": "Kiểm tra lại",
+                "buttonTest": "Gửi webhook thử nghiệm",
+                "disabled": {
+                    "summary": "Thay đổi thanh toán chỉ đến với đồng bộ hóa trạng thái theo giờ. Tắt nó trong {advancedTab} của một cửa hàng trực tiếp.",
+                    "title": "Môi trường phát triển địa phương đang hoạt động"
+                },
+                "failed": "Không thể kiểm tra webhook: {message}",
+                "findings": {
+                    "last_webhook_failed": {
+                        "summary": "Cửa hàng không thể xử lý webhook từ {date}. Nhật ký dưới đây có các chi tiết.",
+                        "title": "Webhook cuối cùng không thành công"
+                    },
+                    "missed_events": {
+                        "summary": "Sự kiện {count} kể từ webhook cuối cùng: {eventType} trên {date}. PayPal thử lại trong 3 ngày. | Sự kiện {count} kể từ webhook cuối cùng, {eventType} mới nhất trên {date}. PayPal thử lại trong 3 ngày.",
+                        "title": "Webhooks không đến"
+                    },
+                    "registration_app_url_missing": {
+                        "summary": "URL webhook được đặt thành URL cửa hàng (APP_URL), nhưng biến môi trường APP_URL trống hoặc không có máy chủ.",
+                        "title": "Không thể xây dựng URL Webhook"
+                    },
+                    "registration_invalid": {
+                        "description": "Trước tiên hãy gửi webhook thử nghiệm, sau đó đăng ký URL phù hợp trong {advancedTab}.",
+                        "summary": "PayPal gửi các webhook ở nơi khác, ví dụ như đến hệ thống dàn dựng hoặc URL cửa hàng cũ.",
+                        "title": "Webhook đã đăng ký cho một URL khác"
+                    },
+                    "registration_missing": {
+                        "summary": "Thay đổi thanh toán chỉ đến với đồng bộ hóa trạng thái theo giờ. Đăng ký webhook trong {advancedTab}.",
+                        "title": "Không đăng ký webhook"
+                    },
+                    "registration_outdated": {
+                        "description": "Làm mới webhook trong {advancedTab} để đăng ký mã thông báo hiện tại.",
+                        "summary": "PayPal có URL phù hợp, nhưng không phải mã thông báo hiện tại.",
+                        "title": "Webhook đã đăng ký với mã thông báo lỗi thời"
+                    },
+                    "unknown_transaction": {
+                        "summary": "Thông thường một cửa hàng khác hoặc một hệ thống dàn dựng sử dụng cùng một thông tin đăng nhập PayPal. Cung cấp cho mỗi hệ thống thông tin đăng nhập riêng của nó.",
+                        "title": "Webhook cho một khoản thanh toán không xác định"
+                    }
+                },
+                "labelExpectedUrl": "URL mong đợi",
+                "labelRegisteredUrl": "URL đã đăng ký",
+                "lastWebhook": {
+                    "title": "Webhook cuối cùng nhận được: {date}"
+                },
+                "noWebhook": {
+                    "summary": "PayPal gửi một khi thanh toán thay đổi. Webhook từ trước khi cập nhật lên phiên bản này không được ghi lại.",
+                    "title": "Chưa nhận được webhook"
+                },
+                "registered": {
+                    "title": "Webhook đã đăng ký cho cửa hàng này"
+                },
+                "selectSalesChannel": "Chọn một kênh bán hàng để kiểm tra webhook của nó.",
+                "subtitle": "PayPal thông báo cho cửa hàng này về các thay đổi thanh toán, ví dụ như thu thập hoặc hoàn tiền đã hoàn thành.",
+                "test": {
+                    "arrived": {
+                        "subtitle": "{url}, sau {seconds} s",
+                        "title": "Kiểm tra webhook đã đến"
+                    },
+                    "failed": "PayPal không thể gửi webhook thử nghiệm",
+                    "missing": {
+                        "description": "PayPal đã gửi một webhook thử nghiệm đến URL đã đăng ký, nhưng nó không đến trong vòng một phút. PayPal chỉ gửi webhook thử nghiệm đến các URL HTTPS trên cổng 443 và cửa hàng từ chối webhook với mã thông báo lỗi thời. Bài kiểm tra khả năng tiếp cận bên dưới cho biết URL có trả lời hay không.",
+                        "descriptionExpected": "PayPal đã gửi một webhook thử nghiệm đến URL mong đợi, nhưng nó không đến trong vòng một phút. Webhooks cũng sẽ không đến đó. PayPal chỉ gửi webhook đến các URL HTTPS trên cổng 443.",
+                        "title": "Kiểm tra webhook không đến"
+                    },
+                    "waiting": "Đang chờ webhook thử nghiệm của PayPal…"
+                },
+                "title": "Webhook"
+            }
+        },
         "environment": {
             "info": "PayPal sẽ gửi cập nhật trạng thái đơn hàng đến cửa hàng thông qua webhooks và cũng sẽ yêu cầu tính toán lại giỏ hàng khi khách hàng thực hiện thay đổi trong giao diện người dùng PayPal Express Checkout. Nếu cửa hàng không thể truy cập công khai (ví dụ: nếu nó ở trong môi trường phát triển/dàn dựng hoặc nếu nó yêu cầu xác thực), bạn có thể đánh dấu phiên bản này là “môi trường cục bộ” để ngăn lỗi kết nối.\nXin lưu ý rằng bất kỳ trình nghe webhook nào sẽ bị hủy đăng ký khi lưu.",
             "title": "Môi trường"
@@ -752,6 +1067,19 @@
             "previewSdkError": "Không thể khởi tạo SDK PayPal. Vui lòng xác minh ID khách hàng của bạn.",
             "subtitle": "Biểu ngữ làm tăng tỷ lệ chuyển đổi trong cửa hàng của bạn và không gây rủi ro tài chính cho bạn với tư cách là một thương gia. Nên giữ cho chúng được kích hoạt.",
             "title": "Biểu ngữ 'Thanh toán sau'"
+        },
+        "logs": {
+            "info": "Lưu trữ các mục nhật ký PayPal từ cấp độ đã chọn lên trong cơ sở dữ liệu của cửa hàng này. Bạn có thể xem chúng trong tab {diagnostics} . Tắt nó nếu bạn thu thập nhật ký của mình ở nơi khác, ví dụ: trong Datadog hoặc Loki.",
+            "level": {
+                "critical": "Quan trọng",
+                "debug": "Gỡ lỗi",
+                "error": "Lỗi",
+                "info": "Thông tin",
+                "notice": "Thông báo",
+                "off": "Tắt",
+                "warning": "Cảnh báo"
+            },
+            "title": "Nhật ký"
         },
         "module": {
             "description": "Cài đặt PayPal",
@@ -808,6 +1136,7 @@
         },
         "tabs": {
             "advanced": "Nâng cao",
+            "diagnostics": "Chẩn đoán",
             "general": "Chung",
             "storefront": "Trình bày tại cửa hàng"
         },
@@ -819,21 +1148,26 @@
         },
         "webhook": {
             "buttonRefresh": "Làm mới webhook",
-            "fetchFailed": "Không thể tìm nạp trạng thái webhook",
             "honey": {
                 "info": "Webhook được sử dụng để đăng ký. Nó truyền tất cả dữ liệu cần thiết để kích hoạt và sử dụng kênh bán hàng."
             },
             "info": "Webhook được sử dụng để cập nhật trạng thái của một giao dịch không đồng bộ. Các webhook đã đăng ký không chính xác, ví dụ: trên một máy chủ khác hoặc không có sẵn công khai, có thể dẫn đến các giao dịch chưa được xác nhận, bất kể giao dịch đã được PayPal xử lý hay không.",
-            "refreshFailed": "Không thể làm mới",
+            "labelUrlSource": "URL Webhook",
             "status": {
                 "disabled": "Vô hiệu hóa",
                 "invalid": "Đã đăng ký, nhưng có thể không khớp tên miền",
+                "loading": "Đang tải...",
                 "missing": "Chưa đăng ký",
                 "unknown": "Đang tải...",
                 "valid": "Đã đăng ký"
             },
             "title": "Webhook",
-            "tooltipDisabled": "Webhook không thể được làm mới vì “Môi trường phát triển địa phương” đang hoạt động"
+            "tooltipDisabled": "Webhook không thể được làm mới vì “Môi trường phát triển địa phương” đang hoạt động",
+            "urlSource": {
+                "administration": "URL quản trị: {host}",
+                "app_url": "URL cửa hàng (APP_URL): {host}",
+                "app_url_missing": "URL cửa hàng (APP_URL): không được đặt"
+            }
         }
     },
     "swag-paypal-settings-locale-select": {
