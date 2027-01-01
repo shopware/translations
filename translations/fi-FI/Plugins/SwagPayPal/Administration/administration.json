@@ -634,6 +634,7 @@
             "installmentBannerFooterEnabled": "Jos tämä vaihtoehto on aktiivinen, alatunnisteessa näkyy Maksa myöhemmin -banneri.",
             "installmentBannerLoginPageEnabled": "Jos tämä vaihtoehto on aktiivinen, ”Maksa myöhemmin” -banneri näkyy kirjautuminen- ja rekisteröintisivulla.",
             "installmentBannerOffCanvasCartEnabled": "Jos tämä vaihtoehto on aktiivinen, ”Maksa myöhemmin” -banneri näkyy kanvas-ostoskorissa.",
+            "logLevel": "Koskee kaikkia myyntikanavia. Debug tallentaa myös jokaisen pyynnön PayPalille; aseta se vain analysoidessasi ongelmaa.",
             "merchantPayerId": "PayPal-tilillesi määritetty PayPal-kauppiastunnus (katso PayPal-tilin asetuksissa yritystiedot).",
             "merchantPayerIdSandbox": "PayPal-hiekkalaatikkotilillesi määritetty PayPal-kauppiastunnus (katso PayPal-tilin asetuksissa yritystiedot).",
             "orderNumberPrefix": "Tämä teksti sijoitetaan ennen alkuperäistä tilausnumeroa (esim. MyShop_SW20001). Tämä auttaa tunnistamaan kaupan, jossa maksu suoritettiin. Löydät sen laskutunnuksena PayPal-kojelaudasta.",
@@ -644,7 +645,8 @@
             "spbAlternativePaymentMethodsEnabled": "Vaihtoehtoiset maksutavat ovat luotto- ja pankkikortit ja paljon muuta.",
             "spbAppSwitchEnabled": "Antaa kelvollisille PayPal-mobiililaskuille mahdollisuuden jatkaa PayPal-sovelluksessa ja palata myymälään. Vaatii PayPal App Switch -tuen ostajan laitteelle ja selaimelle.",
             "spbButtonLanguageIso": "Jos sitä ei ole määritetty, käytetään myyntikanavan kieltä.",
-            "submitCart": "Jos tämä vaihtoehto on aktiivinen, ostoskorin tiedot lähetetään PayPalille kassalla."
+            "submitCart": "Jos tämä vaihtoehto on aktiivinen, ostoskorin tiedot lähetetään PayPalille kassalla.",
+            "webhookUrlSource": "Koskee kaikkia myyntikanavia. PayPal lähettää webhook-tapahtumat tälle isännälle. Muutoksen tallentaminen päivittää rekisteröidyt webhookit."
         },
         "hintText": {
             "landingPage": {
@@ -686,6 +688,7 @@
             "intent": "Maksun hankinta",
             "isLocalEnvironment": "Paikallinen kehitysympäristö",
             "landingPage": "PayPalin aloitussivu",
+            "logLevel": "Lokitaso",
             "merchantPayerId": "PayPal-kauppiaan tunnus",
             "merchantPayerIdSandbox": "Sandbox PayPal-kauppiaan tunnus",
             "orderNumberPrefix": "Järjestysnumeron etuliite",
@@ -729,6 +732,318 @@
             "title": "Maksa myöhemmin rajat ylittävä viestintä",
             "warning": "Ota yhteyttä PayPal-edustajaasi ottaaksesi tämän ominaisuuden käyttöön tililläsi."
         },
+        "diagnostics": {
+            "advancedTab": "Lisäasetukset-välilehti",
+            "expressCallback": {
+                "buttonCheck": "Tarkista uudelleen",
+                "failed": "Takaisinsoittoa ei voitu tarkistaa: {message}",
+                "findings": {
+                    "sandbox": {
+                        "summary": "PayPalin hiekkalaatikko on epäluotettava takaisinsoittojen kanssa. Jos Express Checkout epäonnistuu, kokeile reaaliaikaisia tunnistetietoja.",
+                        "title": "Hiekkalaatikko on aktiivinen"
+                    },
+                    "untrusted_proxy": {
+                        "description": "Tämä pyyntö tuli HTTPS-välityspalvelimen kautta, johon Shopware ei luota, eikä PayPal seuraa uudelleenohjausta HTTPS:ään. Jos myymälä toimii saman välityspalvelimen takana, lisää se TRUSTED_PROXIES -palveluun.",
+                        "summary": "TakaisinsoittoURL-osoitteet alkavat http://, joten PayPalin puhelut päättyvät uudelleenohjaukseen HTTPS: ään.",
+                        "title": "HTTPS-välityspalvelin ei ole luotettu"
+                    }
+                },
+                "lastCallback": {
+                    "buttonShowInLog": "Näytä lokissa",
+                    "subtitle": "Kohdassa {origin}. Jos kauppa ei osannut vastata siihen, loki näyttää miksi.",
+                    "title": "Viimeisin vastaanotettu takaisinsoitto: {date}"
+                },
+                "noCallback": {
+                    "description": "Voit kokeilla sitä aloittamalla pikakassan myymälässäsi, vaihtamalla toimitustapaa PayPal-valintaikkunassa ja tarkistamalla sitten uudelleen. Ennen päivitystä tähän versioon tehtyjä takaisinsoittoja ei tallenneta.",
+                    "summary": "PayPal soittaa vain, kun ostaja muuttaa toimitustapaa valintaikkunassaan.",
+                    "title": "Takaisinsoittoa ei ole vielä vastaanotettu"
+                },
+                "selectSalesChannel": "Valitse myyntikanava tarkistaaksesi sen takaisinsoiton.",
+                "status": {
+                    "disabled": {
+                        "summary": "Ostajat eivät voi muuttaa lähetystapaa PayPalissa, joten PayPal ei soita tähän kauppaan. Voit kytkeä sen päälle {storefrontTab} -kohdassa.",
+                        "title": "”Toimitustavan valinta PayPal-valintaikkunassa” on pois päältä"
+                    },
+                    "inactive": {
+                        "summary": "Myyntikanava ei ole aktiivinen tai PayPal ei ole aktiivinen siinä, joten PayPal ei kutsu sitä.",
+                        "title": "Express Checkout ei ole aktiivinen"
+                    },
+                    "local_environment": {
+                        "summary": "PayPal ei kutsu tätä kauppaa. Sammuta se live-kaupan {advancedTab} -kohdassa.",
+                        "title": "Paikallinen kehitysympäristö on päällä"
+                    }
+                },
+                "subtitle": "PayPal kutsuu tätä kauppaa päivittämään toimituskulut, kun ostaja muuttaa lähetystapaa PayPal-valintaikkunassa.",
+                "title": "Express Checkout -takaisinsoitto"
+            },
+            "log": {
+                "columnCode": "Koodi",
+                "columnLevel": "Taso",
+                "columnMessage": "Viesti",
+                "columnTime": "Aika",
+                "detail": {
+                    "close": "Sulje",
+                    "context": "Asiayhteys",
+                    "extra": "Ylimääräinen",
+                    "title": "Lokimerkintä"
+                },
+                "empty": "Lokimerkintöjä ei ole vielä.",
+                "emptyDisabledByEnvironment": "Loki on pois päältä palvelimella, joten lokimerkintöjä ei tallenneta.",
+                "emptyFiltered": "Mikään lokimerkintä ei vastaa hakuasi tai suodattimiasi.",
+                "emptyOff": "Lokitaso on Pois käytöstä, joten lokimerkintöjä ei tallenneta.",
+                "errorMessage": "Lokia ei voitu ladata: {message}",
+                "filter": {
+                    "level": "Taso"
+                },
+                "reload": "Lataa uudelleen",
+                "searchPlaceholder": "Hae viestiä, koodia, kontekstia ja muuta",
+                "subtitle": "Lokitaso: {level}. Voit muuttaa sitä {advanced} -välilehdessä.",
+                "subtitleDisabledByEnvironment": "Loki on pois päältä palvelimella (PAYPAL_DB_LOGGER).",
+                "title": "Loki"
+            },
+            "reachability": {
+                "counts": {
+                    "errors": {
+                        "certificate_invalid": "{count} virheellinen varmenne | {count} virheelliset varmenteet",
+                        "connection_failed": "{count} epäonnistunut yhteys | {count} epäonnistuneet yhteydet",
+                        "denied": "{count} päätepiste, jonka käyttö on estetty | {count} päätepisteet, joiden käyttö on estetty",
+                        "host_local": "{count} -päätepiste ei ole julkisesti tavoitettavissa | {count} päätepisteitä ei ole julkisesti saavutettavissa",
+                        "host_private": "{count} yksityinen osoite | {count} yksityiset osoitteet",
+                        "host_unresolved": "{count} ratkaisematon verkkotunnus | {count} ratkaisemattomat verkkotunnukset",
+                        "not_found": "{count} -päätepistettä ei löytynyt | {count} päätepisteitä ei löydy",
+                        "not_https": "{count} URL ilman HTTPS | {count} URL-osoitteet ilman HTTPS",
+                        "redirected": "{count} uudelleenohjattu päätepiste | {count} uudelleenohjatut päätepisteet",
+                        "server_error": "{count} palvelinvirhe | {count} palvelinvirheet",
+                        "unexpected_answer": "{count} odottamaton vastaus | {count} odottamattomat vastaukset"
+                    },
+                    "reachable": "{count} saavutettavissa oleva päätepiste | {count} tavoitettavissa olevat päätepisteet"
+                },
+                "description": "Lähettää testipyynnön URL-osoitteisiin, joita PayPal kutsuu, kuten PayPal tekee. Se toimii tältä palvelimelta, joten passi tarkoittaa URL-vastauksia täällä, ei sitä, että PayPal pääsee läpi.",
+                "errors": {
+                    "certificate_invalid": {
+                        "description": "URL-osoitteen TLS-varmenne ei ole kelvollinen, esimerkiksi itse allekirjoitettu, vanhentunut tai myönnetty toiselle toimialueelle. PayPal kutsuu URL-osoitteita vain, joilla on voimassa oleva varmenne.",
+                        "title": "Todistusta ei hyväksytty"
+                    },
+                    "connection_failed": {
+                        "description": "Yhteys URL-osoitteeseen epäonnistui tai ei vastannut 5 sekunnissa, PayPalin raja, esimerkiksi koska palomuuri pudottaa sen. Palvelimet eivät useinkaan pysty tavoittamaan omaa julkista URL-osoitettaan, joten PayPal saattaa silti päästä läpi.",
+                        "title": "Yhteys epäonnistui"
+                    },
+                    "denied": {
+                        "description": "URL-osoite pyytää kirjautumistunnusta tai estää pyynnön esimerkiksi perusvahvistuksen tai palomuurin kautta. Salli PayPalin pyynnöt tälle polulle.",
+                        "title": "Pääsy kielletty"
+                    },
+                    "host_local": {
+                        "description": "Verkkotunnus ratkaisee tämän palvelimen osoitteen, kuten 127.0.0.1. PayPal ei tavoita sitä, vaikka tämän palvelimen testipyyntö menisi läpi.",
+                        "title": "Ei julkisesti tavoitettavissa"
+                    },
+                    "host_private": {
+                        "description": "Verkkotunnus siirtyy yksityisen verkon osoitteeseen, johon PayPal ei pääse. Jotkut palvelimet ratkaisevat oman verkkotunnuksensa yksityiseen osoitteeseensa tarkoituksella (jaettu DNS). Internet näkee sitten toisen osoitteen, ja tämä ei ole ongelma. URL-osoitetta ei testata.",
+                        "title": "Ratkaisee yksityiseen osoitteeseen"
+                    },
+                    "host_unresolved": {
+                        "description": "DNS:llä ei ole verkkotunnuksen osoitetta, joten PayPal ei pääse siihen. Tarkista verkkotunnuksen DNS-tietueet.",
+                        "title": "Verkkotunnus ei ratkaise"
+                    },
+                    "not_found": {
+                        "description": "URL-osoite ei saavuta PayPal-laajennusta esimerkiksi siksi, että uudelleenkirjoitussäännöt estävät polun.",
+                        "title": "Ei löytynyt"
+                    },
+                    "not_https": {
+                        "description": "URL-osoite ei ala https://, ja PayPal kutsuu vain HTTPS-URL-osoitteita. Käytä kaupan HTTPS-URL-osoitetta.",
+                        "title": "Ei HTTPS-URL-osoitetta"
+                    },
+                    "redirected": {
+                        "description": "URL-osoite ohjaa uudelleen, eikä PayPal seuraa uudelleenohjauksia. Yleisiä syitä ovat uudelleenohjaus toiseen verkkotunnukseen tai ylläpitosivulle.",
+                        "title": "Uudelleenohjattu"
+                    },
+                    "server_error": {
+                        "description": "Kauppa vastasi palvelinvirheellä. Lokissa on yksityiskohdat.",
+                        "title": "Palvelinvirhe"
+                    },
+                    "unexpected_answer": {
+                        "description": "Jotain muuta kuin PayPal-laajennus vastasi, esimerkiksi siksi, että verkkotunnusta ei ole määritetty tälle myyntikanavalle.",
+                        "title": "Odottamaton vastaus"
+                    }
+                },
+                "failed": "Saavutettavuutta ei voitu testata",
+                "labelAddresses": "osoitteet",
+                "labelDetail": "Yksityiskohdat",
+                "labelLocation": "Uudelleenohjaa osoitteeseen",
+                "labelStatusCode": "Tilakoodi",
+                "noAddresses": "Ei löytynyt",
+                "reachable": {
+                    "title": "Saavutettu"
+                },
+                "summary": {
+                    "action": {
+                        "error": "Määritä julkisesti saavutettava HTTPS-verkkotunnus ja vahvista DNS.",
+                        "warning": "Tarkista, että PayPal voi tavoittaa URL-osoitteet Internetistä, ei vain tästä palvelimesta."
+                    },
+                    "actionLabel": "Suositeltava toiminta:",
+                    "callback": {
+                        "description": "Toimituskulujen päivitykset saattavat epäonnistua, kun PayPal ei pääse takaisinsoiton URL-osoitteeseen.",
+                        "error": "Takaisinsoitto-URL-osoite ei ole julkisesti tavoitettavissa Takaisinsoitto-URL-osoitteita ei ole julkisesti tavoitettavissa",
+                        "passed": "Takaisinsoitto-URL-vastaukset | Takaisinsoitto-URL-osoitteiden vastaukset",
+                        "warning": "Takaisinsoitto-URL-osoite ei ehkä ole julkisesti tavoitettavissa Takaisinsoitto-URL-osoitteita ei välttämättä ole julkisesti tavoitettavissa"
+                    },
+                    "webhook": {
+                        "description": "Maksupäivitykset eivät välttämättä saavu, kun PayPal ei pääse webhookin URL-osoitteeseen.",
+                        "error": "Webhook-URL-osoite ei ole julkisesti tavoitettavissa | Webhook-URL-osoitteet eivät ole julkisesti tavoitettavissa",
+                        "passed": "Webhook-URL-vastaukset | Webhook-URL-osoitteiden vastaus",
+                        "warning": "Webhook-URL-osoite ei ehkä ole julkisesti tavoitettavissa Webhook-URL-osoitteita ei välttämättä ole julkisesti tavoitettavissa"
+                    }
+                },
+                "title": "saavutettavuus",
+                "viewResults": "Näytä {count} -päätepisteen tulos | Näytä {count} -päätepisteen tulokset"
+            },
+            "sectionActivity": "Kokoonpano ja toiminta",
+            "status": {
+                "error": "Virhe",
+                "info": "Tietoa",
+                "not-observed": "Ei havaittu",
+                "passed": "Hyväksytty",
+                "warning": "Varoitus"
+            },
+            "storefrontTab": "Myymälän esitysvälilehti",
+            "twig": {
+                "areas": {
+                    "documents": {
+                        "noOverrides": "Mikään malli ei estä PayPal-tietoja näkymästä asiakirjoissa.",
+                        "notApplicable": "Ei tarkistettu tälle myyntikanavalle.",
+                        "title": "Asiakirjat"
+                    },
+                    "storefront": {
+                        "noOverrides": "Mikään malli ei estä PayPal-elementtejä näkymästä myymälässä.",
+                        "notApplicable": "Ei tarkistettu, koska tällä myyntikanavalla ei ole myymälää.",
+                        "title": "Kauppapaikka"
+                    }
+                },
+                "buttonCheck": "Tarkista uudelleen",
+                "failed": "Malleja ei voitu tarkistaa: {message}",
+                "features": {
+                    "card_fields": "Korttimaksun kentät",
+                    "checkout_buttons": "Maksupainikkeet kassalla",
+                    "express_checkout_button": "Express Checkout -painike",
+                    "express_checkout_parameter": "Express Checkout kassalla tapahtuneen muutoksen jälkeen",
+                    "funding_eligibility": "Maksutapojen saatavuuden tarkistus",
+                    "pay_later_banner": "Maksa myöhemmin -banneri",
+                    "pui_bank_details": "Maksa laskun mukaan pankkitiedot",
+                    "pui_disclaimer": "Maksa laskun perusteella lakisääteinen ilmoitus",
+                    "pui_fields": "Maksa laskun mukaan asiakaskentät",
+                    "pui_instructions": "Maksa laskun mukaan maksuohjeet",
+                    "pui_payment_method": "Maksa laskulla maksutapa",
+                    "sdk_configuration": "PayPal-komentosarjan määritykset",
+                    "vault": "Tallennetut maksutavat",
+                    "wallet_scripts": "Apple Pay- ja Google Pay -skriptit"
+                },
+                "labelContainedBlocks": "Sisältää PayPal-lohkon | Sisältää PayPal-lohkot",
+                "labelOverriddenBlock": "Ohitettu lohko",
+                "labelPayPalBlocks": "PayPal-lohko | PayPal-estot",
+                "labelTemplate": "Malli",
+                "selectSalesChannel": "Valitse myyntikanava tarkistaaksesi sen mallit.",
+                "subtitle": "Tarkistaa, estävätkö teemojen, laajennusten ja sovellusten mallit PayPal-elementtejä näkymästä tässä myyntikanavassa.",
+                "title": "Mallin ohitukset",
+                "types": {
+                    "conditional_block": {
+                        "description": "Tämä malli ohittaa PayPal-lohkon ympärillä olevan lohkon ja pitää PayPal-lohkon vain jos- tai fort-kohdassa, joten PayPal-elementit eivät välttämättä näy.",
+                        "title": "Mahdollinen ohitus {namespace}: ssä"
+                    },
+                    "conditional_parent": {
+                        "description": "Tämä malli ohittaa PayPal-lohkon tai yhden ympärillä olevan lohkon ja kutsuu parent () -toimintoa vain if- tai for:n sisällä, joten PayPal-elementit eivät välttämättä näy.",
+                        "title": "Mahdollinen ohitus {namespace}: ssä"
+                    },
+                    "dynamic_extends": {
+                        "description": "Tämä malli laajentaa muuttujassa nimettyä mallia, joten tarkistus ei voi kertoa, näkyvätkö PayPal-elementit.",
+                        "title": "{namespace} -mallia ei voi tarkistaa"
+                    },
+                    "missing_parent": {
+                        "description": "Tämä malli ohittaa PayPal-lohkon tai sen ympärillä olevan lohkon soittamatta parent (), joten PayPal-elementit eivät näy.",
+                        "title": "{namespace} korvaa PayPal-elementit"
+                    },
+                    "plugin_template_skipped": {
+                        "description": "Tämä malli käyttää laajennuksia sw_extensionsin sijasta, joten se ohittaa PayPal-mallin.",
+                        "title": "{namespace} ohittaa PayPal-mallin"
+                    },
+                    "template_replaced": {
+                        "description": "Tämä malli ei laajenna ohittamaansa mallia, joten se korvaa sen kokonaan, mukaan lukien PayPal-elementit.",
+                        "title": "{namespace} korvaa PayPal-mallin"
+                    },
+                    "unreadable": {
+                        "description": "Mallia ei voitu jäsentää esimerkiksi siksi, että se laajentaa mallia, jota ei ole olemassa. Tämä ei välttämättä vaikuta siihen, mitä näytetään.",
+                        "title": "{namespace} -mallia ei voi lukea"
+                    }
+                }
+            },
+            "webhook": {
+                "buttonCheck": "Tarkista uudelleen",
+                "buttonTest": "Lähetä testiwebhook",
+                "disabled": {
+                    "summary": "Maksun muutokset saapuvat vain tuntitilasynkronoinnin yhteydessä. Sammuta se live-kaupan {advancedTab} -kohdassa.",
+                    "title": "Paikallinen kehitysympäristö on päällä"
+                },
+                "failed": "Webhookia ei voitu tarkistaa: {message}",
+                "findings": {
+                    "last_webhook_failed": {
+                        "summary": "Kauppa ei pystynyt käsittelemään webhookia osoitteesta {date}. Alla olevassa lokissa on yksityiskohdat.",
+                        "title": "Viimeisin webhook epäonnistui"
+                    },
+                    "missed_events": {
+                        "summary": "{count} -tapahtuma edellisen webhookin jälkeen: {eventType} {date}. PayPal yrittää uudelleen 3 päivää. | {count} -tapahtumia edellisen webhookin jälkeen, uusin {eventType} on {date}. PayPal yrittää uudelleen 3 päivän ajan.",
+                        "title": "Webhookit eivät saapuneet"
+                    },
+                    "registration_app_url_missing": {
+                        "summary": "Webhookin URL-osoitteeksi asetetaan kaupan URL-osoite (APP_URL), mutta ympäristömuuttuja APP_URL on tyhjä tai sillä ei ole isäntää.",
+                        "title": "Webhook-URL-osoitetta ei voida rakentaa"
+                    },
+                    "registration_invalid": {
+                        "description": "Lähetä ensin testiverkkokoukku ja rekisteröi sitten oikea URL-osoite kohtaan {advancedTab}.",
+                        "summary": "PayPal lähettää webhookit muualle, esimerkiksi lavastusjärjestelmään tai vanhaan kaupan URL-osoitteeseen.",
+                        "title": "Webhook rekisteröity toiseen URL-osoitteeseen"
+                    },
+                    "registration_missing": {
+                        "summary": "Maksun muutokset saapuvat vain tuntitilasynkronoinnin yhteydessä. Rekisteröi webhook kohtaan {advancedTab}.",
+                        "title": "Webhookia ei ole rekisteröity"
+                    },
+                    "registration_outdated": {
+                        "description": "Päivitä verkkokoukku {advancedTab} -kohdassa rekisteröidäksesi nykyisen tunnuksen.",
+                        "summary": "PayPalilla on oikea URL-osoite, mutta ei nykyistä tunnusta.",
+                        "title": "Webhook rekisteröity vanhentuneella tunnuksella"
+                    },
+                    "unknown_transaction": {
+                        "summary": "Yleensä toinen kauppa tai lavastusjärjestelmä käyttää samoja PayPal-tunnistetietoja. Anna jokaiselle järjestelmälle omat tunnistetiedot.",
+                        "title": "Webhook tuntemattomalle maksulle"
+                    }
+                },
+                "labelExpectedUrl": "Odotettu URL-osoite",
+                "labelRegisteredUrl": "Rekisteröity URL",
+                "lastWebhook": {
+                    "title": "Viimeisin vastaanotettu webhook: {date}"
+                },
+                "noWebhook": {
+                    "summary": "PayPal lähettää yhden, kun maksu muuttuu. Ennen tämän version päivitystä tehtyjä Webhookeja ei tallenneta.",
+                    "title": "Webhookia ei ole vielä vastaanotettu"
+                },
+                "registered": {
+                    "title": "Webhook rekisteröityi tähän kauppaan"
+                },
+                "selectSalesChannel": "Valitse myyntikanava tarkistaaksesi sen webhookin.",
+                "subtitle": "PayPal kertoo tälle kaupalle maksujen muutoksista, esimerkiksi valmiista kaappauksista tai hyvityksistä.",
+                "test": {
+                    "arrived": {
+                        "subtitle": "{url}, {seconds} s jälkeen",
+                        "title": "Testiwebhook saapui"
+                    },
+                    "failed": "PayPal ei voinut lähettää testiverkkokoukkua",
+                    "missing": {
+                        "description": "PayPal lähetti testiwebhookin rekisteröityyn URL-osoitteeseen, mutta se ei saapunut minuutissa. PayPal lähettää testiwebhookeja vain HTTPS-URL-osoitteisiin portissa 443, ja kauppa hylkää webhookit vanhentuneella tunnuksella. Alla oleva tavoitettavuustesti osoittaa, vastaako URL-osoite.",
+                        "descriptionExpected": "PayPal lähetti testiwebhookin odotettuun URL-osoitteeseen, mutta se ei saapunut minuutissa. Webhookit eivät myöskään saavu sinne. PayPal lähettää webhookeja vain HTTPS-URL-osoitteisiin portissa 443.",
+                        "title": "Testiverkkokoukku ei saapunut"
+                    },
+                    "waiting": "Odotetaan PayPalin testiverkkokoukkua…"
+                },
+                "title": "Webhookit"
+            }
+        },
         "environment": {
             "info": "PayPal lähettää tilauksen tilapäivitykset kauppaan webhookien kautta, ja pyytää myös ostoskorin uudelleenlaskentaa, kun asiakkaat tekevät muutoksia PayPal Express Checkout -käyttöliittymään. Jos kauppa ei ole julkisesti saatavilla (esim. jos se on kehitysympäristössä tai jos se vaatii todennusta), voit merkitä tämän instanssin ”paikalliseksi ympäristöksi” estääksesi yhteysvirheet.\nHuomaa, että kaikki webhook-kuuntelijat poistetaan rekisteröinnistä tallennettaessa.",
             "title": "Ympäristö"
@@ -752,6 +1067,19 @@
             "previewSdkError": "PayPal SDK: ta ei voitu alustaa. Vahvista asiakastunnuksesi.",
             "subtitle": "Bannerit lisäävät kauppasi konversioprosenttia eivätkä aiheuta taloudellista riskiä sinulle kauppiaana. On suositeltavaa pitää ne aktivoituina.",
             "title": "Maksa myöhemmin -banneri"
+        },
+        "logs": {
+            "info": "Tallentaa PayPal-lokimerkinnät valitulta tasolta ylöspäin tämän kaupan tietokantaan. Voit tarkastella niitä {diagnostics} -välilehdessä. Sammuta se, jos keräät lokiasi muualle, esim. Datadogiin tai Lokiin.",
+            "level": {
+                "critical": "Kriittinen",
+                "debug": "Virheenkorjaus",
+                "error": "Virhe",
+                "info": "Tietoa",
+                "notice": "Huomautus",
+                "off": "Pois",
+                "warning": "Varoitus"
+            },
+            "title": "Lokit"
         },
         "module": {
             "description": "PayPal-asetukset",
@@ -808,6 +1136,7 @@
         },
         "tabs": {
             "advanced": "Kehittynyt",
+            "diagnostics": "Diagnostiikka",
             "general": "Kenraali",
             "storefront": "Myymälän esittely"
         },
@@ -819,21 +1148,26 @@
         },
         "webhook": {
             "buttonRefresh": "Päivitä webhook",
-            "fetchFailed": "Webhookin tilan hakeminen epäonnistui",
             "honey": {
                 "info": "Webhookia käytetään rekisteröintiin. Se lähettää kaikki myyntikanavan aktivoimiseksi ja käyttämiseksi tarvittavat tiedot."
             },
             "info": "Webhookia käytetään tapahtuman tilan päivittämiseen asynkronisesti. Virheellisesti rekisteröidyt webhookit, esimerkiksi toisella tai julkisesti saatavilla olevalla palvelimella, voivat johtaa vahvistamattomiin tapahtumiin riippumatta siitä, onko PayPal käsitellyt tapahtuman.",
-            "refreshFailed": "Päivitys epäonnistui",
+            "labelUrlSource": "Webhookin URL-osoite",
             "status": {
                 "disabled": "Vammaiset",
                 "invalid": "Rekisteröity, mutta mahdollinen verkkotunnuksen yhteensopimattomuus",
+                "loading": "Ladataan...",
                 "missing": "Ei rekisteröity",
                 "unknown": "Ladataan...",
                 "valid": "Rekisteröity"
             },
             "title": "Web-koukku",
-            "tooltipDisabled": "Webhookia ei voi päivittää, koska ”Paikallinen kehitysympäristö” on aktiivinen"
+            "tooltipDisabled": "Webhookia ei voi päivittää, koska ”Paikallinen kehitysympäristö” on aktiivinen",
+            "urlSource": {
+                "administration": "Hallinnon verkko-osoite: {host}",
+                "app_url": "Kaupan URL-osoite (APP_URL): {host}",
+                "app_url_missing": "Kaupan URL (APP_URL): ei asetettu"
+            }
         }
     },
     "swag-paypal-settings-locale-select": {

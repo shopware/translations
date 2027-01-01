@@ -634,6 +634,7 @@
             "installmentBannerFooterEnabled": "Pokud je tato možnost aktivní, zobrazí se v zápatí banner „Zaplatit později“.",
             "installmentBannerLoginPageEnabled": "Pokud je tato možnost aktivní, zobrazí se na přihlašovací a registrační stránce banner „Zaplatit později“.",
             "installmentBannerOffCanvasCartEnabled": "Pokud je tato možnost aktivní, na košíku mimo plátno se zobrazí banner „Zaplatit později“.",
+            "logLevel": "Platí pro všechny prodejní kanály. Debug také ukládá každý požadavek na PayPal; nastavte jej pouze při analýze problému.",
             "merchantPayerId": "ID obchodníka PayPal přiřazené k vašemu účtu PayPal (viz Obchodní informace v nastavení účtu PayPal).",
             "merchantPayerIdSandbox": "ID obchodníka PayPal přiřazené k vašemu účtu sandbox PayPal (viz Obchodní informace v nastavení účtu PayPal).",
             "orderNumberPrefix": "Tento text je umístěn před původní číslo objednávky (např MyShop_SW20001). To pomáhá identifikovat obchod, kde byla platba provedena. Můžete jej najít jako ID faktury na řídicím panelu PayPal.",
@@ -644,7 +645,8 @@
             "spbAlternativePaymentMethodsEnabled": "Alternativní platební metody jsou kreditní- a debetní karty a další.",
             "spbAppSwitchEnabled": "Umožňuje oprávněným mobilním pokladnám PayPal pokračovat v aplikaci PayPal a vrátit se do obchodu. Vyžaduje podporu PayPal App Switch pro zařízení a prohlížeč kupujícího.",
             "spbButtonLanguageIso": "Pokud není nastaveno, použije se jazyk prodejního kanálu.",
-            "submitCart": "Pokud je tato možnost aktivní, data košíku budou odeslána na PayPal při pokladně."
+            "submitCart": "Pokud je tato možnost aktivní, data košíku budou odeslána na PayPal při pokladně.",
+            "webhookUrlSource": "Platí pro všechny prodejní kanály. PayPal odešle události webhooku tomuto hostiteli. Uložením změny se aktualizují registrované webhooky."
         },
         "hintText": {
             "landingPage": {
@@ -686,6 +688,7 @@
             "intent": "Získání plateb",
             "isLocalEnvironment": "Prostředí místního rozvoje",
             "landingPage": "Úvodní stránka PayPal",
+            "logLevel": "Úroveň protokolu",
             "merchantPayerId": "ID obchodníka PayPal",
             "merchantPayerIdSandbox": "Sandbox PayPal Merchant ID",
             "orderNumberPrefix": "Předpona čísla objednávky",
@@ -729,6 +732,318 @@
             "title": "Pay Later přeshraniční zasílání zpráv",
             "warning": "Chcete-li povolit tuto funkci pro svůj účet, obraťte se na svého zástupce společnosti PayPal."
         },
+        "diagnostics": {
+            "advancedTab": "Karta Upřesnit",
+            "expressCallback": {
+                "buttonCheck": "Zkontrolujte znovu",
+                "failed": "Zpětné volání nebylo možné zkontrolovat: {message}",
+                "findings": {
+                    "sandbox": {
+                        "summary": "Sandbox společnosti PayPal je při zpětném volání nespolehlivý. Pokud se Express Checkout nezdaří, zkuste aktuální přihlašovací údaje.",
+                        "title": "Sandbox je aktivní"
+                    },
+                    "untrusted_proxy": {
+                        "description": "Tento požadavek přišel prostřednictvím proxy serveru HTTPS, kterému Shopware nedůvěřuje, a PayPal nesleduje přesměrování na HTTPS. Pokud je výkladní skříň spuštěna za stejným proxy serverem, přidejte ji do TRUSTED_PROXIES.",
+                        "summary": "Adresy URL zpětného volání začínají na http://, takže hovory PayPal končí přesměrováním na HTTPS.",
+                        "title": "Proxy HTTPS nejsou důvěryhodné"
+                    }
+                },
+                "lastCallback": {
+                    "buttonShowInLog": "Zobrazit v protokolu",
+                    "subtitle": "Na {origin}. Pokud na to obchod nemohl odpovědět, protokol ukazuje proč.",
+                    "title": "Naposledy přijaté zpětné volání: {date}"
+                },
+                "noCallback": {
+                    "description": "Chcete-li to vyzkoušet, spusťte expresní pokladnu ve své prodejně, změňte způsob dopravy v dialogovém okně PayPal a poté znovu zkontrolujte. Zpětná volání před aktualizací na tuto verzi se nezaznamenávají.",
+                    "summary": "PayPal zavolá pouze tehdy, když kupující změní způsob dopravy ve svém dialogovém okně.",
+                    "title": "Dosud nebylo přijato žádné zpětné volání"
+                },
+                "selectSalesChannel": "Vyberte prodejní kanál a zkontrolujte jeho zpětné volání.",
+                "status": {
+                    "disabled": {
+                        "summary": "Kupující nemohou změnit způsob dopravy v PayPal, takže PayPal tento obchod nenavolá. Můžete jej zapnout v {storefrontTab}.",
+                        "title": "„Volba způsobu dopravy v dialogu PayPal“ je vypnutá"
+                    },
+                    "inactive": {
+                        "summary": "Prodejní kanál je neaktivní nebo PayPal v něm není aktivní, takže to PayPal nenazývá.",
+                        "title": "Expresní pokladna není aktivní"
+                    },
+                    "local_environment": {
+                        "summary": "PayPal tento obchod nenazývá. Vypněte jej v {advancedTab} živého obchodu.",
+                        "title": "Prostředí místního rozvoje je zapnuto"
+                    }
+                },
+                "subtitle": "PayPal zavolá tento obchod, aby aktualizoval náklady na dopravu, když kupující změní způsob dopravy v dialogovém okně PayPal.",
+                "title": "Zpětné volání Express Checkout"
+            },
+            "log": {
+                "columnCode": "Kód",
+                "columnLevel": "Úroveň",
+                "columnMessage": "Zpráva",
+                "columnTime": "Čas",
+                "detail": {
+                    "close": "Zavřít",
+                    "context": "Kontext",
+                    "extra": "Extra",
+                    "title": "Záznam protokolu"
+                },
+                "empty": "Zatím nejsou k dispozici žádné záznamy protokolu.",
+                "emptyDisabledByEnvironment": "Protokol je na serveru vypnutý, takže se neukládají žádné záznamy protokolu.",
+                "emptyFiltered": "Žádné záznamy protokolu neodpovídají vašemu vyhledávání ani filtrům.",
+                "emptyOff": "Úroveň protokolu je Vypnuto, takže se neukládají žádné záznamy protokolu.",
+                "errorMessage": "Protokol nelze načíst: {message}",
+                "filter": {
+                    "level": "Úroveň"
+                },
+                "reload": "Znovu načíst",
+                "searchPlaceholder": "Hledat zprávu, kód, kontext a další",
+                "subtitle": "Úroveň protokolu: {level}. Můžete jej změnit na kartě {advanced}.",
+                "subtitleDisabledByEnvironment": "Protokol je vypnut na serveru (PAYPAL_DB_LOGGER).",
+                "title": "Protokol"
+            },
+            "reachability": {
+                "counts": {
+                    "errors": {
+                        "certificate_invalid": "{count} neplatný certifikát | {count} neplatné certifikáty",
+                        "connection_failed": "{count} neúspěšné připojení | {count} neúspěšné připojení",
+                        "denied": "{count} koncový bod s odepřeným přístupem | {count} koncové body s odepřeným přístupem",
+                        "host_local": "{count} koncový bod není veřejně přístupný | {count} koncové body nejsou veřejně přístupné",
+                        "host_private": "{count} soukromá adresa | {count} soukromé adresy",
+                        "host_unresolved": "{count} nevyřešená doména | {count} nevyřešené domény",
+                        "not_found": "{count} koncový bod nebyl nalezen | {count} koncové body nebyly nalezeny",
+                        "not_https": "{count} URL bez HTTPS | {count} URL bez HTTPS",
+                        "redirected": "{count} přesměrovaný koncový bod | {count} přesměrované koncové body",
+                        "server_error": "{count} chyba serveru | {count} chyby serveru",
+                        "unexpected_answer": "{count} neočekávaná odpověď | {count} neočekávané odpovědi"
+                    },
+                    "reachable": "{count} dosažitelný koncový bod | {count} dosažitelné koncové body"
+                },
+                "description": "Odešle testovací požadavek na adresy URL volání PayPal, jako to dělá PayPal. Běží z tohoto serveru, takže průchod znamená, že URL odpovídá zde, ne že PayPal projde.",
+                "errors": {
+                    "certificate_invalid": {
+                        "description": "Certifikát TLS adresy URL není platný, například podepsaný sám, platnost vypršela nebo je vydán pro jinou doménu. PayPal volá pouze adresy URL s platným certifikátem.",
+                        "title": "Certifikát není přijat"
+                    },
+                    "connection_failed": {
+                        "description": "Připojení k adrese URL se nezdařilo nebo neodpovědělo do 5 sekund, což je limit PayPal, například proto, že ji firewall zruší. Servery často nemohou dosáhnout své vlastní veřejné adresy URL, takže PayPal může stále projít.",
+                        "title": "Připojení se nezdařilo"
+                    },
+                    "denied": {
+                        "description": "Adresa URL požádá o přihlášení nebo blokuje požadavek, například prostřednictvím základní autentizace nebo firewallu. Povolit žádosti PayPal na tuto cestu.",
+                        "title": "Přístup odepřen"
+                    },
+                    "host_local": {
+                        "description": "Doména se rozřeší na adresu tohoto serveru samotného, jako je 127.0.0.1. PayPal se k němu nemůže dostat, i když testovací požadavek z tohoto serveru projde.",
+                        "title": "Není veřejně přístupný"
+                    },
+                    "host_private": {
+                        "description": "Doména se přesouvá na adresu soukromé sítě, na kterou PayPal nemůže dosáhnout. Některé servery úmyslně přeloží svou vlastní doménu na svou soukromou adresu (split DNS). Internet pak vidí jinou adresu, a to není žádný problém. Adresa URL není testována.",
+                        "title": "Přechod na soukromou adresu"
+                    },
+                    "host_unresolved": {
+                        "description": "DNS nemá adresu domény, takže se k ní PayPal nemůže dostat. Zkontrolujte záznamy DNS domény.",
+                        "title": "Doména se nevyřeší"
+                    },
+                    "not_found": {
+                        "description": "Adresa URL se nedostane k rozšíření PayPal, například proto, že pravidla přepsání blokují cestu.",
+                        "title": "Nenalezeno"
+                    },
+                    "not_https": {
+                        "description": "Adresa URL nezačíná na https://a PayPal volá pouze adresy URL HTTPS. Použijte adresu URL HTTPS pro obchod.",
+                        "title": "Není to adresa URL HTTPS"
+                    },
+                    "redirected": {
+                        "description": "Adresa URL přesměruje a PayPal nesleduje přesměrování. Běžnými příčinami jsou přesměrování na jinou doménu nebo na stránku údržby.",
+                        "title": "Přesměrováno"
+                    },
+                    "server_error": {
+                        "description": "Obchod odpověděl chybou serveru. Protokol obsahuje podrobnosti.",
+                        "title": "Chyba serveru"
+                    },
+                    "unexpected_answer": {
+                        "description": "Něco jiného než rozšíření PayPal odpovědělo, například proto, že doména není přiřazena tomuto prodejnímu kanálu.",
+                        "title": "Neočekávaná odpověď"
+                    }
+                },
+                "failed": "Dosažitelnost nemohla být testována",
+                "labelAddresses": "Adresy",
+                "labelDetail": "Detaily",
+                "labelLocation": "Přesměruje na",
+                "labelStatusCode": "Stavový kód",
+                "noAddresses": "Žádný nenalezen",
+                "reachable": {
+                    "title": "Dosaženo"
+                },
+                "summary": {
+                    "action": {
+                        "error": "Nakonfigurujte veřejně přístupnou doménu HTTPS a ověřte DNS.",
+                        "warning": "Zkontrolujte, zda PayPal může dosáhnout adres URL z internetu, nejen z tohoto serveru."
+                    },
+                    "actionLabel": "Doporučená akce:",
+                    "callback": {
+                        "description": "Aktualizace nákladů na dopravu může selhat, pokud PayPal nemůže dosáhnout adresy URL zpětného volání.",
+                        "error": "Adresa URL zpětného volání není veřejně přístupná | Adresy URL zpětného volání nejsou veřejně přístupné",
+                        "passed": "Odpovědi na adresu URL zpětného volání | Odpovědi na adresy URL zpětného volání",
+                        "warning": "Adresa URL zpětného volání nemusí být veřejně přístupná | Adresy URL zpětného volání nemusí být veřejně přístupné"
+                    },
+                    "webhook": {
+                        "description": "Aktualizace plateb nemusí dorazit, pokud PayPal nemůže dosáhnout adresy URL webhooku.",
+                        "error": "Adresa URL Webhooku není veřejně přístupná | Webhookové adresy URL nejsou veřejně přístupné",
+                        "passed": "Odpovědi na URL Webhook | Odpovědi na adresy URL Webhook",
+                        "warning": "Adresa URL Webhooku nemusí být veřejně přístupná | Webhookové adresy URL nemusí být veřejně přístupné"
+                    }
+                },
+                "title": "Dosažitelnost",
+                "viewResults": "Zobrazit výsledek koncového bodu {count} | Zobrazení výsledků koncového bodu {count}"
+            },
+            "sectionActivity": "Konfigurace a aktivita",
+            "status": {
+                "error": "Chyba",
+                "info": "Informace",
+                "not-observed": "Nepozorováno",
+                "passed": "Prošel",
+                "warning": "Varování"
+            },
+            "storefrontTab": "Karta prezentace výlohy",
+            "twig": {
+                "areas": {
+                    "documents": {
+                        "noOverrides": "Žádná šablona nezabraňuje zobrazování podrobností PayPal v dokumentech.",
+                        "notApplicable": "Není zkontrolováno pro tento prodejní kanál.",
+                        "title": "Dokumenty"
+                    },
+                    "storefront": {
+                        "noOverrides": "Žádná šablona nezabrání zobrazování prvků PayPal ve výloze.",
+                        "notApplicable": "Není zaškrtnuto, protože tento prodejní kanál nemá výlohu.",
+                        "title": "Výkladní skříň"
+                    }
+                },
+                "buttonCheck": "Zkontrolujte znovu",
+                "failed": "Šablony nemohly být zkontrolovány: {message}",
+                "features": {
+                    "card_fields": "Pole pro platbu kartou",
+                    "checkout_buttons": "Platební tlačítka v pokladně",
+                    "express_checkout_button": "Tlačítko Express Checkout",
+                    "express_checkout_parameter": "Expresní pokladna po změně v pokladně",
+                    "funding_eligibility": "Kontrola dostupnosti platebních metod",
+                    "pay_later_banner": "Banner „Zaplatit později“",
+                    "pui_bank_details": "Platba na faktuře bankovní údaje",
+                    "pui_disclaimer": "Právní upozornění na platbu na faktuře",
+                    "pui_fields": "Pole zákazníka s platbou na faktuře",
+                    "pui_instructions": "Pokyny k platbě na faktuře",
+                    "pui_payment_method": "Platba na faktuře Způsob platby",
+                    "sdk_configuration": "Konfigurace skriptu PayPal",
+                    "vault": "Uložené platební metody",
+                    "wallet_scripts": "Skripty Apple Pay a Google Pay"
+                },
+                "labelContainedBlocks": "Obsahuje blok PayPal | Obsahuje bloky PayPal",
+                "labelOverriddenBlock": "Přepsaný blok",
+                "labelPayPalBlocks": "Blokování PayPal | Bloky PayPal",
+                "labelTemplate": "Šablona",
+                "selectSalesChannel": "Vyberte prodejní kanál a zkontrolujte jeho šablony.",
+                "subtitle": "Zkontroluje, zda šablony témat, rozšíření a aplikací zabraňují zobrazování prvků PayPal v tomto prodejním kanálu.",
+                "title": "Přepsání šablon",
+                "types": {
+                    "conditional_block": {
+                        "description": "Tato šablona přepíše blok kolem bloku PayPal a udržuje blok PayPal pouze uvnitř if nebo for, takže prvky PayPal se nemusí zobrazovat.",
+                        "title": "Možné přepsání v {namespace}"
+                    },
+                    "conditional_parent": {
+                        "description": "Tato šablona přepíše blok PayPal nebo blok kolem jednoho a volá parent () pouze uvnitř if nebo for, takže se prvky PayPal nemusí zobrazit.",
+                        "title": "Možné přepsání v {namespace}"
+                    },
+                    "dynamic_extends": {
+                        "description": "Tato šablona rozšiřuje šablonu pojmenovanou v proměnné, takže kontrola nemůže zjistit, zda se prvky PayPal zobrazují.",
+                        "title": "Nelze zkontrolovat šablonu {namespace}"
+                    },
+                    "missing_parent": {
+                        "description": "Tato šablona přepíše blok PayPal nebo blok kolem jednoho, aniž by volala parent (), takže prvky PayPal se nezobrazují.",
+                        "title": "{namespace} nahrazuje prvky PayPal"
+                    },
+                    "plugin_template_skipped": {
+                        "description": "Tato šablona používá rozšíření namísto sw_extensions, takže přeskočí šablonu PayPal.",
+                        "title": "{namespace} přeskočí šablonu PayPal"
+                    },
+                    "template_replaced": {
+                        "description": "Tato šablona nerozšiřuje šablonu, kterou přepisuje, takže ji zcela nahrazuje, včetně prvků PayPal.",
+                        "title": "{namespace} nahrazuje šablonu PayPal"
+                    },
+                    "unreadable": {
+                        "description": "Šablonu nelze analyzovat, například proto, že rozšiřuje šablonu, která neexistuje. To nemusí nutně ovlivnit to, co je zobrazeno.",
+                        "title": "Nelze přečíst šablonu {namespace}"
+                    }
+                }
+            },
+            "webhook": {
+                "buttonCheck": "Zkontrolujte znovu",
+                "buttonTest": "Odeslat testovací webhook",
+                "disabled": {
+                    "summary": "Změny plateb přicházejí pouze s hodinovou synchronizací stavu. Vypněte jej v {advancedTab} živého obchodu.",
+                    "title": "Prostředí místního rozvoje je zapnuto"
+                },
+                "failed": "Webhook nelze zkontrolovat: {message}",
+                "findings": {
+                    "last_webhook_failed": {
+                        "summary": "Obchod nemohl zpracovat webhook z {date}. Níže uvedený protokol obsahuje podrobnosti.",
+                        "title": "Poslední webhook se nezdařil"
+                    },
+                    "missed_events": {
+                        "summary": "{count} událost od posledního webhooku: {eventType} na {date}. PayPal se pokusí znovu na 3 dny. | {count} události od posledního webhooku, nejnovější {eventType} na {date}. PayPal se pokusí znovu po dobu 3 dnů.",
+                        "title": "Webhooky nedorazily"
+                    },
+                    "registration_app_url_missing": {
+                        "summary": "URL webhooku je nastavena na adresu URL obchodu (APP_URL), ale proměnná prostředí APP_URL je prázdná nebo nemá hostitele.",
+                        "title": "Webhook URL nelze vytvořit"
+                    },
+                    "registration_invalid": {
+                        "description": "Nejprve odešlete testovací webhook a poté zaregistrujte správnou adresu URL v {advancedTab}.",
+                        "summary": "PayPal posílá webhooky jinam, například do systému staging nebo do staré adresy URL obchodu.",
+                        "title": "Webhook registrovaný pro jinou adresu URL"
+                    },
+                    "registration_missing": {
+                        "summary": "Změny plateb přicházejí pouze s hodinovou synchronizací stavu. Zaregistrujte webhook v {advancedTab}.",
+                        "title": "Nebyl zaregistrován žádný webhook"
+                    },
+                    "registration_outdated": {
+                        "description": "Aktualizujte webhook v {advancedTab} a zaregistrujte aktuální token.",
+                        "summary": "PayPal má správnou adresu URL, ale ne aktuální token.",
+                        "title": "Webhook registrovaný se zastaralým tokenem"
+                    },
+                    "unknown_transaction": {
+                        "summary": "Obvykle jiný obchod nebo inscenační systém používá stejné přihlašovací údaje PayPal. Každému systému dejte své vlastní pověření.",
+                        "title": "Webhook pro neznámou platbu"
+                    }
+                },
+                "labelExpectedUrl": "Očekávaná adresa URL",
+                "labelRegisteredUrl": "Registrovaná adresa URL",
+                "lastWebhook": {
+                    "title": "Poslední přijatý webhook: {date}"
+                },
+                "noWebhook": {
+                    "summary": "PayPal odešle jeden, když se platba změní. Webhooky z doby před aktualizací na tuto verzi se nezaznamenávají.",
+                    "title": "Zatím nebyl přijat žádný webhook"
+                },
+                "registered": {
+                    "title": "Webhook se zaregistroval pro tento obchod"
+                },
+                "selectSalesChannel": "Vyberte prodejní kanál a zkontrolujte jeho webhook.",
+                "subtitle": "PayPal informuje tento obchod o změnách plateb, například o dokončených snímcích nebo vrácení peněz.",
+                "test": {
+                    "arrived": {
+                        "subtitle": "{url}, po {seconds} s",
+                        "title": "Testovací webhook dorazil"
+                    },
+                    "failed": "PayPal nemohl odeslat testovací webhook",
+                    "missing": {
+                        "description": "PayPal poslal testovací webhook na registrovanou adresu URL, ale nedorazil do minuty. PayPal odesílá testovací webhooky pouze na adresy HTTPS na portu 443 a obchod odmítá webhooky se zastaralým tokenem. Níže uvedený test dosažitelnosti ukazuje, zda adresa URL odpovídá.",
+                        "descriptionExpected": "PayPal poslal testovací webhook na očekávanou adresu URL, ale nedorazil během minuty. Webhooky tam také nedorazí. PayPal odesílá webhooky pouze na adresy HTTPS na portu 443.",
+                        "title": "Testovací webhook nedorazil"
+                    },
+                    "waiting": "Čekání na testovací webhook PayPal…"
+                },
+                "title": "Webhooky"
+            }
+        },
         "environment": {
             "info": "PayPal pošle aktualizace stavu objednávky do obchodu prostřednictvím webhooků, a také požádá o přepočet košíku, když zákazníci provedou změny v uživatelském rozhraní PayPal Express Checkout. Pokud obchod není veřejně přístupný (např. pokud je ve vývojovém prostředí nebo pokud vyžaduje autentizaci), můžete tuto instanci označit jako „místní prostředí“, abyste zabránili chybám připojení.\nVezměte prosím na vědomí, že jakýkoli posluchač webhooku bude při ukládání odhlášen.",
             "title": "Prostředí"
@@ -752,6 +1067,19 @@
             "previewSdkError": "Nelze inicializovat sadu PayPal SDK. Ověřte prosím ID svého klienta.",
             "subtitle": "Bannery zvyšují konverzní poměr ve vašem obchodě a nepředstavují pro vás jako obchodníka žádné finanční riziko. Doporučuje se, aby byly aktivovány.",
             "title": "Banner „Zaplatit později“"
+        },
+        "logs": {
+            "info": "Ukládá položky protokolu PayPal z vybrané úrovně nahoru do databáze tohoto obchodu. Můžete je zobrazit na kartě {diagnostics} . Vypněte jej, pokud shromažďujete své protokoly jinde, např. v Datadogu nebo Loki.",
+            "level": {
+                "critical": "Kritické",
+                "debug": "Ladění",
+                "error": "Chyba",
+                "info": "Informace",
+                "notice": "Oznámení",
+                "off": "Vypnuto",
+                "warning": "Varování"
+            },
+            "title": "Protokoly"
         },
         "module": {
             "description": "Nastavení služby PayPal",
@@ -808,6 +1136,7 @@
         },
         "tabs": {
             "advanced": "Pokročilé",
+            "diagnostics": "Diagnostika",
             "general": "generál",
             "storefront": "Zobrazení rozhraní obchodu"
         },
@@ -819,21 +1148,26 @@
         },
         "webhook": {
             "buttonRefresh": "Obnovit webhook",
-            "fetchFailed": "Nepodařilo se načíst stav webhooku",
             "honey": {
                 "info": "Webhook se používá k registraci. Přenáší všechna data potřebná k aktivaci a použití prodejního kanálu."
             },
             "info": "Webhook se používá k asynchronní aktualizaci stavu transakce. Nesprávně registrované webhooky, např. na jiném nebo neveřejně dostupném serveru, mohou vést k nepotvrzeným transakcím bez ohledu na to, zda byla transakce zpracována společností PayPal.",
-            "refreshFailed": "Nepodařilo se obnovit",
+            "labelUrlSource": "Adresa URL webhooku",
             "status": {
                 "disabled": "Zakázané",
                 "invalid": "Registrovaný, ale možný nesoulad domény",
+                "loading": "Načítání...",
                 "missing": "Nezaregistrováno",
                 "unknown": "Načítání...",
                 "valid": "Registrovaný"
             },
             "title": "Webový háček",
-            "tooltipDisabled": "Webhook nelze obnovit, protože je aktivní „Místní vývojové prostředí“"
+            "tooltipDisabled": "Webhook nelze obnovit, protože je aktivní „Místní vývojové prostředí“",
+            "urlSource": {
+                "administration": "Adresa URL pro správu: {host}",
+                "app_url": "URL obchodu (APP_URL): {host}",
+                "app_url_missing": "URL obchodu (APP_URL): není nastaveno"
+            }
         }
     },
     "swag-paypal-settings-locale-select": {

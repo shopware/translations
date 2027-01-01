@@ -634,6 +634,7 @@
             "installmentBannerFooterEnabled": "Si aquesta opció està activa, es mostrarà el bàner 'Pagar més tard' al peu de pàgina.",
             "installmentBannerLoginPageEnabled": "Si aquesta opció està activa, es mostrarà el banner 'Pagar més tard' a la pàgina d'inici de sessió i registre.",
             "installmentBannerOffCanvasCartEnabled": "Si aquesta opció està activa, el bàner 'Pagar més tard' es mostrarà al carret fora del llenç.",
+            "logLevel": "S'aplica a tots els canals de venda. Debug també emmagatzema cada petició a PayPal; establiu-la només mentre analitza un problema.",
             "merchantPayerId": "L'ID de comerciant de PayPal assignat al vostre compte de PayPal (vegeu Informació empresarial a la configuració del compte de PayPal).",
             "merchantPayerIdSandbox": "L'ID de comerciant de PayPal assignat al vostre compte de caixa de sorra de PayPal (vegeu Informació empresarial a la configuració del compte de PayPal).",
             "orderNumberPrefix": "Aquest text es col·loca abans del número de comanda original (per exemple, MyShop_SW20001). Això ajuda a identificar la botiga on es va fer el pagament. Podeu trobar-lo com a identificador de la factura al vostre tauler de PayPal.",
@@ -644,7 +645,8 @@
             "spbAlternativePaymentMethodsEnabled": "Els mètodes de pagament alternatius són targetes de crèdit i dèbit i molt més.",
             "spbAppSwitchEnabled": "Permet que els checkouts PayPal mòbils elegibles continuïn a l'aplicació PayPal i tornin a la botiga. Requereix suport de PayPal App Switch per al dispositiu i navegador del comprador.",
             "spbButtonLanguageIso": "Si no s'estableix, s'utilitzarà l'idioma del canal de venda.",
-            "submitCart": "Si aquesta opció està activa, les dades de la cistella seran enviades a PayPal a la compra."
+            "submitCart": "Si aquesta opció està activa, les dades de la cistella seran enviades a PayPal a la compra.",
+            "webhookUrlSource": "S'aplica a tots els canals de venda. PayPal envia els esdeveniments webhook a aquest amfitrió. Guardant un canvi s'actualitzen els webhook registrats."
         },
         "hintText": {
             "landingPage": {
@@ -686,6 +688,7 @@
             "intent": "Adquisició de pagament",
             "isLocalEnvironment": "Entorn de desenvolupament local",
             "landingPage": "Pàgina de destinació de PayPal",
+            "logLevel": "Nivell de registre",
             "merchantPayerId": "Identificació de comerciant de PayPal",
             "merchantPayerIdSandbox": "Identificació de comerciant PayPal Sandbox",
             "orderNumberPrefix": "Prefix número de comanda",
@@ -729,6 +732,318 @@
             "title": "Pagar més tard missatgeria transfronterera",
             "warning": "Poseu-vos en contacte amb el vostre representant de PayPal per activar aquesta funció per al vostre compte."
         },
+        "diagnostics": {
+            "advancedTab": "Pestanya avançada",
+            "expressCallback": {
+                "buttonCheck": "Torneu a comprovar",
+                "failed": "No s'ha pogut comprovar la trucada: {message}",
+                "findings": {
+                    "sandbox": {
+                        "summary": "La caixa de sorra de PayPal no és fiable amb trucades de devolució. Si el pagament exprés falla, proveu les credencials en directe.",
+                        "title": "La caixa de sorra està activa"
+                    },
+                    "untrusted_proxy": {
+                        "description": "Aquesta petició va arribar a través d'un proxy HTTPS que Shopware no confia, i PayPal no segueix la redirecció a HTTPS. Si la botiga s'executa darrere del mateix proxy, afegiu-lo a TRUSTED_PROXIES.",
+                        "summary": "Els URL de devolució de trucades comencen amb http://, de manera que les trucades de PayPal acaben en la redirecció a HTTPS.",
+                        "title": "El proxy HTTPS no és fiable"
+                    }
+                },
+                "lastCallback": {
+                    "buttonShowInLog": "Mostrar en el registre",
+                    "subtitle": "A {origin}. Si la botiga no podia respondre-la, el registre mostra per què.",
+                    "title": "Última trucada rebuda: {date}"
+                },
+                "noCallback": {
+                    "description": "Per provar-ho, inicieu una Checkout Express a la vostra botiga, canvieu el mètode d'enviament al diàleg de PayPal i, a continuació, torneu a comprovar. Les trucades d'abans de l'actualització a aquesta versió no es registren.",
+                    "summary": "PayPal només crida quan un comprador canvia el mètode d'enviament en el seu diàleg.",
+                    "title": "Encara no s'ha rebut cap trucada"
+                },
+                "selectSalesChannel": "Seleccioneu un canal de venda per comprovar la seva trucada de tornada.",
+                "status": {
+                    "disabled": {
+                        "summary": "Els compradors no poden canviar el mètode d'enviament a PayPal, de manera que PayPal no crida a aquesta botiga. Podeu activar-lo en el {storefrontTab}.",
+                        "title": "“Elecció del mètode d'enviament al diàleg de PayPal” està desactivat"
+                    },
+                    "inactive": {
+                        "summary": "El Canal de Vendes està inactiu o PayPal no hi està actiu, de manera que PayPal no el crida.",
+                        "title": "El pagament exprés no està actiu"
+                    },
+                    "local_environment": {
+                        "summary": "PayPal no diu aquesta botiga. Apagueu-lo al {advancedTab} d'una botiga en viu.",
+                        "title": "L'entorn de desenvolupament local està encès"
+                    }
+                },
+                "subtitle": "PayPal crida a aquesta botiga per actualitzar els costos d'enviament quan un comprador canvia el mètode d'enviament al diàleg de PayPal.",
+                "title": "Trucada de devolució expressa de pagament"
+            },
+            "log": {
+                "columnCode": "Codi",
+                "columnLevel": "Nivell",
+                "columnMessage": "Missatge",
+                "columnTime": "Hora",
+                "detail": {
+                    "close": "Tancar",
+                    "context": "Context",
+                    "extra": "Extra",
+                    "title": "Entrada del registre"
+                },
+                "empty": "Encara no hi ha entrades de registre.",
+                "emptyDisabledByEnvironment": "El registre està desactivat al servidor, de manera que no s'emmagatzemen entrades de registre.",
+                "emptyFiltered": "Cap entrada de registre coincideix amb la vostra cerca ni filtres.",
+                "emptyOff": "El nivell de registre està Desactivat, de manera que no s'emmagatzemen entrades de registre.",
+                "errorMessage": "El registre no s'ha pogut carregar: {message}",
+                "filter": {
+                    "level": "Nivell"
+                },
+                "reload": "Recarregar",
+                "searchPlaceholder": "Cerca de missatges, codi, context i extra",
+                "subtitle": "Nivell de registre: {level}. Podeu canviar-lo a la pestanya {advanced}.",
+                "subtitleDisabledByEnvironment": "El registre està desactivat al servidor (PAYPAL_DB_LOGGER).",
+                "title": "Registre"
+            },
+            "reachability": {
+                "counts": {
+                    "errors": {
+                        "certificate_invalid": "{count} certificat no vàlid | {count} certificats no vàlids",
+                        "connection_failed": "{count} connexió fallada | {count} connexions fallades",
+                        "denied": "Punt final {count} amb accés denegat | {count} punts finals amb accés denegat",
+                        "host_local": "El punt final {count} no assolible públicament | {count} punts finals no accessibles públicament",
+                        "host_private": "{count} adreça privada | {count} adreces privades",
+                        "host_unresolved": "{count} domini no resolt | {count} dominis no resolts",
+                        "not_found": "No s'ha trobat el punt final {count} | No s'han trobat els punts finals de {count}",
+                        "not_https": "{count} URL sense HTTPS | {count} URL sense HTTPS",
+                        "redirected": "{count} punt final redirigit | {count} punts finals redirigits",
+                        "server_error": "{count} error del servidor | {count} errors del servidor",
+                        "unexpected_answer": "{count} resposta inesperada | {count} respostes inesperades"
+                    },
+                    "reachable": "{count} punt final assolible | {count} punts finals assolibles"
+                },
+                "description": "Envia una sol·licitud de prova als URL trucades de PayPal, com ho fa PayPal. S'executa des d'aquest servidor, de manera que una passada significa la URL respon aquí, no que PayPal aconsegueix a través.",
+                "errors": {
+                    "certificate_invalid": {
+                        "description": "El certificat TLS de l'URL no és vàlid, per exemple autosignat, caducat o emès per a un altre domini. PayPal només crida a URL amb un certificat vàlid.",
+                        "title": "Certificat no acceptat"
+                    },
+                    "connection_failed": {
+                        "description": "La connexió a l'URL va fallar o no va respondre en 5 segons, límit de PayPal, per exemple perquè un tallafocs la deixa caure. Els servidors sovint no poden arribar a la seva pròpia URL pública, de manera que PayPal encara pot arribar a través.",
+                        "title": "La connexió ha fallat"
+                    },
+                    "denied": {
+                        "description": "L'URL demana un inici de sessió o bloqueja la petició, per exemple mitjançant l'auth bàsic o un tallafocs. Permet les peticions de PayPal a aquest camí.",
+                        "title": "Accés denegat"
+                    },
+                    "host_local": {
+                        "description": "El domini es resol a una adreça d'aquest propi servidor, com 127.0.0.1. PayPal no pot arribar-hi, fins i tot si la sol·licitud de prova d'aquest servidor arriba a través.",
+                        "title": "No accessible públicament"
+                    },
+                    "host_private": {
+                        "description": "El domini resol a una adreça d'una xarxa privada, a la qual PayPal no pot arribar. Alguns servidors resolen el seu propi domini a la seva adreça privada a propòsit (DNS dividit). Internet veu llavors una altra adreça, i això no és cap problema. L'URL no està provada.",
+                        "title": "Resol a una adreça privada"
+                    },
+                    "host_unresolved": {
+                        "description": "El DNS no té cap adreça per al domini, de manera que PayPal no pot arribar-hi. Comproveu els registres DNS del domini.",
+                        "title": "El domini no es resol"
+                    },
+                    "not_found": {
+                        "description": "L'URL no arriba a l'extensió de PayPal, per exemple perquè les regles de reescriptura bloquegen el camí.",
+                        "title": "No s'ha trobat"
+                    },
+                    "not_https": {
+                        "description": "L'URL no comença amb https://, i PayPal només crida URL HTTPS. Utilitzeu una URL HTTPS per a la botiga.",
+                        "title": "No és una URL HTTPS"
+                    },
+                    "redirected": {
+                        "description": "L'URL redirigeix, i PayPal no segueix les redireccions. Les causes habituals són una redirecció a un altre domini o a la pàgina de manteniment.",
+                        "title": "S'ha redirigit"
+                    },
+                    "server_error": {
+                        "description": "La botiga va respondre amb un error del servidor. El registre té els detalls.",
+                        "title": "Error del servidor"
+                    },
+                    "unexpected_answer": {
+                        "description": "Una altra cosa que no sigui l'extensió de PayPal contestada, per exemple perquè el domini no està assignat a aquest Canal de Vendes.",
+                        "title": "Resposta inesperada"
+                    }
+                },
+                "failed": "La capacitat d'assoliment no s'ha pogut provar",
+                "labelAddresses": "Adreces",
+                "labelDetail": "Detalls",
+                "labelLocation": "Redireccions a",
+                "labelStatusCode": "Codi d'estat",
+                "noAddresses": "No s'ha trobat cap",
+                "reachable": {
+                    "title": "Assolit"
+                },
+                "summary": {
+                    "action": {
+                        "error": "Configureu un domini HTTPS accessible públicament i verifiqueu DNS.",
+                        "warning": "Comprova que PayPal pot arribar a les URL des d'internet, no només aquest servidor."
+                    },
+                    "actionLabel": "Acció recomanada:",
+                    "callback": {
+                        "description": "Les actualitzacions del cost d'enviament poden fallar quan PayPal no pot arribar a l'URL de devolució de trucada.",
+                        "error": "L'URL de devolució de trucada no és accessible públicament | Els URL de devolució de trucades no són accessibles públicament",
+                        "passed": "Respostes URL de trucada | Resposta d'URL de trucada",
+                        "warning": "L'URL de trucada pot no ser accessible públicament | És possible que els URL de devolució de trucada no siguin accessibles públicament"
+                    },
+                    "webhook": {
+                        "description": "És possible que les actualitzacions de pagament no arribin quan PayPal no pot arribar a l'URL del webhook.",
+                        "error": "L'URL de Webhook no és accessible públicament | Els URL de Webhook no són accessibles públicament",
+                        "passed": "Respostes URL de Webhook | Responen els URL de Webhook",
+                        "warning": "És possible que l'URL de Webhook no sigui accessible públicament | És possible que els URL de Webhook no siguin accessibles públicament"
+                    }
+                },
+                "title": "Abastabilitat",
+                "viewResults": "Visualitza el resultat del punt final {count} | Visualitza els resultats del punt final {count}"
+            },
+            "sectionActivity": "Configuració i activitat",
+            "status": {
+                "error": "Error",
+                "info": "Info",
+                "not-observed": "No observat",
+                "passed": "Passat",
+                "warning": "Avís"
+            },
+            "storefrontTab": "Pestanya de presentació de la botiga",
+            "twig": {
+                "areas": {
+                    "documents": {
+                        "noOverrides": "Cap plantilla impedeix que els detalls de PayPal es mostrin als documents.",
+                        "notApplicable": "No s'ha comprovat aquest canal de venda.",
+                        "title": "Documents"
+                    },
+                    "storefront": {
+                        "noOverrides": "Cap plantilla impedeix que els elements de PayPal es mostrin a la botiga.",
+                        "notApplicable": "No està comprovat, ja que aquest canal de vendes no té cap botiga.",
+                        "title": "Vitrina"
+                    }
+                },
+                "buttonCheck": "Torneu a comprovar",
+                "failed": "No s'han pogut comprovar les plantilles: {message}",
+                "features": {
+                    "card_fields": "Camps de pagament amb targeta",
+                    "checkout_buttons": "Botons de pagament a la caixa",
+                    "express_checkout_button": "Botó Express Checkout",
+                    "express_checkout_parameter": "Checkout exprés després d'un canvi en el pagament",
+                    "funding_eligibility": "Comprovació de disponibilitat dels mètodes de pagament",
+                    "pay_later_banner": "Pancarta 'Pagar més tard'",
+                    "pui_bank_details": "Pagar a les dades bancàries de factura",
+                    "pui_disclaimer": "Avís legal de pagament a factura",
+                    "pui_fields": "Camps de clients de pagament a la factura",
+                    "pui_instructions": "Instruccions de pagament per factura",
+                    "pui_payment_method": "Mètode de pagament a factura",
+                    "sdk_configuration": "Configuració del script PayPal",
+                    "vault": "Mètodes de pagament guardades",
+                    "wallet_scripts": "Scriptes d'Apple Pay i Google Pay"
+                },
+                "labelContainedBlocks": "Conté bloc de PayPal | Conté blocs de PayPal",
+                "labelOverriddenBlock": "Bloc anul·lat",
+                "labelPayPalBlocks": "Bloc de PayPal | Blocs de PayPal",
+                "labelTemplate": "Plantilla",
+                "selectSalesChannel": "Seleccioneu un Canal de Vendes per comprovar les seves plantilles.",
+                "subtitle": "Comprova si les plantilles de temes, extensions i aplicacions impedeixen que els elements de PayPal es mostrin en aquest Canal de Vendes.",
+                "title": "Anul·lacions de plantilla",
+                "types": {
+                    "conditional_block": {
+                        "description": "Aquesta plantilla anul·la un bloc al voltant d'un bloc de PayPal i manté el bloc de PayPal només dins d'un si o per, de manera que els elements de PayPal poden no mostrar.",
+                        "title": "Possible anul·lació a {namespace}"
+                    },
+                    "conditional_parent": {
+                        "description": "Aquesta plantilla anul·la un bloc de PayPal, o un bloc al voltant d'un, i crida parent () només dins d'un si o per, de manera que els elements de PayPal poden no mostrar.",
+                        "title": "Possible anul·lació a {namespace}"
+                    },
+                    "dynamic_extends": {
+                        "description": "Aquesta plantilla estén una plantilla anomenada en una variable, de manera que la comprovació no pot dir si els elements de PayPal mostren.",
+                        "title": "No es pot consultar una plantilla de {namespace}"
+                    },
+                    "missing_parent": {
+                        "description": "Aquesta plantilla anul·la un bloc de PayPal, o un bloc al voltant d'un, sense trucar parent (), de manera que els elements de PayPal no es mostren.",
+                        "title": "{namespace} substitueix els elements de PayPal"
+                    },
+                    "plugin_template_skipped": {
+                        "description": "Aquesta plantilla utilitza s'estén en lloc de sw_extensions, de manera que se salta la plantilla de PayPal.",
+                        "title": "{namespace} se salta una plantilla de PayPal"
+                    },
+                    "template_replaced": {
+                        "description": "Aquesta plantilla no amplia la plantilla que anul·la, de manera que la substitueix completament, inclosos els elements de PayPal.",
+                        "title": "{namespace} substitueix una plantilla de PayPal"
+                    },
+                    "unreadable": {
+                        "description": "La plantilla no s'ha pogut analitzar, per exemple perquè amplia una plantilla que no existeix. Això no afecta necessàriament el que es mostra.",
+                        "title": "No es pot llegir una plantilla de {namespace}"
+                    }
+                }
+            },
+            "webhook": {
+                "buttonCheck": "Torneu a comprovar",
+                "buttonTest": "Enviar webhook de prova",
+                "disabled": {
+                    "summary": "Els canvis de pagament només arriben amb la sincronització de l'estat horari. Apagueu-lo al {advancedTab} d'una botiga en viu.",
+                    "title": "L'entorn de desenvolupament local està encès"
+                },
+                "failed": "No s'ha pogut comprovar el webhook: {message}",
+                "findings": {
+                    "last_webhook_failed": {
+                        "summary": "La botiga no va poder processar el webhook de {date}. El registre següent té els detalls.",
+                        "title": "L'últim webhook ha fallat"
+                    },
+                    "missed_events": {
+                        "summary": "{count} esdeveniment des de l'últim webhook: {eventType} a {date}. PayPal reintenta durant 3 dies. | {count} esdeveniments des de l'últim webhook, el {eventType} més nou a {date}. PayPal torna a intentar durant 3 dies.",
+                        "title": "Els webhook no van arribar"
+                    },
+                    "registration_app_url_missing": {
+                        "summary": "L'URL del webhook s'estableix a l'URL de la botiga (APP_URL), però la variable d'entorn APP_URL està buida o no té amfitrió.",
+                        "title": "L'URL de Webhook no es pot construir"
+                    },
+                    "registration_invalid": {
+                        "description": "Envieu un webhook de prova primer i, a continuació, registreu l'URL correcte al {advancedTab}.",
+                        "summary": "PayPal envia els webhook en un altre lloc, per exemple a un sistema de posada en escena o a una antiga URL de la botiga.",
+                        "title": "Webhook registrat per a una URL diferent"
+                    },
+                    "registration_missing": {
+                        "summary": "Els canvis de pagament només arriben amb la sincronització de l'estat horari. Registra el webhook al {advancedTab}.",
+                        "title": "No hi ha webhook registrat"
+                    },
+                    "registration_outdated": {
+                        "description": "Refresqueu el webhook al {advancedTab} per registrar el token actual.",
+                        "summary": "PayPal té l'URL adequada, però no el token actual.",
+                        "title": "Webhook registrat amb un token obsolet"
+                    },
+                    "unknown_transaction": {
+                        "summary": "Normalment una altra botiga o un sistema de posada en escena utilitza les mateixes credencials de PayPal. Doneu a cada sistema les seves credencials.",
+                        "title": "Webhook per a un pagament desconegut"
+                    }
+                },
+                "labelExpectedUrl": "URL esperada",
+                "labelRegisteredUrl": "URL registrada",
+                "lastWebhook": {
+                    "title": "Últim webhook rebut: {date}"
+                },
+                "noWebhook": {
+                    "summary": "PayPal envia un quan canvia un pagament. Els webhook d'abans de l'actualització a aquesta versió no es registren.",
+                    "title": "Encara no s'ha rebut cap webhook"
+                },
+                "registered": {
+                    "title": "Webhook registrat en aquesta botiga"
+                },
+                "selectSalesChannel": "Seleccioneu un canal de venda per comprovar el seu webhook.",
+                "subtitle": "PayPal informa a aquesta botiga sobre els canvis de pagament, per exemple les captures completades o els reemborsaments.",
+                "test": {
+                    "arrived": {
+                        "subtitle": "{url}, després de {seconds} s",
+                        "title": "Va arribar el webhook de prova"
+                    },
+                    "failed": "PayPal no ha pogut enviar un webhook de prova",
+                    "missing": {
+                        "description": "PayPal va enviar un webhook de prova a l'URL registrat, però no va arribar en un minut. PayPal només envia webhook de prova a URL HTTPS al port 443, i la botiga rebutja webhook amb un token obsolet. La prova d'accessibilitat a continuació mostra si l'URL respon.",
+                        "descriptionExpected": "PayPal va enviar un webhook de prova a l'URL esperada, però no va arribar en un minut. Els webhook tampoc hi arribaran. PayPal només envia webhook a URL HTTPS al port 443.",
+                        "title": "El webhook de prova no va arribar"
+                    },
+                    "waiting": "Esperant el webhook de prova de PayPal…"
+                },
+                "title": "WebHooks"
+            }
+        },
         "environment": {
             "info": "PayPal enviarà actualitzacions d'estat de la comanda a la botiga a través de webhook, i també sol·licitarà recàlculs de carretó quan els clients facin canvis en la interfície d'usuari de PayPal Express Checkout. Si la botiga no és accessible públicament (p. ex., si es troba en un entorn de desenvolupament/posada en escena, o si requereix autenticació), podeu marcar aquesta instància com a “entorn local” per evitar errors de connexió.\nTingueu en compte que qualsevol oient de webhook serà desregistrat en guardar.",
             "title": "Medi Ambient"
@@ -752,6 +1067,19 @@
             "previewSdkError": "No s'ha pogut inicialitzar el SDK de PayPal. Si us plau, verifiqueu el vostre ID de client.",
             "subtitle": "Els bàners augmenten la taxa de conversió a la vostra botiga i no suposen cap risc financer per a vosaltres com a comerciant. Es recomana mantenir-los activats.",
             "title": "Pancarta 'Pagar més tard'"
+        },
+        "logs": {
+            "info": "Emmagatzema les entrades de registre de PayPal des del nivell seleccionat cap amunt a la base de dades d'aquesta botiga. Podeu visualitzar-los a la pestanya {diagnostics} . Desactiveu-lo si recopileu els vostres registres en un altre lloc, per exemple a Datadog o Loki.",
+            "level": {
+                "critical": "Crític",
+                "debug": "Depurar",
+                "error": "Error",
+                "info": "Info",
+                "notice": "Avís",
+                "off": "Desactivat",
+                "warning": "Avís"
+            },
+            "title": "Registres"
         },
         "module": {
             "description": "Configuració de PayPal",
@@ -808,6 +1136,7 @@
         },
         "tabs": {
             "advanced": "Avançat",
+            "diagnostics": "Diagnòstic",
             "general": "General",
             "storefront": "Presentació Storefront"
         },
@@ -819,21 +1148,26 @@
         },
         "webhook": {
             "buttonRefresh": "Refrescar el webhook",
-            "fetchFailed": "No s'ha aconseguit obtenir l'estat de webhook",
             "honey": {
                 "info": "El webhook s'utilitza per al registre. Transmet totes les dades necessàries per activar i utilitzar el canal de venda."
             },
             "info": "El webhook s'utilitza per actualitzar l'estat d'una transacció de forma asíncrona. Els webhook registrats incorrectament, per exemple en un servidor diferent o no disponible públicament, poden donar lloc a transaccions no confirmades, independentment de si la transacció ha estat processada per PayPal.",
-            "refreshFailed": "No s'ha aconseguit actualitzar",
+            "labelUrlSource": "URL del web",
             "status": {
                 "disabled": "Discapacitat",
                 "invalid": "Registrat, però possible desajust de domini",
+                "loading": "Carregant...",
                 "missing": "No registrat",
                 "unknown": "Carregant...",
                 "valid": "Inscrits"
             },
             "title": "Webhook",
-            "tooltipDisabled": "Webhook no es pot refrescar ja que “Entorn de desenvolupament local” està actiu"
+            "tooltipDisabled": "Webhook no es pot refrescar ja que “Entorn de desenvolupament local” està actiu",
+            "urlSource": {
+                "administration": "URL d'administració: {host}",
+                "app_url": "URL de la botiga (APP_URL): {host}",
+                "app_url_missing": "URL de la botiga (APP_URL): no està configurat"
+            }
         }
     },
     "swag-paypal-settings-locale-select": {

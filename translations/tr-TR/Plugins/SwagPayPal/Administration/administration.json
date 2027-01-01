@@ -634,6 +634,7 @@
             "installmentBannerFooterEnabled": "Bu seçenek etkinse, altbilgide 'Daha Sonra Öde' başlığı gösterilecektir.",
             "installmentBannerLoginPageEnabled": "Bu seçenek etkinse, giriş ve kayıt sayfasında 'Daha Sonra Öde' başlığı gösterilecektir.",
             "installmentBannerOffCanvasCartEnabled": "Bu seçenek etkinse, 'Daha Sonra Öde' başlığı tuval dışı sepette gösterilecektir.",
+            "logLevel": "Tüm Satış Kanalları için geçerlidir. Hata ayıklama ayrıca her isteği PayPal'a kaydeder; yalnızca bir sorunu analiz ederken ayarlayın.",
             "merchantPayerId": "PayPal hesabınıza atanan PayPal Satıcı Kimliği (PayPal hesap ayarlarındaki İşletme Bilgileri bölümüne bakın).",
             "merchantPayerIdSandbox": "PayPal sanal alan hesabınıza atanan PayPal Satıcı Kimliği (bkz. PayPal hesap ayarlarında İşletme Bilgileri).",
             "orderNumberPrefix": "Bu metin orijinal sipariş numarasından önce yerleştirilir (örn. MyShop_SW20001). Bu, ödemenin yapıldığı dükkanın belirlenmesine yardımcı olur. PayPal panonuzda fatura kimliği olarak bulabilirsiniz.",
@@ -644,7 +645,8 @@
             "spbAlternativePaymentMethodsEnabled": "Alternatif ödeme yöntemleri kredi vardır- ve banka kartları ve daha.",
             "spbAppSwitchEnabled": "Uygun mobil PayPal ödemelerinin PayPal uygulamasında devam etmesine ve vitrine geri dönmesine izin verir. Alıcının cihazı ve tarayıcısı için PayPal App Switch desteği gerektirir.",
             "spbButtonLanguageIso": "Ayarlanmazsa, satış kanalı dili kullanılır.",
-            "submitCart": "Bu seçenek etkinse, sepet verileri ödeme sırasında PayPal'a gönderilir."
+            "submitCart": "Bu seçenek etkinse, sepet verileri ödeme sırasında PayPal'a gönderilir.",
+            "webhookUrlSource": "Tüm Satış Kanalları için geçerlidir. PayPal, webhook olaylarını bu ana bilgisayara gönderir. Bir değişikliği kaydetmek kayıtlı web kancalarını günceller."
         },
         "hintText": {
             "landingPage": {
@@ -686,6 +688,7 @@
             "intent": "Ödeme satın alma",
             "isLocalEnvironment": "Yerel kalkınma ortamı",
             "landingPage": "PayPal açılış sayfası",
+            "logLevel": "Günlük seviyesi",
             "merchantPayerId": "PayPal Tüccar Kimliği",
             "merchantPayerIdSandbox": "Sandbox PayPal Satıcı Kimliği",
             "orderNumberPrefix": "Sipariş numarası öneki",
@@ -729,6 +732,318 @@
             "title": "Ödeme Daha Sonra Sınır Ötesi Mesajlaşma",
             "warning": "Hesabınız için bu özelliği etkinleştirmek için lütfen PayPal temsilcinizle iletişime geçin."
         },
+        "diagnostics": {
+            "advancedTab": "Gelişmiş sekmesi",
+            "expressCallback": {
+                "buttonCheck": "Tekrar kontrol et",
+                "failed": "Geri arama kontrol edilemedi: {message}",
+                "findings": {
+                    "sandbox": {
+                        "summary": "PayPal'ın sanal alanı geri aramalarda güvenilmez. Hızlı Ödeme başarısız olursa, canlı kimlik bilgilerini deneyin.",
+                        "title": "Sandbox aktif"
+                    },
+                    "untrusted_proxy": {
+                        "description": "Bu istek, Shopware'in güvenmediği bir HTTPS proxy'si aracılığıyla geldi ve PayPal HTTPS'ye yönlendirmeyi takip etmiyor. Vitrin aynı proxy'nin arkasında çalışıyorsa, bunu TRUSTED_PROXIES'e ekleyin.",
+                        "summary": "Geri arama URL'leri http://ile başlar, bu nedenle PayPal'ın çağrıları HTTPS'ye yönlendirme ile sona erer.",
+                        "title": "HTTPS proxy'si güvenilir değil"
+                    }
+                },
+                "lastCallback": {
+                    "buttonShowInLog": "Günlükte göster",
+                    "subtitle": "{origin}'de. Dükkan cevap veremediyse, günlük nedenini gösterir.",
+                    "title": "Alınan son geri arama: {date}"
+                },
+                "noCallback": {
+                    "description": "Denemek için vitrinizde Hızlı Ödeme başlatın, PayPal iletişim kutusunda gönderim yöntemini değiştirin ve tekrar kontrol edin. Bu sürüme güncelleme öncesinden yapılan geri aramalar kaydedilmez.",
+                    "summary": "PayPal yalnızca alıcı iletişim kutusunda gönderim yöntemini değiştirdiğinde arama yapar.",
+                    "title": "Henüz geri arama alınmadı"
+                },
+                "selectSalesChannel": "Geri aramasını kontrol etmek için bir Satış Kanalı seçin.",
+                "status": {
+                    "disabled": {
+                        "summary": "Alıcılar PayPal'da gönderim yöntemini değiştiremez, bu nedenle PayPal bu mağazayı aramaz. {storefrontTab} 'de açabilirsiniz.",
+                        "title": "“PayPal iletişim kutusunda gönderim yöntemi seçimi” kapalı"
+                    },
+                    "inactive": {
+                        "summary": "Satış Kanalı etkin değil veya PayPal aktif değil, bu nedenle PayPal bunu aramıyor.",
+                        "title": "Hızlı Ödeme etkin değil"
+                    },
+                    "local_environment": {
+                        "summary": "PayPal bu mağazayı çağırmıyor. Canlı bir mağazanın {advancedTab} bölümünde kapatın.",
+                        "title": "Yerel kalkınma ortamı devam ediyor"
+                    }
+                },
+                "subtitle": "PayPal, bir alıcı PayPal iletişim kutusundaki kargo yöntemini değiştirdiğinde nakliye ücretlerini güncellemek için bu mağazayı çağırır.",
+                "title": "Hızlı Ödeme geri araması"
+            },
+            "log": {
+                "columnCode": "Kod",
+                "columnLevel": "Seviye",
+                "columnMessage": "Mesaj",
+                "columnTime": "Zaman",
+                "detail": {
+                    "close": "Kapat",
+                    "context": "Bağlam",
+                    "extra": "Ekstra",
+                    "title": "Günlük girişi"
+                },
+                "empty": "Henüz günlük girişi yok.",
+                "emptyDisabledByEnvironment": "Günlük sunucuda kapatılır, bu nedenle günlük girişi depolanmaz.",
+                "emptyFiltered": "Aramanızla veya filtrelerinizle eşleşen günlük girişi yok.",
+                "emptyOff": "Günlük seviyesi Kapalı'dır, bu nedenle günlük girişi depolanmaz.",
+                "errorMessage": "Günlük yüklenemedi: {message}",
+                "filter": {
+                    "level": "Seviye"
+                },
+                "reload": "Yeniden yükle",
+                "searchPlaceholder": "Mesaj, kod, bağlam ve ekstra arama",
+                "subtitle": "Günlük seviyesi: {level}. Bunu {advanced} sekmesinde değiştirebilirsiniz.",
+                "subtitleDisabledByEnvironment": "Günlük sunucuda kapatılır (PAYPAL_DB_LOGGER).",
+                "title": "Günlüğe"
+            },
+            "reachability": {
+                "counts": {
+                    "errors": {
+                        "certificate_invalid": "{count} geçersiz sertifika | {count} geçersiz sertifikalar",
+                        "connection_failed": "{count} başarısız bağlantı | {count} başarısız bağlantılar",
+                        "denied": "Erişimi reddedilen {count} uç nokta | Erişimi reddedilen {count} uç noktaları",
+                        "host_local": "{count} uç nokta herkese açık değil | {count} uç noktaları herkese açık değil",
+                        "host_private": "{count} özel adres | {count} özel adresler",
+                        "host_unresolved": "{count} çözülmemiş etki alanı | {count} çözülmemiş alanlar",
+                        "not_found": "{count} uç nokta bulunamadı | {count} uç noktalar bulunamadı",
+                        "not_https": "HTTPS içermeyen {count} URL | HTTPS içermeyen {count} URL'leri",
+                        "redirected": "{count} yönlendirilmiş uç nokta | {count} yönlendirilmiş uç noktalar",
+                        "server_error": "{count} sunucu hatası | {count} sunucu hataları",
+                        "unexpected_answer": "{count} beklenmedik cevap | {count} beklenmedik cevaplar"
+                    },
+                    "reachable": "{count} erişilebilir uç nokta | {count} erişilebilir uç noktalar"
+                },
+                "description": "PayPal'ın yaptığı gibi PayPal çağrılarının URL'lerine bir test isteği gönderir. Bu sunucudan çalışır, yani geçiş, URL'nin burada yanıtlandığı anlamına gelir, PayPal'ın geçtiği değil.",
+                "errors": {
+                    "certificate_invalid": {
+                        "description": "URL'nin TLS sertifikası geçerli değildir, örneğin kendi kendini imzalayan, süresi dolmuş veya başka bir etki alanı için verilmiştir. PayPal yalnızca geçerli bir sertifikaya sahip URL'leri çağırır.",
+                        "title": "Sertifika kabul edilmedi"
+                    },
+                    "connection_failed": {
+                        "description": "URL'ye bağlantı başarısız oldu veya 5 saniye içinde yanıt vermedi, örneğin bir güvenlik duvarı düşürdüğü için PayPal'ın sınırı. Sunucular genellikle kendi genel URL'lerine ulaşamaz, bu nedenle PayPal hala içeri girebilir.",
+                        "title": "Bağlantı başarısız oldu"
+                    },
+                    "denied": {
+                        "description": "URL, örneğin temel kimlik doğrulama veya güvenlik duvarı aracılığıyla bir oturum açma ister veya isteği engeller. PayPal'ın bu yoldaki isteklerine izin verin.",
+                        "title": "Erişim reddedildi"
+                    },
+                    "host_local": {
+                        "description": "Etki alanı, 127.0.0.1 gibi bu sunucunun kendisinin adresine çözümlenir. Bu sunucudan gelen test isteği geçse bile PayPal ona ulaşamıyor.",
+                        "title": "Herkese açık değil"
+                    },
+                    "host_private": {
+                        "description": "Etki alanı, PayPal'ın ulaşamadığı özel bir ağın adresine dönüştürülür. Bazı sunucular kendi etki alanlarını özel adreslerine bilerek çözer (bölünmüş DNS). İnternet daha sonra başka bir adres görür ve bu sorun değil. URL test edilmedi.",
+                        "title": "Özel bir adrese yönlendirir"
+                    },
+                    "host_unresolved": {
+                        "description": "DNS'nin etki alanı için adresi yoktur, bu nedenle PayPal ona ulaşamaz. Etki alanının DNS kayıtlarını kontrol edin.",
+                        "title": "Alan adı çözülmüyor"
+                    },
+                    "not_found": {
+                        "description": "Örneğin, yeniden yazma kuralları yolu engellediği için URL PayPal uzantısına ulaşmaz.",
+                        "title": "Bulunamadı"
+                    },
+                    "not_https": {
+                        "description": "URL https://ile başlamaz ve PayPal yalnızca HTTPS URL'lerini çağırır. Mağaza için bir HTTPS URL kullanın.",
+                        "title": "HTTPS URL'si değil"
+                    },
+                    "redirected": {
+                        "description": "URL yeniden yönlendirir ve PayPal yönlendirmeleri takip etmez. Yaygın nedenler başka bir etki alanına veya bakım sayfasına yönlendirmedir.",
+                        "title": "Yeniden yönlendirildi"
+                    },
+                    "server_error": {
+                        "description": "Mağaza bir sunucu hatasıyla cevap verdi. Günlükte ayrıntılar var.",
+                        "title": "Sunucu hatası"
+                    },
+                    "unexpected_answer": {
+                        "description": "Örneğin alan adı bu Satış Kanalına atanmadığı için PayPal uzantısından başka bir şey yanıtlandı.",
+                        "title": "Beklenmedik cevap"
+                    }
+                },
+                "failed": "Ulaşılabilirlik test edilemedi",
+                "labelAddresses": "Adresler",
+                "labelDetail": "Ayrıntılar",
+                "labelLocation": "Şuraya yönlendirir",
+                "labelStatusCode": "Durum kodu",
+                "noAddresses": "Hiçbiri bulunamadı",
+                "reachable": {
+                    "title": "Ulaşıldı"
+                },
+                "summary": {
+                    "action": {
+                        "error": "Herkese açık bir HTTPS etki alanı yapılandırın ve DNS'yi doğrulayın.",
+                        "warning": "PayPal'ın URL'lere yalnızca bu sunucudan değil, internetten erişebileceğini kontrol edin."
+                    },
+                    "actionLabel": "Önerilen eylem:",
+                    "callback": {
+                        "description": "PayPal geri arama URL'sine ulaşamadığında kargo ücreti güncellemeleri başarısız olabilir.",
+                        "error": "Geri arama URL'si herkese açık değil | Geri arama URL'lerine herkese açık değil",
+                        "passed": "Geri arama URL cevapları | Geri arama URL'leri yanıtı",
+                        "warning": "Geri arama URL'si herkese açık olmayabilir | Geri arama URL'lerine herkese açık olmayabilir"
+                    },
+                    "webhook": {
+                        "description": "PayPal webhook URL'sine ulaşamadığında ödeme güncellemeleri gelmeyebilir.",
+                        "error": "Webhook URL'si herkese açık değil | Webhook URL'lerine herkese açık olarak erişilemez",
+                        "passed": "Webhook URL cevapları | Webhook URL'leri yanıtı",
+                        "warning": "Webhook URL'si herkese açık olmayabilir | Webhook URL'leri herkese açık olmayabilir"
+                    }
+                },
+                "title": "Ulaşılabilirlik",
+                "viewResults": "{count} uç nokta sonucunu görüntüleyin | {count} uç nokta sonuçlarını görüntüleyin"
+            },
+            "sectionActivity": "Yapılandırma ve etkinlik",
+            "status": {
+                "error": "Hata",
+                "info": "Bilgi",
+                "not-observed": "Gözlemlenmedi",
+                "passed": "Geçti",
+                "warning": "Uyarı"
+            },
+            "storefrontTab": "Vitrin sunumu sekmesi",
+            "twig": {
+                "areas": {
+                    "documents": {
+                        "noOverrides": "Hiçbir şablon PayPal ayrıntılarının belgelerde gösterilmesini engellemez.",
+                        "notApplicable": "Bu Satış Kanalı için kontrol edilmedi.",
+                        "title": "Belgeler"
+                    },
+                    "storefront": {
+                        "noOverrides": "Hiçbir şablon PayPal öğelerinin vitrinde gösterilmesini engellemez.",
+                        "notApplicable": "Bu Satış Kanalının vitrini olmadığı için işaretlenmedi.",
+                        "title": "Vitrin"
+                    }
+                },
+                "buttonCheck": "Tekrar kontrol et",
+                "failed": "Şablonlar kontrol edilemedi: {message}",
+                "features": {
+                    "card_fields": "Kart ödeme alanları",
+                    "checkout_buttons": "Ödeme sayfasındaki ödeme düğmeleri",
+                    "express_checkout_button": "Ekspres Ödeme düğmesi",
+                    "express_checkout_parameter": "Ödeme işlemindeki bir değişiklikten sonra Ekspres Ödeme",
+                    "funding_eligibility": "Ödeme yöntemlerinin kullanılabilirlik kontrolü",
+                    "pay_later_banner": "'Daha Sonra Öde' başlığı",
+                    "pui_bank_details": "Fatura banka detaylarına göre ödeme",
+                    "pui_disclaimer": "Yasal bildirim faturasına göre ödeme",
+                    "pui_fields": "Faturaya göre ödeme müşteri alanları",
+                    "pui_instructions": "Fatura ödeme talimatlarına göre ödeme",
+                    "pui_payment_method": "Fatura üzerinden ödeme ödeme yöntemi",
+                    "sdk_configuration": "PayPal komut dosyası yapılandırması",
+                    "vault": "Kaydedilen ödeme yöntemleri",
+                    "wallet_scripts": "Apple Pay ve Google Pay komut dosyaları"
+                },
+                "labelContainedBlocks": "PayPal bloğu içerir | PayPal blokları içerir",
+                "labelOverriddenBlock": "Geçersiz kılınan blok",
+                "labelPayPalBlocks": "PayPal bloğu | PayPal blokları",
+                "labelTemplate": "Şablon",
+                "selectSalesChannel": "Şablonlarını kontrol etmek için bir Satış Kanalı seçin.",
+                "subtitle": "Tema, uzantı ve uygulama şablonlarının PayPal öğelerinin bu Satış Kanalında gösterilmesini engelleyip engellemediğini kontrol eder.",
+                "title": "Şablon geçersiz kılma",
+                "types": {
+                    "conditional_block": {
+                        "description": "Bu şablon, bir PayPal bloğunun etrafındaki bir bloğu geçersiz kılar ve PayPal bloğunu yalnızca bir if veya için içinde tutar, böylece PayPal öğeleri görünmeyebilir.",
+                        "title": "{namespace} 'da olası geçersiz kılma"
+                    },
+                    "conditional_parent": {
+                        "description": "Bu şablon bir PayPal bloğunu veya birinin etrafındaki bir bloğu geçersiz kılar ve parent () öğesini yalnızca if veya for içinde çağırır, böylece PayPal öğeleri görünmeyebilir.",
+                        "title": "{namespace} 'da olası geçersiz kılma"
+                    },
+                    "dynamic_extends": {
+                        "description": "Bu şablon, bir değişkende adlandırılmış bir şablonu genişletir, böylece kontrol PayPal öğelerinin görünüp görünmediğini söyleyemez.",
+                        "title": "{namespace} şablonu kontrol edilemiyor"
+                    },
+                    "missing_parent": {
+                        "description": "Bu şablon, parent () öğesini çağırmadan bir PayPal bloğunu veya birinin etrafındaki bir bloğu geçersiz kılar, böylece PayPal öğeleri görünmez.",
+                        "title": "{namespace} PayPal öğelerini değiştirir"
+                    },
+                    "plugin_template_skipped": {
+                        "description": "Bu şablon sw_extensions yerine extensions kullanır, bu nedenle PayPal şablonunu atlar.",
+                        "title": "{namespace} PayPal şablonunu atlar"
+                    },
+                    "template_replaced": {
+                        "description": "Bu şablon geçersiz kıldığı şablonu genişletmez, bu nedenle PayPal öğeleri de dahil olmak üzere tamamen yerini alır.",
+                        "title": "{namespace} bir PayPal şablonunun yerini alır"
+                    },
+                    "unreadable": {
+                        "description": "Şablon ayrıştırılamadı, örneğin var olmayan bir şablonu genişlettiği için. Bu mutlaka gösterilenleri etkilemez.",
+                        "title": "{namespace} şablonu okunamıyor"
+                    }
+                }
+            },
+            "webhook": {
+                "buttonCheck": "Tekrar kontrol et",
+                "buttonTest": "Test web kancasını gönder",
+                "disabled": {
+                    "summary": "Ödeme değişiklikleri yalnızca saatlik durum senkronizasyonu ile gelir. Canlı bir mağazanın {advancedTab} bölümünde kapatın.",
+                    "title": "Yerel kalkınma ortamı devam ediyor"
+                },
+                "failed": "Web kancası kontrol edilemedi: {message}",
+                "findings": {
+                    "last_webhook_failed": {
+                        "summary": "Mağaza, {date}'deki web kancasını işleyemedi. Aşağıdaki günlükte ayrıntılar var.",
+                        "title": "Son webhook başarısız oldu"
+                    },
+                    "missed_events": {
+                        "summary": "Son web kancasından bu yana {count} etkinliği: {date}üzerinde {eventType} . PayPal 3 gün boyunca yeniden deniyor. | Son web kancasından bu yana {count} etkinlikleri, {date}üzerinde en yeni {eventType} . PayPal 3 gün boyunca yeniden deniyor.",
+                        "title": "Webhook'lar gelmedi"
+                    },
+                    "registration_app_url_missing": {
+                        "summary": "Webhook URL'si mağaza URL'si (APP_URL) olarak ayarlanır, ancak APP_URL ortam değişkeni boştur veya ana bilgisayarı yoktur.",
+                        "title": "Webhook URL'si oluşturulamıyor"
+                    },
+                    "registration_invalid": {
+                        "description": "Önce bir test web kancası gönderin, ardından doğru URL'yi {advancedTab} 'e kaydedin.",
+                        "summary": "PayPal, web hook'larını başka bir yere gönderir, örneğin bir hazırlama sistemine veya eski bir mağaza URL'sine.",
+                        "title": "Webhook farklı bir URL için kaydedildi"
+                    },
+                    "registration_missing": {
+                        "summary": "Ödeme değişiklikleri yalnızca saatlik durum senkronizasyonu ile gelir. Web kancasını {advancedTab} 'e kaydedin.",
+                        "title": "Kayıtlı web kancası yok"
+                    },
+                    "registration_outdated": {
+                        "description": "Geçerli belirteci kaydetmek için {advancedTab} 'deki web kancasını yenileyin.",
+                        "summary": "PayPal doğru URL'ye sahiptir, ancak geçerli jetona sahip değildir.",
+                        "title": "Webhook, eski bir belirteçle kayıtlı"
+                    },
+                    "unknown_transaction": {
+                        "summary": "Genellikle başka bir mağaza veya bir hazırlama sistemi aynı PayPal kimlik bilgilerini kullanır. Her sisteme kendi kimlik bilgilerini verin.",
+                        "title": "Bilinmeyen bir ödeme için web kancası"
+                    }
+                },
+                "labelExpectedUrl": "Beklenen URL",
+                "labelRegisteredUrl": "Kayıtlı URL",
+                "lastWebhook": {
+                    "title": "Alınan son web kancası: {date}"
+                },
+                "noWebhook": {
+                    "summary": "PayPal, bir ödeme değiştiğinde bir tane gönderir. Bu sürüme güncellenmeden önceki webhook'lar kaydedilmez.",
+                    "title": "Henüz web kancası alınmadı"
+                },
+                "registered": {
+                    "title": "Webhook bu mağaza için kayıtlı"
+                },
+                "selectSalesChannel": "Web kancasını kontrol etmek için bir Satış Kanalı seçin.",
+                "subtitle": "PayPal, bu mağazaya ödeme değişikliklerini, örneğin tamamlanmış yakalamalar veya geri ödemeler hakkında bilgi verir.",
+                "test": {
+                    "arrived": {
+                        "subtitle": "{url}, {seconds} s'den sonra",
+                        "title": "Test web kancası geldi"
+                    },
+                    "failed": "PayPal bir test web kancası gönderemedi",
+                    "missing": {
+                        "description": "PayPal kayıtlı URL'ye bir test web kancası gönderdi, ancak bir dakika içinde ulaşmadı. PayPal yalnızca 443 numaralı bağlantı noktasındaki HTTPS URL'lerine test webhook'ları gönderir ve mağaza eski bir belirteçle webhook'ları reddeder. Aşağıdaki erişilebilirlik testi, URL'nin yanıt verip vermediğini gösterir.",
+                        "descriptionExpected": "PayPal, beklenen URL'ye bir test web kancası gönderdi, ancak bir dakika içinde ulaşmadı. Webhook'lar da oraya gelmeyecek. PayPal yalnızca 443 numaralı bağlantı noktasındaki HTTPS URL'lerine webhook'lar gönderir.",
+                        "title": "Test web kancası gelmedi"
+                    },
+                    "waiting": "PayPal'ın test web kancasını bekliyorum…"
+                },
+                "title": "Web kancaları"
+            }
+        },
         "environment": {
             "info": "PayPal, webhooks aracılığıyla mağazaya sipariş durumu güncellemeleri gönderecek ve ayrıca müşteriler PayPal Express Checkout kullanıcı arayüzünde değişiklik yaptığında sepet hesaplamalarını isteyecektir. Mağaza herkese açık değilse (örneğin bir geliştirme/hazırlama ortamındaysa veya kimlik doğrulama gerektiriyorsa), bağlantı hatalarını önlemek için bu örneği “yerel ortam” olarak işaretleyebilirsiniz.\nKaydetme sırasında herhangi bir webhook dinleyicisinin kaydının silineceğini lütfen unutmayın.",
             "title": "Çevre"
@@ -752,6 +1067,19 @@
             "previewSdkError": "PayPal SDK'sı başlatılamadı. Lütfen müşteri kimliğinizi doğrulayın.",
             "subtitle": "Afişler mağazanızdaki dönüşüm oranını artırır ve bir tüccar olarak sizin için finansal risk oluşturmaz. Bunları aktif tutmanız önerilir.",
             "title": "'Sonra Öde' afişi"
+        },
+        "logs": {
+            "info": "Seçilen seviyedeki PayPal günlük girişlerini bu mağazanın veritabanında saklar. Bunları {diagnostics} sekmesinde görüntüleyebilirsiniz. Günlüklerinizi başka bir yerde toplarsanız, örneğin Datadog veya Loki'de kapatın.",
+            "level": {
+                "critical": "Kritik",
+                "debug": "Hata ayıklama",
+                "error": "Hata",
+                "info": "Bilgi",
+                "notice": "Uyarı",
+                "off": "Kapalı",
+                "warning": "Uyarı"
+            },
+            "title": "Günlükler"
         },
         "module": {
             "description": "PayPal ayarları",
@@ -808,6 +1136,7 @@
         },
         "tabs": {
             "advanced": "Gelişmiş",
+            "diagnostics": "Teşhis",
             "general": "General",
             "storefront": "Vitrin sunumu"
         },
@@ -819,21 +1148,26 @@
         },
         "webhook": {
             "buttonRefresh": "Web kancasını yenileyin",
-            "fetchFailed": "Webhook durumu alınamadı",
             "honey": {
                 "info": "Web kancası kayıt için kullanılır. Satış kanalını etkinleştirmek ve kullanmak için gereken tüm verileri iletir."
             },
             "info": "Web kancası, bir işlemin durumunu eşzamansız olarak güncellemek için kullanılır. Yanlış kaydedilmiş web kancaları, örneğin farklı veya halka açık olmayan bir sunucuda, işlemin PayPal tarafından işlenip işlenmediğine bakılmaksızın onaylanmamış işlemlere neden olabilir.",
-            "refreshFailed": "Yenilenemedi",
+            "labelUrlSource": "Web kancası URL'si",
             "status": {
                 "disabled": "Engelli",
                 "invalid": "Kayıtlı, ancak olası alan uyuşmazlığı",
+                "loading": "Yükleniyor...",
                 "missing": "Kayıtlı değil",
                 "unknown": "Yükleniyor...",
                 "valid": "Kayıtlı"
             },
             "title": "Web kancası",
-            "tooltipDisabled": "“Yerel geliştirme ortamı” aktif olduğu için Webhook yenilenemez"
+            "tooltipDisabled": "“Yerel geliştirme ortamı” aktif olduğu için Webhook yenilenemez",
+            "urlSource": {
+                "administration": "Yönetim URL'si: {host}",
+                "app_url": "Mağaza URL'si (APP_URL): {host}",
+                "app_url_missing": "Mağaza URL'si (APP_URL): ayarlanmadı"
+            }
         }
     },
     "swag-paypal-settings-locale-select": {

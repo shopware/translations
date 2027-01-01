@@ -634,6 +634,7 @@
             "installmentBannerFooterEnabled": "Ako je ova opcija aktivna, na podnožju će se prikazati natpis \"Plaćanje kasnije\".",
             "installmentBannerLoginPageEnabled": "Ako je ova opcija aktivna, na stranici za prijavu i registraciju prikazat će se banner 'Plaćaj kasnije'.",
             "installmentBannerOffCanvasCartEnabled": "Ako je ova opcija aktivna, natpis \"Plaćanje kasnije\" prikazat će se na košarici izvan platna.",
+            "logLevel": "Primjenjuje se na sve prodajne kanale. Debug također pohranjuje svaki zahtjev PayPalu; postavite ga samo dok analizirate problem.",
             "merchantPayerId": "PayPal Merchant ID dodijeljen vašem PayPal računu (pogledajte Poslovne informacije u postavkama PayPal računa).",
             "merchantPayerIdSandbox": "PayPal Merchant ID dodijeljen vašem PayPal računu za sandbox (pogledajte Poslovne informacije u postavkama PayPal računa).",
             "orderNumberPrefix": "Ovaj tekst se nalazi prije izvornog broja narudžbe (npr myShop_SW20001). To pomaže identificirati trgovinu u kojoj je izvršena uplata. Možete ga pronaći kao ID računa na PayPal nadzornoj ploči.",
@@ -644,7 +645,8 @@
             "spbAlternativePaymentMethodsEnabled": "Alternativni načini plaćanja su kreditne- i debitne kartice i više.",
             "spbAppSwitchEnabled": "Omogućuje nastavak prihvatljivih mobilnih PayPal plaćanja u aplikaciji PayPal i povratak u trgovinu. Zahtijeva podršku za PayPal App Switch za uređaj i preglednik kupca.",
             "spbButtonLanguageIso": "Ako nije postavljeno, upotrebljavat će se jezik prodajnog kanala.",
-            "submitCart": "Ako je ova opcija aktivna, podaci o košarici bit će poslani PayPalu pri naplati."
+            "submitCart": "Ako je ova opcija aktivna, podaci o košarici bit će poslani PayPalu pri naplati.",
+            "webhookUrlSource": "Primjenjuje se na sve prodajne kanale. PayPal šalje webhook događaje ovom domaćinu. Spremanje promjene ažurira registrirane webhooke."
         },
         "hintText": {
             "landingPage": {
@@ -686,6 +688,7 @@
             "intent": "Akvizicija plaćanja",
             "isLocalEnvironment": "Lokalno razvojno okruženje",
             "landingPage": "PayPal odredišna stranica",
+            "logLevel": "Razina dnevnika",
             "merchantPayerId": "PayPal trgovački ID",
             "merchantPayerIdSandbox": "Sandbox PayPal trgovački ID",
             "orderNumberPrefix": "Prefiks broja narudžbe",
@@ -729,6 +732,318 @@
             "title": "Plaćanje kasnije prekogranične poruke",
             "warning": "Molimo kontaktirajte svog PayPal predstavnika kako biste omogućili ovu značajku za svoj račun."
         },
+        "diagnostics": {
+            "advancedTab": "Napredna kartica",
+            "expressCallback": {
+                "buttonCheck": "Provjerite ponovo",
+                "failed": "Povratni poziv nije moguće provjeriti: {message}",
+                "findings": {
+                    "sandbox": {
+                        "summary": "PayPalov sandbox je nepouzdan s povratnim pozivima. Ako Express Checkout ne uspije, isprobajte vjerodajnice uživo.",
+                        "title": "Sandbox je aktivan"
+                    },
+                    "untrusted_proxy": {
+                        "description": "Ovaj zahtjev stigao je putem HTTPS proxyja kojem Shopware ne vjeruje, a PayPal ne prati preusmjeravanje na HTTPS. Ako se trgovina nalazi iza istog proxyja, dodajte ga u TRUSTED_PROXIES.",
+                        "summary": "URL-ovi za povratni poziv počinju s http://, pa PayPalovi pozivi završavaju preusmjeravanjem na HTTPS.",
+                        "title": "HTTPS proxy nije pouzdan"
+                    }
+                },
+                "lastCallback": {
+                    "buttonShowInLog": "Prikaži u dnevniku",
+                    "subtitle": "Na {origin}. Ako trgovina nije mogla odgovoriti, dnevnik pokazuje zašto.",
+                    "title": "Zadnji primljeni povratni poziv: {date}"
+                },
+                "noCallback": {
+                    "description": "Da biste ga isprobali, pokrenite Express Checkout u trgovini, promijenite način dostave u dijaloškom okviru PayPal, a zatim ponovno provjerite. Povratni pozivi prije ažuriranja na ovu verziju nisu zabilježeni.",
+                    "summary": "PayPal poziva samo kada kupac promijeni način dostave u svom dijaloškom okviru.",
+                    "title": "Još nije primljen povratni poziv"
+                },
+                "selectSalesChannel": "Odaberite prodajni kanal da biste provjerili njegov povratni poziv.",
+                "status": {
+                    "disabled": {
+                        "summary": "Kupci ne mogu promijeniti način dostave u PayPalu, pa PayPal ne zove ovu trgovinu. Možete ga uključiti u {storefrontTab}.",
+                        "title": "\"Izbor načina dostave u PayPal dijalogu\" je isključen"
+                    },
+                    "inactive": {
+                        "summary": "Prodajni kanal je neaktivan ili PayPal nije aktivan u njemu, pa ga PayPal ne zove.",
+                        "title": "Express Checkout nije aktivan"
+                    },
+                    "local_environment": {
+                        "summary": "PayPal ne zove ovu trgovinu. Isključite ga u {advancedTab} trgovine uživo.",
+                        "title": "Lokalno razvojno okruženje je uključeno"
+                    }
+                },
+                "subtitle": "PayPal poziva ovu trgovinu kako bi ažurirao troškove dostave kada kupac promijeni način dostave u PayPal dijaloškom okviru.",
+                "title": "Express Checkout povratni poziv"
+            },
+            "log": {
+                "columnCode": "Šifra",
+                "columnLevel": "Razina",
+                "columnMessage": "Poruka",
+                "columnTime": "Vrijeme",
+                "detail": {
+                    "close": "Zatvoriti",
+                    "context": "Kontekst",
+                    "extra": "Dodatno",
+                    "title": "Unos dnevnika"
+                },
+                "empty": "Još nema unosa dnevnika.",
+                "emptyDisabledByEnvironment": "Dnevnik je isključen na poslužitelju, tako da se ne pohranjuju unosi dnevnika.",
+                "emptyFiltered": "Nijedan unos dnevnika ne odgovara vašem pretraživanju ili filterima.",
+                "emptyOff": "Razina dnevnika je isključena, tako da se ne pohranjuju unosi dnevnika.",
+                "errorMessage": "Dnevnik se nije mogao učitati: {message}",
+                "filter": {
+                    "level": "Razina"
+                },
+                "reload": "Ponovno učitavanje",
+                "searchPlaceholder": "Pretražite poruku, kôd, kontekst i dodatno",
+                "subtitle": "Razina dnevnika: {level}. Možete ga promijeniti na kartici {advanced}.",
+                "subtitleDisabledByEnvironment": "Dnevnik je isključen na poslužitelju (PAYPAL_DB_LOGGER).",
+                "title": "Dnevnik"
+            },
+            "reachability": {
+                "counts": {
+                    "errors": {
+                        "certificate_invalid": "{count} nevažeći certifikat | {count} nevažeći certifikati",
+                        "connection_failed": "{count} neuspjela veza | {count} neuspjele veze",
+                        "denied": "{count} krajnja točka s odbijenim pristupom | {count} krajnje točke s odbijenim pristupom",
+                        "host_local": "{count} krajnja točka nije javno dostupna | {count} krajnje točke nisu javno dostupne",
+                        "host_private": "{count} privatna adresa | {count} privatne adrese",
+                        "host_unresolved": "{count} neriješena domena | {count} neriješene domene",
+                        "not_found": "{count} krajnja točka nije pronađena | {count} krajnje točke nisu pronađene",
+                        "not_https": "{count} URL bez HTTPS-a | {count} URL-ovi bez HTTPS-a",
+                        "redirected": "{count} preusmjerena krajnja točka | {count} preusmjerene krajnje točke",
+                        "server_error": "{count} pogreška poslužitelja | {count} pogreške poslužitelja",
+                        "unexpected_answer": "{count} neočekivani odgovor | {count} neočekivani odgovori"
+                    },
+                    "reachable": "{count} dostupna krajnja točka | {count} dostupne krajnje točke"
+                },
+                "description": "Šalje testni zahtjev na URL-ove PayPal poziva, kao što to čini PayPal. Pokreće se s ovog poslužitelja, tako da propusnica znači da URL odgovara ovdje, a ne da PayPal prolazi.",
+                "errors": {
+                    "certificate_invalid": {
+                        "description": "TLS certifikat URL-a nije valjan, na primjer, samopotpisan, istekao ili izdan za drugu domenu. PayPal poziva samo URL-ove s važećim certifikatom.",
+                        "title": "Potvrda nije prihvaćena"
+                    },
+                    "connection_failed": {
+                        "description": "Veza s URL-om nije uspjela ili nije odgovorila u roku od 5 sekundi, što je PayPalovo ograničenje, na primjer zato što ga vatrozid ispušta. Poslužitelji često ne mogu doći do vlastitog javnog URL-a, pa PayPal još uvijek može proći.",
+                        "title": "Povezivanje nije uspjelo"
+                    },
+                    "denied": {
+                        "description": "URL traži prijavu ili blokira zahtjev, na primjer putem osnovnog autorizacije ili vatrozida. Dopustite PayPalove zahtjeve na ovaj put.",
+                        "title": "Pristup odbijen"
+                    },
+                    "host_local": {
+                        "description": "Domena se rješava na adresu ovog poslužitelja, poput 127.0.0.1. PayPal ga ne može doći, čak i ako zahtjev za testiranje s ovog poslužitelja prođe.",
+                        "title": "Nije dostupno javno"
+                    },
+                    "host_private": {
+                        "description": "Domena se rješava na adresu privatne mreže do koje PayPal ne može doći. Neki poslužitelji namjerno rješavaju vlastitu domenu na svoju privatnu adresu (podijeljeni DNS). Internet tada vidi drugu adresu i to nije problem. URL nije testiran.",
+                        "title": "Rješava na privatnu adresu"
+                    },
+                    "host_unresolved": {
+                        "description": "DNS nema adresu za domenu, pa PayPal ne može doći do nje. Provjerite DNS zapise domene.",
+                        "title": "Domena se ne rješava"
+                    },
+                    "not_found": {
+                        "description": "URL ne dopire do proširenja PayPal, na primjer zato što pravila prepisivanja blokiraju put.",
+                        "title": "Nije pronađeno"
+                    },
+                    "not_https": {
+                        "description": "URL ne započinje s https://, a PayPal poziva samo HTTPS URL-ove. Upotrijebite HTTPS URL za trgovinu.",
+                        "title": "Nije HTTPS URL"
+                    },
+                    "redirected": {
+                        "description": "URL preusmjerava, a PayPal ne prati preusmjeravanja. Uobičajeni uzroci su preusmjeravanje na drugu domenu ili na stranicu za održavanje.",
+                        "title": "Preusmjereno"
+                    },
+                    "server_error": {
+                        "description": "Trgovina je odgovorila greškom poslužitelja. Dnevnik ima detalje.",
+                        "title": "Pogreška poslužitelja"
+                    },
+                    "unexpected_answer": {
+                        "description": "Odgovorilo je nešto drugo osim PayPal proširenja, na primjer zato što domena nije dodijeljena ovom prodajnom kanalu.",
+                        "title": "Neočekivani odgovor"
+                    }
+                },
+                "failed": "Dostižnost se nije mogla testirati",
+                "labelAddresses": "Adrese",
+                "labelDetail": "Detalji",
+                "labelLocation": "Preusmjerava na",
+                "labelStatusCode": "Statusni kod",
+                "noAddresses": "Nitko nije pronađen",
+                "reachable": {
+                    "title": "Dostignut"
+                },
+                "summary": {
+                    "action": {
+                        "error": "Konfigurirajte javno dostupnu HTTPS domenu i provjerite DNS.",
+                        "warning": "Provjerite može li PayPal doći do URL-ova s interneta, ne samo s ovog poslužitelja."
+                    },
+                    "actionLabel": "Preporučena akcija:",
+                    "callback": {
+                        "description": "Ažuriranja troškova dostave mogu propasti ako PayPal ne može doći do URL povratnog poziva.",
+                        "error": "URL povratnog poziva nije javno dostupan | URL-ovi za povratni poziv nisu javno dostupni",
+                        "passed": "Odgovori na URL za povratni poziv | Odgovor na URL-ove za povratni poziv",
+                        "warning": "URL povratnog poziva možda nije javno dostupan | URL-ovi za povratni poziv možda nisu javno dostupni"
+                    },
+                    "webhook": {
+                        "description": "Ažuriranja plaćanja možda neće stići kada PayPal ne može doći do URL-a webhook.",
+                        "error": "Webhook URL nije javno dostupan | Webhook URL-ovi nisu javno dostupni",
+                        "passed": "Odgovori na URL-ove Webhook | Odgovore na URL-ove Webhook",
+                        "warning": "Webhook URL možda nije javno dostupan | Webhook URL-ovi možda nisu javno dostupni"
+                    }
+                },
+                "title": "Dostižnost",
+                "viewResults": "Pogledajte rezultat krajnje točke {count} | Pogledajte rezultate krajnje točke {count}"
+            },
+            "sectionActivity": "Konfiguracija i aktivnost",
+            "status": {
+                "error": "Pogreška",
+                "info": "Informacije",
+                "not-observed": "Nije promatrano",
+                "passed": "Prošao",
+                "warning": "Upozorenje"
+            },
+            "storefrontTab": "Kartica prezentacije u trgovini",
+            "twig": {
+                "areas": {
+                    "documents": {
+                        "noOverrides": "Nijedan predložak ne sprečava da se detalji PayPala prikazuju na dokumentima.",
+                        "notApplicable": "Nije provjereno za ovaj prodajni kanal.",
+                        "title": "Dokumenti"
+                    },
+                    "storefront": {
+                        "noOverrides": "Nijedan predložak ne sprječava prikazivanje elemenata PayPala u trgovini.",
+                        "notApplicable": "Nije provjereno, jer ovaj prodajni kanal nema trgovinu.",
+                        "title": "Izložba"
+                    }
+                },
+                "buttonCheck": "Provjerite ponovo",
+                "failed": "Predlošci se nisu mogli provjeriti: {message}",
+                "features": {
+                    "card_fields": "Polja za plaćanje karticom",
+                    "checkout_buttons": "Gumbi za plaćanje na blagajni",
+                    "express_checkout_button": "Gumb Express Checkout",
+                    "express_checkout_parameter": "Express Checkout nakon promjene na blagajni",
+                    "funding_eligibility": "Provjera dostupnosti načina plaćanja",
+                    "pay_later_banner": "Banner 'Plaćaj kasnije'",
+                    "pui_bank_details": "Plaćanje na račun bankovne podatke",
+                    "pui_disclaimer": "Pravna obavijest o plaćanju na račun",
+                    "pui_fields": "Plaćanje po fakturi polja kupca",
+                    "pui_instructions": "Upute za plaćanje na račun",
+                    "pui_payment_method": "Način plaćanja na račun",
+                    "sdk_configuration": "Konfiguracija PayPal skripte",
+                    "vault": "Spremljeni načini plaćanja",
+                    "wallet_scripts": "Skripte za Apple Pay i Google Pay"
+                },
+                "labelContainedBlocks": "Sadrži PayPal blok | Sadrži PayPal blokove",
+                "labelOverriddenBlock": "Poništeni blok",
+                "labelPayPalBlocks": "PayPal blok | PayPal blokovi",
+                "labelTemplate": "Predložak",
+                "selectSalesChannel": "Odaberite prodajni kanal da biste provjerili njegove predloške.",
+                "subtitle": "Provjerava sprečavaju li predlošci tema, proširenja i aplikacija da se PayPal elementi prikazuju na ovom prodajnom kanalu.",
+                "title": "Poništavanje predloška",
+                "types": {
+                    "conditional_block": {
+                        "description": "Ovaj predložak nadjačava blok oko PayPal bloka i zadržava PayPal blok samo unutar if ili za, tako da se elementi PayPala možda neće prikazati.",
+                        "title": "Moguće poništavanje u {namespace}"
+                    },
+                    "conditional_parent": {
+                        "description": "Ovaj predložak nadjačava PayPal blok ili blok oko njega i poziva roditelja () samo unutar if ili za, tako da se elementi PayPala možda neće prikazati.",
+                        "title": "Moguće poništavanje u {namespace}"
+                    },
+                    "dynamic_extends": {
+                        "description": "Ovaj predložak proširuje predložak nazvan u varijabli, tako da provjera ne može utvrditi prikazuju li se PayPal elementi.",
+                        "title": "Ne mogu provjeriti predložak {namespace}"
+                    },
+                    "missing_parent": {
+                        "description": "Ovaj predložak nadjačava PayPal blok ili blok oko njega, bez pozivanja roditelja (), tako da se elementi PayPala ne prikazuju.",
+                        "title": "{namespace} zamjenjuje PayPal elemente"
+                    },
+                    "plugin_template_skipped": {
+                        "description": "Ovaj predložak koristi proširenja umjesto sw_extensions, tako da preskače PayPal predložak.",
+                        "title": "{namespace} preskoči PayPal predložak"
+                    },
+                    "template_replaced": {
+                        "description": "Ovaj predložak ne proširuje predložak koji nadjačava, pa ga potpuno zamjenjuje, uključujući PayPal elemente.",
+                        "title": "{namespace} zamjenjuje PayPal predložak"
+                    },
+                    "unreadable": {
+                        "description": "Predložak se ne može analizirati, na primjer zato što proširuje predložak koji ne postoji. To ne mora nužno utjecati na ono što je prikazano.",
+                        "title": "Ne mogu pročitati predložak {namespace}"
+                    }
+                }
+            },
+            "webhook": {
+                "buttonCheck": "Provjerite ponovo",
+                "buttonTest": "Pošaljite testni webhook",
+                "disabled": {
+                    "summary": "Promjene plaćanja stižu samo uz sinkronizaciju statusa po satu. Isključite ga u {advancedTab} trgovine uživo.",
+                    "title": "Lokalno razvojno okruženje je uključeno"
+                },
+                "failed": "Webhook nije moguće provjeriti: {message}",
+                "findings": {
+                    "last_webhook_failed": {
+                        "summary": "Trgovina nije mogla obraditi webhook iz {date}. Dnevnik u nastavku sadrži detalje.",
+                        "title": "Posljednji webhook nije uspio"
+                    },
+                    "missed_events": {
+                        "summary": "{count} događaj od posljednjeg webhook-a: {eventType} na {date}. PayPal ponovno pokušava 3 dana. | {count} događaji od posljednjeg webhook-a, najnoviji {eventType} na {date}. PayPal ponovno pokušava 3 dana.",
+                        "title": "Webhook nije stigao"
+                    },
+                    "registration_app_url_missing": {
+                        "summary": "URL webhook postavljen je na URL trgovine (APP_URL), ali varijabla okoline APP_URL je prazna ili nema host.",
+                        "title": "Webhook URL se ne može izgraditi"
+                    },
+                    "registration_invalid": {
+                        "description": "Prvo pošaljite testni webhook, a zatim registrirajte pravi URL u {advancedTab}.",
+                        "summary": "PayPal šalje webkuke negdje drugdje, na primjer na sustav za insceniranje ili stari URL trgovine.",
+                        "title": "Webhook registriran za drugi URL"
+                    },
+                    "registration_missing": {
+                        "summary": "Promjene plaćanja stižu samo uz sinkronizaciju statusa po satu. Registrirajte webhook u {advancedTab}.",
+                        "title": "Nije registriran webhook"
+                    },
+                    "registration_outdated": {
+                        "description": "Osvježite webhook u {advancedTab} da biste registrirali trenutni token.",
+                        "summary": "PayPal ima pravi URL, ali ne i trenutni token.",
+                        "title": "Webhook registriran sa zastarjelim tokenom"
+                    },
+                    "unknown_transaction": {
+                        "summary": "Obično druga trgovina ili sustav postavljanja koristi iste PayPal vjerodajnice. Dajte svakom sustavu vlastite vjerodajnice.",
+                        "title": "Webhook za nepoznato plaćanje"
+                    }
+                },
+                "labelExpectedUrl": "Očekivani URL",
+                "labelRegisteredUrl": "Registrirani URL",
+                "lastWebhook": {
+                    "title": "Posljednji primljeni webhook: {date}"
+                },
+                "noWebhook": {
+                    "summary": "PayPal šalje jedan kada se uplata promijeni. Webhokovi prije ažuriranja na ovu verziju nisu snimljeni.",
+                    "title": "Još nije primljena web kuka"
+                },
+                "registered": {
+                    "title": "Webhook registriran za ovu trgovinu"
+                },
+                "selectSalesChannel": "Odaberite prodajni kanal da biste provjerili njegov webhook.",
+                "subtitle": "PayPal obavještava ovu trgovinu o promjenama plaćanja, na primjer dovršenim snimkama ili povratima novca.",
+                "test": {
+                    "arrived": {
+                        "subtitle": "{url}, nakon {seconds} s",
+                        "title": "Stigao je testni webhook"
+                    },
+                    "failed": "PayPal nije mogao poslati testni webhook",
+                    "missing": {
+                        "description": "PayPal je poslao testni webhook na registrirani URL, ali nije stigao u roku od jedne minute. PayPal šalje samo testne webkuke na HTTPS URL-ove na portu 443, a trgovina odbija webhooke sa zastarjelim tokenom. Test dostupnosti u nastavku pokazuje odgovara li URL.",
+                        "descriptionExpected": "PayPal je poslao testni webhook na očekivani URL, ali nije stigao u roku od jedne minute. Ni Webhook neće stići tamo. PayPal šalje samo webkuke na HTTPS URL-ove na luku 443.",
+                        "title": "Testni webhook nije stigao"
+                    },
+                    "waiting": "Čekajući PayPalov testni webhook…"
+                },
+                "title": "Webkuke"
+            }
+        },
         "environment": {
             "info": "PayPal će poslati ažuriranja statusa narudžbe u trgovinu putem webhook-a, a također će zatražiti preračunavanje košarice kada kupci izvrše promjene u korisničkom sučelju PayPal Express Checkout. Ako trgovina nije javno dostupna (npr. ako se nalazi u razvojnom okruženju ili ako zahtijeva provjeru autentičnosti), možete označiti ovu instancu kao \"lokalno okruženje\" kako biste spriječili pogreške u vezi.\nImajte na umu da će svaki slušatelj webhook-a biti deregistriran prilikom spremanja.",
             "title": "Okruženje"
@@ -752,6 +1067,19 @@
             "previewSdkError": "Nije moguće inicijalizirati PayPal SDK. Molimo provjerite ID klijenta.",
             "subtitle": "Baneri povećavaju stopu konverzije u vašoj trgovini i ne predstavljaju financijski rizik za vas kao trgovca. Preporučuje se da ih aktivirate.",
             "title": "Baner 'Pay kasnije'"
+        },
+        "logs": {
+            "info": "Pohranjuje PayPal zapise dnevnika s odabrane razine gore u bazu podataka ove trgovine. Možete ih pogledati na kartici {diagnostics} . Isključite ga ako svoje zapisnike prikupljate negdje drugdje, npr. u Datadogu ili Loki.",
+            "level": {
+                "critical": "Kritično",
+                "debug": "Otklanjanje pogrešaka",
+                "error": "Pogreška",
+                "info": "Informacije",
+                "notice": "Obavijest",
+                "off": "Isključeno",
+                "warning": "Upozorenje"
+            },
+            "title": "Dnevnici"
         },
         "module": {
             "description": "PayPal Postavke",
@@ -808,6 +1136,7 @@
         },
         "tabs": {
             "advanced": "Napredna",
+            "diagnostics": "Dijagnostika",
             "general": "General",
             "storefront": "Prezentacija izloga"
         },
@@ -819,21 +1148,26 @@
         },
         "webhook": {
             "buttonRefresh": "Osvježi webhook",
-            "fetchFailed": "Nije uspjelo preuzeti status webhook-a",
             "honey": {
                 "info": "Webhook se koristi za registraciju. Prenosi sve podatke potrebne za aktiviranje i korištenje prodajnog kanala."
             },
             "info": "Webhook se koristi za asinkrono ažuriranje statusa transakcije. Pogrešno registrirani webhookovi, npr. na drugom ili javno nedostupnom poslužitelju, mogu rezultirati nepotvrđenim transakcijama, bez obzira je li transakciju obradio PayPal.",
-            "refreshFailed": "Nije uspjelo osvježiti",
+            "labelUrlSource": "URL web priključka",
             "status": {
                 "disabled": "Onemogućeno",
                 "invalid": "Registrirana, ali moguća neusklađenost domene",
+                "loading": "Učitavanje...",
                 "missing": "Nije registriran",
                 "unknown": "Učitavanje...",
                 "valid": "Registrirani"
             },
             "title": "WebHook",
-            "tooltipDisabled": "Webhook se ne može osvježiti jer je aktivan \"Lokalno razvojno okruženje\""
+            "tooltipDisabled": "Webhook se ne može osvježiti jer je aktivan \"Lokalno razvojno okruženje\"",
+            "urlSource": {
+                "administration": "URL administracije: {host}",
+                "app_url": "URL trgovine (APP_URL): {host}",
+                "app_url_missing": "URL trgovine (APP_URL): nije postavljen"
+            }
         }
     },
     "swag-paypal-settings-locale-select": {
