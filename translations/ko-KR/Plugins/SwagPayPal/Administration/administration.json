@@ -634,6 +634,7 @@
             "installmentBannerFooterEnabled": "이 옵션을 활성화하면 '나중에 결제' 배너가 바닥글에 표시됩니다.",
             "installmentBannerLoginPageEnabled": "이 옵션을 활성화하면 로그인 및 등록 페이지에 '나중에 결제' 배너가 표시됩니다.",
             "installmentBannerOffCanvasCartEnabled": "이 옵션을 활성화하면 '나중에 결제' 배너가 캔버스 외부 카트에 표시됩니다.",
+            "logLevel": "모든 판매 채널에 적용됩니다.또한 디버그는 PayPal에 대한 모든 요청을 저장하므로 문제를 분석하는 동안에만 설정하십시오.",
             "merchantPayerId": "PayPal 계정에 할당된 PayPal 판매자 ID입니다 (PayPal 계정 설정의 비즈니스 정보 참조).",
             "merchantPayerIdSandbox": "PayPal 샌드박스 계정에 할당된 PayPal 판매자 ID입니다 (PayPal 계정 설정의 비즈니스 정보 참조).",
             "orderNumberPrefix": "이 텍스트는 원래 주문 번호 앞에 배치됩니다 (예: MyShop_SW20001).이렇게 하면 결제가 이루어진 매장을 식별하는 데 도움이 됩니다.PayPal 대시보드에서 인보이스 ID로 확인할 수 있습니다.",
@@ -644,7 +645,8 @@
             "spbAlternativePaymentMethodsEnabled": "대체 결제 방법은 신용 카드 및 직불 카드 등입니다.",
             "spbAppSwitchEnabled": "적격한 모바일 PayPal 체크아웃을 PayPal 앱에서 계속하고 스토어프론트로 돌아갈 수 있도록 허용합니다.구매자의 기기 및 브라우저에 대한 PayPal 앱 스위치 지원이 필요합니다.",
             "spbButtonLanguageIso": "설정되지 않은 경우 판매 채널 언어가 사용됩니다.",
-            "submitCart": "이 옵션이 활성화되어 있으면 결제 시 카트 데이터가 PayPal에 제출됩니다."
+            "submitCart": "이 옵션이 활성화되어 있으면 결제 시 카트 데이터가 PayPal에 제출됩니다.",
+            "webhookUrlSource": "모든 판매 채널에 적용됩니다.PayPal은 웹후크 이벤트를 이 호스트에 전송합니다.변경사항을 저장하면 등록된 웹훅이 업데이트됩니다."
         },
         "hintText": {
             "landingPage": {
@@ -686,6 +688,7 @@
             "intent": "지불 취득",
             "isLocalEnvironment": "지역 개발 환경",
             "landingPage": "페이팔 랜딩 페이지",
+            "logLevel": "로그 수준",
             "merchantPayerId": "페이팔 판매자 ID",
             "merchantPayerIdSandbox": "샌드박스 페이팔 판매자 ID",
             "orderNumberPrefix": "주문 번호 접두사",
@@ -729,6 +732,318 @@
             "title": "해외 메시지 전송 후 결제",
             "warning": "계정에서 이 기능을 활성화하려면 PayPal 담당자에게 문의하세요."
         },
+        "diagnostics": {
+            "advancedTab": "고급 탭",
+            "expressCallback": {
+                "buttonCheck": "다시 확인해 보세요",
+                "failed": "콜백을 확인할 수 없습니다: {message}",
+                "findings": {
+                    "sandbox": {
+                        "summary": "PayPal의 샌드박스는 콜백과 관련하여 신뢰할 수 없습니다.익스프레스 체크아웃이 실패하면 실시간 자격 증명을 사용해 보세요.",
+                        "title": "샌드박스가 활성화됨"
+                    },
+                    "untrusted_proxy": {
+                        "description": "이 요청은 Shopware가 신뢰하지 않는 HTTPS 프록시를 통해 이루어졌으며 PayPal은 HTTPS로의 리디렉션을 따르지 않습니다.스토어프론트가 동일한 프록시에서 실행되는 경우 TRUSTED_PROXIES에 추가하세요.",
+                        "summary": "콜백 URL은 http://로 시작하므로 PayPal의 호출은 HTTPS로 리디렉션될 때 종료됩니다.",
+                        "title": "HTTPS 프록시는 신뢰할 수 없습니다"
+                    }
+                },
+                "lastCallback": {
+                    "buttonShowInLog": "로그에 표시",
+                    "subtitle": "{origin}때.상점에서 답변을 하지 못했다면 로그에 그 이유가 표시됩니다.",
+                    "title": "마지막으로 수신한 콜백: {date}"
+                },
+                "noCallback": {
+                    "description": "사용해 보려면 스토어에서 익스프레스 체크아웃을 시작하고 PayPal 대화 상자에서 배송 방법을 변경한 다음 다시 확인하세요.이 버전으로 업데이트하기 전의 콜백은 기록되지 않습니다.",
+                    "summary": "PayPal은 구매자가 대화 상자에서 배송 방법을 변경할 때만 전화를 겁니다.",
+                    "title": "콜백이 아직 수신되지 않았습니다."
+                },
+                "selectSalesChannel": "콜백을 확인하려면 판매 채널을 선택합니다.",
+                "status": {
+                    "disabled": {
+                        "summary": "구매자는 PayPal에서 배송 방법을 변경할 수 없으므로 PayPal은 이 상점에 전화를 걸지 않습니다. {storefrontTab} 페이지에서 켤 수 있습니다.",
+                        "title": "“PayPal 대화 상자에서 배송 방법 선택”이 꺼졌습니다."
+                    },
+                    "inactive": {
+                        "summary": "판매 채널이 비활성 상태이거나 PayPal이 활성 상태가 아니므로 PayPal에서 전화를 걸지 않습니다.",
+                        "title": "익스프레스 체크아웃이 활성화되지 않았습니다"
+                    },
+                    "local_environment": {
+                        "summary": "PayPal은 이 상점에 전화를 걸지 않습니다.라이브 쇼핑몰의 {advancedTab} 페이지에서 사용 중지하세요.",
+                        "title": "로컬 개발 환경이 켜져 있습니다."
+                    }
+                },
+                "subtitle": "PayPal은 구매자가 PayPal 대화 상자에서 배송 방법을 변경할 때 배송비를 업데이트하기 위해 이 상점을 호출합니다.",
+                "title": "익스프레스 체크아웃 콜백"
+            },
+            "log": {
+                "columnCode": "코드",
+                "columnLevel": "레벨",
+                "columnMessage": "메세지",
+                "columnTime": "시간",
+                "detail": {
+                    "close": "닫기",
+                    "context": "컨텍스트",
+                    "extra": "엑스트라",
+                    "title": "로그 입력"
+                },
+                "empty": "아직 로그 항목이 없습니다.",
+                "emptyDisabledByEnvironment": "서버에서 로그가 꺼져 있으므로 로그 항목이 저장되지 않습니다.",
+                "emptyFiltered": "검색 또는 필터와 일치하는 로그 항목이 없습니다.",
+                "emptyOff": "로그 레벨이 Off이므로 로그 항목이 저장되지 않습니다.",
+                "errorMessage": "로그를 로드할 수 없습니다: {message}",
+                "filter": {
+                    "level": "레벨"
+                },
+                "reload": "새로 고침",
+                "searchPlaceholder": "메시지, 코드, 컨텍스트 및 추가 검색",
+                "subtitle": "로그 레벨: {level}. {advanced} 탭에서 변경할 수 있습니다.",
+                "subtitleDisabledByEnvironment": "서버에서 로그가 꺼졌습니다 (페이팔_DB_LOGGER).",
+                "title": "로그"
+            },
+            "reachability": {
+                "counts": {
+                    "errors": {
+                        "certificate_invalid": "{count} 잘못된 인증서 | {count} 잘못된 인증서",
+                        "connection_failed": "{count} 연결 실패 | {count} 연결 실패",
+                        "denied": "액세스가 거부된 {count} 엔드포인트 | 액세스가 거부된 {count} 엔드포인트",
+                        "host_local": "{count} 엔드포인트에 공개적으로 연결할 수 없음 | {count} 엔드포인트는 공개적으로 연결할 수 없음",
+                        "host_private": "{count} 개인 주소 | {count} 개인 주소",
+                        "host_unresolved": "{count} 해결되지 않은 도메인 | {count} 해결되지 않은 도메인",
+                        "not_found": "{count} 엔드포인트를 찾을 수 없음 | {count} 엔드포인트를 찾을 수 없음",
+                        "not_https": "{count} HTTPS가 없는 URL | HTTPS를 사용하지 않는 {count} URL",
+                        "redirected": "{count} 리디렉션된 엔드포인트 | {count} 리디렉션된 엔드포인트",
+                        "server_error": "{count} 서버 오류 | {count} 서버 오류",
+                        "unexpected_answer": "{count} 예상치 못한 답변 | {count} 예상치 못한 답변"
+                    },
+                    "reachable": "{count} 도달 가능한 엔드포인트 | {count} 도달 가능한 엔드포인트"
+                },
+                "description": "PayPal과 마찬가지로 PayPal 통화 URL에 테스트 요청을 보냅니다.이 서버에서 실행되므로 여기서 패스는 URL이 응답한다는 의미이지 PayPal이 통과한다는 뜻이 아닙니다.",
+                "errors": {
+                    "certificate_invalid": {
+                        "description": "URL의 TLS 인증서가 유효하지 않습니다 (예: 자체 서명되었거나 만료되었거나 다른 도메인에서 발급됨).PayPal은 유효한 인증서가 있는 URL만 호출합니다.",
+                        "title": "인증서가 수락되지 않음"
+                    },
+                    "connection_failed": {
+                        "description": "예를 들어 방화벽으로 인해 URL 연결이 실패했거나 PayPal의 제한 사항인 5초 이내에 응답하지 못했습니다.서버가 자체 공개 URL에 연결할 수 없는 경우가 많기 때문에 PayPal은 여전히 이를 통과할 수 있습니다.",
+                        "title": "연결 실패"
+                    },
+                    "denied": {
+                        "description": "URL은 예를 들어 기본 인증 또는 방화벽을 통해 로그인을 요청하거나 요청을 차단합니다.PayPal의 요청을 이 경로로 허용하세요.",
+                        "title": "액세스 거부됨"
+                    },
+                    "host_local": {
+                        "description": "도메인은 이 서버 자체의 주소 (예: 127.0.0.1) 로 확인됩니다.이 서버의 테스트 요청이 통과되더라도 PayPal은 이 서버에 도달할 수 없습니다.",
+                        "title": "공개적으로 접속할 수 없음"
+                    },
+                    "host_private": {
+                        "description": "도메인은 PayPal이 도달할 수 없는 사설 네트워크의 주소로 확인됩니다.일부 서버는 의도적으로 자체 도메인을 프라이빗 주소로 확인합니다 (분할 DNS).그러면 인터넷에 다른 주소가 표시되더라도 문제 없습니다.URL은 테스트되지 않았습니다.",
+                        "title": "개인 주소로 확인"
+                    },
+                    "host_unresolved": {
+                        "description": "DNS에는 도메인 주소가 없으므로 PayPal에서 해당 도메인에 연결할 수 없습니다.도메인의 DNS 레코드를 확인하세요.",
+                        "title": "도메인이 해결되지 않음"
+                    },
+                    "not_found": {
+                        "description": "예를 들어 재작성 규칙이 경로를 차단하기 때문에 URL이 PayPal 확장 프로그램에 도달하지 못합니다.",
+                        "title": "찾을 수 없음"
+                    },
+                    "not_https": {
+                        "description": "URL은 https://로 시작하지 않으며 페이팔은 HTTPS URL만 호출합니다.상점에는 HTTPS URL을 사용하세요.",
+                        "title": "HTTPS URL이 아님"
+                    },
+                    "redirected": {
+                        "description": "URL은 리디렉션되며 PayPal은 리디렉션을 따르지 않습니다.일반적인 원인은 다른 도메인이나 유지 관리 페이지로의 리디렉션입니다.",
+                        "title": "리디렉션됨"
+                    },
+                    "server_error": {
+                        "description": "상점에서 서버 오류로 응답했습니다.로그에 세부 정보가 있습니다.",
+                        "title": "서버 오류"
+                    },
+                    "unexpected_answer": {
+                        "description": "예를 들어 도메인이 이 판매 채널에 할당되지 않았기 때문에 PayPal 확장 프로그램 이외의 다른 문제가 답변되었습니다.",
+                        "title": "예상치 못한 답변"
+                    }
+                },
+                "failed": "접근성을 테스트할 수 없었습니다.",
+                "labelAddresses": "주소",
+                "labelDetail": "세부 정보",
+                "labelLocation": "로 리디렉션",
+                "labelStatusCode": "상태 코드",
+                "noAddresses": "찾을 수 없음",
+                "reachable": {
+                    "title": "도달했습니다"
+                },
+                "summary": {
+                    "action": {
+                        "error": "공개적으로 연결할 수 있는 HTTPS 도메인을 구성하고 DNS를 확인합니다.",
+                        "warning": "PayPal이 이 서버뿐만 아니라 인터넷에서도 URL에 도달할 수 있는지 확인하세요."
+                    },
+                    "actionLabel": "권장 조치:",
+                    "callback": {
+                        "description": "PayPal이 콜백 URL에 도달하지 못하면 배송비 업데이트가 실패할 수 있습니다.",
+                        "error": "콜백 URL은 공개적으로 연결할 수 없습니다 | 콜백 URL은 공개적으로 연결할 수 없습니다.",
+                        "passed": "콜백 URL 답변 | 콜백 URL 답변",
+                        "warning": "콜백 URL은 공개적으로 접속할 수 없을 수 있음 | 콜백 URL은 공개적으로 접속할 수 없을 수 있음"
+                    },
+                    "webhook": {
+                        "description": "PayPal이 웹후크 URL에 도달할 수 없는 경우 결제 업데이트가 도착하지 않을 수 있습니다.",
+                        "error": "웹후크 URL은 공개적으로 연결할 수 없습니다 | 웹후크 URL은 공개적으로 연결할 수 없습니다.",
+                        "passed": "웹후크 URL 답변 | 웹후크 URL 답변",
+                        "warning": "웹후크 URL은 공개적으로 접속할 수 없을 수 있음 | 웹후크 URL은 공개적으로 접속할 수 없을 수 있음"
+                    }
+                },
+                "title": "도달성",
+                "viewResults": "{count} 엔드포인트 결과 보기 | {count} 엔드포인트 결과 보기"
+            },
+            "sectionActivity": "구성 및 활동",
+            "status": {
+                "error": "오류",
+                "info": "정보",
+                "not-observed": "관찰되지 않음",
+                "passed": "합격",
+                "warning": "경고"
+            },
+            "storefrontTab": "스토어프론트 프레젠테이션 탭",
+            "twig": {
+                "areas": {
+                    "documents": {
+                        "noOverrides": "문서에 PayPal 세부 정보가 표시되지 않도록 하는 템플릿이 없습니다.",
+                        "notApplicable": "이 판매 채널을 확인하지 않았습니다.",
+                        "title": "문서"
+                    },
+                    "storefront": {
+                        "noOverrides": "템플릿이 없으므로 PayPal 요소가 상점에 표시되지 않습니다.",
+                        "notApplicable": "이 판매 채널에는 상점이 없으므로 확인되지 않았습니다.",
+                        "title": "점포프론트"
+                    }
+                },
+                "buttonCheck": "다시 확인해 보세요",
+                "failed": "템플릿을 확인할 수 없습니다: {message}",
+                "features": {
+                    "card_fields": "카드 결제 필드",
+                    "checkout_buttons": "체크아웃의 결제 버튼",
+                    "express_checkout_button": "익스프레스 체크아웃 버튼",
+                    "express_checkout_parameter": "체크아웃 변경 후 익스프레스 체크아웃",
+                    "funding_eligibility": "결제 수단 이용 가능 여부 확인",
+                    "pay_later_banner": "'나중에 결제' 배너",
+                    "pui_bank_details": "인보이스 은행 세부 정보 지불",
+                    "pui_disclaimer": "청구서에 따른 지불 법적 고지",
+                    "pui_fields": "인보이스 시 결제 고객 필드",
+                    "pui_instructions": "인보이스 결제 안내 시 결제",
+                    "pui_payment_method": "인보이스 결제 방법",
+                    "sdk_configuration": "페이팔 스크립트 구성",
+                    "vault": "저장된 결제 방법",
+                    "wallet_scripts": "애플 페이와 구글 페이 스크립트"
+                },
+                "labelContainedBlocks": "페이팔 블록 포함 | 페이팔 블록 포함",
+                "labelOverriddenBlock": "오버라이드된 블록",
+                "labelPayPalBlocks": "페이팔 블록 | 페이팔 블록",
+                "labelTemplate": "템플릿",
+                "selectSalesChannel": "템플릿을 확인하려면 판매 채널을 선택합니다.",
+                "subtitle": "테마, 확장 프로그램 및 앱의 템플릿으로 인해 PayPal 요소가 이 판매 채널에 표시되지 않는지 확인합니다.",
+                "title": "템플릿 오버라이드",
+                "types": {
+                    "conditional_block": {
+                        "description": "이 템플릿은 PayPal 블록 주변의 블록을 대체하고 PayPal 블록을 if 또는 for 내부에만 유지하므로 PayPal 요소가 표시되지 않을 수 있습니다.",
+                        "title": "{namespace} 에서 오버라이드 가능"
+                    },
+                    "conditional_parent": {
+                        "description": "이 템플릿은 PayPal 블록 또는 블록 주위의 블록을 대체하고 if 또는 for 내부에서만 parent () 를 호출하므로 PayPal 요소가 표시되지 않을 수 있습니다.",
+                        "title": "{namespace} 에서 오버라이드 가능"
+                    },
+                    "dynamic_extends": {
+                        "description": "이 템플릿은 변수에 이름이 지정된 템플릿을 확장하므로 PayPal 요소가 표시되는지 여부를 확인할 수 없습니다.",
+                        "title": "{namespace} 템플릿을 확인할 수 없습니다."
+                    },
+                    "missing_parent": {
+                        "description": "이 템플릿은 parent () 를 호출하지 않고 PayPal 블록 또는 블록 주변의 블록을 대체하므로 PayPal 요소가 표시되지 않습니다.",
+                        "title": "{namespace} 페이팔 요소를 대체합니다"
+                    },
+                    "plugin_template_skipped": {
+                        "description": "이 템플릿은 sw_extends 대신 확장을 사용하므로 PayPal 템플릿을 건너뛰고 있습니다.",
+                        "title": "{namespace} 페이팔 템플릿 건너뛰기"
+                    },
+                    "template_replaced": {
+                        "description": "이 템플릿은 재정의하는 템플릿을 확장하지 않으므로 PayPal 요소를 포함하여 템플릿을 완전히 대체합니다.",
+                        "title": "{namespace} 는 페이팔 템플릿을 대체합니다."
+                    },
+                    "unreadable": {
+                        "description": "예를 들어 템플릿이 존재하지 않는 템플릿을 확장하기 때문에 템플릿을 파싱할 수 없습니다.이는 표시되는 내용에 반드시 영향을 주지는 않습니다.",
+                        "title": "{namespace} 템플릿을 읽을 수 없습니다"
+                    }
+                }
+            },
+            "webhook": {
+                "buttonCheck": "다시 확인해 보세요",
+                "buttonTest": "테스트 웹후크 전송",
+                "disabled": {
+                    "summary": "결제 변경 사항은 시간별 상태 동기화시에만 제공됩니다.라이브 샵의 {advancedTab} 페이지에서 끄세요.",
+                    "title": "로컬 개발 환경이 켜져 있습니다."
+                },
+                "failed": "웹훅을 확인할 수 없습니다: {message}",
+                "findings": {
+                    "last_webhook_failed": {
+                        "summary": "상점에서 {date}웹훅을 처리할 수 없습니다.아래 로그에 세부 정보가 있습니다.",
+                        "title": "마지막 웹후크 실패"
+                    },
+                    "missed_events": {
+                        "summary": "마지막 웹후크 이후 {count} 이벤트: {date}{eventType} .PayPal은 3일 동안 재시도합니다. | 마지막 웹후크 이후 {count} 이벤트, 최신 {eventType} 은 {date}.페이팔은 3일 동안 재시도합니다.",
+                        "title": "웹훅이 도착하지 않았습니다."
+                    },
+                    "registration_app_url_missing": {
+                        "summary": "웹후크 URL이 상점 URL (APP_URL) 로 설정되었지만 환경 변수 APP_URL이 비어 있거나 호스트가 없습니다.",
+                        "title": "웹후크 URL을 만들 수 없습니다."
+                    },
+                    "registration_invalid": {
+                        "description": "먼저 테스트 웹훅을 전송한 다음 {advancedTab} 페이지에 올바른 URL을 등록하세요.",
+                        "summary": "PayPal은 웹훅을 스테이징 시스템이나 기존 쇼핑 URL 등 다른 곳으로 보냅니다.",
+                        "title": "다른 URL에 등록된 웹후크"
+                    },
+                    "registration_missing": {
+                        "summary": "결제 변경 사항은 시간별 상태 동기화시에만 제공됩니다. {advancedTab} 페이지에 웹훅을 등록하세요.",
+                        "title": "웹훅이 등록되지 않았습니다"
+                    },
+                    "registration_outdated": {
+                        "description": "{advancedTab} 페이지의 웹훅을 새로고침하여 현재 토큰을 등록하세요.",
+                        "summary": "PayPal에는 올바른 URL이 있지만 현재 토큰은 없습니다.",
+                        "title": "오래된 토큰으로 등록된 웹후크"
+                    },
+                    "unknown_transaction": {
+                        "summary": "일반적으로 다른 상점이나 스테이징 시스템에서는 동일한 PayPal 자격 증명을 사용합니다.각 시스템에 자체 자격 증명을 부여하세요.",
+                        "title": "알 수 없는 결제에 대한 웹후크"
+                    }
+                },
+                "labelExpectedUrl": "예상 URL",
+                "labelRegisteredUrl": "등록된 URL",
+                "lastWebhook": {
+                    "title": "마지막으로 받은 웹훅: {date}"
+                },
+                "noWebhook": {
+                    "summary": "PayPal은 결제가 변경되면 이를 전송합니다.이 버전으로 업데이트하기 전의 웹훅은 기록되지 않습니다.",
+                    "title": "웹훅이 아직 수신되지 않았습니다."
+                },
+                "registered": {
+                    "title": "이 상점에 웹훅이 등록되었습니다."
+                },
+                "selectSalesChannel": "판매 채널을 선택하여 웹훅을 확인합니다.",
+                "subtitle": "PayPal은 결제 변경 사항 (예: 완료된 캡처 또는 환불) 에 대해 이 상점에 알려줍니다.",
+                "test": {
+                    "arrived": {
+                        "subtitle": "{url}, {seconds} 초 이후",
+                        "title": "테스트 웹훅이 도착했습니다."
+                    },
+                    "failed": "PayPal에서 테스트 웹훅을 전송할 수 없습니다.",
+                    "missing": {
+                        "description": "PayPal은 등록된 URL로 테스트 웹훅을 보냈지만 1분 이내에 도착하지 않았습니다.PayPal은 포트 443의 HTTPS URL로만 테스트 웹훅을 전송하며 상점에서는 오래된 토큰이 포함된 웹훅을 거부합니다.아래의 도달 가능성 테스트는 URL이 응답하는지 여부를 보여줍니다.",
+                        "descriptionExpected": "PayPal이 예상 URL로 테스트 웹훅을 보냈지만 1분 이내에 도착하지 않았습니다.웹훅도 도착하지 않을 것입니다.페이팔은 포트 443을 통해 HTTPS URL로만 웹훅을 전송합니다.",
+                        "title": "테스트 웹훅이 도착하지 않았습니다"
+                    },
+                    "waiting": "페이팔의 테스트 웹훅을 기다리는 중…"
+                },
+                "title": "웹후크"
+            }
+        },
         "environment": {
             "info": "PayPal은 웹훅을 통해 주문 상태 업데이트를 상점에 전송하고 고객이 PayPal 익스프레스 체크아웃 UI를 변경할 때 카트 재계산을 요청합니다.상점에 공개적으로 액세스할 수 없는 경우 (예: 개발/스테이징 환경에 있거나 인증이 필요한 경우) 이 인스턴스를 '로컬 환경'으로 표시하여 연결 오류를 방지할 수 있습니다.\n모든 웹훅 리스너는 저장 시 등록이 취소된다는 점에 유의하세요.",
             "title": "환경"
@@ -752,6 +1067,19 @@
             "previewSdkError": "페이팔 SDK를 초기화할 수 없습니다.클라이언트 ID를 확인해 주세요.",
             "subtitle": "배너는 매장의 전환율을 높이고 판매자에게 재정적 위험을 초래하지 않습니다.계속 활성화하는 것이 좋습니다.",
             "title": "'나중에 지불하기' 배너"
+        },
+        "logs": {
+            "info": "선택한 레벨의 PayPal 로그 항목을 이 상점의 데이터베이스에 저장합니다. {diagnostics} 탭에서 볼 수 있습니다.Datadog 또는 Loki와 같은 다른 곳에서 로그를 수집하는 경우 이 기능을 끄십시오.",
+            "level": {
+                "critical": "크리티컬",
+                "debug": "디버그",
+                "error": "오류",
+                "info": "정보",
+                "notice": "공지",
+                "off": "끄기",
+                "warning": "경고"
+            },
+            "title": "로그"
         },
         "module": {
             "description": "페이팔 설정",
@@ -808,6 +1136,7 @@
         },
         "tabs": {
             "advanced": "고급",
+            "diagnostics": "진단",
             "general": "일반",
             "storefront": "매장 프레젠테이션"
         },
@@ -819,21 +1148,26 @@
         },
         "webhook": {
             "buttonRefresh": "웹후크 새로 고침",
-            "fetchFailed": "웹후크 상태를 가져오지 못했습니다.",
             "honey": {
                 "info": "웹훅은 등록에 사용됩니다.판매 채널을 활성화하고 사용하는 데 필요한 모든 데이터를 전송합니다."
             },
             "info": "웹훅은 트랜잭션 상태를 비동기적으로 업데이트하는 데 사용됩니다.예를 들어 다른 서버 또는 공개적으로 사용할 수 없는 서버에 웹훅을 잘못 등록하면 PayPal에서 거래를 처리했는지 여부에 관계없이 거래가 확인되지 않을 수 있습니다.",
-            "refreshFailed": "새로고침 실패",
+            "labelUrlSource": "웹후크 URL",
             "status": {
                 "disabled": "장애인",
                 "invalid": "등록되었지만 도메인이 일치하지 않을 수 있음",
+                "loading": "로드 중...",
                 "missing": "등록되지 않음",
                 "unknown": "로드 중...",
                 "valid": "등록됨"
             },
             "title": "웹후크",
-            "tooltipDisabled": "“로컬 개발 환경”이 활성화되어 있으므로 웹훅을 새로 고칠 수 없습니다."
+            "tooltipDisabled": "“로컬 개발 환경”이 활성화되어 있으므로 웹훅을 새로 고칠 수 없습니다.",
+            "urlSource": {
+                "administration": "관리 URL: {host}",
+                "app_url": "쇼핑 URL (앱_URL): {host}",
+                "app_url_missing": "쇼핑 URL (앱_URL): 설정되지 않음"
+            }
         }
     },
     "swag-paypal-settings-locale-select": {

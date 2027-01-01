@@ -634,6 +634,7 @@
             "installmentBannerFooterEnabled": "Dacă această opțiune este activă, bannerul „Plătiți mai târziu” va fi afișat în subsol.",
             "installmentBannerLoginPageEnabled": "Dacă această opțiune este activă, bannerul „Plătiți mai târziu” va fi afișat pe pagina de conectare și înregistrare.",
             "installmentBannerOffCanvasCartEnabled": "Dacă această opțiune este activă, bannerul „Plătește mai târziu” va fi afișat pe coșul off-canvas.",
+            "logLevel": "Se aplică tuturor canalelor de vânzări. Debug-ul stochează, de asemenea, fiecare solicitare către PayPal; setați-o numai în timp ce analizați o problemă.",
             "merchantPayerId": "ID-ul comerciantului PayPal atribuit contului dvs. PayPal (consultați Informații despre afaceri în setările contului PayPal).",
             "merchantPayerIdSandbox": "ID-ul comerciant PayPal atribuit contului dvs. PayPal sandbox (consultați Informații despre afaceri în setările contului PayPal).",
             "orderNumberPrefix": "Acest text este plasat înaintea numărului de comandă original (de exemplu, MyShop_SW20001). Acest lucru ajută la identificarea magazinului în care a fost efectuată plata. Îl puteți găsi ca ID de factură în tabloul de bord PayPal.",
@@ -644,7 +645,8 @@
             "spbAlternativePaymentMethodsEnabled": "Metodele alternative de plată sunt de credit- și carduri de debit și mai mult.",
             "spbAppSwitchEnabled": "Permite plăţilor de plată PayPal mobile eligibile să continue în aplicaţia PayPal şi să se întoarcă la vitrina magazinului. Necesită suport PayPal App Switch pentru dispozitivul și browserul cumpărătorului.",
             "spbButtonLanguageIso": "Dacă nu este setat, limba canalului de vânzări va fi utilizată.",
-            "submitCart": "Dacă această opțiune este activă, datele coșului vor fi trimise către PayPal la finalizarea comenzii."
+            "submitCart": "Dacă această opțiune este activă, datele coșului vor fi trimise către PayPal la finalizarea comenzii.",
+            "webhookUrlSource": "Se aplică tuturor canalelor de vânzări. PayPal trimite evenimentele webhook acestei gazde. Salvarea unei modificări actualizează webhook-urile înregistrate."
         },
         "hintText": {
             "landingPage": {
@@ -686,6 +688,7 @@
             "intent": "Achizitie plata",
             "isLocalEnvironment": "Mediul de dezvoltare locală",
             "landingPage": "Pagina de destinație PayPal",
+            "logLevel": "Nivelul jurnalului",
             "merchantPayerId": "ID-ul comerciantului PayPal",
             "merchantPayerIdSandbox": "ID comerciant PayPal Sandbox",
             "orderNumberPrefix": "Prefixul numărului comenzii",
@@ -729,6 +732,318 @@
             "title": "Mesagerie transfrontalieră Pay Later",
             "warning": "Vă rugăm să contactați reprezentantul PayPal pentru a activa această caracteristică pentru contul dvs."
         },
+        "diagnostics": {
+            "advancedTab": "Fila Avansat",
+            "expressCallback": {
+                "buttonCheck": "Verificați din nou",
+                "failed": "Apelul înapoi nu a putut fi verificat: {message}",
+                "findings": {
+                    "sandbox": {
+                        "summary": "Sandbox-ul PayPal nu este fiabil cu apeluri înapoi. Dacă Checkout rapid eșuează, încercați acreditările live.",
+                        "title": "Sandbox-ul este activ"
+                    },
+                    "untrusted_proxy": {
+                        "description": "Această solicitare a venit printr-un proxy HTTPS în care Shopware nu are încredere, iar PayPal nu urmează redirecționarea către HTTPS. Dacă vitrina rulează în spatele aceluiași proxy, adăugați-l la TRUSTED_PROXIES.",
+                        "summary": "Adresele URL de apelare încep cu http://, astfel încât apelurile PayPal se termină la redirecționarea către HTTPS.",
+                        "title": "Proxy-ul HTTPS nu este de încredere"
+                    }
+                },
+                "lastCallback": {
+                    "buttonShowInLog": "Afișați în jurnal",
+                    "subtitle": "La {origin}. Dacă magazinul nu a putut răspunde, jurnalul arată de ce.",
+                    "title": "Ultimul apel primit: {date}"
+                },
+                "noCallback": {
+                    "description": "Pentru a încerca, porniți o plată rapidă în magazinul dvs., modificați metoda de expediere în caseta de dialog PayPal, apoi verificați din nou. Apelurile anterioare actualizării la această versiune nu sunt înregistrate.",
+                    "summary": "PayPal apelează numai atunci când un cumpărător modifică metoda de expediere în dialogul său.",
+                    "title": "Încă nu a fost primit niciun apel invers"
+                },
+                "selectSalesChannel": "Selectați un canal de vânzări pentru a verifica apelarea acestuia.",
+                "status": {
+                    "disabled": {
+                        "summary": "Cumpărătorii nu pot schimba metoda de expediere în PayPal, deci PayPal nu apelează la acest magazin. Puteți să o activați în {storefrontTab}.",
+                        "title": "„Alegerea metodei de expediere în dialogul PayPal” este dezactivată"
+                    },
+                    "inactive": {
+                        "summary": "Canalul de vânzări este inactiv sau PayPal nu este activ în el, deci PayPal nu îl numește.",
+                        "title": "Verificarea rapidă nu este activă"
+                    },
+                    "local_environment": {
+                        "summary": "PayPal nu numește acest magazin. Opriți-l în {advancedTab} al unui magazin live.",
+                        "title": "Mediul de dezvoltare locală este activat"
+                    }
+                },
+                "subtitle": "PayPal apelează acest magazin pentru a actualiza costurile de expediere atunci când un cumpărător modifică metoda de expediere în dialogul PayPal.",
+                "title": "Apelare expresă la Checkout"
+            },
+            "log": {
+                "columnCode": "Cod",
+                "columnLevel": "Nivel",
+                "columnMessage": "Mesaj",
+                "columnTime": "Timpul",
+                "detail": {
+                    "close": "Închide",
+                    "context": "Context",
+                    "extra": "Suplimentar",
+                    "title": "Intrare în jurnal"
+                },
+                "empty": "Încă nu există înregistrări în jurnal.",
+                "emptyDisabledByEnvironment": "Jurnalul este dezactivat pe server, deci nu sunt stocate intrări în jurnal.",
+                "emptyFiltered": "Nicio intrare în jurnal nu se potrivește cu căutarea sau filtrele dvs.",
+                "emptyOff": "Nivelul jurnalului este Dezactivat, deci nu sunt stocate intrări în jurnal.",
+                "errorMessage": "Jurnalul nu a putut fi încărcat: {message}",
+                "filter": {
+                    "level": "Nivel"
+                },
+                "reload": "Reîncărcați",
+                "searchPlaceholder": "Căutați mesaj, cod, context și altele",
+                "subtitle": "Nivelul jurnalului: {level}. Puteți să o modificați în fila {advanced}.",
+                "subtitleDisabledByEnvironment": "Jurnalul este oprit pe server (PAYPAL_DB_LOGGER).",
+                "title": "Jurnal"
+            },
+            "reachability": {
+                "counts": {
+                    "errors": {
+                        "certificate_invalid": "{count} certificat nevalid | {count} certificate nevalide",
+                        "connection_failed": "{count} conexiune eșuată | {count} conexiuni eșuate",
+                        "denied": "{count} punct final cu acces refuzat | {count} puncte finale cu acces refuzat",
+                        "host_local": "Obiectivul final {count} nu este accesibil public | Punctele finale {count} nu sunt accesibile public",
+                        "host_private": "{count} adresă privată | {count} adrese private",
+                        "host_unresolved": "{count} domeniu nerezolvat | {count} domenii nerezolvate",
+                        "not_found": "{count} punct final nu a fost găsit | {count} puncte finale nu au fost găsite",
+                        "not_https": "{count} URL fără HTTPS | {count} URL-uri fără HTTPS",
+                        "redirected": "{count} punct final redirecționat | {count} puncte finale redirecționate",
+                        "server_error": "{count} eroare server | {count} erori server",
+                        "unexpected_answer": "{count} răspuns neașteptat | {count} răspunsuri neașteptate"
+                    },
+                    "reachable": "{count} punct final accesibil | {count} puncte finale accesibile"
+                },
+                "description": "Trimite o solicitare de testare la adresele URL apeluri PayPal, așa cum face PayPal. Rulează de pe acest server, deci o trecere înseamnă că adresa URL răspunde aici, nu că PayPal trece.",
+                "errors": {
+                    "certificate_invalid": {
+                        "description": "Certificatul TLS al adresei URL nu este valid, de exemplu auto-semnat, expirat sau emis pentru alt domeniu. PayPal apelează numai adresele URL cu un certificat valid.",
+                        "title": "Certificatul nu este acceptat"
+                    },
+                    "connection_failed": {
+                        "description": "Conexiunea la adresa URL a eșuat sau nu a răspuns în termen de 5 secunde, limita PayPal, de exemplu, deoarece un firewall îl elimină. Serverele de multe ori nu pot ajunge la propria adresă URL publică, astfel încât PayPal poate continua să treacă.",
+                        "title": "Conexiunea a eșuat"
+                    },
+                    "denied": {
+                        "description": "Adresa URL solicită o autentificare sau blochează solicitarea, de exemplu prin autentificare de bază sau un firewall. Permiteți solicitările PayPal pe această cale.",
+                        "title": "Acces refuzat"
+                    },
+                    "host_local": {
+                        "description": "Domeniul se rezolvă la o adresă a acestui server în sine, cum ar fi 127.0.0.1. PayPal nu poate ajunge la el, chiar dacă cererea de testare de la acest server trece.",
+                        "title": "Nu este accesibil public"
+                    },
+                    "host_private": {
+                        "description": "Domeniul se rezolvă la o adresă a unei rețele private, pe care PayPal nu o poate accesa. Unele servere își rezolvă propriul domeniu la adresa lor privată în mod intenționat (DNS divizat). Internetul vede apoi o altă adresă și aceasta nu este o problemă. Adresa URL nu este testată.",
+                        "title": "Rezolvă la o adresă privată"
+                    },
+                    "host_unresolved": {
+                        "description": "DNS nu are nicio adresă pentru domeniu, deci PayPal nu poate ajunge la el. Verificați înregistrările DNS ale domeniului.",
+                        "title": "Domeniul nu se rezolvă"
+                    },
+                    "not_found": {
+                        "description": "Adresa URL nu ajunge la extensia PayPal, de exemplu, deoarece regulile de rescriere blochează calea.",
+                        "title": "Nu a fost găsit"
+                    },
+                    "not_https": {
+                        "description": "Adresa URL nu începe cu https://, iar PayPal apelează doar URL-uri HTTPS. Utilizați o adresă URL HTTPS pentru magazin.",
+                        "title": "Nu este o adresă URL HTTPS"
+                    },
+                    "redirected": {
+                        "description": "Adresa URL redirecționează, iar PayPal nu urmează redirecționările. Cauzele comune sunt o redirecționare către un alt domeniu sau către pagina de întreținere.",
+                        "title": "Redirecționat"
+                    },
+                    "server_error": {
+                        "description": "Magazinul a răspuns cu o eroare de server. Jurnalul are detaliile.",
+                        "title": "Eroare server"
+                    },
+                    "unexpected_answer": {
+                        "description": "A răspuns altceva decât extensia PayPal, de exemplu, deoarece domeniul nu este atribuit acestui canal de vânzări.",
+                        "title": "Răspuns neașteptat"
+                    }
+                },
+                "failed": "Accesibilitatea nu a putut fi testată",
+                "labelAddresses": "Adrese",
+                "labelDetail": "Detalii",
+                "labelLocation": "Redirecționează către",
+                "labelStatusCode": "Codul de stare",
+                "noAddresses": "Nici unul nu a fost găsit",
+                "reachable": {
+                    "title": "Ajuns"
+                },
+                "summary": {
+                    "action": {
+                        "error": "Configurați un domeniu HTTPS accesibil public și verificați DNS.",
+                        "warning": "Verificați dacă PayPal poate ajunge la adresele URL de pe internet, nu numai la acest server."
+                    },
+                    "actionLabel": "Acțiune recomandată:",
+                    "callback": {
+                        "description": "Actualizările costurilor de expediere pot eșua atunci când PayPal nu poate ajunge la adresa URL de apel înapoi.",
+                        "error": "Adresa URL de apelare nu este accesibilă public | Adresele URL de apelare nu sunt accesibile public",
+                        "passed": "Răspunsuri la adresa URL de apel înapoi | Răspunsuri la adresele URL de apel înapoi",
+                        "warning": "Este posibil ca adresa URL de apel înapoi să nu fie accesibilă public | Este posibil ca adresele URL de apel înapoi să nu fie accesibile public"
+                    },
+                    "webhook": {
+                        "description": "Este posibil ca actualizările de plată să nu sosească atunci când PayPal nu poate ajunge la adresa URL webhook.",
+                        "error": "Adresa URL Webhook nu este accesibilă public | Adresele URL Webhook nu sunt accesibile public",
+                        "passed": "Răspunsuri URL Webhook | Răspunsuri URL Webhook",
+                        "warning": "Este posibil ca URL-ul Webhook să nu fie accesibil public | Este posibil ca URL-urile Webhook să nu fie accesibile public"
+                    }
+                },
+                "title": "Accesibilitate",
+                "viewResults": "Vizualizați rezultatul final {count} | Vizualizați rezultatele punctului final {count}"
+            },
+            "sectionActivity": "Configurare și activitate",
+            "status": {
+                "error": "Eroare",
+                "info": "Informatii",
+                "not-observed": "Nu a fost observat",
+                "passed": "Trecut",
+                "warning": "Avertizare"
+            },
+            "storefrontTab": "Fila de prezentare a vitrinei",
+            "twig": {
+                "areas": {
+                    "documents": {
+                        "noOverrides": "Niciun șablon nu împiedică afișarea detaliilor PayPal pe documente.",
+                        "notApplicable": "Nu este verificat pentru acest canal de vânzări.",
+                        "title": "Documente"
+                    },
+                    "storefront": {
+                        "noOverrides": "Niciun șablon nu împiedică afișarea elementelor PayPal în vitrina magazinului.",
+                        "notApplicable": "Nu este bifat, deoarece acest canal de vânzări nu are vitrină.",
+                        "title": "Vitrină"
+                    }
+                },
+                "buttonCheck": "Verificați din nou",
+                "failed": "Șabloanele nu au putut fi verificate: {message}",
+                "features": {
+                    "card_fields": "Câmpuri de plată cu cardul",
+                    "checkout_buttons": "Butoane de plată în checkout",
+                    "express_checkout_button": "Butonul Express Checkout",
+                    "express_checkout_parameter": "Expres Checkout după o modificare a comenzii",
+                    "funding_eligibility": "Verificarea disponibilității metodelor de plată",
+                    "pay_later_banner": "Bannerul „Plătește mai târziu”",
+                    "pui_bank_details": "Plătiți pe factură detalii bancare",
+                    "pui_disclaimer": "Plătiți pe factură notificare legală",
+                    "pui_fields": "Plătiți după factură câmpurile clientului",
+                    "pui_instructions": "Instrucțiuni de plată pe factură",
+                    "pui_payment_method": "Plată prin metoda de plată a facturii",
+                    "sdk_configuration": "Configurarea scriptului PayPal",
+                    "vault": "Metode de plată salvate",
+                    "wallet_scripts": "Scripturi Apple Pay și Google Pay"
+                },
+                "labelContainedBlocks": "Conține blocul PayPal | Conține blocuri PayPal",
+                "labelOverriddenBlock": "Bloc suprascris",
+                "labelPayPalBlocks": "Bloc PayPal | Blocuri PayPal",
+                "labelTemplate": "Șablon",
+                "selectSalesChannel": "Selectați un canal de vânzări pentru a verifica șabloanele acestuia.",
+                "subtitle": "Verifică dacă șabloanele de teme, extensii și aplicații împiedică afișarea elementelor PayPal în acest canal de vânzări.",
+                "title": "Suprascrieri de șabloane",
+                "types": {
+                    "conditional_block": {
+                        "description": "Acest șablon suprascrie un bloc din jurul unui bloc PayPal și păstrează blocul PayPal numai în interiorul unui if sau pentru, astfel încât este posibil ca elementele PayPal să nu se afișeze.",
+                        "title": "Posibilă suprascriere în {namespace}"
+                    },
+                    "conditional_parent": {
+                        "description": "Acest șablon suprascrie un bloc PayPal sau un bloc din jurul unuia și apelează parent () numai în interiorul unui if sau for, astfel încât este posibil ca elementele PayPal să nu fie afișate.",
+                        "title": "Posibilă suprascriere în {namespace}"
+                    },
+                    "dynamic_extends": {
+                        "description": "Acest șablon extinde un șablon numit într-o variabilă, astfel încât verificarea nu poate spune dacă elementele PayPal sunt afișate.",
+                        "title": "Nu se poate verifica un șablon de {namespace}"
+                    },
+                    "missing_parent": {
+                        "description": "Acest șablon suprascrie un bloc PayPal sau un bloc în jurul unuia, fără a apela parent (), astfel încât elementele PayPal nu se afișează.",
+                        "title": "{namespace} înlocuiește elementele PayPal"
+                    },
+                    "plugin_template_skipped": {
+                        "description": "Acest șablon folosește extensii în loc de sw_extensions, deci omite șablonul PayPal.",
+                        "title": "{namespace} omite un șablon PayPal"
+                    },
+                    "template_replaced": {
+                        "description": "Acest șablon nu extinde șablonul pe care îl suprascrie, deci îl înlocuiește complet, inclusiv elementele PayPal.",
+                        "title": "{namespace} înlocuiește un șablon PayPal"
+                    },
+                    "unreadable": {
+                        "description": "Șablonul nu a putut fi analizat, de exemplu, deoarece extinde un șablon care nu există. Acest lucru nu afectează neapărat ceea ce este arătat.",
+                        "title": "Nu se poate citi un șablon de {namespace}"
+                    }
+                }
+            },
+            "webhook": {
+                "buttonCheck": "Verificați din nou",
+                "buttonTest": "Trimiteți webhook de testare",
+                "disabled": {
+                    "summary": "Modificările de plată ajung numai cu sincronizarea stării orare. Opriți-l în {advancedTab} al unui magazin live.",
+                    "title": "Mediul de dezvoltare locală este activat"
+                },
+                "failed": "Webhook-ul nu a putut fi verificat: {message}",
+                "findings": {
+                    "last_webhook_failed": {
+                        "summary": "Magazinul nu a putut procesa webhook-ul de la {date}. Jurnalul de mai jos conține detaliile.",
+                        "title": "Ultimul webhook a eșuat"
+                    },
+                    "missed_events": {
+                        "summary": "Eveniment {count} de la ultimul webhook: {eventType} pe {date}. PayPal încearcă din nou timp de 3 zile. | Evenimente {count} de la ultimul webhook, cel mai nou {eventType} pe {date}. PayPal încearcă din nou timp de 3 zile.",
+                        "title": "Webhook-urile nu au sosit"
+                    },
+                    "registration_app_url_missing": {
+                        "summary": "Adresa URL webhook este setată la adresa URL a magazinului (APP_URL), dar variabila de mediu APP_URL este goală sau nu are gazdă.",
+                        "title": "URL-ul Webhook nu poate fi construit"
+                    },
+                    "registration_invalid": {
+                        "description": "Trimiteți mai întâi un webhook de testare, apoi înregistrați adresa URL corectă în {advancedTab}.",
+                        "summary": "PayPal trimite webhook-urile în altă parte, de exemplu către un sistem de stadializare sau o adresă URL veche a magazinului.",
+                        "title": "Webhook înregistrat pentru o altă adresă URL"
+                    },
+                    "registration_missing": {
+                        "summary": "Modificările de plată ajung numai cu sincronizarea stării orare. Înregistrați webhook-ul în {advancedTab}.",
+                        "title": "Nu există webhook înregistrat"
+                    },
+                    "registration_outdated": {
+                        "description": "Reîmprospătați webhook-ul din {advancedTab} pentru a înregistra tokenul curent.",
+                        "summary": "PayPal are adresa URL corectă, dar nu simbolul curent.",
+                        "title": "Webhook înregistrat cu un token învechit"
+                    },
+                    "unknown_transaction": {
+                        "summary": "De obicei, un alt magazin sau un sistem de punere în scenă utilizează aceleași acreditări PayPal. Dați fiecărui sistem propriile sale acreditări.",
+                        "title": "Webhook pentru o plată necunoscută"
+                    }
+                },
+                "labelExpectedUrl": "Adresa URL așteptată",
+                "labelRegisteredUrl": "Adresă URL înregistrată",
+                "lastWebhook": {
+                    "title": "Ultimul webhook primit: {date}"
+                },
+                "noWebhook": {
+                    "summary": "PayPal trimite unul atunci când o plată se schimbă. Webhook-urile anterioare actualizării la această versiune nu sunt înregistrate.",
+                    "title": "Niciun webhook nu a fost primit încă"
+                },
+                "registered": {
+                    "title": "Webhook înregistrat pentru acest magazin"
+                },
+                "selectSalesChannel": "Selectați un canal de vânzări pentru a verifica webhook-ul acestuia.",
+                "subtitle": "PayPal informează acest magazin despre modificările de plată, de exemplu capturi finalizate sau rambursări.",
+                "test": {
+                    "arrived": {
+                        "subtitle": "{url}, după {seconds} s",
+                        "title": "Testul webhook a sosit"
+                    },
+                    "failed": "PayPal nu a putut trimite un webhook de testare",
+                    "missing": {
+                        "description": "PayPal a trimis un webhook de testare la adresa URL înregistrată, dar nu a ajuns într-un minut. PayPal trimite webhook-uri de testare doar către adresele URL HTTPS de pe portul 443, iar magazinul respinge webhook-urile cu un token învechit. Testul de accesibilitate de mai jos arată dacă adresa URL răspunde.",
+                        "descriptionExpected": "PayPal a trimis un webhook de testare la adresa URL așteptată, dar nu a ajuns într-un minut. Nici Webhook-urile nu vor ajunge acolo. PayPal trimite webhook-uri numai la adresele URL HTTPS de pe portul 443.",
+                        "title": "Testul webhook nu a sosit"
+                    },
+                    "waiting": "În așteptarea webhook-ului de testare PayPal…"
+                },
+                "title": "Webhook-uri"
+            }
+        },
         "environment": {
             "info": "PayPal va trimite actualizări ale stării comenzilor către magazin prin webhooks și va solicita, de asemenea, recalcularea coșului de cumpărături atunci când clienții fac modificări în interfața de utilizare PayPal Express Checkout. Dacă magazinul nu este accesibil publicului (de exemplu, dacă se află într-un mediu de dezvoltare/stadializare sau dacă necesită autentificare), puteți marca această instanță ca „mediu local” pentru a preveni erorile de conectare.\nVă rugăm să rețineți că orice ascultător webhook va fi anulat la salvare.",
             "title": "Mediu"
@@ -752,6 +1067,19 @@
             "previewSdkError": "Nu s-a putut inițializa SDK-ul PayPal. Vă rugăm să verificați ID-ul clientului.",
             "subtitle": "Bannerele cresc rata de conversie în magazinul dvs. și nu prezintă niciun risc financiar pentru dvs. ca comerciant. Este recomandat să le mențineți activate.",
             "title": "Banner „Plătiți mai târziu”"
+        },
+        "logs": {
+            "info": "Stochează intrările din jurnalul PayPal de la nivelul selectat în sus în baza de date a acestui magazin. Le puteți vizualiza în fila {diagnostics} . Dezactivați-l dacă vă colectați jurnalele în altă parte, de exemplu în Datadog sau Loki.",
+            "level": {
+                "critical": "Critică",
+                "debug": "Depanare",
+                "error": "Eroare",
+                "info": "Informatii",
+                "notice": "Notificare",
+                "off": "Dezactivat",
+                "warning": "Avertizare"
+            },
+            "title": "Jurnale"
         },
         "module": {
             "description": "Setări PayPal",
@@ -808,6 +1136,7 @@
         },
         "tabs": {
             "advanced": "Advanced",
+            "diagnostics": "Diagnosticare",
             "general": "General",
             "storefront": "Prezentarea magazinului"
         },
@@ -819,21 +1148,26 @@
         },
         "webhook": {
             "buttonRefresh": "Reîmprospătați webhook",
-            "fetchFailed": "Nu s-a reușit preluarea stării webhook",
             "honey": {
                 "info": "Webhook-ul este utilizat pentru înregistrare. Transmite toate datele necesare pentru activarea și utilizarea canalului de vânzări."
             },
             "info": "Webhook-ul este utilizat pentru actualizarea stării unei tranzacții asincron. Webhook-urile înregistrate incorect, de exemplu pe un alt server sau care nu este disponibil public, pot duce la tranzacții neconfirmate, indiferent dacă tranzacția a fost procesată de PayPal.",
-            "refreshFailed": "Reîmprospătarea nu a reușit",
+            "labelUrlSource": "Adresa URL Webhook",
             "status": {
                 "disabled": "Persoane cu dizabilități",
                 "invalid": "Înregistrată, dar posibilă nepotrivire a domeniului",
+                "loading": "Se încarcă...",
                 "missing": "Nu este înregistrat",
                 "unknown": "Se încarcă...",
                 "valid": "Înregistrat"
             },
             "title": "Webhook",
-            "tooltipDisabled": "Webhook nu poate fi reîmprospătat deoarece „Mediul de dezvoltare locală” este activ"
+            "tooltipDisabled": "Webhook nu poate fi reîmprospătat deoarece „Mediul de dezvoltare locală” este activ",
+            "urlSource": {
+                "administration": "Adresa URL a administrării: {host}",
+                "app_url": "Adresa URL a magazinului (APP_URL): {host}",
+                "app_url_missing": "Adresa URL a magazinului (APP_URL): nu este setat"
+            }
         }
     },
     "swag-paypal-settings-locale-select": {
